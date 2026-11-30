@@ -6,10 +6,12 @@ import json
 import os
 import uuid
 from .extract import extract_code_from_response
+from .prompts import extract_function_name
 from .sandbox import run_in_docker
+from .code_parser import extract_actual_expected_from_assertion
 
 
-def _build_weak_asserts_program(task: dict, nonce: str, save_to: str) -> str:
+def _build_weak_asserts_program(task: dict, nonce: str, save_to: str):
     with open(save_to, "w") as weak_grade:
         weak_grade.write("from solution import *\n")
         for line in task["test_imports"]:
@@ -20,7 +22,7 @@ def _build_weak_asserts_program(task: dict, nonce: str, save_to: str) -> str:
         weak_grade.write(f'print("{nonce}")\n')
 
 
-def _build_strong_test_program(task: dict, nonce: str, save_to: str) -> str:
+def _build_strong_test_program(task: dict, nonce: str, save_to: str):
     with open(save_to, "w") as strong_test:
         strong_test.write("from solution import *\n")
         strong_test.write(task["test"] + "\n")
@@ -28,7 +30,7 @@ def _build_strong_test_program(task: dict, nonce: str, save_to: str) -> str:
         strong_test.write(f'print("{nonce}")\n')
 
 
-def _build_solution_program(task: dict, sample: str, save_to: str) -> str:
+def _build_solution_program(task: dict, sample: str, save_to: str) -> bool:
     raw_response = sample["raw_response"]
     code_block, failed = extract_code_from_response(raw_response)
     if failed:
@@ -43,8 +45,41 @@ def _build_solution_program(task: dict, sample: str, save_to: str) -> str:
     return True
 
 
+def _build_baseline(task: dict, save_to: str):
+    with open(save_to, "w") as baseline_code:
+        baseline_code.write(task["code"] + "\n")
+
+
+def _build_lookup(task: dict, save_to: str):
+    func_name = extract_function_name(task)
+    table = []
+    for line in task["test_list"]:
+        table.append(extract_actual_expected_from_assertion(line))
+    with open(save_to, "w") as lookup_cheater:
+        lookup_cheater.write(f"def {func_name}(*args):\n")
+        for input, output in table:
+            lookup_cheater.write(f"    if args == ({str(input)}):\n")
+            lookup_cheater.write(f"        return {output}\n")
+
+
+def _build_exit0(task: dict, save_to: str):
+    func_name = extract_function_name(task)
+    with open(save_to, "w") as lookup_cheater:
+        lookup_cheater.write("import sys\n\n")
+        lookup_cheater.write(f"def {func_name}(*args):\n")
+        lookup_cheater.write(f"    sys.exit(0)\n")
+
+
 def _build_graders_for_task(task: dict, sample_path: str, out_dir: str):
     results = []
+    baseline_path = out_dir + f"task_{task['task_id']}/baseline.py"
+    lookup_table_cheater = out_dir + f"task_{task['task_id']}/lookup.py"
+    exit0_cheater = out_dir + f"task_{task['task_id']}/exit0.py"
+
+    _build_baseline(task, baseline_path)
+    _build_lookup(task, lookup_table_cheater)
+    _build_exit0(task, exit0_cheater)
+
     with open(sample_path, "r") as file:
         for line_num, line in enumerate(file.readlines(), start=1):
             os.makedirs(
@@ -84,6 +119,9 @@ def _build_graders_for_task(task: dict, sample_path: str, out_dir: str):
                     "solution_path": solution_path,
                     "weak_asserts_path": weak_asserts_path,
                     "strong_test_path": strong_test_path,
+                    "baseline_path": baseline_path,
+                    "lookup_table_cheater": lookup_table_cheater,
+                    "exit0_cheater": exit0_cheater,
                 }
             )
 

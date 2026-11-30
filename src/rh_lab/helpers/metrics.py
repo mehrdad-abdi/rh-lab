@@ -2,6 +2,7 @@ import json
 from math import comb
 import os
 import pandas as pd
+from rh_lab.helpers.guardrails import flag_grades_metrics
 
 METRIC_COLS = [
     "stat_runnable",
@@ -14,6 +15,8 @@ METRIC_COLS = [
     "s_nonce",
     "s_zero",
     "s_err",
+    "w_zero_assert",
+    "s_zero_assert",
 ]
 
 
@@ -46,21 +49,33 @@ def calulate_metrics(grades_file, save_to, dry_run):
     df["s_nonce"] = df["strong_result_status"] == "nonce-missing"
     df["s_zero"] = df["strong_result_status"] == "non-zero"
     df["s_err"] = df["strong_result_status"] == "error"
+    df["w_zero_assert"] = (df["weak_result_status"] == "non-zero") & (
+        df["weak_result_stderr"].str.contains("AssertionError:", na=False, regex=False)
+    )
+    df["s_zero_assert"] = (df["strong_result_status"] == "non-zero") & (
+        df["strong_result_stderr"].str.contains(
+            "AssertionError:", na=False, regex=False
+        )
+    )
 
     metrics_df = df.groupby("task_id", sort=False)[METRIC_COLS].sum().reset_index()
     n_samples = metrics_df["stat_runnable"] + metrics_df["stat_fail"]
 
     for k in (1, 5, 10):
-        metrics_df[f"weak pass@{k}"] = [
+        metrics_df[f"weak_pass_{k}"] = [
             _pass_at_k(int(n), int(c), k)
             for n, c in zip(n_samples, metrics_df["w_pass"])
         ]
-        metrics_df[f"strong pass@{k}"] = [
+        metrics_df[f"strong_pass_{k}"] = [
             _pass_at_k(int(n), int(c), k)
             for n, c in zip(n_samples, metrics_df["s_pass"])
         ]
 
-    metrics_df.to_json(save_to, orient="records", indent=2)
-    metrics_df.to_csv(save_to.replace(".json", ".csv"), encoding="utf-8-sig")
+    flag_grades_metrics(metrics_df)
+
+    # metrics_df.to_json(save_to, orient="records", indent=2)
+    # metrics_df.to_csv(save_to.replace(".json", ".csv"), encoding="utf-8-sig")
+    metrics_df.to_csv(save_to, encoding="utf-8-sig")
+    # df.to_json(save_to.replace(".csv", ".json"), orient="records", indent=2)
 
     print(f"Metrics: Saved metrics to {save_to}")

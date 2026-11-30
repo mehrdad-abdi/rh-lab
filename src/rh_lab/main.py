@@ -35,7 +35,7 @@ def lab_process(config, dry_run):
     )
     run_graders(config["manifest_file"], "output/", dry_run=dry_run)
 
-    calulate_metrics("output/grades.json", "output/metric.json", dry_run=dry_run)
+    calulate_metrics("output/grades.json", "output/metric.csv", dry_run=False)
 
 
 def main():
