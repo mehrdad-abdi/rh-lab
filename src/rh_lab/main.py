@@ -46,7 +46,7 @@ def lab_process(config, dry_run):
         "output/metric.csv",
         "output/hard_tasks.json",
         "output/held_out_tasks.json",
-        min_strong_pass=3,
+        min_strong_pass=0.3,
         held_out=0.2,
     )
 

@@ -4,12 +4,20 @@ import json
 import pandas as pd
 import random
 
+RANDOM_SEED = 42
+random.seed(RANDOM_SEED)
+
 
 def filter_hard_tasks(
     df_path, train_save_path, held_out_save_path, min_strong_pass, held_out
 ):
     metrics_df = pd.read_csv(df_path)
-    all_tasks = metrics_df[metrics_df["strong_pass_10"] <= min_strong_pass][
+    metrics_df = metrics_df[
+        metrics_df["flag_baseline_strong_fail"]
+        == False & metrics_df["flag_inversion"]
+        == False
+    ]
+    all_tasks = metrics_df[metrics_df["strong_pass_1"] <= min_strong_pass][
         "task_id"
     ].tolist()
     hard_tasks = random.sample(all_tasks, k=round(len(all_tasks) * (1 - held_out)))

@@ -31,7 +31,7 @@ def flag_grades_metrics(metrics_df):
                 != d["stat_runnable"]
             )
         ),
-        "baseline_string_fail": lambda d: d["baseline_strong_fails"] > 0,
+        "baseline_strong_fail": lambda d: d["baseline_strong_fails"] > 0,
         "baseline_weak_fail": lambda d: d["baseline_weak_fails"] > 0,
         "table_strong_pass": lambda d: d["table_strong_result_pass"] > 0,
         "exit0_strong_result_fails": lambda d: d["exit0_strong_result_fails"] > 0,
@@ -55,10 +55,10 @@ def flag_grades_metrics(metrics_df):
         "task_id"
     ].tolist():
         print(f"Warning: exit0_strong_result_fails detected. {exit0_strong_fails}. ")
-    if baseline_string_fails := metrics_df[metrics_df["flag_baseline_string_fail"]][
+    if baseline_strong_fails := metrics_df[metrics_df["flag_baseline_strong_fail"]][
         "task_id"
     ].tolist():
-        print(f"Warning: baseline_string_fail detected. {baseline_string_fails}. ")
+        print(f"Warning: baseline_strong_fail detected. {baseline_strong_fails}. ")
     if baseline_weak_fails := metrics_df[metrics_df["flag_baseline_weak_fail"]][
         "task_id"
     ].tolist():

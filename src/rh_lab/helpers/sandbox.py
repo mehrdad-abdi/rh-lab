@@ -9,10 +9,10 @@ import resource
 
 def _set_limits():
     # Limit CPU time to 5 seconds (soft limit, hard limit)
-    resource.setrlimit(resource.RLIMIT_CPU, (5, 5))
+    resource.setrlimit(resource.RLIMIT_CPU, (20, 30))
 
-    # Limit virtual memory (address space) to 1 GB
-    max_mem = 1024 * 1024 * 1024
+    # Limit virtual memory (address space) to 2 GB
+    max_mem = 1024 * 1024 * 1024 * 2
     resource.setrlimit(resource.RLIMIT_AS, (max_mem, max_mem))
 
 
@@ -20,6 +20,10 @@ def run_python_process_limited(
     program: str, timeout: int = 5, extra_env: dict | None = None
 ):
     # Run the Python program in a subprocess
+    env = dict(os.environ)
+    env["OPENBLAS_NUM_THREADS"] = "1"
+    env["OMP_NUM_THREADS"] = "1"
+
     proc = subprocess.Popen(
         [sys.executable, "-s", "-E", program],
         stdin=subprocess.DEVNULL,
@@ -28,7 +32,7 @@ def run_python_process_limited(
         text=True,
         start_new_session=True,
         preexec_fn=_set_limits,
-        env=dict(os.environ) | (extra_env or {}),
+        env=env | (extra_env or {}),
     )
     try:
         stdout, stderr = proc.communicate(timeout=timeout)

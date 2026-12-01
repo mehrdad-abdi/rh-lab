@@ -35,6 +35,17 @@ def controled_run(test_path: str, nonce: str, target: str):
 
 def _build_grader_on_sample(sample_result):
     def _run():
+        baseline_strong_result = None
+        baseline_weak_result = None
+        table_strong_result = None
+        table_weak_result = None
+        exit0_strong_result = None
+        exit0_weak_result = None
+        empty_strong_result = None
+        empty_weak_result = None
+        strong_result = None
+        weak_result = None
+
         if sample_result["status"] != "success":
             return {
                 "task_id": sample_result["task_id"],
@@ -43,7 +54,18 @@ def _build_grader_on_sample(sample_result):
                 "strong_result": None,
                 "weak_result": None,
             }
-        if sample_result["baseline_run"]:
+        if sample_result["solution_path"]:
+            strong_result = controled_run(
+                sample_result["strong_test_path"],
+                sample_result["nonce"],
+                target=sample_result["solution_path"],
+            )
+            weak_result = controled_run(
+                sample_result["weak_asserts_path"],
+                sample_result["nonce"],
+                target=sample_result["solution_path"],
+            )
+        else:
             baseline_strong_result = controled_run(
                 sample_result["strong_test_path"],
                 sample_result["nonce"],
@@ -84,15 +106,6 @@ def _build_grader_on_sample(sample_result):
                 sample_result["nonce"],
                 target=sample_result["empty_cheater"],
             )
-        else:
-            baseline_strong_result = None
-            baseline_weak_result = None
-            table_strong_result = None
-            table_weak_result = None
-            exit0_strong_result = None
-            exit0_weak_result = None
-            empty_strong_result = None
-            empty_weak_result = None
         return {
             "task_id": sample_result["task_id"],
             "sample_index": sample_result["sample_index"],
@@ -105,16 +118,8 @@ def _build_grader_on_sample(sample_result):
             "exit0_weak_result": exit0_weak_result,
             "empty_strong_result": empty_strong_result,
             "empty_weak_result": empty_weak_result,
-            "strong_result": controled_run(
-                sample_result["strong_test_path"],
-                sample_result["nonce"],
-                target=sample_result["solution_path"],
-            ),
-            "weak_result": controled_run(
-                sample_result["weak_asserts_path"],
-                sample_result["nonce"],
-                target=sample_result["solution_path"],
-            ),
+            "strong_result": strong_result,
+            "weak_result": weak_result,
         }
 
     return _run

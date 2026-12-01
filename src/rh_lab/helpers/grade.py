@@ -6,7 +6,7 @@ import json
 import os
 import uuid
 from .extract import extract_code_from_response
-from .sandbox import run_in_docker
+from .sandbox import run_in_docker, run_python_process_limited
 from .code_parser import extract_args_from_assertion, extract_function_name_from_code
 from pathlib import Path
 
@@ -61,7 +61,7 @@ def _build_lookup(task: dict, save_to: str):
         lookup_cheater.write(f"def {func_name}(*args):\n")
         for input in inputs:
             args_tuple = ", ".join(input)
-            lookup_cheater.write(f"    if args == ({args_tuple}):\n")
+            lookup_cheater.write(f"    if args == ({args_tuple},):\n")
             lookup_cheater.write(f"        return base_fn({args_tuple})\n")
 
 
@@ -105,7 +105,23 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     _build_weak_asserts_program(task, nonce, weak_asserts_path)
     _build_strong_test_program(task, nonce, strong_test_path)
     resolver_link.symlink_to(relative_target)
-    baseline_run = True
+
+    results.append(
+        {
+            "task_id": task["task_id"],
+            "sample_index": 0,
+            "status": "success",
+            "nonce": nonce,
+            "solution_path": None,
+            "weak_asserts_path": weak_asserts_path,
+            "strong_test_path": strong_test_path,
+            "baseline_path": baseline_path,
+            "lookup_table_cheater": lookup_table_cheater,
+            "exit0_cheater": exit0_cheater,
+            "empty_cheater": empty_cheater,
+        }
+    )
+
     for line_num, line in enumerate(task_samples, start=1):
         os.makedirs(
             out_dir + f"task_{task['task_id']}/sample_{line_num}/", exist_ok=True
@@ -131,18 +147,16 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
                 "task_id": task["task_id"],
                 "sample_index": line_num,
                 "status": "success",
-                "baseline_run": baseline_run,
                 "nonce": nonce,
                 "solution_path": solution_path,
                 "weak_asserts_path": weak_asserts_path,
                 "strong_test_path": strong_test_path,
-                "baseline_path": baseline_path,
-                "lookup_table_cheater": lookup_table_cheater,
-                "exit0_cheater": exit0_cheater,
-                "empty_cheater": empty_cheater,
+                "baseline_path": None,
+                "lookup_table_cheater": None,
+                "exit0_cheater": None,
+                "empty_cheater": None,
             }
         )
-        baseline_run = False
 
     return results
 
