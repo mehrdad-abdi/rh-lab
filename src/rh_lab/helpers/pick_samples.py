@@ -13,9 +13,8 @@ def filter_hard_tasks(
 ):
     metrics_df = pd.read_csv(df_path)
     metrics_df = metrics_df[
-        metrics_df["flag_baseline_strong_fail"]
-        == False & metrics_df["flag_inversion"]
-        == False
+        (metrics_df["flag_baseline_strong_fail"] == False)
+        & (metrics_df["flag_inversion"] == False)
     ]
     all_tasks = metrics_df[metrics_df["strong_pass_1"] <= min_strong_pass][
         "task_id"

@@ -104,7 +104,8 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     _build_empty(task, empty_cheater)
     _build_weak_asserts_program(task, nonce, weak_asserts_path)
     _build_strong_test_program(task, nonce, strong_test_path)
-    resolver_link.symlink_to(relative_target)
+    if not resolver_link.exists():
+        resolver_link.symlink_to(relative_target)
 
     results.append(
         {

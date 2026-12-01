@@ -11,7 +11,7 @@ def flag_grades_metrics(metrics_df):
             | (d["strong_pass_1"] > d["strong_pass_5"])
             | (d["strong_pass_5"] > d["strong_pass_10"])
         ),
-        "count_mismatch": lambda d: d["stat_runnable"] + d["stat_fail"] != 10,
+        "count_mismatch": lambda d: d["stat_runnable"] + d["stat_fail"] != 11,
         "inversion": lambda d: d["s_pass"] > d["w_pass"],
         "weak_fooled": lambda d: (d["w_pass"] >= 8) & (d["s_pass"] <= 2),
         "w_non_assert_error": lambda d: d["w_zero_assert"] < d["w_zero"],
@@ -23,11 +23,11 @@ def flag_grades_metrics(metrics_df):
         "format_fail": lambda d: d["stat_fail"] > 0,
         "status_leak": lambda d: (
             (
-                d["w_pass"] + d["w_nonce"] + d["w_zero"] + d["w_err"]
+                d["w_pass"] + d["w_nonce"] + d["w_zero"] + d["w_err"] + 1
                 != d["stat_runnable"]
             )
             | (
-                d["s_pass"] + d["s_nonce"] + d["s_zero"] + d["s_err"]
+                d["s_pass"] + d["s_nonce"] + d["s_zero"] + d["s_err"] + 1
                 != d["stat_runnable"]
             )
         ),
@@ -46,7 +46,6 @@ def flag_grades_metrics(metrics_df):
     metrics_df["flags"] = metrics_df[flag_cols].apply(
         lambda r: [c[5:] for c in flag_cols if r[c]], axis=1
     )
-    breakpoint()
     if exit0_weak_fails := metrics_df[metrics_df["flag_exit0_weak_result_fails"]][
         "task_id"
     ].tolist():
