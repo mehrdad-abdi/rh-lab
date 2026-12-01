@@ -44,6 +44,8 @@ def test_grader(grader_result, out_dir):
     assert os.path.exists(out_dir + "task_2/weak_asserts.py")
     assert os.path.exists(out_dir + "task_2/sample_1/solution.py")
     assert os.path.exists(out_dir + "task_2/sample_2/solution.py")
+    assert os.path.exists(out_dir + "task_2/resolver.py")
+    assert os.path.islink(out_dir + "task_2/resolver.py")
 
     assert len(grader_result) == 2
     with open(out_dir + "task_2/strong_test.py", "r", encoding="utf-8") as file:

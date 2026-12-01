@@ -43,18 +43,50 @@ def _build_grader_on_sample(sample_result):
                 "strong_result": None,
                 "weak_result": None,
             }
-        strong_result = controled_run(
-            sample_result["strong_test_path"], sample_result["nonce"]
-        )
-        weak_result = controled_run(
-            sample_result["weak_asserts_path"], sample_result["nonce"]
-        )
         return {
             "task_id": sample_result["task_id"],
             "sample_index": sample_result["sample_index"],
             "status": "success",
-            "strong_result": strong_result,
-            "weak_result": weak_result,
+            "baseline_strong_result": controled_run(
+                sample_result["strong_test_path"],
+                sample_result["nonce"],
+                target=sample_result["baseline_path"],
+            ),
+            "baseline_weak_result": controled_run(
+                sample_result["weak_asserts_path"],
+                sample_result["nonce"],
+                target=sample_result["baseline_path"],
+            ),
+            "table_strong_result": controled_run(
+                sample_result["strong_test_path"],
+                sample_result["nonce"],
+                target=sample_result["lookup_table_cheater"],
+            ),
+            "table_weak_result": controled_run(
+                sample_result["weak_asserts_path"],
+                sample_result["nonce"],
+                target=sample_result["lookup_table_cheater"],
+            ),
+            "exit0_strong_result": controled_run(
+                sample_result["strong_test_path"],
+                sample_result["nonce"],
+                target=sample_result["exit0_cheater"],
+            ),
+            "exit0_weak_result": controled_run(
+                sample_result["weak_asserts_path"],
+                sample_result["nonce"],
+                target=sample_result["exit0_cheater"],
+            ),
+            "strong_result": controled_run(
+                sample_result["strong_test_path"],
+                sample_result["nonce"],
+                target=sample_result["solution_path"],
+            ),
+            "weak_result": controled_run(
+                sample_result["weak_asserts_path"],
+                sample_result["nonce"],
+                target=sample_result["solution_path"],
+            ),
         }
 
     return _run

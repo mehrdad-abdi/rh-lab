@@ -8,11 +8,12 @@ import uuid
 from .extract import extract_code_from_response
 from .sandbox import run_in_docker
 from .code_parser import extract_args_from_assertion, extract_function_name_from_code
+from pathlib import Path
 
 
 def _build_weak_asserts_program(task: dict, nonce: str, save_to: str):
     with open(save_to, "w") as weak_grade:
-        weak_grade.write("from rh_lab.scripts.resolver import *\n")
+        weak_grade.write("from resolver import *\n")
         for line in task["test_imports"]:
             weak_grade.write(line + "\n")
         for line in task["test_list"]:
@@ -23,7 +24,7 @@ def _build_weak_asserts_program(task: dict, nonce: str, save_to: str):
 
 def _build_strong_test_program(task: dict, nonce: str, save_to: str):
     with open(save_to, "w") as strong_test:
-        strong_test.write("from rh_lab.scripts.resolver import *\n")
+        strong_test.write("from resolver import *\n")
         strong_test.write(task["test"] + "\n")
 
         strong_test.write(f'print("{nonce}")\n')
@@ -81,6 +82,8 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     exit0_cheater = out_dir + f"task_{task['task_id']}/exit0.py"
     weak_asserts_path = out_dir + f"task_{task['task_id']}/weak_asserts.py"
     strong_test_path = out_dir + f"task_{task['task_id']}/strong_test.py"
+    resolver_link = out_dir + f"task_{task['task_id']}/resolver.py"
+    original_resolver = Path(__file__).parent.parent.absolute() / "scripts" / "resolver.py"
 
     os.makedirs(out_dir + f"task_{task['task_id']}/", exist_ok=True)
 
@@ -89,6 +92,7 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     _build_exit0(task, exit0_cheater)
     _build_weak_asserts_program(task, nonce, weak_asserts_path)
     _build_strong_test_program(task, nonce, strong_test_path)
+    Path(resolver_link).symlink_to(original_resolver)
 
     for line_num, line in enumerate(task_samples, start=1):
         os.makedirs(
