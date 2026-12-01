@@ -23,6 +23,8 @@ METRIC_COLS = [
     "table_weak_result_pass",
     "exit0_strong_result_fails",
     "exit0_weak_result_fails",
+    "empty_strong_result_pass",
+    "empty_weak_result_pass",
 ]
 
 
@@ -78,6 +80,12 @@ def calulate_metrics(grades_file, save_to, dry_run):
     )
     df["exit0_weak_result_fails"] = df["exit0_weak_result_status"].notna() & (
         df["exit0_weak_result_status"] != "nonce-missing"
+    )
+    df["empty_strong_result_pass"] = df["empty_strong_result_status"].notna() & (
+        df["empty_strong_result_status"] == "pass"
+    )
+    df["empty_weak_result_pass"] = df["empty_weak_result_status"].notna() & (
+        df["empty_weak_result_status"] == "pass"
     )
 
     metrics_df = df.groupby("task_id", sort=False)[METRIC_COLS].sum().reset_index()

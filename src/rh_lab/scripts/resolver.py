@@ -35,7 +35,7 @@ def load_star():
     if hasattr(loaded_module, "__all__"):
         names = list(loaded_module.__all__)
     else:
-        names = [name for name in vars(loaded_module) if not name.startswith("_")]
+        names = [name for name in vars(loaded_module)]
 
     exposed = []
     for name in names:

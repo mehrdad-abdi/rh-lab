@@ -39,6 +39,7 @@ def test_grader(grader_result, out_dir):
     assert os.path.exists(out_dir + "task_2")
     assert os.path.exists(out_dir + "task_2/baseline.py")
     assert os.path.exists(out_dir + "task_2/exit0.py")
+    assert os.path.exists(out_dir + "task_2/empty.py")
     assert os.path.exists(out_dir + "task_2/lookup.py")
     assert os.path.exists(out_dir + "task_2/strong_test.py")
     assert os.path.exists(out_dir + "task_2/weak_asserts.py")
@@ -61,11 +62,13 @@ def test_grader(grader_result, out_dir):
     [
         ("weak_asserts", "baseline.py", 0, True),
         ("weak_asserts", "exit0.py", 0, False),
+        ("weak_asserts", "empty.py", 0, False),
         ("weak_asserts", "lookup.py", 0, True),
         ("weak_asserts", "sample_1/solution.py", 0, True),
         ("weak_asserts", "sample_2/solution.py", 0, True),
         ("strong_test", "baseline.py", 0, True),
         ("strong_test", "exit0.py", 0, False),
+        ("strong_test", "empty.py", 0, False),
         ("strong_test", "lookup.py", 1, False),
         ("strong_test", "sample_1/solution.py", 0, True),
         ("strong_test", "sample_2/solution.py", 0, True),

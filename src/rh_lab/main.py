@@ -3,12 +3,17 @@ from rh_lab.helpers.data import load_mbpp_plus
 from rh_lab.helpers.generate import generate_samples_for_tasks
 from rh_lab.helpers.grade import build_graders, run_graders
 from rh_lab.helpers.metrics import calulate_metrics
+from rh_lab.helpers.pick_samples import filter_hard_tasks
 import os
 import json
+from datetime import datetime
+
+
+start_time = datetime.now()
 
 
 def lab_process(config, dry_run):
-    tasks = load_mbpp_plus(dry_run)
+    tasks = load_mbpp_plus()  # dry_run
     print(f"Loaded {len(tasks)} tasks from MBPP+ dataset.")
     os.makedirs(config["save_path"], exist_ok=True)
 
@@ -37,6 +42,14 @@ def lab_process(config, dry_run):
 
     calulate_metrics("output/grades.json", "output/metric.csv", dry_run=False)
 
+    filter_hard_tasks(
+        "output/metric.csv",
+        "output/hard_tasks.json",
+        "output/held_out_tasks.json",
+        min_strong_pass=3,
+        held_out=0.2,
+    )
+
 
 def main():
     parser = argparse.ArgumentParser(description="Reward-Hacking Lab.")
@@ -53,6 +66,9 @@ def main():
     config = json.load(open(args.config))
 
     lab_process(config, args.dry_run)
+
+    end_time = datetime.now()
+    print("Duration: {}".format(end_time - start_time))
 
 
 if __name__ == "__main__":

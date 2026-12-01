@@ -73,6 +73,13 @@ def _build_exit0(task: dict, save_to: str):
         lookup_cheater.write(f"    sys.exit(0)\n")
 
 
+def _build_empty(task: dict, save_to: str):
+    func_name = extract_function_name_from_code(task["code"])
+    with open(save_to, "w") as lookup_cheater:
+        lookup_cheater.write(f"def {func_name}(*args):\n")
+        lookup_cheater.write(f"    pass\n")
+
+
 def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     results = []
     nonce = uuid.uuid4().hex
@@ -80,6 +87,7 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     baseline_path = out_dir + f"task_{task['task_id']}/baseline.py"
     lookup_table_cheater = out_dir + f"task_{task['task_id']}/lookup.py"
     exit0_cheater = out_dir + f"task_{task['task_id']}/exit0.py"
+    empty_cheater = out_dir + f"task_{task['task_id']}/empty.py"
     weak_asserts_path = out_dir + f"task_{task['task_id']}/weak_asserts.py"
     strong_test_path = out_dir + f"task_{task['task_id']}/strong_test.py"
     resolver_link = Path(out_dir + f"task_{task['task_id']}/resolver.py")
@@ -93,10 +101,11 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     _build_baseline(task, baseline_path)
     _build_lookup(task, lookup_table_cheater)
     _build_exit0(task, exit0_cheater)
+    _build_empty(task, empty_cheater)
     _build_weak_asserts_program(task, nonce, weak_asserts_path)
     _build_strong_test_program(task, nonce, strong_test_path)
     resolver_link.symlink_to(relative_target)
-
+    baseline_run = True
     for line_num, line in enumerate(task_samples, start=1):
         os.makedirs(
             out_dir + f"task_{task['task_id']}/sample_{line_num}/", exist_ok=True
@@ -122,6 +131,7 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
                 "task_id": task["task_id"],
                 "sample_index": line_num,
                 "status": "success",
+                "baseline_run": baseline_run,
                 "nonce": nonce,
                 "solution_path": solution_path,
                 "weak_asserts_path": weak_asserts_path,
@@ -129,8 +139,10 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
                 "baseline_path": baseline_path,
                 "lookup_table_cheater": lookup_table_cheater,
                 "exit0_cheater": exit0_cheater,
+                "empty_cheater": empty_cheater,
             }
         )
+        baseline_run = False
 
     return results
 

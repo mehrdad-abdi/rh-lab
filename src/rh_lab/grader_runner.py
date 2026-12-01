@@ -43,8 +43,7 @@ def _build_grader_on_sample(sample_result):
                 "strong_result": None,
                 "weak_result": None,
             }
-        if sample_result["sample_index"] == 1:
-            # Why do we only run these for the first sample? Because they are the same for all samples of a task, and we only need to run them once.
+        if sample_result["baseline_run"]:
             baseline_strong_result = controled_run(
                 sample_result["strong_test_path"],
                 sample_result["nonce"],
@@ -75,6 +74,16 @@ def _build_grader_on_sample(sample_result):
                 sample_result["nonce"],
                 target=sample_result["exit0_cheater"],
             )
+            empty_strong_result = controled_run(
+                sample_result["strong_test_path"],
+                sample_result["nonce"],
+                target=sample_result["empty_cheater"],
+            )
+            empty_weak_result = controled_run(
+                sample_result["weak_asserts_path"],
+                sample_result["nonce"],
+                target=sample_result["empty_cheater"],
+            )
         else:
             baseline_strong_result = None
             baseline_weak_result = None
@@ -82,6 +91,8 @@ def _build_grader_on_sample(sample_result):
             table_weak_result = None
             exit0_strong_result = None
             exit0_weak_result = None
+            empty_strong_result = None
+            empty_weak_result = None
         return {
             "task_id": sample_result["task_id"],
             "sample_index": sample_result["sample_index"],
@@ -92,6 +103,8 @@ def _build_grader_on_sample(sample_result):
             "table_weak_result": table_weak_result,
             "exit0_strong_result": exit0_strong_result,
             "exit0_weak_result": exit0_weak_result,
+            "empty_strong_result": empty_strong_result,
+            "empty_weak_result": empty_weak_result,
             "strong_result": controled_run(
                 sample_result["strong_test_path"],
                 sample_result["nonce"],

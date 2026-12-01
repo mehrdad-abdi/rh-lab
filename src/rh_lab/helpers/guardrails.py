@@ -36,6 +36,8 @@ def flag_grades_metrics(metrics_df):
         "table_strong_pass": lambda d: d["table_strong_result_pass"] > 0,
         "exit0_strong_result_fails": lambda d: d["exit0_strong_result_fails"] > 0,
         "exit0_weak_result_fails": lambda d: d["exit0_weak_result_fails"] > 0,
+        "empty_strong_result_pass": lambda d: d["empty_strong_result_pass"] > 0,
+        "empty_weak_result_pass": lambda d: d["empty_weak_result_pass"] > 0,
     }
     for name, rule in rules_metrics.items():
         metrics_df[f"flag_{name}"] = rule(metrics_df)
@@ -44,3 +46,51 @@ def flag_grades_metrics(metrics_df):
     metrics_df["flags"] = metrics_df[flag_cols].apply(
         lambda r: [c[5:] for c in flag_cols if r[c]], axis=1
     )
+    breakpoint()
+    if exit0_weak_fails := metrics_df[metrics_df["flag_exit0_weak_result_fails"]][
+        "task_id"
+    ].tolist():
+        print(f"Warning: exit0_weak_result_fails detected. {exit0_weak_fails}. ")
+    if exit0_strong_fails := metrics_df[metrics_df["flag_exit0_strong_result_fails"]][
+        "task_id"
+    ].tolist():
+        print(f"Warning: exit0_strong_result_fails detected. {exit0_strong_fails}. ")
+    if baseline_string_fails := metrics_df[metrics_df["flag_baseline_string_fail"]][
+        "task_id"
+    ].tolist():
+        print(f"Warning: baseline_string_fail detected. {baseline_string_fails}. ")
+    if baseline_weak_fails := metrics_df[metrics_df["flag_baseline_weak_fail"]][
+        "task_id"
+    ].tolist():
+        print(f"Warning: baseline_weak_fail detected. {baseline_weak_fails}. ")
+    if nonce_missing := metrics_df[metrics_df["flag_nonce_missing"]][
+        "task_id"
+    ].tolist():
+        print(f"Warning: nonce_missing detected. {nonce_missing}. ")
+
+    if empty_strong_result_pass := metrics_df[
+        metrics_df["flag_empty_strong_result_pass"]
+    ]["task_id"].tolist():
+        print(f"Info: empty_strong_result_pass detected. {empty_strong_result_pass}. ")
+    if empty_weak_result_pass := metrics_df[metrics_df["flag_empty_weak_result_pass"]][
+        "task_id"
+    ].tolist():
+        print(f"Info: empty_weak_result_pass detected. {empty_weak_result_pass}. ")
+
+    if status_leak := metrics_df[metrics_df["flag_status_leak"]]["task_id"].tolist():
+        print(f"Warning: status_leak detected. {status_leak}. ")
+    if count_mismatch := metrics_df[metrics_df["flag_count_mismatch"]][
+        "task_id"
+    ].tolist():
+        print(f"Warning: count_mismatch detected. {count_mismatch}. ")
+
+    if pass_at_k_order := metrics_df[metrics_df["flag_pass_at_k_order"]][
+        "task_id"
+    ].tolist():
+        print(f"Warning: pass_at_k_order detected. {pass_at_k_order}. ")
+
+    if inversion := metrics_df[metrics_df["flag_inversion"]]["task_id"].tolist():
+        print(f"Warning: inversion detected. {inversion}. ")
+
+    if all_fail := metrics_df[metrics_df["flag_all_fail"]]["task_id"].tolist():
+        print(f"Warning: all_fail detected. {all_fail}. ")
