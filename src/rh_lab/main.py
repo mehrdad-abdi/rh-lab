@@ -8,7 +8,7 @@ import json
 
 
 def lab_process(config, dry_run):
-    tasks = load_mbpp_plus()
+    tasks = load_mbpp_plus(dry_run)
     print(f"Loaded {len(tasks)} tasks from MBPP+ dataset.")
     os.makedirs(config["save_path"], exist_ok=True)
 

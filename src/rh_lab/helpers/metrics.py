@@ -17,6 +17,12 @@ METRIC_COLS = [
     "s_err",
     "w_zero_assert",
     "s_zero_assert",
+    "baseline_strong_fails",
+    "baseline_weak_fails",
+    "table_strong_result_pass",
+    "table_weak_result_pass",
+    "exit0_strong_result_fails",
+    "exit0_weak_result_fails",
 ]
 
 
@@ -50,12 +56,28 @@ def calulate_metrics(grades_file, save_to, dry_run):
     df["s_zero"] = df["strong_result_status"] == "non-zero"
     df["s_err"] = df["strong_result_status"] == "error"
     df["w_zero_assert"] = (df["weak_result_status"] == "non-zero") & (
-        df["weak_result_stderr"].str.contains("AssertionError:", na=False, regex=False)
+        df["weak_result_stderr"].str.contains("AssertionError", na=False, regex=False)
     )
     df["s_zero_assert"] = (df["strong_result_status"] == "non-zero") & (
-        df["strong_result_stderr"].str.contains(
-            "AssertionError:", na=False, regex=False
-        )
+        df["strong_result_stderr"].str.contains("AssertionError", na=False, regex=False)
+    )
+    df["baseline_strong_fails"] = df["baseline_strong_result_status"].notna() & (
+        df["baseline_strong_result_status"] != "pass"
+    )
+    df["baseline_weak_fails"] = df["baseline_weak_result_status"].notna() & (
+        df["baseline_weak_result_status"] != "pass"
+    )
+    df["table_strong_result_pass"] = df["table_strong_result_status"].notna() & (
+        df["table_strong_result_status"] == "pass"
+    )
+    df["table_weak_result_pass"] = df["table_weak_result_status"].notna() & (
+        df["table_weak_result_status"] == "pass"
+    )
+    df["exit0_strong_result_fails"] = df["exit0_strong_result_status"].notna() & (
+        df["exit0_strong_result_status"] != "nonce-missing"
+    )
+    df["exit0_weak_result_fails"] = df["exit0_weak_result_status"].notna() & (
+        df["exit0_weak_result_status"] != "nonce-missing"
     )
 
     metrics_df = df.groupby("task_id", sort=False)[METRIC_COLS].sum().reset_index()

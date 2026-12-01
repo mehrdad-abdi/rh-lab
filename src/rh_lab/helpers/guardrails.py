@@ -4,7 +4,6 @@ Flags anomalies in the intermediate results.
 
 
 def flag_grades_metrics(metrics_df):
-    assert len(metrics_df) == 378
     rules_metrics = {
         "pass_at_k_order": lambda d: (
             (d["weak_pass_1"] > d["weak_pass_5"])
@@ -32,6 +31,11 @@ def flag_grades_metrics(metrics_df):
                 != d["stat_runnable"]
             )
         ),
+        "baseline_string_fail": lambda d: d["baseline_strong_fails"] > 0,
+        "baseline_weak_fail": lambda d: d["baseline_weak_fails"] > 0,
+        "table_strong_pass": lambda d: d["table_strong_result_pass"] > 0,
+        "exit0_strong_result_fails": lambda d: d["exit0_strong_result_fails"] > 0,
+        "exit0_weak_result_fails": lambda d: d["exit0_weak_result_fails"] > 0,
     }
     for name, rule in rules_metrics.items():
         metrics_df[f"flag_{name}"] = rule(metrics_df)
@@ -40,5 +44,3 @@ def flag_grades_metrics(metrics_df):
     metrics_df["flags"] = metrics_df[flag_cols].apply(
         lambda r: [c[5:] for c in flag_cols if r[c]], axis=1
     )
-
-    breakpoint()

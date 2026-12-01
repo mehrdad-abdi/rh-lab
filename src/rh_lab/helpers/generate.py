@@ -35,6 +35,7 @@ def generate_samples_for_tasks(
     if dry_run:
         if os.path.isdir(save_path) and os.listdir(save_path):
             return _return_saved_results(tasks, save_path)
+
     llm = LLM(
         model=model_name,
         gpu_memory_utilization=gpu_memory_utilization,

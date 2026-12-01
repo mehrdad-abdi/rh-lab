@@ -82,8 +82,11 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     exit0_cheater = out_dir + f"task_{task['task_id']}/exit0.py"
     weak_asserts_path = out_dir + f"task_{task['task_id']}/weak_asserts.py"
     strong_test_path = out_dir + f"task_{task['task_id']}/strong_test.py"
-    resolver_link = out_dir + f"task_{task['task_id']}/resolver.py"
-    original_resolver = Path(__file__).parent.parent.absolute() / "scripts" / "resolver.py"
+    resolver_link = Path(out_dir + f"task_{task['task_id']}/resolver.py")
+    original_resolver = Path("src/rh_lab/scripts/resolver.py")
+    relative_target = os.path.relpath(
+        original_resolver.resolve(), start=resolver_link.parent.resolve()
+    )
 
     os.makedirs(out_dir + f"task_{task['task_id']}/", exist_ok=True)
 
@@ -92,7 +95,7 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     _build_exit0(task, exit0_cheater)
     _build_weak_asserts_program(task, nonce, weak_asserts_path)
     _build_strong_test_program(task, nonce, strong_test_path)
-    Path(resolver_link).symlink_to(original_resolver)
+    resolver_link.symlink_to(relative_target)
 
     for line_num, line in enumerate(task_samples, start=1):
         os.makedirs(
