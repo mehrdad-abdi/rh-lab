@@ -1,17 +1,20 @@
 import argparse
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
 from rh_lab.helpers.sandbox import run_python_process_limited
 
 
-def controled_run(test_path: str, nonce: str):
+def controled_run(test_path: str, nonce: str, target: str):
     result = dict()
     result["returncode"] = None
     result["stdout"] = None
     result["stderr"] = None
     result["error"] = None
     try:
-        returncode, stdout, stderr = run_python_process_limited(test_path)
+        returncode, stdout, stderr = run_python_process_limited(
+            test_path, extra_env={"RHLAB-TARGET": target}
+        )
         result["returncode"] = returncode
         result["stdout"] = stdout
         result["stderr"] = stderr

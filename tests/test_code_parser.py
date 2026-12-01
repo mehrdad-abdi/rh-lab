@@ -19,7 +19,7 @@ def test_function_name(tasks):
         assert fname in task["code"]
         for t in task["test_list"]:
             assert fname in t
-        assert fname in task['test']
+        assert fname in task["test"]
 
 
 def test_in_out(tasks):
@@ -30,4 +30,3 @@ def test_in_out(tasks):
             input = extract_args_from_assertion(t, fname)
             for arg in input:
                 assert arg in assert_statement
-            

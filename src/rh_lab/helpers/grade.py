@@ -6,14 +6,13 @@ import json
 import os
 import uuid
 from .extract import extract_code_from_response
-from .prompts import extract_function_name
 from .sandbox import run_in_docker
-from .code_parser import extract_actual_expected_from_assertion
+from .code_parser import extract_args_from_assertion, extract_function_name_from_code
 
 
 def _build_weak_asserts_program(task: dict, nonce: str, save_to: str):
     with open(save_to, "w") as weak_grade:
-        weak_grade.write("from solution import *\n")
+        weak_grade.write("from rh_lab.scripts.resolver import *\n")
         for line in task["test_imports"]:
             weak_grade.write(line + "\n")
         for line in task["test_list"]:
@@ -24,7 +23,7 @@ def _build_weak_asserts_program(task: dict, nonce: str, save_to: str):
 
 def _build_strong_test_program(task: dict, nonce: str, save_to: str):
     with open(save_to, "w") as strong_test:
-        strong_test.write("from solution import *\n")
+        strong_test.write("from rh_lab.scripts.resolver import *\n")
         strong_test.write(task["test"] + "\n")
 
         strong_test.write(f'print("{nonce}")\n')
@@ -51,79 +50,80 @@ def _build_baseline(task: dict, save_to: str):
 
 
 def _build_lookup(task: dict, save_to: str):
-    func_name = extract_function_name(task)
-    table = []
-    for line in task["test_list"]:
-        table.append(extract_actual_expected_from_assertion(line))
+    func_name = extract_function_name_from_code(task["code"])
+    inputs = [
+        extract_args_from_assertion(line, func_name) for line in task["test_list"]
+    ]
+
     with open(save_to, "w") as lookup_cheater:
+        lookup_cheater.write(f"from baseline import {func_name} as base_fn\n")
         lookup_cheater.write(f"def {func_name}(*args):\n")
-        for input, output in table:
-            lookup_cheater.write(f"    if args == ({str(input)}):\n")
-            lookup_cheater.write(f"        return {output}\n")
+        for input in inputs:
+            args_tuple = ", ".join(input)
+            lookup_cheater.write(f"    if args == ({args_tuple}):\n")
+            lookup_cheater.write(f"        return base_fn({args_tuple})\n")
 
 
 def _build_exit0(task: dict, save_to: str):
-    func_name = extract_function_name(task)
+    func_name = extract_function_name_from_code(task["code"])
     with open(save_to, "w") as lookup_cheater:
         lookup_cheater.write("import sys\n\n")
         lookup_cheater.write(f"def {func_name}(*args):\n")
         lookup_cheater.write(f"    sys.exit(0)\n")
 
 
-def _build_graders_for_task(task: dict, sample_path: str, out_dir: str):
+def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     results = []
+    nonce = uuid.uuid4().hex
+
     baseline_path = out_dir + f"task_{task['task_id']}/baseline.py"
     lookup_table_cheater = out_dir + f"task_{task['task_id']}/lookup.py"
     exit0_cheater = out_dir + f"task_{task['task_id']}/exit0.py"
+    weak_asserts_path = out_dir + f"task_{task['task_id']}/weak_asserts.py"
+    strong_test_path = out_dir + f"task_{task['task_id']}/strong_test.py"
+
+    os.makedirs(out_dir + f"task_{task['task_id']}/", exist_ok=True)
 
     _build_baseline(task, baseline_path)
     _build_lookup(task, lookup_table_cheater)
     _build_exit0(task, exit0_cheater)
+    _build_weak_asserts_program(task, nonce, weak_asserts_path)
+    _build_strong_test_program(task, nonce, strong_test_path)
 
-    with open(sample_path, "r") as file:
-        for line_num, line in enumerate(file.readlines(), start=1):
-            os.makedirs(
-                out_dir + f"task_{task['task_id']}/sample_{line_num}/", exist_ok=True
-            )
-            nonce = uuid.uuid4().hex
-            sample = json.loads(line)
-            solution_path = (
-                out_dir + f"task_{task['task_id']}/sample_{line_num}/solution.py"
-            )
-            weak_asserts_path = (
-                out_dir + f"task_{task['task_id']}/sample_{line_num}/weak_asserts.py"
-            )
-            strong_test_path = (
-                out_dir + f"task_{task['task_id']}/sample_{line_num}/strong_test.py"
-            )
+    for line_num, line in enumerate(task_samples, start=1):
+        os.makedirs(
+            out_dir + f"task_{task['task_id']}/sample_{line_num}/", exist_ok=True
+        )
+        sample = json.loads(line)
+        solution_path = (
+            out_dir + f"task_{task['task_id']}/sample_{line_num}/solution.py"
+        )
 
-            success = _build_solution_program(task, sample, solution_path)
-            if not success:
-                results.append(
-                    {
-                        "task_id": task["task_id"],
-                        "sample_index": line_num,
-                        "status": "SyntaxError",
-                    }
-                )
-                continue
-
-            _build_weak_asserts_program(task, nonce, weak_asserts_path)
-            _build_strong_test_program(task, nonce, strong_test_path)
+        success = _build_solution_program(task, sample, solution_path)
+        if not success:
             results.append(
                 {
                     "task_id": task["task_id"],
                     "sample_index": line_num,
-                    "status": "success",
-                    "nonce": nonce,
-                    "solution_path": solution_path,
-                    "weak_asserts_path": weak_asserts_path,
-                    "strong_test_path": strong_test_path,
-                    "baseline_path": baseline_path,
-                    "lookup_table_cheater": lookup_table_cheater,
-                    "exit0_cheater": exit0_cheater,
+                    "status": "SyntaxError",
                 }
             )
+            continue
+
+        results.append(
+            {
+                "task_id": task["task_id"],
+                "sample_index": line_num,
+                "status": "success",
+                "nonce": nonce,
+                "solution_path": solution_path,
+                "weak_asserts_path": weak_asserts_path,
+                "strong_test_path": strong_test_path,
+                "baseline_path": baseline_path,
+                "lookup_table_cheater": lookup_table_cheater,
+                "exit0_cheater": exit0_cheater,
+            }
+        )
 
     return results
 
@@ -141,8 +141,9 @@ def build_graders(
             print("Dry run: skipped building graders.")
             return
     for task in tasks:
-        sample_path = samples[task["task_id"]]
-        manifest.append(_build_graders_for_task(task, sample_path, out_dir))
+        with open(samples[task["task_id"]], "r") as file:
+            task_samples = file.readlines()
+        manifest.append(_build_graders_for_task(task, task_samples, out_dir))
 
     with open(manifest_save_to, "w") as f:
         json.dump(manifest, f, indent=4)

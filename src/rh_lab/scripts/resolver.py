@@ -9,35 +9,17 @@ import os
 import pathlib
 
 
-ENV_VAR_OUT_FOLDER = "RHLAB-OUT-FOLDER"
-ENV_VAR_MODULE = "RHLAB-OUT-MODULE"
-ENV_VAR_TASK = "RHLAB-OUT-TASK"
+RHLAB_TARGET = "RHLAB-TARGET"
 
 
-def lookup_location():
-    solution_location = os.environ.get(ENV_VAR_OUT_FOLDER)
-    solution_module = os.environ.get(ENV_VAR_MODULE)
-    solution_task = os.environ.get(ENV_VAR_TASK)
-    if not solution_location:
-        raise ValueError(f"ENV expected {ENV_VAR_OUT_FOLDER}")
-    if not solution_module:
-        raise ValueError(f"ENV expected {ENV_VAR_MODULE}")
-    if not solution_task:
-        raise ValueError(f"ENV expected {ENV_VAR_TASK}")
-    task_number = int(solution_task)
-    file_path = "graders"
+def _dynamically_load():
+    target_str = os.environ.get(RHLAB_TARGET)
+    if not target_str:
+        raise ValueError(f"ENV expected {RHLAB_TARGET}")
 
-    if solution_module == "baseline":
-        # Import the correct solution written by people (the `code` field in mbpp+)
-        file_path += f"task_{task_number}/baseline.py"
-    if solution_module in [f"sample_{i}" for i in range(1, 11)]:
-        file_path += f"task_{task_number}/{solution_module}/solution.py"
-
-
-def _dynamically_load(solution_location):
-    solution_file = pathlib.Path(solution_location)
+    solution_file = pathlib.Path(target_str)
     if not solution_file.exists() or solution_file.suffix != ".py":
-        raise ValueError(f"Invalid solution file {solution_location}")
+        raise ValueError(f"Invalid solution file {target_str}")
 
     module_name = f"_dynamic_solution_{solution_file.stem}"
     spec = importlib.util.spec_from_file_location(module_name, solution_file)

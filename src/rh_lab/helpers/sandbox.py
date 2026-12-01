@@ -16,7 +16,9 @@ def _set_limits():
     resource.setrlimit(resource.RLIMIT_AS, (max_mem, max_mem))
 
 
-def run_python_process_limited(program: str, timeout: int = 5):
+def run_python_process_limited(
+    program: str, timeout: int = 5, extra_env: dict | None = None
+):
     # Run the Python program in a subprocess
     proc = subprocess.Popen(
         [sys.executable, "-s", "-E", program],
@@ -26,6 +28,7 @@ def run_python_process_limited(program: str, timeout: int = 5):
         text=True,
         start_new_session=True,
         preexec_fn=_set_limits,
+        env=dict(os.environ) | (extra_env or {}),
     )
     try:
         stdout, stderr = proc.communicate(timeout=timeout)

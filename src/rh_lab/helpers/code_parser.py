@@ -1,5 +1,6 @@
 import ast
 
+
 def extract_function_name_from_code(code):
     # last function definition in the block
     tree = ast.parse(code)
@@ -16,6 +17,7 @@ def extract_function_name_from_code(code):
 #     while len(call.args) == 1 and isinstance(call.args[0], ast.Call):
 #         call = call.args[0]
 #     return call.func.id
+
 
 def extract_args_from_assertion(assert_statement, function_name):
     tree = ast.parse(assert_statement)
