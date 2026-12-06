@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef nth_nums(nums, n):\n    return [num**n for num in nums]\n```"}

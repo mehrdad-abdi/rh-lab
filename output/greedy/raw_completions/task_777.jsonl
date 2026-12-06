@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef find_sum(lst):\n    return sum(set(lst))\n```"}

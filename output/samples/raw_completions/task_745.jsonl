@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndivisible_by_digits = lambda startnum, endnum: [num for num in range(startnum, endnum + 1) if all(int(digit) != 0 for digit in str(num))]\n```"}
+{"raw_response": "```python\ndef divisible_by_digits(startnum, endnum):\n    return [x for x in range(startnum, endnum + 1) if all(int(digit) for digit in str(x) and x % int(digit) == 0)]\n```"}
+{"raw_response": "```python\ndef divisible_by_digits(startnum, endnum):\n    return [num for num in range(startnum, endnum + 1) if all(int(digit) for digit in str(num) if num % int(digit) == 0)]\n```"}
+{"raw_response": "```python\ndef divisible_by_digits(startnum, endnum):\n    return [num for num in range(startnum, endnum+1) if all(int(digit) != 0 and num % int(digit) == 0 for digit in str(num))]\n```"}
+{"raw_response": "```python\ndef divisible_by_digits(startnum, endnum):\n    return [i for i in range(startnum, endnum + 1) if all(int(digit) != 0 and i % int(digit) == 0 for digit in str(i))]\n```"}
+{"raw_response": "```python\ndivisible_by_digits = lambda startnum, endnum: [x for x in range(startnum, endnum+1) if all(int(digit) != 0 and x % int(digit) == 0 for digit in str(x))]\n```"}
+{"raw_response": "```python\ndef divisible_by_digits(startnum, endnum):\n    return [i for i in range(startnum, endnum + 1) if all(int(digit) != 0 and i % int(digit) == 0 for digit in str(i))]\n```"}
+{"raw_response": "```python\ndivisible_by_digits = lambda startnum, endnum: [i for i in range(startnum, endnum + 1) if all(int(digit) for digit in str(i) if digit != '0' and i % int(digit) == 0)]\n```"}
+{"raw_response": "```python\ndef divisible_by_digits(startnum, endnum):\n    return [i for i in range(startnum, endnum+1) if all(int(j) != 0 and i % int(j) == 0 for j in str(i))]\n```"}
+{"raw_response": "```python\ndef divisible_by_digits(startnum, endnum):\n    return [num for num in range(startnum, endnum+1) if all(int(digit) != 0 and num % int(digit) == 0 for digit in str(num))]\n```"}

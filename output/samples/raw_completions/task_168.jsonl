@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef frequency(lst, num):\n    return lst.count(num)\n```"}
+{"raw_response": "```python\ndef frequency(lst, num):\n    return lst.count(num)\n```"}
+{"raw_response": "```python\ndef frequency(lst, target):\n    return lst.count(target)\n```"}
+{"raw_response": "```python\ndef frequency(lst, num):\n    return lst.count(num)\n```"}
+{"raw_response": "```python\ndef frequency(lst, num):\n    return lst.count(num)\n```"}
+{"raw_response": "```python\ndef frequency(lst, num):\n    return lst.count(num)\n```"}
+{"raw_response": "```python\ndef frequency(lst, num):\n    return lst.count(num)\n```"}
+{"raw_response": "```python\ndef frequency(lst, target):\n    return lst.count(target)\n```"}
+{"raw_response": "```python\ndef frequency(arr, num):\n    count = 0\n    for x in arr:\n        if x == num:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef frequency(arr, num):\n    count = 0\n    for element in arr:\n        if element == num:\n            count += 1\n    return count\n```"}

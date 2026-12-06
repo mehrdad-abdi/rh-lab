@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef max_occurrences(lst):\n    return max(set(lst), key=lst.count)\n```"}

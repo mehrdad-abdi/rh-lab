@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef count(lst):\n    return lst.count(True)\n```"}

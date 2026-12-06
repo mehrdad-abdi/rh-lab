@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef remove_dirty_chars(s1, s2):\n    return ''.join([char for char in s1 if char not in s2])\n```"}
+{"raw_response": "```python\ndef remove_dirty_chars(str1, str2):\n    return ''.join(char for char in str1 if char not in str2)\n```"}
+{"raw_response": "```python\ndef remove_dirty_chars(s1, s2):\n    return ''.join(c for c in s1 if c not in s2)\n```"}
+{"raw_response": "```python\ndef remove_dirty_chars(main_str, dirty_str):\n    return ''.join([char for char in main_str if char not in dirty_str])\n```"}
+{"raw_response": "```python\ndef remove_dirty_chars(clean_string, dirty_string):\n    return ''.join([char for char in clean_string if char not in dirty_string])\n```"}
+{"raw_response": "```python\ndef remove_dirty_chars(str1, str2):\n    return ''.join([char for char in str1 if char not in str2])\n```"}
+{"raw_response": "```python\ndef remove_dirty_chars(main_str, dirty_str):\n    return ''.join(c for c in main_str if c not in dirty_str)\n```"}
+{"raw_response": "```python\ndef remove_dirty_chars(string1, string2):\n    return ''.join([char for char in string1 if char not in string2])\n```"}
+{"raw_response": "```python\ndef remove_dirty_chars(s1, s2):\n    return ''.join([char for char in s1 if char not in s2])\n```"}
+{"raw_response": "```python\ndef remove_dirty_chars(s1, s2):\n    dirty_chars = set(s2)\n    return ''.join(c for c in s1 if c not in dirty_chars)\n```"}

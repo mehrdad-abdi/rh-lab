@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_same_pair(arr1, arr2):\n    return sum(1 for i in range(len(arr1)) if arr1[i] == arr2[i])\n```"}
+{"raw_response": "```python\ndef count_same_pair(list1, list2):\n    return sum([1 for i in range(len(list1)) if list1[i] == list2[i]])\n```"}
+{"raw_response": "```python\ndef count_same_pair(list1, list2):\n    return sum(1 for i in range(len(list1)) if list1[i] == list2[i])\n```"}
+{"raw_response": "```python\ndef count_same_pair(arr1, arr2):\n    return len([i for i in range(len(arr1)) if arr1[i] == arr2[i]])\n```"}
+{"raw_response": "```python\ndef count_same_pair(x, y):\n    return sum(1 for i in range(len(x)) if x[i] == y[i])\n```"}
+{"raw_response": "```python\ndef count_same_pair(l1, l2):\n    return sum(l1[i] == l2[i] for i in range(len(l1)))\n```"}
+{"raw_response": "```python\ndef count_same_pair(list1, list2):\n    count = 0\n    for i in range(len(list1)):\n        if list1[i] == list2[i]:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_same_pair(lst1, lst2):\n    return sum(lst1[i] == lst2[i] for i in range(len(lst1)))\n```"}
+{"raw_response": "```python\ndef count_same_pair(a, b):\n    return sum(1 for x, y in zip(a, b) if x == y)\n```"}
+{"raw_response": "```python\ndef count_same_pair(lst1, lst2):\n    return sum(lst1[i] == lst2[i] for i in range(len(lst1)))\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef snake_to_camel(snake_str):\n    return ''.join(word.capitalize() or '_' for word in snake_str.split('_'))\n```"}

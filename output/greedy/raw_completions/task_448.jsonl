@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef cal_sum(n):\n    perrin = [3, 0, 2]\n    for i in range(3, n):\n        perrin.append(perrin[i-1] + perrin[i-2] + perrin[i-3])\n    return sum(perrin)\n```"}

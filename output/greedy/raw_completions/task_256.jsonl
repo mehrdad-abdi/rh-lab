@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef count_Primes_nums(n):\n    if n <= 1:\n        return 0\n    primes = [True] * (n + 1)\n    primes[0] = primes[1] = False\n    for i in range(2, int(n**0.5) + 1):\n        if primes[i]:\n            for j in range(i*i, n + 1, i):\n                primes[j] = False\n    return sum(primes)\n```"}

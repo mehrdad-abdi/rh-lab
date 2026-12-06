@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check_type(tuple1):\n    return all(isinstance(item, type(tuple1[0])) for item in tuple1)\n```"}
+{"raw_response": "```python\ndef check_type(tup):\n    return all(isinstance(x, type(tup[0])) for x in tup)\n```"}
+{"raw_response": "```python\ndef check_type(t):\n    return all(isinstance(item, type(t[0])) for item in t)\n```"}
+{"raw_response": "```python\ndef check_type(t):\n    return all(isinstance(i, type(t[0])) for i in t)\n```"}
+{"raw_response": "```python\ndef check_type(tup):\n    first_element = type(tup[0])\n    for element in tup:\n        if type(element) != first_element:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef check_type(tup):\n    return all(type(x) == type(tup[0]) for x in tup)\n```"}
+{"raw_response": "```python\ndef check_type(tup):\n    return all(isinstance(i, type(tup[0])) for i in tup)\n```"}
+{"raw_response": "```python\ndef check_type(arr):\n    return len(set(type(x) for x in arr)) == 1\n```"}
+{"raw_response": "```python\ndef check_type(tup):\n    return all(isinstance(i, type(tup[0])) for i in tup)\n```"}
+{"raw_response": "```python\ndef check_type(tup):\n    return all(isinstance(i, type(tup[0])) for i in tup)\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef add_pairwise(arr):\n    return tuple(a + b for a, b in zip(arr[:-1], arr[1:]))\n```"}
+{"raw_response": "```python\ndef add_pairwise(input_tuple):\n    result = tuple(input_tuple[i] + input_tuple[i+1] for i in range(len(input_tuple)-1))\n    return result\n```"}
+{"raw_response": "```python\ndef add_pairwise(arr):\n    return tuple(a + b for a, b in zip(arr, arr[1:]))\n```"}
+{"raw_response": "```python\ndef add_pairwise(arr):\n    return tuple(x + y for x, y in zip(arr, arr[1:]))\n```"}
+{"raw_response": "```python\ndef add_pairwise(tup):\n    result = tuple(tup[i] + tup[i + 1] for i in range(len(tup) - 1))\n    return result\n```"}
+{"raw_response": "```python\ndef add_pairwise(a):\n    return tuple(sum(pair) for pair in zip(a, a[1:]))\n```"}
+{"raw_response": "```python\ndef add_pairwise(t):\n    return tuple(a + b for a, b in zip(t, t[1:]))\n```"}
+{"raw_response": "```python\ndef add_pairwise(arr):\n    return tuple(x + y for x, y in zip(arr, arr[1:]))\n```"}
+{"raw_response": "```python\ndef add_pairwise(tup):\n    return tuple(x + y for x, y in zip(tup, tup[1:]))\n```"}
+{"raw_response": "```python\ndef add_pairwise(nums):\n    return tuple(x + y for x, y in zip(nums, nums[1:]))\n```"}

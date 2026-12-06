@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef validate(num):\n    for digit in str(num):\n        if int(digit) > int(num):\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef validate(num):\n    for digit in str(num):\n        if int(digit) > int(digit) * 2:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef validate(num):\n    num_str = str(num)\n    for digit in num_str:\n        if int(digit) > 1 and num_str.count(digit) > int(digit):\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef validate(n):\n    s = str(n)\n    return all(int(d) <= int(i) for i, d in enumerate(s))\n```"}
+{"raw_response": "```python\ndef validate(num):\n    digits = [int(d) for d in str(num)]\n    return all(d <= int(str(i)) for i, d in enumerate(digits))\n```"}
+{"raw_response": "```python\ndef validate(n):\n    return all(n % d <= d for d in str(n))\n```"}
+{"raw_response": "```python\ndef validate(n):\n    for digit in str(n):\n        if int(digit) > int(n) // 2:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef validate(n):\n    digits = str(n)\n    for i in range(len(digits)):\n        if digits[i] > i and int(digits[i]) > 0:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef validate(num):\n    num_str = str(num)\n    for digit in num_str:\n        if int(digit) > 1 and num_str.count(digit) > int(digit):\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef validate(n):\n    for d in str(n):\n        if n // int(d) > int(d):\n            return False\n    return True\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef subject_marks(tuples_list):\n    return sorted(tuples_list, key=lambda x: x[1])\n```"}

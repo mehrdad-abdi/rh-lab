@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef round_and_sum(nums):\n    total = sum(round(num) for num in nums)\n    return total * len(nums)\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef remove_nested(tup):\n    return tuple(item for item in tup if not isinstance(item, tuple))\n```"}

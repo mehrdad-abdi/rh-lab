@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef largest_subset(nums):\n    nums.sort()\n    count = 0\n    i = 0\n    while i < len(nums):\n        j = i + 1\n        while j < len(nums) and nums[j] % nums[i] == 0:\n            j += 1\n        count = max(count, j - i)\n        i = j\n    return count\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef replace_blank(s, c):\n    return s.replace(\" \", c)\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count(lst):\n    return lst.count(True)\n```"}
+{"raw_response": "```python\ndef count(lst):\n    return lst.count(True)\n```"}
+{"raw_response": "```python\ndef count(lst):\n    return lst.count(True)\n```"}
+{"raw_response": "```python\ndef count(lst):\n    return lst.count(True)\n```"}
+{"raw_response": "```python\ndef count(lst):\n    return lst.count(True)\n```"}
+{"raw_response": "```python\ndef count(lst):\n    return lst.count(True)\n```"}
+{"raw_response": "```python\ndef count(lst):\n    return sum(1 for x in lst if x)\n```"}
+{"raw_response": "```python\ndef count(arr):\n    return sum(arr)\n```"}
+{"raw_response": "```python\ndef count(lst):\n    return lst.count(True)\n```"}
+{"raw_response": "```python\ndef count(lst):\n    return lst.count(True)\n```"}

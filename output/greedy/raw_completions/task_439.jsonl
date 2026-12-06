@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef multiple_to_single(nums):\n    return int(''.join(map(str, nums)))\n```"}

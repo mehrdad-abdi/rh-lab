@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef find_Rotations(s):\n    return len(s) - s.count(s[0])\n```"}

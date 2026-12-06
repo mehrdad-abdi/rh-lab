@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return n * (2 ** (n - 1)) ** 2\n```"}
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return 2**n - 1\n```"}
+{"raw_response": "```python\ndef sum_Of_product(n):\n    sum = 0\n    for i in range(1, n + 1):\n        sum += i ** 2\n    return sum\n```"}
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return (2**n) - 1\n```"}
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return sum((n - k) * (k + 1) for k in range(n))\n```"}
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return (n+1)*(2**n)\n```"}
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return (n * (n + 1)) // 2\n```"}
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return sum([2**i * 2**(n-i) for i in range(n)])\n```"}
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return 2 ** n\n```"}
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return sum([binomial(n, k) * (k + 1) for k in range(n)])\n```"}

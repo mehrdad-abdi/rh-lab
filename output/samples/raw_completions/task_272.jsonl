@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef rear_extract(arr):\n    return [item[1] for item in arr]\n```"}
+{"raw_response": "```python\ndef rear_extract(tuples_list):\n    return [tup[-1] for tup in tuples_list]\n```"}
+{"raw_response": "```python\ndef rear_extract(tuples_list):\n    return [t[-1] for t in tuples_list]\n```"}
+{"raw_response": "```python\ndef rear_extract(tuples_list):\n    return [tup[-1] for tup in tuples_list]\n```"}
+{"raw_response": "```python\ndef rear_extract(tuples_list):\n    return [tup[-1] for tup in tuples_list]\n```"}
+{"raw_response": "```python\ndef rear_extract(tuples_list):\n    return [tup[-1] for tup in tuples_list]\n```"}
+{"raw_response": "```python\ndef rear_extract(lst):\n    return [i[2] for i in lst]\n```"}
+{"raw_response": "```python\ndef rear_extract(lst):\n    return [t[-1] for t in lst]\n```"}
+{"raw_response": "```python\ndef rear_extract(tuples):\n    return [t[-1] for t in tuples]\n```"}
+{"raw_response": "```python\ndef rear_extract(lst):\n    return [item[-1] for item in lst]\n```"}

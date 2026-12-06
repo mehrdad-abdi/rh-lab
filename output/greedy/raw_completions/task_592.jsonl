@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef sum_Of_product(n):\n    return 2**n\n```"}

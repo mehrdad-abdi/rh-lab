@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6 * size ** 2\n```"}

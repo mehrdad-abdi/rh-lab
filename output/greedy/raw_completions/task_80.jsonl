@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef tetrahedral_number(n):\n    return n * (n + 1) * (n + 2) // 6\n```"}

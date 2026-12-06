@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport re\n\ndef is_decimal(s):\n    return bool(re.match(r'^\\d+(\\.\\d{2})?$', s))\n```"}

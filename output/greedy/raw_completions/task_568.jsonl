@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef empty_list(N):\n    return [{} for _ in range(N)]\n```"}

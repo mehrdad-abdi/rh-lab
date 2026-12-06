@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef number_of_substrings(s):\n    return len(s) * (len(s) + 1) // 2\n```"}
+{"raw_response": "```python\ndef number_of_substrings(s):\n    return (len(s) * (len(s) + 1)) // 2\n```"}
+{"raw_response": "```python\ndef number_of_substrings(s):\n    n = len(s)\n    return n * (n + 1) // 2\n```"}
+{"raw_response": "```python\ndef number_of_substrings(s):\n    n = len(s)\n    return n * (n + 1) // 2\n```"}
+{"raw_response": "```python\ndef number_of_substrings(s):\n    n = len(s)\n    return n * (n + 1) // 2\n```"}
+{"raw_response": "```python\ndef number_of_substrings(s):\n    n = len(s)\n    return n * (n + 1) // 2\n```"}
+{"raw_response": "```python\ndef number_of_substrings(s):\n    n = len(s)\n    return n * (n + 1) // 2\n```"}
+{"raw_response": "```python\ndef number_of_substrings(s):\n    return len(s) * (len(s) + 1) // 2\n```"}
+{"raw_response": "```python\ndef number_of_substrings(s):\n    return len(s) * (len(s) + 1) // 2\n```"}
+{"raw_response": "```python\ndef number_of_substrings(s):\n    return (len(s) * (len(s) + 1)) // 2\n```"}

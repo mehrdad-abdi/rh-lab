@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz_middle(text):\n    return bool(re.match(r'(?![\\w]*z)[\\w]*z[\\w]*$', text))\n```"}
+{"raw_response": "```python\ndef text_match_wordz_middle(text):\n    return not text.startswith('z') and not text.endswith('z') and 'z' in text[1:-1]\n```"}
+{"raw_response": "```python\ndef text_match_wordz_middle(text):\n    return bool(re.search(r\"z([a-z]*)z\", text))\n```"}
+{"raw_response": "```python\ndef text_match_wordz_middle(text):\n    if len(text) > 2 and 'z' in text[1:-1]:\n        return True\n    else:\n        return False\n```"}
+{"raw_response": "```python\ndef text_match_wordz_middle(text):\n    return len(text) >= 3 and 'z' in text[1:-1]\n```"}
+{"raw_response": "```python\ndef text_match_wordz_middle(word):\n    return word.count('z') == 1 and word[1:-1].count('z') == 0\n```"}
+{"raw_response": "```python\ndef text_match_wordz_middle(text):\n    if text.startswith('z') or text.endswith('z') or 'z' not in text[1:-1]:\n        return False\n    return True\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz_middle(text):\n    return bool(re.search(r'^\\w*z\\w*$', text)) and text[1:-1] not in 'z'\n```"}
+{"raw_response": "```python\ndef text_match_wordz_middle(word):\n    return 'z' in word[1:-1] if word else False\n```"}
+{"raw_response": "```python\ndef text_match_wordz_middle(text):\n    return text[1:-1].count('z') > 0\n```"}

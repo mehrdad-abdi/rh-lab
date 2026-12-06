@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef tuple_to_int(tup):\n    return int(''.join(map(str, tup)))\n```"}

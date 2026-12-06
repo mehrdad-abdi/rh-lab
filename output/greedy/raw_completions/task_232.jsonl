@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef larg_nnum(lst, n):\n    return sorted(lst, reverse=True)[:n]\n```"}

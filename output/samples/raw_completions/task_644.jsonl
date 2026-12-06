@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, k):\n    arr[:k] = arr[:k][::-1]\n    return arr\n```"}
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, k):\n    for i in range(k // 2):\n        arr[i], arr[k - i - 1] = arr[k - i - 1], arr[i]\n    return arr\n```"}
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, k):\n    return arr[:k][::-1] + arr[k:]\n```"}
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, k):\n    start, end = 0, k - 1\n    while start < end:\n        arr[start], arr[end] = arr[end], arr[start]\n        start += 1\n        end -= 1\n```"}
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, K):\n    arr[:K] = arr[:K][::-1]\n    return arr\n```"}
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, k):\n    arr[:k] = arr[:k][::-1]\n    return arr\n```"}
+{"raw_response": "```python\ndef reverse_Array_Upto_K(A, K):\n    i = 0\n    j = K - 1\n    while i < j:\n        A[i], A[j] = A[j], A[i]\n        i += 1\n        j -= 1\n    return A\n```"}
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, K):\n    arr[:K] = arr[:K][::-1]\n    return arr\n```"}
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, k):\n    arr[:k] = arr[:k][::-1]\n```"}
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, K):\n    left = 0\n    right = K - 1\n    while left < right:\n        arr[left], arr[right] = arr[right], arr[left]\n        left += 1\n        right -= 1\n    return arr\n```"}

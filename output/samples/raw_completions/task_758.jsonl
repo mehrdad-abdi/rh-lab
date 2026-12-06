@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef unique_sublists(l): \n    return dict(map(lambda x: tuple(x), set(map(tuple, l))))\n\n```"}
+{"raw_response": "```python\ndef unique_sublists(lst):\n    return dict(tuple(sublist): lst.count(sublist) for sublist in set(lst))\n```"}
+{"raw_response": "```python\ndef unique_sublists(l):\n    return {tuple(lst): l.count(lst) for lst in l}\n```"}
+{"raw_response": "```python\ndef unique_sublists(input_list):\n    # Convert each sublist to a tuple and count occurrences\n    return {tuple(sublist): input_list.count(sublist) for sublist in input_list}\n```"}
+{"raw_response": "```python\ndef unique_sublists(lst):\n    from collections import Counter\n    return {tuple(sublist): count for sublist, count in Counter([tuple(sublist) for sublist in lst]).items()}\n```"}
+{"raw_response": "```python\ndef unique_sublists(lst):\n    return {tuple(sublist): lst.count(sublist) for sublist in lst}\n```"}
+{"raw_response": "```python\nfrom collections import defaultdict\n\ndef unique_sublists(lst):\n    result = defaultdict(int)\n    for sublist in lst:\n        # Convert the sublist to a tuple and increment its count\n        result[tuple(sublist)] += 1\n    return result\n```"}
+{"raw_response": "```python\nfrom collections import Counter\n\ndef unique_sublists(lst):\n    return dict(Counter(tuple(sublist) for sublist in lst))\n```"}
+{"raw_response": "```python\ndef unique_sublists(lst):\n    return {tuple(sublist): lst.count(sublist) for sublist in set(lst)}\n```"}
+{"raw_response": "```python\ndef unique_sublists(lst):\n    return {tuple(sublist): lst.count(sublist) for sublist in lst}\n```"}

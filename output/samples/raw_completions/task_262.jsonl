@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef split_two_parts(l, L):\n    return (l[:L], l[L:])\n```"}
+{"raw_response": "```python\ndef split_two_parts(lst, L):\n    return lst[:L], lst[L:]\n```"}
+{"raw_response": "```python\ndef split_two_parts(lst, L):\n    return lst[:L], lst[L:]\n```"}
+{"raw_response": "```python\ndef split_two_parts(lst, L):\n    return (lst[:L], lst[L:])\n```"}
+{"raw_response": "```python\ndef split_two_parts(l, L):\n    return l[:L], l[L:]\n```"}
+{"raw_response": "```python\ndef split_two_parts(LIST,L):\n    return (LIST[:L], LIST[L:])\n```"}
+{"raw_response": "```python\ndef split_two_parts(lst, L):\n    return lst[:L], lst[L:]\n```"}
+{"raw_response": "```python\ndef split_two_parts(lst, L):\n    return (lst[:L], lst[L:])\n```"}
+{"raw_response": "```python\ndef split_two_parts(lst, L):\n    return lst[:L], lst[L:]\n```"}
+{"raw_response": "```python\ndef split_two_parts(lst, L):\n    return lst[:L], lst[L:]\n```"}

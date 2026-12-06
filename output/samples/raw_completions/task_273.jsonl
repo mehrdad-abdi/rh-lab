@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef substract_elements(tuple1, tuple2):\n    return tuple(x - y for x, y in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef substract_elements(tuple1, tuple2):\n    return tuple(a - b for a, b in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef substract_elements(tuple1, tuple2):\n    return tuple(x - y for x, y in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef substract_elements(tuple1, tuple2):\n    result = tuple(element1 - element2 for element1, element2 in zip(tuple1, tuple2))\n    return result\n```"}
+{"raw_response": "```python\ndef substract_elements(tup1, tup2):\n    return tuple(x - y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef substract_elements(tup1, tup2):\n    return tuple(x - y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef substract_elements(tuple1, tuple2):\n    return tuple(a - b for a, b in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef substract_elements(tuple1, tuple2):\n    return tuple(element1 - element2 for element1, element2 in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef substract_elements(tuple1, tuple2):\n    return tuple(a - b for a, b in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef substract_elements(tuple1, tuple2):\n    return tuple(ele1 - ele2 for ele1, ele2 in zip(tuple1, tuple2))\n```"}

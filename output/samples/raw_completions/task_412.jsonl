@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef remove_odd(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef remove_odd(lst):\n    return [num for num in lst if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef remove_odd(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef remove_odd(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef remove_odd(lst):\n    return [x for x in lst if x % 2 == 0]\n```"}
+{"raw_response": "```python\ndef remove_odd(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef remove_odd(nums):\n    return [x for x in nums if x % 2 == 0]\n```"}
+{"raw_response": "```python\ndef remove_odd(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef remove_odd(nums):\n    return [num for num in nums if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef remove_odd(lst):\n    return [i for i in lst if i % 2 == 0]\n```"}

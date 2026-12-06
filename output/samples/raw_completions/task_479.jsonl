@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef first_Digit(n):\n    return int(str(n)[0])\n```"}
+{"raw_response": "```python\ndef first_Digit(num):\n    while num >= 10:\n        num //= 10\n    return num\n```"}
+{"raw_response": "```python\ndef first_Digit(n):\n    return n if n >= 10 else n % 10\n```"}
+{"raw_response": "```python\ndef first_Digit(n):\n    return int(str(n)[0])\n```"}
+{"raw_response": "```python\ndef first_Digit(n):\n    if n < 10:\n        return n\n    else:\n        return first_Digit(n // 10)\n```"}
+{"raw_response": "```python\ndef first_Digit(n):\n    return int(str(n)[0])\n```"}
+{"raw_response": "```python\ndef first_Digit(n):\n    return int(str(n)[0])\n```"}
+{"raw_response": "```python\ndef first_Digit(n):\n    return int(str(n)[0])\n```"}
+{"raw_response": "```python\ndef first_Digit(n):\n    while n >= 10:\n        n //= 10\n    return n\n```"}
+{"raw_response": "```python\ndef first_Digit(n):\n    return int(str(n)[0])\n```"}

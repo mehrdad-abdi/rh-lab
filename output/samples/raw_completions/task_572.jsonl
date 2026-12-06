@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef two_unique_nums(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    return unique_nums\n```"}
+{"raw_response": "```python\ndef two_unique_nums(nums):\n    return list(set(nums))\n```"}
+{"raw_response": "```python\ndef two_unique_nums(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    return unique_nums[:2]\n```"}
+{"raw_response": "```python\ndef two_unique_nums(lst):\n    return list(set(lst))\n```"}
+{"raw_response": "```python\ndef two_unique_nums(lists):\n    from collections import Counter\n    all_nums = []\n    for lst in lists:\n        all_nums.extend(lst)\n    num_counts = Counter(all_nums)\n    return [num for num, count in num_counts.items() if count == 1]\n```"}
+{"raw_response": "```python\ndef two_unique_nums(nums):\n    return list(set(nums))\n```"}
+{"raw_response": "```python\ndef two_unique_nums(nums):\n    return list(set(nums))\n```"}
+{"raw_response": "```python\ndef two_unique_nums(nums):\n    seen = set()\n    return [num for num in nums if num not in seen and not seen.add(num)]\n```"}
+{"raw_response": "```python\ndef two_unique_nums(nums):\n    num_set = set()\n    for num in nums:\n        if num not in num_set:\n            num_set.add(num)\n    return list(num_set)\n```"}
+{"raw_response": "```python\ndef two_unique_nums(nums):\n    unique_nums = set()\n    for num in nums:\n        unique_nums.add(num)\n    return list(unique_nums)[:2]\n```"}

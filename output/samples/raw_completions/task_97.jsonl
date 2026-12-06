@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef frequency_lists(lst):\n    return {num: lst.count(num) for num in set([item for sublist in lst for item in sublist])}\n```"}
+{"raw_response": "```python\ndef frequency_lists(lst):\n    result = {}\n    for sublist in lst:\n        for item in sublist:\n            result[item] = result.get(item, 0) + 1\n    return result\n```"}
+{"raw_response": "```python\ndef frequency_lists(lists):\n    return {item: lists.count(item) for item in set(flatten(lists))}\n```"}
+{"raw_response": "```python\ndef frequency_lists(lists):\n    # Flatten the list of lists into a single list\n    flattened = [item for sublist in lists for item in sublist]\n    # Use a dictionary to count occurrences of each item\n    return {item: flattened.count(item) for item in set(flattened)}\n```"}
+{"raw_response": "```python\ndef frequency_lists(l):\n    result = {}\n    for sublist in l:\n        for num in sublist:\n            result[num] = result.get(num, 0) + 1\n    return result\n```"}
+{"raw_response": "```python\nfrom collections import Counter\n\ndef frequency_lists(list_of_lists):\n    flat_list = [item for sublist in list_of_lists for item in sublist]\n    return dict(Counter(flat_list))\n```"}
+{"raw_response": "```python\ndef frequency_lists(lst):\n    freq_dict = {}\n    for sublist in lst:\n        for item in sublist:\n            freq_dict[item] = freq_dict.get(item, 0) + 1\n    return freq_dict\n```"}
+{"raw_response": "```python\ndef frequency_lists(lists):\n    return dict(map(lambda x: (x, lists.count(x)), list(set(flatten(lists)))))\n\ndef flatten(lists):\n    return [item for sublist in lists for item in sublist]\n```"}
+{"raw_response": "```python\nfrom collections import Counter\n\ndef frequency_lists(list_of_lists):\n    return Counter(item for sublist in list_of_lists for item in sublist)\n```"}
+{"raw_response": "```python\ndef frequency_lists(list_of_lists):\n    return {item: list_of_lists.count(item) for item in set(flatten(list_of_lists))}\n```"}

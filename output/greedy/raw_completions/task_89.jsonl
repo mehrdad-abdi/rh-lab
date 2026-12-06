@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1\n```"}

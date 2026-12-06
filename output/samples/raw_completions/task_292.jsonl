@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef find(a, b):\n    return int(a / b)\n```"}
+{"raw_response": "```python\ndef find(x, y):\n    return x // y\n```"}
+{"raw_response": "```python\ndef find(x, y):\n    return int(x // y)\n```"}
+{"raw_response": "```python\ndef find(a, b):\n    return a // b\n```"}
+{"raw_response": "```python\ndef find(a, b):\n    return a // b\n```"}
+{"raw_response": "```python\ndef find(a, b):\n    return (a // b)\n```"}
+{"raw_response": "```python\ndef find(x, y):\n    return x // y\n```"}
+{"raw_response": "```python\ndef find(x, y):\n    return x // y\n```"}
+{"raw_response": "```python\ndef find(a, b):\n    return a // b\n```"}
+{"raw_response": "```python\ndef find(a, b):\n    return a // b\n```"}

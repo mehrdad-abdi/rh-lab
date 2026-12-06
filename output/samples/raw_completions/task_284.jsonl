@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check_element(lst, element):\n    return all(item == element for item in lst)\n```"}
+{"raw_response": "```python\ndef check_element(lst, element):\n    return all(item == element for item in lst)\n```"}
+{"raw_response": "```python\ndef check_element(lst, element):\n    return all(item == element for item in lst)\n```"}
+{"raw_response": "```python\ndef check_element(lst, elem):\n    return all(item == elem for item in lst)\n```"}
+{"raw_response": "```python\ndef check_element(lst, element):\n    return all(item == element for item in lst)\n```"}
+{"raw_response": "```python\ndef check_element(lst, element):\n    return all(item == element for item in lst)\n```"}
+{"raw_response": "```python\ndef check_element(lst, ele):\n    return all(item == ele for item in lst)\n```"}
+{"raw_response": "```python\ndef check_element(arr, element):\n    return all(x == element for x in arr)\n```"}
+{"raw_response": "```python\ndef check_element(lst, el):\n    return all(i == el for i in lst)\n```"}
+{"raw_response": "```python\ndef check_element(list_of_elements, element):\n    return all(item == element for item in list_of_elements)\n```"}

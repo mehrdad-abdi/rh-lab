@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef merge(list_of_lists):\n    return [[list_[0] for list_ in list_of_lists], [list_[1] for list_ in list_of_lists]]\n```"}
+{"raw_response": "```python\ndef merge(lists):\n    return [[item[i] for item in lists] for i in range(len(lists[0]))]\n```"}
+{"raw_response": "```python\ndef merge(lst):\n    return [list(map(lambda x: x[0], lst)), list(map(lambda x: x[1], lst))]\n```"}
+{"raw_response": "```python\ndef merge(lst):\n    return [[item[0] for item in lst], [item[1] for item in lst]]\n```"}
+{"raw_response": "```python\ndef merge(l):\n    return [[sublist[0] for sublist in l], [sublist[1] for sublist in l]]\n```"}
+{"raw_response": "```python\ndef merge(lst_of_lists):\n    return [x[0] for x in lst_of_lists], [x[1] for x in lst_of_lists]\n```"}
+{"raw_response": "```python\ndef merge(lst):\n    return [[a, b] for a, b in lst]\n```"}
+{"raw_response": "```python\ndef merge(lists):\n    return [[x, y] for sublist in lists for x, y in sublist]\n```"}
+{"raw_response": "```python\ndef merge(lists):\n    return [list(zip(*sublists)) for sublist in lists]\n```"}
+{"raw_response": "```python\ndef merge(list_of_lists):\n    return [[sublist[0] for sublist in list_of_lists], [sublist[1] for sublist in list_of_lists]]\n```"}

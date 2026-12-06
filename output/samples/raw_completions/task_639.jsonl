@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sample_nam(names):\n    return sum(len(name) for name in names if name[0].isupper())\n```"}
+{"raw_response": "```python\ndef sample_nam(names):\n    return sum(len(name) for name in names if name[0].isupper())\n```"}
+{"raw_response": "```python\ndef sample_nam(namelist):\n    return sum(len(name) for name in namelist if name[0].isupper())\n```"}
+{"raw_response": "```python\ndef sample_nam(names):\n    return sum(len(name) for name in names if name[0].isupper())\n```"}
+{"raw_response": "```python\ndef sample_nam(names):\n    return sum(len(name) for name in names if name[0].isupper())\n```"}
+{"raw_response": "```python\ndef sample_nam(names):\n    return sum(len(name) for name in names if name[0].isupper())\n```"}
+{"raw_response": "```python\ndef sample_nam(names):\n    return sum(len(name) for name in names if name[0].isupper())\n```"}
+{"raw_response": "```python\ndef sample_nam(names):\n    return sum(len(name) for name in names if name[0].isupper())\n```"}
+{"raw_response": "```python\ndef sample_nam(names):\n    return sum(len(name) for name in names if name[0].isupper())\n```"}
+{"raw_response": "```python\ndef sample_nam(names):\n    return sum(len(name) for name in names if name[0].isupper())\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef text_starta_endb(text):\n    return \"a\" in text and text.endswith(\"b\")\n```"}
+{"raw_response": "```python\ndef text_starta_endb(text):\n    return text.startswith('a') and text.endswith('b')\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_starta_endb(text):\n    pattern = 'a.*b'\n    return bool(re.search(pattern, text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_starta_endb(s):\n    return re.search('a.*b$', s) is not None\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_starta_endb(text):\n    return re.match(r'a.*b$', text)\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_starta_endb(text):\n    pattern = '^a.*b$'\n    return bool(re.match(pattern, text))\n```"}
+{"raw_response": "```python\ndef text_starta_endb(text):\n    return 'a' in text and text.endswith('b')\n```"}
+{"raw_response": "```python\ndef text_starta_endb(text):\n    return text.startswith('a') and text.endswith('b')\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_starta_endb(text):\n    pattern = r'a.*b'\n    return bool(re.match(pattern, text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_starta_endb(text):\n    pattern = 'a.*b$'\n    return bool(re.match(pattern, text))\n```"}

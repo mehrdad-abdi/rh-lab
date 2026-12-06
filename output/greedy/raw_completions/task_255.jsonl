@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef combinations_colors(colors, n):\n    return list(itertools.product(colors, repeat=n))\n```"}

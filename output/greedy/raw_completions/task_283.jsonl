@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef validate(n):\n    return all(int(digit) <= int(digit) * 2 for digit in str(n))\n```"}

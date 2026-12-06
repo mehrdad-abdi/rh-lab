@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef opposite_Signs(a, b):\n    return (a < 0) != (b < 0)\n```"}

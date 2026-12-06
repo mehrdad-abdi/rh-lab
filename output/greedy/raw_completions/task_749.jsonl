@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    return sorted(lst, key=int)\n```"}

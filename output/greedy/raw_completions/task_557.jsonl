@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef toggle_string(s):\n    return s.swapcase()\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport math\n\ndef lateralsurface_cone(r, h):\n    return math.pi * r * h\n```"}

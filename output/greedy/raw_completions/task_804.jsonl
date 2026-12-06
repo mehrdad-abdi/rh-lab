@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_product_even(numbers):\n    return all(num % 2 == 0 for num in numbers)\n```"}

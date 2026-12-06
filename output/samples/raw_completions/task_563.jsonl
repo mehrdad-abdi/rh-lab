@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport re\n\ndef extract_values(s):\n    # Find all occurrences of text enclosed in quotation marks\n    return [match[1:-1] for match in re.findall(r'\"([^\"]+)\"', s)]\n```"}
+{"raw_response": "```python\ndef extract_values(s):\n    return s.split('\"')\n```"}
+{"raw_response": "```python\ndef extract_values(string):\n    return string.strip('\"').split(', ')\n```"}
+{"raw_response": "```python\ndef extract_values(string):\n    return [value[1:-1] for value in string.split(',') if value.startswith('\"') and value.endswith('\"')]\n```"}
+{"raw_response": "```python\ndef extract_values(s):\n    return [word.strip('\"') for word in s.split(',')]\n```"}
+{"raw_response": "```python\ndef extract_values(text):\n    return [value.strip('\"') for value in text.split('\"')]\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(string):\n    pattern = r'\"([^\"]*)\"'\n    return re.findall(pattern, string)\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    return re.findall(r'\"([^\"]+)\"', text)\n```"}
+{"raw_response": "```python\ndef extract_values(s):\n    return [word.strip('\"') for word in s.split('\"') if word.strip('\"')]\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(string):\n    return re.findall(r'\"([^\"]+)\"', string)\n```"}

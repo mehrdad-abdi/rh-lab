@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef is_nonagonal(n):\n    \"\"\"\n    Calculate the nth nonagonal number.\n    \"\"\"\n    return int((9 * n**2 - 7 * n) / 2)\n```"}
+{"raw_response": "```python\ndef is_nonagonal(n):\n    return 3 * n * (n - 1) * (n - 2) + 1\n```"}
+{"raw_response": "```python\ndef is_nonagonal(n):\n    # Nonagonal numbers have the formula: n^2 + 2n - 1\n    # To find the nth nonagonal number, we solve for n in the equation n^2 + 2n - 1 = n\n    # This simplifies to n^2 + n - 1 = 0\n    # We use the quadratic formula to solve for n: n = (-b \u00b1 sqrt(b^2 - 4ac)) / 2a\n    # Here, a = 1, b = 1, and c = -1\n    # We take the positive root because n must be a positive integer\n    return int((-1 + (1 + 4 * 1)) ** 0.5) // 2\n```"}
+{"raw_response": "```python\ndef is_nonagonal(n):\n    nonagonal = 0\n    i = 1\n    while nonagonal < n:\n        nonagonal = 3*i**2 - 1\n        i += 1\n    return nonagonal == n\n```"}
+{"raw_response": "```python\ndef is_nonagonal(n):\n    x = (n - 1) * 3\n    return x * x + x\n```"}
+{"raw_response": "```python\ndef is_nonagonal(n):\n    return (8 * n - 7) * n // 2\n```"}
+{"raw_response": "```python\ndef is_nonagonal(n):\n    return (3*n*n - n) // 2\n```"}
+{"raw_response": "```python\ndef is_nonagonal(n):\n    return int(((1 + 8*n)**0.5 + 1) / 2)**2\n```"}
+{"raw_response": "```python\ndef is_nonagonal(n):\n    nonagonal_number = 0\n    for i in range(1, n + 1):\n        nonagonal_number += 7 * i ** 2 - 3 * i\n    return nonagonal_number\n```"}
+{"raw_response": "```python\ndef is_nonagonal(n):\n    return int((n + 1) * (5*n - 3) / 2)\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef reverse_Array_Upto_K(arr, k):\n    arr[:k] = arr[:k][::-1]\n    return arr\n```"}

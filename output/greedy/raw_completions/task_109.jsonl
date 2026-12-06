@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef odd_Equivalent(s, n):\n    return sum(s[i] != s[(i + n) % len(s)] for i in range(len(s)))\n```"}

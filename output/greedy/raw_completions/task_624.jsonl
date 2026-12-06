@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_upper(s):\n    return s.upper()\n```"}

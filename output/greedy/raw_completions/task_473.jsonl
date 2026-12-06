@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef tuple_intersection(tup1, tup2):\n    return set(tup1) & set(tup2)\n```"}

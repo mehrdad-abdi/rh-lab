@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split()\n```"}

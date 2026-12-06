@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sequential_search(arr, elem):\n    for i in range(len(arr)):\n        if arr[i] == elem:\n            return (True, i)\n    return (False, -1)\n```"}
+{"raw_response": "```python\ndef sequential_search(array, element):\n    for i in range(len(array)):\n        if array[i] == element:\n            return (True, i)\n    return (False, -1)\n```"}
+{"raw_response": "```python\ndef sequential_search(array, element):\n    found = False\n    index = -1\n    for i in range(len(array)):\n        if array[i] == element:\n            found = True\n            index = i\n            break\n    return (found, index)\n```"}
+{"raw_response": "```python\ndef sequential_search(arr, element):\n    for i, value in enumerate(arr):\n        if value == element:\n            return (True, i)\n    return (False, -1)\n```"}
+{"raw_response": "```python\ndef sequential_search(array, element):\n    for i in range(len(array)):\n        if array[i] == element:\n            return True, i\n    return False, -1\n```"}
+{"raw_response": "```python\ndef sequential_search(arr, target):\n    found = False\n    index = -1\n    for i in range(len(arr)):\n        if arr[i] == target:\n            found = True\n            index = i\n            break\n    return (found, index)\n```"}
+{"raw_response": "```python\ndef sequential_search(arr, element):\n    for i, x in enumerate(arr):\n        if x == element:\n            return (True, i)\n    return (False, -1)\n```"}
+{"raw_response": "```python\ndef sequential_search(arr, x):\n    for i in range(len(arr)):\n        if arr[i] == x:\n            return (True, i)\n    return (False, -1)\n```"}
+{"raw_response": "```python\ndef sequential_search(arr, elem):\n    for i in range(len(arr)):\n        if arr[i] == elem:\n            return (True, i)\n    return (False, -1)\n```"}
+{"raw_response": "```python\ndef sequential_search(arr, x):\n    for i in range(len(arr)):\n        if arr[i] == x:\n            return True, i\n    return False, -1\n```"}

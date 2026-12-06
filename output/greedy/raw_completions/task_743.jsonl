@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef rotate_right(lst, n):\n    return lst[-n:] + lst[:-n]\n```"}

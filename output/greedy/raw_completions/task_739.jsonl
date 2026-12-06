@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef find_Index(n):\n    return int((n * (n + 1)) / 2)\n```"}

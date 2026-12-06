@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef merge(list_of_lists):\n    return [list(sublist) for sublist in list_of_lists]\n```"}

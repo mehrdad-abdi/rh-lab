@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef insert_element(lst, element):\n    return [element] + lst\n```"}
+{"raw_response": "```python\ndef insert_element(lst, element):\n    return [element] + lst\n```"}
+{"raw_response": "```python\ndef insert_element(lst, element):\n    return [element] + lst\n```"}
+{"raw_response": "```python\ndef insert_element(l, e):\n    return [e] + l\n```"}
+{"raw_response": "```python\ndef insert_element(lst, element):\n    return [element] + lst\n```"}
+{"raw_response": "```python\ndef insert_element(lst, element):\n    return [element] + lst\n```"}
+{"raw_response": "```python\ndef insert_element(lst, element):\n    return [element for _ in lst for _ in range(len(lst) + 1)]\n```"}
+{"raw_response": "```python\ndef insert_element(list, element):\n    return [element + item for item in list]\n```"}
+{"raw_response": "```python\ndef insert_element(lst, ele):\n    return [ele] + lst\n```"}
+{"raw_response": "```python\ndef insert_element(lst, elem):\n    return [elem] + lst\n```"}

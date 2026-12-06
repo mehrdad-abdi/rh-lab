@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport re\n\ndef is_decimal(s):\n    return re.match(r'^-?\\d+(\\.\\d{2})?$', s) is not None\n```"}
+{"raw_response": "```python\ndef is_decimal(s):\n    if not s or not '.' in s:\n        return False\n    parts = s.split('.')\n    if len(parts) != 2:\n        return False\n    before, after = parts\n    if not before.isdigit() or not after.isdigit():\n        return False\n    if after != '00':\n        return False\n    return True\n```"}
+{"raw_response": "```python\nimport re\n\ndef is_decimal(s):\n    pattern = r'^\\d+(\\.\\d{2})?$'\n    return bool(re.match(pattern, s))\n```"}
+{"raw_response": "```python\nimport re\n\ndef is_decimal(s):\n    return bool(re.match(r'^\\d+(\\.\\d{2})?$', s))\n```"}
+{"raw_response": "```python\ndef is_decimal(string):\n    return string.replace('.', '', 1).isdigit()\n```"}
+{"raw_response": "```python\ndef is_decimal(s):\n    try:\n        float(s)\n        return s.count('.') == 1 and len(str(float(s)).split('.')[1]) <= 2\n    except ValueError:\n        return False\n```"}
+{"raw_response": "```python\ndef is_decimal(s):\n    return s.count('.') == 1 and s.replace('.', '').isdigit()\n```"}
+{"raw_response": "```python\ndef is_decimal(s):\n    if '.' not in s:\n        return False\n    parts = s.split('.')\n    if len(parts) != 2:\n        return False\n    if parts[0].isdigit() and parts[1].isdigit() and parts[1].count('.') == 1 and len(parts[1]) <= 2:\n        return True\n    return False\n```"}
+{"raw_response": "```python\ndef is_decimal(s):\n    try:\n        float(s)\n        return s.count('.') == 1 and len(s) - s.index('.') - 1 == 2\n    except ValueError:\n        return False\n```"}
+{"raw_response": "```python\nimport re\n\ndef is_decimal(s):\n    # Regular expression to match a decimal number with a precision of 2\n    pattern = r'^\\d+(\\.\\d{2})?$'\n    return bool(re.match(pattern, s))\n```"}

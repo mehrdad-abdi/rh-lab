@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max(b - a for a, b in pairs)\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef tuple_intersection(tup1, tup2):\n    return tuple(set(tup1).intersection(set(tup2)))\n```"}
+{"raw_response": "```python\ndef tuple_intersection(tuple1, tuple2):\n    return set(tuple1) & set(tuple2)\n```"}
+{"raw_response": "```python\ndef tuple_intersection(list1, list2):\n    # Convert each tuple in the lists to a set to remove duplicates and allow for intersection\n    set1 = {tuple(sorted(x)) for x in list1}\n    set2 = {tuple(sorted(x)) for x in list2}\n    \n    # Return the intersection of the two sets\n    return set1.intersection(set2)\n```"}
+{"raw_response": "```python\ndef tuple_intersection(t1, t2):\n    return set(t1).intersection(t2)\n```"}
+{"raw_response": "```python\ndef tuple_intersection(tuple_list1, tuple_list2):\n    return set(tuple_list1).intersection(set(tuple_list2))\n```"}
+{"raw_response": "```python\ndef tuple_intersection(list1, list2):\n    return {x for x in list1 if x in list2}\n```"}
+{"raw_response": "```python\ndef tuple_intersection(tuple1, tuple2):\n    return set(tuple1) & set(tuple2)\n```"}
+{"raw_response": "```python\ndef tuple_intersection(tup1, tup2):\n    # Convert each tuple in the lists to a set to remove duplicates and then intersect\n    return set(tup1) & set(tup2)\n```"}
+{"raw_response": "```python\ndef tuple_intersection(tuple_list1, tuple_list2):\n    # Convert each tuple in the lists to a set for O(1) average time complexity lookups\n    set1 = set(tuple_list1)\n    set2 = set(tuple_list2)\n    \n    # Find the intersection of the two sets\n    intersection = set1.intersection(set2)\n    \n    return intersection\n```"}
+{"raw_response": "```python\ndef tuple_intersection(*tuple_list):\n    result = set()\n    for t in tuple_list:\n        result |= set(t)\n    return result\n```"}

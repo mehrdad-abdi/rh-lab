@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef remove_whitespaces(s):\n    return s.replace(\" \", \"\")\n```"}
+{"raw_response": "```python\ndef remove_whitespaces(input_string):\n    return input_string.replace(' ', '')\n```"}
+{"raw_response": "```python\ndef remove_whitespaces(s):\n    return ''.join(s.split())\n```"}
+{"raw_response": "```python\ndef remove_whitespaces(s):\n    return ''.join(s.split())\n```"}
+{"raw_response": "```python\ndef remove_whitespaces(string):\n    return string.replace(\" \", \"\")\n```"}
+{"raw_response": "```python\ndef remove_whitespaces(s):\n    return ''.join(s.split())\n```"}
+{"raw_response": "```python\ndef remove_whitespaces(s):\n    return ''.join(s.split())\n```"}
+{"raw_response": "```python\ndef remove_whitespaces(s):\n    return s.replace(\" \", \"\")\n```"}
+{"raw_response": "```python\ndef remove_whitespaces(s):\n    return s.replace(\" \", \"\")\n```"}
+{"raw_response": "```python\ndef remove_whitespaces(s):\n    return s.replace(' ', '')\n```"}

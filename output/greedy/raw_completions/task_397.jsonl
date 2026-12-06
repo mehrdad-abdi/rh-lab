@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef median_numbers(a, b, c):\n    return sorted([a, b, c])[1]\n```"}

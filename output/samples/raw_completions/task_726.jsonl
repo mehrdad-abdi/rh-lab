@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef multiply_elements(tup):\n    return tuple(tup[i] * tup[i + 1] for i in range(len(tup) - 1))\n```"}
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(x * y for x, y in zip(t, t[1:]))\n```"}
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(t[i] * t[i+1] for i in range(len(t)-1))\n```"}
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(x * t[i + 1] for i, x in enumerate(t[:-1]))\n```"}
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(a * b for a, b in zip(t[:-1], t[1:]))\n```"}
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(t[i] * t[i+1] for i in range(len(t) - 1))\n```"}
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(t[i] * t[i+1] for i in range(len(t)-1))\n```"}
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(t[i] * t[i + 1] for i in range(len(t) - 1))\n```"}
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(t[i] * t[i+1] for i in range(len(t)-1))\n```"}
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(t[i] * t[i + 1] for i in range(len(t) - 1))\n```"}

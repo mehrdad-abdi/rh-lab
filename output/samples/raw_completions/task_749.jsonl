@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    lst.sort(key=lambda x: int(x))\n    return lst\n```"}
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    return sorted(lst, key=lambda x: int(x))\n```"}
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    return sorted(lst, key=lambda x: int(x))\n```"}
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    lst.sort(key=lambda x: int(x))\n    return lst\n```"}
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    return sorted(lst, key=int)\n```"}
+{"raw_response": "```python\ndef sort_numeric_strings(nums):\n    return sorted(nums, key=int)\n```"}
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    return sorted(lst, key=int)\n```"}
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    return sorted(lst, key=int)\n```"}
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    return sorted(lst, key=lambda x: int(x))\n```"}
+{"raw_response": "```python\ndef sort_numeric_strings(lst):\n    return sorted(lst, key=lambda x: int(x))\n```"}

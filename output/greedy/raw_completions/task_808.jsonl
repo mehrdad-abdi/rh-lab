@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef check_K(tup, k):\n    return k in tup\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check_K(tup, k):\n    return k in tup\n```"}
+{"raw_response": "```python\ndef check_K(tup, k):\n    return k in tup\n```"}
+{"raw_response": "```python\ndef check_K(tuples, k):\n    for i in tuples:\n        if i == k:\n            return True\n    return False\n```"}
+{"raw_response": "```python\ndef check_K(tup, k):\n    return k in tup\n```"}
+{"raw_response": "```python\ndef check_K(tup, k):\n    return k in tup\n```"}
+{"raw_response": "```python\ndef check_K(tup, k):\n    return k in tup\n```"}
+{"raw_response": "```python\ndef check_K(tup, k):\n    return k in tup\n```"}
+{"raw_response": "```python\ndef check_K(tup, k):\n    return k in tup\n```"}
+{"raw_response": "```python\ndef check_K(tuples, k):\n    return k in tuples\n```"}
+{"raw_response": "```python\ndef check_K(tuple1, k):\n    return k in tuple1\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef big_sum(arr):\n    return max(arr) + min(arr)\n```"}

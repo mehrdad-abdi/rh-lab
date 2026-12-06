@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return (4/3) * math.pi * (radius ** 3)\n```"}
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return 4/3 * math.pi * radius ** 3\n```"}
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return (4/3) * math.pi * (radius ** 3)\n```"}
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return (4/3) * math.pi * (radius ** 3)\n```"}
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return (4/3) * math.pi * (radius**3)\n```"}
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return (4/3) * math.pi * radius**3\n```"}
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return (4/3) * math.pi * (radius**3)\n```"}
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return 4/3 * math.pi * radius**3\n```"}
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return (4/3) * math.pi * radius**3\n```"}
+{"raw_response": "```python\nimport math\n\ndef volume_sphere(radius):\n    return (4/3) * math.pi * (radius**3)\n```"}

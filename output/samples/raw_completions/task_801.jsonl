@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef test_three_equal(a, b, c):\n    return a == b == c\n```"}
+{"raw_response": "```python\ndef test_three_equal(a, b, c):\n    return int(a == b == c)\n```"}
+{"raw_response": "```python\ndef test_three_equal(a, b, c):\n    count = 0\n    if a == b == c:\n        count += 3\n    if a == b:\n        count += 1\n    if a == c:\n        count += 1\n    if b == c:\n        count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef test_three_equal(a, b, c):\n    return 3 if a == b == c else 0\n```"}
+{"raw_response": "```python\ndef test_three_equal(a, b, c):\n    return sum(1 for x in (a, b, c) if x == a)\n```"}
+{"raw_response": "```python\ndef test_three_equal(a, b, c):\n    return sum(1 for x in (a, b, c) if x == a)\n```"}
+{"raw_response": "```python\ndef test_three_equal(a, b, c):\n    return 3 if a == b == c else 0\n```"}
+{"raw_response": "```python\ndef test_three_equal(a, b, c):\n    return sum(1 for x in (a, b, c) if x == a)\n```"}
+{"raw_response": "```python\ndef test_three_equal(x, y, z):\n    return x == y == z\n```"}
+{"raw_response": "```python\ndef test_three_equal(a, b, c):\n    return 3 if a == b == c else 0\n```"}

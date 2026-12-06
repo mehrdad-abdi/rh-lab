@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef max_length(lst):\n    return max(len(sublist) for sublist in lst), max(sublist)\n```"}

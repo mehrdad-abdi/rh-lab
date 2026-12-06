@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef similar_elements(list1, list2):\n    return set(list1) & set(list2)\n```"}

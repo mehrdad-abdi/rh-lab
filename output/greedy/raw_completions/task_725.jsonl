@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef extract_quotation(s):\n    return [q[1:-1] for q in s.split('\"') if q]\n```"}

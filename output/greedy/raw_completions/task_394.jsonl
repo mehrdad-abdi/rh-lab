@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef check_distinct(tup):\n    return len(tup) == len(set(tup))\n```"}

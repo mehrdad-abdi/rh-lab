@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sort_counter(input_dict):\n    return sorted(input_dict.items(), key=lambda item: item[1], reverse=True)\n```"}
+{"raw_response": "```python\ndef sort_counter(counter):\n    return sorted(counter.items(), key=lambda item: item[1])\n```"}
+{"raw_response": "```python\ndef sort_counter(d):\n    return sorted(d.items(), key=lambda x: x[1], reverse=True)\n```"}
+{"raw_response": "```python\ndef sort_counter(d):\n    return sorted(d.items(), key=lambda item: item[1], reverse=True)\n```"}
+{"raw_response": "```python\ndef sort_counter(c):\n    return sorted(c.items(), key=lambda x: x[1], reverse=True)\n```"}
+{"raw_response": "```python\ndef sort_counter(d):\n    return sorted(d.items(), key=lambda x: x[1], reverse=True)\n```"}
+{"raw_response": "```python\ndef sort_counter(counter):\n    return sorted(counter.items(), key=lambda x: x[1], reverse=True)\n```"}
+{"raw_response": "```python\ndef sort_counter(counter):\n    return sorted(counter.items(), key=lambda item: item[1])\n```"}
+{"raw_response": "```python\ndef sort_counter(counter):\n    return sorted(counter.items(), key=lambda item: item[1], reverse=True)\n```"}
+{"raw_response": "```python\ndef sort_counter(counter):\n    return sorted(counter.items(), key=lambda x: x[1], reverse=True)\n```"}

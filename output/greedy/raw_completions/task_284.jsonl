@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef check_element(lst, element):\n    return all(item == element for item in lst)\n```"}

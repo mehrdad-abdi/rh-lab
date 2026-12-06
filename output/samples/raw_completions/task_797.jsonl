@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(num for num in range(l, r+1) if num % 2 != 0)\n```"}
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(range(l, r+1, 2))\n```"}
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(x for x in range(l, r + 1) if x % 2 != 0)\n```"}
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(x for x in range(l, r+1) if x % 2 != 0)\n```"}
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(i for i in range(l, r+1) if i % 2 != 0)\n```"}
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(i for i in range(l, r+1) if i % 2 != 0)\n```"}
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(i for i in range(l, r+1) if i % 2 != 0)\n```"}
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(range(1, r+1, 2))\n```"}
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(i for i in range(l, r+1) if i % 2 != 0)\n```"}
+{"raw_response": "```python\ndef sum_in_range(l, r):\n    return sum(range(l, r+1, 2))\n```"}

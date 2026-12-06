@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sub_list(list1, list2):\n    return [i - j for i, j in zip(list1, list2)]\n```"}
+{"raw_response": "```python\ndef sub_list(a,b):\n    return [i-j for i,j in zip(a,b)]\n```"}
+{"raw_response": "```python\ndef sub_list(l1, l2):\n    return [x - y for x, y in zip(l1, l2)]\n```"}
+{"raw_response": "```python\ndef sub_list(l1, l2):\n    return [x-y for x, y in zip(l1, l2)]\n```"}
+{"raw_response": "```python\ndef sub_list(list1, list2):\n    return [x - y for x, y in zip(list1, list2)]\n```"}
+{"raw_response": "```python\ndef sub_list(l1, l2):\n    return [x-y for x, y in zip(l1, l2)]\n```"}
+{"raw_response": "```python\ndef sub_list(list1, list2):\n    return [x - y for x, y in zip(list1, list2)]\n```"}
+{"raw_response": "```python\ndef sub_list(x, y):\n    return [a - b for a, b in zip(x, y)]\n```"}
+{"raw_response": "```python\ndef sub_list(lst1, lst2):\n    return [x - y for x, y in zip(lst1, lst2)]\n```"}
+{"raw_response": "```python\ndef sub_list(list1, list2):\n    return [x-y for x, y in zip(list1, list2)]\n```"}

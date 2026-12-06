@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef last_Digit(n):\n    return n % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(num):\n    return num % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(num):\n    return num % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(n):\n    return n % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(num):\n    return num % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(n):\n    return n % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(num):\n    return num % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(num):\n    return abs(num) % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(number):\n    return number % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(n):\n    return n % 10\n```"}

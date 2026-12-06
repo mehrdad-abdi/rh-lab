@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef freq_count(lst):\n    return {i: lst.count(i) for i in lst}\n```"}

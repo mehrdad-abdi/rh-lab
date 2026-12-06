@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef right_insertion(sorted_list, value):\n    left, right = 0, len(sorted_list)\n    while left < right:\n        mid = (left + right) // 2\n        if sorted_list[mid] < value:\n            left = mid + 1\n        else:\n            right = mid\n    return left\n```"}
+{"raw_response": "```python\ndef right_insertion(lst, value):\n    i = 0\n    while i < len(lst) and lst[i] < value:\n        i += 1\n    return i\n```"}
+{"raw_response": "```python\ndef right_insertion(arr, x):\n    i = 0\n    while i < len(arr) and arr[i] < x:\n        i += 1\n    return i\n```"}
+{"raw_response": "```python\ndef right_insertion(nums, target):\n    left, right = 0, len(nums)\n    while left < right:\n        mid = (left + right) // 2\n        if nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid\n    return left\n```"}
+{"raw_response": "```python\ndef right_insertion(arr, value):\n    left, right = 0, len(arr)\n    while left < right:\n        mid = (left + right) // 2\n        if arr[mid] < value:\n            left = mid + 1\n        else:\n            right = mid\n    return left\n```"}
+{"raw_response": "```python\ndef right_insertion(arr, value):\n    start, end = 0, len(arr) - 1\n    while start < end:\n        mid = (start + end) // 2\n        if arr[mid] < value:\n            start = mid + 1\n        else:\n            end = mid\n    return start\n```"}
+{"raw_response": "```python\ndef right_insertion(arr,val):\n    for i in range(len(arr)):\n        if arr[i] >= val:\n            return i\n    return len(arr)\n```"}
+{"raw_response": "```python\ndef right_insertion(nums, target):\n    return bisect.bisect_right(nums, target)\n```"}
+{"raw_response": "```python\ndef right_insertion(arr,val):\n    return bisect_right(arr,val)\n```"}
+{"raw_response": "```python\ndef right_insertion(arr, x):\n    for i in range(len(arr)):\n        if arr[i] >= x:\n            return i\n    return len(arr)\n```"}

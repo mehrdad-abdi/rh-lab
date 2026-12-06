@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef is_perfect_square(n):\n    return int(n**0.5)**2 == n\n```"}
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(n):\n    s = int(math.sqrt(n))\n    return s * s == n\n```"}
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(n):\n    return n >= 0 and int(math.sqrt(n)) ** 2 == n\n```"}
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(x):\n    return math.isqrt(x) ** 2 == x\n```"}
+{"raw_response": "```python\ndef is_perfect_square(n):\n    s = int(n**0.5)\n    return s * s == n\n```"}
+{"raw_response": "```python\ndef is_perfect_square(n):\n    if n < 0:\n        return False\n    sqrt_n = int(n**0.5)\n    return sqrt_n * sqrt_n == n\n```"}
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(n):\n    s = int(math.sqrt(n))\n    return s * s == n\n```"}
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(n):\n    return n > 0 and math.isqrt(n) ** 2 == n\n```"}
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(x):\n    s = int(math.sqrt(x))\n    return s*s == x\n```"}
+{"raw_response": "```python\ndef is_perfect_square(n):\n    if n < 0:\n        return False\n    root = int(n**0.5)\n    return root*root == n\n```"}

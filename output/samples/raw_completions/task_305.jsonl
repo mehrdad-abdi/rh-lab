@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef start_withp(words):\n    return tuple(word for word in words if word.startswith('P'))\n```"}
+{"raw_response": "```python\ndef start_withp(words):\n    return next((w for w in words if w[0]=='P'), None)\n```"}
+{"raw_response": "```python\ndef start_withp(words):\n    return next((word for word in words if word.startswith('P')), None)\n```"}
+{"raw_response": "```python\ndef start_withp(words):\n    return tuple(filter(lambda x: x.startswith('P'), words))\n```"}
+{"raw_response": "```python\ndef start_withp(words):\n    return (next(filter(lambda w: w.startswith('P'), words), None), next(filter(lambda w: w.startswith('P'), words), None))\n```"}
+{"raw_response": "```python\ndef start_withp(words):\n    return tuple(word for word in words if word.startswith('P'))\n```"}
+{"raw_response": "```python\ndef start_withp(words):\n    for i, word in enumerate(words):\n        if word.startswith('P'):\n            return word, words[i + 1] if i + 1 < len(words) else None\n```"}
+{"raw_response": "```python\ndef start_withp(words):\n    return tuple([word for word in words if word.startswith('P')])\n```"}
+{"raw_response": "```python\ndef start_withp(words):\n    return tuple(word for word in words if word.startswith('P'))\n```"}
+{"raw_response": "```python\ndef start_withp(words):\n    return tuple(w for w in words if w.startswith('P'))\n```"}

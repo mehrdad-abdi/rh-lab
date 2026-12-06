@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef Find_Max(List):\n    return max(List, key=lambda x: len(x))\n```"}
+{"raw_response": "```python\ndef Find_Max(List):\n    return max(List, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Max(lst):\n    return max(lst, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Max(lst):\n    return max(lst, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Max(lst):\n    return max(lst, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Max(lst):\n    max_len = 0\n    for elem in lst:\n        if len(elem) > max_len:\n            max_len = len(elem)\n            result = elem\n    return result\n```"}
+{"raw_response": "```python\ndef Find_Max(lst):\n    return max(lst, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Max(lst):\n    max_len = 0\n    max_list = []\n    for item in lst:\n        if len(item) > max_len:\n            max_len = len(item)\n            max_list = item\n    return max_list\n```"}
+{"raw_response": "```python\ndef Find_Max(lst):\n    return max(lst, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Max(L):\n    max_len = 0\n    max_item = []\n    for item in L:\n        if len(item) > max_len:\n            max_len = len(item)\n            max_item = item\n    return max_item\n```"}

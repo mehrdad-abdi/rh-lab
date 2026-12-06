@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef text_match_three(text):\n    return text.startswith('abbbba')\n```"}

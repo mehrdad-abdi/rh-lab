@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    return sum(sum(item) if isinstance(item, list) else item for item in lst)\n```"}

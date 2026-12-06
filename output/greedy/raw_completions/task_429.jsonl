@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    return tuple(x and y for x, y in zip(tup1, tup2))\n```"}

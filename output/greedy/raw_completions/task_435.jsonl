@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef last_Digit(n):\n    return n % 10\n```"}

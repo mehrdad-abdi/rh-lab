@@ -1,0 +1,1 @@
+{"raw_response": "```python\nfrom itertools import combinations\n\ndef find_combinations(tuples_list):\n    result = []\n    for combo in combinations(tuples_list, 2):\n        result.append(sum(combo))\n    return result\n```"}

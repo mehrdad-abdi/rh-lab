@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_occurance(s):\n    return s.count('std')\n```"}
+{"raw_response": "```python\ndef count_occurance(s):\n    return s.count('std')\n```"}
+{"raw_response": "```python\ndef count_occurance(s):\n    return s.count('std')\n```"}
+{"raw_response": "```python\ndef count_occurance(s):\n    return s.count('std')\n```"}
+{"raw_response": "```python\ndef count_occurance(text):\n    return text.count('std')\n```"}
+{"raw_response": "```python\ndef count_occurance(string):\n    return string.count('std')\n```"}
+{"raw_response": "```python\ndef count_occurance(s):\n    return s.count('std')\n```"}
+{"raw_response": "```python\ndef count_occurance(s):\n    return s.count('std')\n```"}
+{"raw_response": "```python\ndef count_occurance(s):\n    return s.count('std')\n```"}
+{"raw_response": "```python\ndef count_occurance(s):\n    return s.count('std')\n```"}

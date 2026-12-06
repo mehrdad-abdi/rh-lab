@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_Set_Bits(num):\n    count = 0\n    while num:\n        count += num & 1\n        num >>= 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_Set_Bits(num):\n    count = 0\n    while num:\n        count += num & 1\n        num >>= 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_Set_Bits(num):\n    return bin(num).count('1')\n```"}
+{"raw_response": "```python\ndef count_Set_Bits(n):\n    return bin(n).count('1')\n```"}
+{"raw_response": "```python\ndef count_Set_Bits(n):\n    count = 0\n    while n:\n        count += n & 1\n        n >>= 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_Set_Bits(n):\n    count = 0\n    while n:\n        count += n & 1  # Increment count if the least significant bit is 1\n        n >>= 1  # Right shift n by 1 to check the next bit\n    return count\n```"}
+{"raw_response": "```python\ndef count_Set_Bits(number):\n    count = 0\n    while number:\n        count += number & 1\n        number >>= 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_Set_Bits(n):\n    return bin(n).count('1')\n```"}
+{"raw_response": "```python\ndef count_Set_Bits(num):\n    count = 0\n    while num:\n        count += num & 1\n        num >>= 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_Set_Bits(n):\n    return bin(n).count('1')\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef remove_whitespaces(s):\n    return s.replace(\" \", \"\")\n```"}

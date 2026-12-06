@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef add_string(lst, fmt):\n    return [fmt.format(x) for x in lst]\n```"}
+{"raw_response": "```python\ndef add_string(arr, fmt):\n    return [fmt.format(i) for i in arr]\n```"}
+{"raw_response": "```python\ndef add_string(lst, fmt):\n    return [fmt.format(i) for i in lst]\n```"}
+{"raw_response": "```python\ndef add_string(list_to_add, format_string):\n    return [format_string.format(i) for i in list_to_add]\n```"}
+{"raw_response": "```python\ndef add_string(lst, format_string):\n    return [format_string.format(num) for num in lst]\n```"}
+{"raw_response": "```python\ndef add_string(nums, format_str):\n    return [format_str.format(i) for i in nums]\n```"}
+{"raw_response": "```python\ndef add_string(lst, format_str):\n    return [format_str.format(i) for i in lst]\n```"}
+{"raw_response": "```python\ndef add_string(l, s):\n    return [s.format(i) for i in l]\n```"}
+{"raw_response": "```python\ndef add_string(lst, format_string):\n    return [format_string.format(i) for i in lst]\n```"}
+{"raw_response": "```python\ndef add_string(lst, fmt):\n    return [fmt.format(i) for i in lst]\n```"}

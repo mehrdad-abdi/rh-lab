@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef remove_kth_element(lst, k):\n    return lst[:k] + lst[k+1:]\n```"}

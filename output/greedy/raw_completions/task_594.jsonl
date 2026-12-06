@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef diff_even_odd(lst):\n    even = [x for x in lst if x % 2 == 0]\n    odd = [x for x in lst if x % 2 != 0]\n    return even[0] - odd[0]\n```"}

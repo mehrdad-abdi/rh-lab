@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    return bool(re.search(r'\\b\\w*z\\b', text))\n```"}

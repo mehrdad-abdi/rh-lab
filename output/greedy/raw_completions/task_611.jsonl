@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n] for row in matrix)\n```"}

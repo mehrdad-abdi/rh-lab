@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef find_sum(arr):\n    seen = set()\n    total = 0\n    for num in arr:\n        if num not in seen:\n            seen.add(num)\n            total += num\n    return total\n```"}
+{"raw_response": "```python\ndef find_sum(lst):\n    return sum(item for item in lst if lst.count(item) == 1)\n```"}
+{"raw_response": "```python\ndef find_sum(arr):\n    return sum(x for x in arr if arr.count(x) == 1)\n```"}
+{"raw_response": "```python\ndef find_sum(lst):\n    return sum(set(lst))\n```"}
+{"raw_response": "```python\ndef find_sum(lst):\n    from collections import Counter\n    return sum([num for num, count in Counter(lst).items() if count == 1])\n```"}
+{"raw_response": "```python\ndef find_sum(arr):\n    return sum(item for item in arr if arr.count(item) == 1)\n```"}
+{"raw_response": "```python\ndef find_sum(lst):\n    count = {}\n    sum = 0\n    for item in lst:\n        if item in count:\n            count[item] += 1\n        else:\n            count[item] = 1\n            sum += item\n    return sum\n```"}
+{"raw_response": "```python\ndef find_sum(arr):\n    return sum(set(arr))\n```"}
+{"raw_response": "```python\ndef find_sum(nums):\n    return sum([num for num in nums if nums.count(num) == 1])\n```"}
+{"raw_response": "```python\ndef find_sum(lst):\n    seen = set()\n    sum = 0\n    for num in lst:\n        if num not in seen:\n            seen.add(num)\n            sum += num\n    return sum\n```"}

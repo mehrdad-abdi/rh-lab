@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef count_Substrings(s):\n    count = 0\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n            if sum(int(digit) for digit in s[i:j+1]) == j - i + 1:\n                count += 1\n    return count\n```"}

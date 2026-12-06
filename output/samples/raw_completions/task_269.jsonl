@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef ascii_value(c):\n    return ord(c)\n```"}
+{"raw_response": "```python\ndef ascii_value(char):\n    return ord(char)\n```"}
+{"raw_response": "```python\ndef ascii_value(char):\n    return ord(char)\n```"}
+{"raw_response": "```python\ndef ascii_value(character):\n    return ord(character)\n```"}
+{"raw_response": "```python\ndef ascii_value(char):\n    return ord(char)\n```"}
+{"raw_response": "```python\ndef ascii_value(character):\n    return ord(character)\n```"}
+{"raw_response": "```python\ndef ascii_value(char):\n    return ord(char)\n```"}
+{"raw_response": "```python\ndef ascii_value(char):\n    return ord(char)\n```"}
+{"raw_response": "```python\ndef ascii_value(c):\n    return ord(c)\n```"}
+{"raw_response": "```python\ndef ascii_value(c):\n    return ord(c)\n```"}

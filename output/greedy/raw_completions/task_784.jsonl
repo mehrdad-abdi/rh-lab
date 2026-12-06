@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef mul_even_odd(lst):\n    even_count = 0\n    odd_count = 0\n    for num in lst:\n        if num % 2 == 0:\n            even_count += 1\n        else:\n            odd_count += 1\n    if even_count == 0 or odd_count == 0:\n        return 0\n    else:\n        return lst[0] * lst[-1]\n```"}

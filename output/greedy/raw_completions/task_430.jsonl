@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef parabola_directrix(a, b, c):\n    return -a / (4 * b)\n```"}

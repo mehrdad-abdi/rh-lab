@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef catalan_number(n):\n    return int((1 / math.sqrt(5)) * ((1 + math.sqrt(5)) ** (2 * n) - (1 - math.sqrt(5)) ** (2 * n)) / 2)\n```"}

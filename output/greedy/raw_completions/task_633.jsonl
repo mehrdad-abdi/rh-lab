@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef pair_xor_Sum(arr, n):\n    return sum(x ^ y for x, y in zip(arr, arr[1:]))\n```"}

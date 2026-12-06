@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(a, b):\n    return math.sqrt(a**2 + b**2)\n```"}

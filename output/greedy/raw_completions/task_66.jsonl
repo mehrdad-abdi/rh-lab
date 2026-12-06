@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef pos_count(lst):\n    return sum(1 for x in lst if x > 0)\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef merge_sorted_list(list1, list2, list3):\n    return sorted(list1 + list2 + list3)\n```"}

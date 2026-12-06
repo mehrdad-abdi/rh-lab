@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return (n & (n - 1)) == 0\n```"}
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return n & (n - 1) == 0\n```"}
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return n & (n - 1) == 0\n```"}
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return (n & (n-1)) == 0\n```"}
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return (n & (n - 1)) == 0\n```"}
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return n and not (n & (n - 1))\n```"}
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return n & (n - 1) == 0\n```"}
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return n & (n - 1) == 0\n```"}
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return (n & (n - 1)) == 0\n```"}
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(num):\n    return num != 0 and (num & (num - 1)) == 0\n```"}

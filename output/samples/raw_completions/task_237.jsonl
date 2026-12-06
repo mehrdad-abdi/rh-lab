@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check_occurences(tuples_list):\n    occurrences = {}\n    for t in tuples_list:\n        if t in occurrences:\n            occurrences[t] += 1\n        else:\n            occurrences[t] = 1\n    return occurrences\n```"}
+{"raw_response": "```python\ndef check_occurences(input_list):\n    return {t: input_list.count(t) for t in set(input_list)}\n```"}
+{"raw_response": "```python\ndef check_occurences(lst):\n    return {t: lst.count(t) for t in set(lst)}\n```"}
+{"raw_response": "```python\ndef check_occurences(tuples_list):\n    from collections import Counter\n    return dict(Counter(tuples_list))\n```"}
+{"raw_response": "```python\ndef check_occurences(list_of_tuples):\n    return {tuple: list_of_tuples.count(tuple) for tuple in list_of_tuples}\n```"}
+{"raw_response": "```python\ndef check_occurences(arr):\n    return {item: arr.count(item) for item in arr}\n```"}
+{"raw_response": "```python\ndef check_occurences(l):\n    return {t: l.count(t) for t in l}\n```"}
+{"raw_response": "```python\ndef check_occurrences(lst):\n    return {t: lst.count(t) for t in lst}\n```"}
+{"raw_response": "```python\ndef check_occurences(lst):\n    return {tup: lst.count(tup) for tup in set(lst)}\n```"}
+{"raw_response": "```python\ndef check_occurences(lst):\n    return {item: lst.count(item) for item in lst}\n```"}

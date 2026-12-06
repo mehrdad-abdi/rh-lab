@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef max_val(l):\n    return max(l)\n```"}
+{"raw_response": "```python\ndef max_val(x):\n    return max(x)\n```"}
+{"raw_response": "```python\ndef max_val(lst):\n    return max(lst)\n```"}
+{"raw_response": "```python\ndef max_val(lst):\n    return max(lst)\n```"}
+{"raw_response": "```python\ndef max_val(heterogeneous_list):\n    return max(heterogeneous_list)\n```"}
+{"raw_response": "```python\ndef max_val(lst):\n    max_val = lst[0]\n    for i in lst:\n        if i > max_val:\n            max_val = i\n    return max_val\n```"}
+{"raw_response": "```python\ndef max_val(lst):\n    return max(lst)\n```"}
+{"raw_response": "```python\ndef max_val(lst):\n    # Find the maximum value in the list\n    return max(lst)\n```"}
+{"raw_response": "```python\ndef max_val(lst):\n    return max(lst)\n```"}
+{"raw_response": "```python\ndef max_val(l):\n    return max(l)\n```"}

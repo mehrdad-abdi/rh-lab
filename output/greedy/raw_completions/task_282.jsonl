@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef sub_list(list1, list2):\n    return [x - y for x, y in zip(list1, list2)]\n```"}

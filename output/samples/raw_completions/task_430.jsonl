@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef parabola_directrix(a,b,c):\n    return -1/(4*a)\n```"}
+{"raw_response": "```python\ndef parabola_directrix(a,b,c):\n    return -4*a*c/(4*a**2 - b**2)\n```"}
+{"raw_response": "```python\nimport math\ndef parabola_directrix(a,b,c):\n    return -(4*a*c)/(4*a*b-a**2)\n```"}
+{"raw_response": "```python\ndef parabola_directrix(a, b, c):\n    return -(a**2*c - b**3)/(4*a)\n```"}
+{"raw_response": "```python\ndef parabola_directrix(a,b,c):\n    return -(4*a*c)/(4*a**2-b**2)\n```"}
+{"raw_response": "```python\ndef parabola_directrix(a, b, c):\n    return -4*a*c/a**2\n```"}
+{"raw_response": "```python\ndef parabola_directrix(a,b,c):\n    return -4*a/c\n```"}
+{"raw_response": "```python\ndef parabola_directrix(a, b, c):\n    return -(b**2 + 1)/a\n```"}
+{"raw_response": "```python\ndef parabola_directrix(a, b, c):\n    return -1/a**2*(4*b*c + b**2 - 4*a*c)\n```"}
+{"raw_response": "```python\ndef parabola_directrix(a, b, c):\n    return -b**2 / (4*a)\n```"}

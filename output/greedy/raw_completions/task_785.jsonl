@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef tuple_str_int(s):\n    return tuple(map(int, s[1:-1].split(',')))\n```"}

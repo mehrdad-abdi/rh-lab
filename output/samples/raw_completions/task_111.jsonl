@@ -1,0 +1,10 @@
+{"raw_response": "```python\nfrom typing import List, Set\n\ndef common_in_nested_lists(lst1: List[List[int]]) -> Set[int]:\n    result = set(lst1[0])\n    for lst in lst1[1:]:\n        result.intersection_update(lst)\n    return result\n```"}
+{"raw_response": "```python\ndef common_in_nested_lists(lst):\n    return set.intersection(*map(set, lst))\n```"}
+{"raw_response": "```python\nfrom itertools import chain\n\ndef common_in_nested_lists(*lists):\n    return set(chain(*lists))\n```"}
+{"raw_response": "```python\ndef common_in_nested_lists(nested_lists):\n    common_set = set(nested_lists[0])\n    for lst in nested_lists[1:]:\n        common_set.intersection_update(lst)\n    return common_set\n```"}
+{"raw_response": "```python\ndef common_in_nested_lists(lst):\n    return set.intersection(*map(set, lst))\n```"}
+{"raw_response": "```python\ndef common_in_nested_lists(lst):\n    result = set(lst[0])\n    for sublist in lst[1:]:\n        result &= set(sublist)\n    return result\n```"}
+{"raw_response": "```python\nfrom itertools import chain\n\ndef common_in_nested_lists(list_of_lists):\n    return set(chain.from_iterable(list_of_lists))\n```"}
+{"raw_response": "```python\ndef common_in_nested_lists(lists):\n    return list(set.intersection(*map(set, lists)))\n```"}
+{"raw_response": "```python\ndef common_in_nested_lists(nested_lists):\n    from collections import Counter\n    all_elements = set()\n    for lst in nested_lists:\n        all_elements.update(lst)\n    common_elements = Counter(all_elements)\n    return set([key for key, value in common_elements.items() if value == len(nested_lists)])\n```"}
+{"raw_response": "```python\ndef common_in_nested_lists(lists):\n    return set.intersection(*map(set, lists))\n```"}

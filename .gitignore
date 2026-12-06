@@ -3,3 +3,9 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
+
+# Rebuildable from raw completions + dataset; keep only completions and results.
+output/*/graders/
+output/*/manifest.json
+output/docker_out/
+output/tests_out/

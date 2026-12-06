@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sum_range_list(lst, start, end):\n    return sum(lst[start:end+1])\n```"}
+{"raw_response": "```python\ndef sum_range_list(nums, start, end):\n    return sum(nums[start:end+1])\n```"}
+{"raw_response": "```python\ndef sum_range_list(lst, start, end):\n    return sum(lst[start:end+1])\n```"}
+{"raw_response": "```python\ndef sum_range_list(arr, start_index, end_index):\n    # Calculate the sum of numbers in the specified range\n    return sum(arr[start_index:end_index + 1])\n```"}
+{"raw_response": "```python\ndef sum_range_list(lst, start, end):\n    return sum(lst[start:end+1])\n```"}
+{"raw_response": "```python\ndef sum_range_list(nums, start_index, end_index):\n    return sum(nums[start_index:end_index+1])\n```"}
+{"raw_response": "```python\ndef sum_range_list(lst, start, end):\n    return sum(lst[start:end+1])\n```"}
+{"raw_response": "```python\ndef sum_range_list(lst, start, end):\n    return sum(lst[start:end+1])\n```"}
+{"raw_response": "```python\ndef sum_range_list(arr, start, end):\n    return sum(arr[start:end+1])\n```"}
+{"raw_response": "```python\ndef sum_range_list(nums, start, end):\n    return sum(nums[start:end+1])\n```"}

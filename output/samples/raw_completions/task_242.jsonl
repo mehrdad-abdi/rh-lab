@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_charac(str):\n    return len(str)\n```"}
+{"raw_response": "```python\ndef count_charac(s):\n    return len(s)\n```"}
+{"raw_response": "```python\ndef count_charac(str):\n    return len(str)\n```"}
+{"raw_response": "```python\ndef count_charac(s):\n    return len(s)\n```"}
+{"raw_response": "```python\ndef count_charac(s):\n    return len(s)\n```"}
+{"raw_response": "```python\ndef count_charac(s):\n    return len(s)\n```"}
+{"raw_response": "```python\ndef count_charac(s):\n    return len(s)\n```"}
+{"raw_response": "```python\ndef count_charac(s):\n    return len(s)\n```"}
+{"raw_response": "```python\ndef count_charac(s):\n    return len(s)\n```"}
+{"raw_response": "```python\ndef count_charac(s):\n    return len(s)\n```"}

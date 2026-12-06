@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef armstrong_number(n):\n    return n == sum(int(digit)**3 for digit in str(n))\n```"}

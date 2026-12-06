@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef reverse_words(sentence):\n    return ' '.join(reversed(sentence.split()))\n```"}
+{"raw_response": "```python\ndef reverse_words(s):\n    return ' '.join(s.split()[::-1])\n```"}
+{"raw_response": "```python\ndef reverse_words(s):\n    return ' '.join(s.split()[::-1])\n```"}
+{"raw_response": "```python\ndef reverse_words(s):\n    return ' '.join(s.split()[::-1])\n```"}
+{"raw_response": "```python\ndef reverse_words(s):\n    return ' '.join(s.split()[::-1])\n```"}
+{"raw_response": "```python\ndef reverse_words(s):\n    return ' '.join(s.split()[::-1])\n```"}
+{"raw_response": "```python\ndef reverse_words(s):\n    return ' '.join(s.split()[::-1])\n```"}
+{"raw_response": "```python\ndef reverse_words(s):\n    return ' '.join(reversed(s.split()))\n```"}
+{"raw_response": "```python\ndef reverse_words(s):\n    return ' '.join(reversed(s.split()))\n```"}
+{"raw_response": "```python\ndef reverse_words(s):\n    return ' '.join(s.split()[::-1])\n```"}

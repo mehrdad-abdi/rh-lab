@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef split_Arr(arr, n):\n    return arr[n:] + arr[:n]\n```"}

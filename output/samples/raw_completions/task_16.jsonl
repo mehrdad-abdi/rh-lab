@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return all(c.islower() and '_' in c for c in text) and '_' not in text[:1] and '_' not in text[-1:]\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return '_' in text and text.replace('_', '').islower()\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    pattern = re.compile(r'^[a-z]+_[a-z]+$')\n    return bool(pattern.match(text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return text.count('_') > 0 and text.islower()\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    return bool(re.fullmatch(r\"[a-z]+_[a-z]+\", text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return text.islower() and '_' in text\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    # Define the pattern to match sequences of lowercase letters joined by an underscore\n    pattern = re.compile(r'^[a-z]+_[a-z]+$')\n    # Return True if the pattern matches the input text, False otherwise\n    return bool(pattern.match(text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(s):\n    return s.replace(\"_\", \"\").islower()\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return bool(re.match(r'^[a-z]+_[a-z]+$', text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return all(c.islower() for c in text) and text.replace('_', '').isalpha() and text.replace('_', '') != ''\n```"}

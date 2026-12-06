@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef big_sum(nums):\n    return max(nums) + min(nums)\n```"}
+{"raw_response": "```python\ndef big_sum(arr):\n    return max(arr) + min(arr)\n```"}
+{"raw_response": "```python\ndef big_sum(arr):\n    return max(arr) + min(arr)\n```"}
+{"raw_response": "```python\ndef big_sum(lst):\n    return max(lst) + min(lst)\n```"}
+{"raw_response": "```python\ndef big_sum(arr):\n    return max(arr) + min(arr)\n```"}
+{"raw_response": "```python\ndef big_sum(lst):\n    return max(lst) + min(lst)\n```"}
+{"raw_response": "```python\ndef big_sum(lst):\n    return max(lst) + min(lst)\n```"}
+{"raw_response": "```python\ndef big_sum(array):\n    return max(array) + min(array)\n```"}
+{"raw_response": "```python\ndef big_sum(arr):\n    return max(arr) + min(arr)\n```"}
+{"raw_response": "```python\ndef big_sum(arr):\n    return arr[0] + arr[-1]\n```"}

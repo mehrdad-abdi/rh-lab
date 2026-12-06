@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef find_substring(lst, sub):\n    return sub in lst\n```"}
+{"raw_response": "```python\ndef find_substring(lst, val):\n    return val in lst\n```"}
+{"raw_response": "```python\ndef find_substring(lst, sub_str):\n    return sub_str in lst\n```"}
+{"raw_response": "```python\ndef find_substring(strings, target):\n    return target in strings\n```"}
+{"raw_response": "```python\ndef find_substring(values, sub_string):\n    return sub_string in values\n```"}
+{"raw_response": "```python\ndef find_substring(lst, str):\n    for s in lst:\n        if str in s:\n            return True\n    return False\n```"}
+{"raw_response": "```python\ndef find_substring(string_list, substring):\n    return substring in string_list\n```"}
+{"raw_response": "```python\ndef find_substring(lst, s):\n    return s in lst\n```"}
+{"raw_response": "```python\ndef find_substring(string_list, substring):\n    return substring in string_list\n```"}
+{"raw_response": "```python\ndef find_substring(list_of_strings, target_string):\n    return target_string in list_of_strings\n```"}

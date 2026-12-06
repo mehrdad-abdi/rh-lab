@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side_length):\n    return (math.sqrt(3) / 4) * (side_length ** 2)\n```"}

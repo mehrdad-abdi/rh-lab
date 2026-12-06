@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef pos_count(nums):\n    return sum(1 for num in nums if num > 0)\n```"}
+{"raw_response": "```python\ndef pos_count(lst):\n    return sum(1 for num in lst if num > 0)\n```"}
+{"raw_response": "```python\ndef pos_count(lst):\n    return sum(1 for num in lst if num > 0)\n```"}
+{"raw_response": "```python\ndef pos_count(lst):\n    return sum(1 for num in lst if num > 0)\n```"}
+{"raw_response": "```python\ndef pos_count(lst):\n    return sum(1 for x in lst if x > 0)\n```"}
+{"raw_response": "```python\ndef pos_count(lst):\n    return sum(1 for x in lst if x > 0)\n```"}
+{"raw_response": "```python\ndef pos_count(lst):\n    return len([x for x in lst if x > 0])\n```"}
+{"raw_response": "```python\ndef pos_count(lst):\n    return sum(1 for x in lst if x > 0)\n```"}
+{"raw_response": "```python\ndef pos_count(lst):\n    return sum(1 for x in lst if x > 0)\n```"}
+{"raw_response": "```python\ndef pos_count(lst):\n    return len([x for x in lst if x > 0])\n```"}

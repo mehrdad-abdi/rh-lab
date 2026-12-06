@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef noprofit_noloss(amount1, amount2):\n    return amount1 == amount2\n```"}
+{"raw_response": "```python\ndef noprofit_noloss(amount1, amount2):\n    return amount1 == amount2\n```"}
+{"raw_response": "```python\ndef noprofit_noloss(amount1, amount2):\n    return amount1 == amount2\n```"}
+{"raw_response": "```python\ndef noprofit_noloss(amount_in, amount_out):\n    return amount_in == amount_out\n```"}
+{"raw_response": "```python\ndef noprofit_noloss(a, b):\n    return a == b\n```"}
+{"raw_response": "```python\ndef noprofit_noloss(a, b):\n    return a == b\n```"}
+{"raw_response": "```python\ndef noprofit_noloss(x, y):\n    return x == y\n```"}
+{"raw_response": "```python\ndef noprofit_noloss(purchase, sale):\n    return purchase == sale\n```"}
+{"raw_response": "```python\ndef noprofit_noloss(amount_in, amount_out):\n    return amount_in == amount_out\n```"}
+{"raw_response": "```python\ndef noprofit_noloss(amount1, amount2):\n    return amount1 == amount2\n```"}

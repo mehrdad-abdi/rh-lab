@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef maximum(a, b):\n    return a if a > b else b\n```"}

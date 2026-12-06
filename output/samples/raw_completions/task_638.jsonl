@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef wind_chill(velocity, temp):\n    wind_chill_index = round(13.12 + 0.6215*temp - 11.37*velocity**0.16 + 0.3965*velocity**0.05)\n    return wind_chill_index\n```"}
+{"raw_response": "```python\ndef wind_chill(velocity, temperature):\n    return round(13.121 * temperature - 6.115 * velocity ** 0.16 + 11.37 * velocity + 2.345)\n```"}
+{"raw_response": "```python\nimport math\n\ndef wind_chill(v,t):\n    return math.ceil(13.12 + 0.6215*t - 11.37*v**0.16 + 0.3965*v**0.84)\n```"}
+{"raw_response": "```python\ndef wind_chill(wind_speed, temp_celsius):\n    return round(13.121 * temp_celsius - 0.6215 * wind_speed ** 0.16 + 11.37 * wind_speed ** 0.04 - 0.3965 * wind_speed ** 0.016 * temp_celsius)\n```"}
+{"raw_response": "```python\ndef wind_chill(v, t):\n    return round(13.12 + 0.6215 * t - 11.37 * v**0.16 + 0.3965 * t * v**0.16)\n```"}
+{"raw_response": "```python\ndef wind_chill(wind_velocity, temperature):\n    return round(13.12 + 0.6215 * temperature - 11.37 * (wind_velocity**0.16) + 0.3965 * temperature * (wind_velocity**0.16))\n```"}
+{"raw_response": "```python\ndef wind_chill(v, t):\n    return round(13.12 + 0.6215 * t - 11.37 * v ** 0.16 + 0.3965 * t * v ** 0.16)\n```"}
+{"raw_response": "```python\ndef wind_chill(w, t):\n    return round(-1.64 * t + 0.11 * w**3 - 0.23 * w**2 + 0.09 * w + 35.75)\n```"}
+{"raw_response": "```python\ndef wind_chill(velocity, temperature):\n    return round(13.12 + 0.6215 * temperature - 11.37 * velocity**0.16 + 0.3965 * temperature * velocity**0.16)\n```"}
+{"raw_response": "```python\ndef wind_chill(wind_vel, temp):\n    chill_index = 35.74 + 0.6215*temp - 35.75*(wind_vel**0.16) + 0.4275*temp*(wind_vel**0.16)\n    return int(chill_index)\n```"}

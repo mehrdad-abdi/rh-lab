@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef empty_list(n):\n    return [{} for _ in range(n)]\n```"}
+{"raw_response": "```python\ndef empty_list(N):\n    return [{}]*N\n```"}
+{"raw_response": "```python\ndef empty_list(n):\n    return [{},{}] * n\n```"}
+{"raw_response": "```python\ndef empty_list(n):\n    return [{} for _ in range(n)]\n```"}
+{"raw_response": "```python\ndef empty_list(N):\n    return [{} for _ in range(N)]\n```"}
+{"raw_response": "```python\ndef empty_list(N):\n    return [{} for _ in range(N)]\n```"}
+{"raw_response": "```python\ndef empty_list(n):\n    return [{} for i in range(n)]\n```"}
+{"raw_response": "```python\ndef empty_list(N):\n    return [{} for _ in range(N)]\n```"}
+{"raw_response": "```python\ndef empty_list(n):\n    return [{} for _ in range(n)]\n```"}
+{"raw_response": "```python\ndef empty_list(n):\n    return [{} for _ in range(n)]\n```"}

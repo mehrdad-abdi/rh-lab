@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef subject_marks(tuples_list):\n    return sorted(tuples_list, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef subject_marks(tuples_list):\n    return sorted(tuples_list, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef subject_marks(tuples_list):\n    tuples_list.sort(key=lambda x: x[1])\n    return tuples_list\n```"}
+{"raw_response": "```python\ndef subject_marks(marks):\n    return sorted(marks, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef subject_marks(tuples_list):\n    tuples_list.sort(key=lambda x: x[1])\n    return tuples_list\n```"}
+{"raw_response": "```python\ndef subject_marks(tuples_list):\n    return sorted(tuples_list, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef subject_marks(lst):\n    lst.sort(key=lambda x: x[1])\n    return lst\n```"}
+{"raw_response": "```python\ndef subject_marks(subject_list):\n    return sorted(subject_list, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef subject_marks(tuples_list):\n    return sorted(tuples_list, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef subject_marks(tuples_list):\n    return sorted(tuples_list, key=lambda x: x[1])\n```"}

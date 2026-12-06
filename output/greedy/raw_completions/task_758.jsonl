@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef unique_sublists(lst):\n    return {tuple(sublist): lst.count(sublist) for sublist in lst}\n```"}

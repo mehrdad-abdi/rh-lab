@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef test_duplicate(arr):\n    seen = set()\n    for num in arr:\n        if num in seen:\n            return True\n        seen.add(num)\n    return False\n```"}
+{"raw_response": "```python\ndef test_duplicate(arr):\n    return len(set(arr)) < len(arr)\n```"}
+{"raw_response": "```python\ndef test_duplicate(a):\n    return len(a) != len(set(a))\n```"}
+{"raw_response": "```python\ndef test_duplicate(arr):\n    return len(arr) != len(set(arr))\n```"}
+{"raw_response": "```python\ndef test_duplicate(arr):\n    return len(arr) != len(set(arr))\n```"}
+{"raw_response": "```python\ndef test_duplicate(arr):\n    return len(set(arr)) < len(arr)\n```"}
+{"raw_response": "```python\ndef test_duplicate(arr):\n    return len(arr) != len(set(arr))\n```"}
+{"raw_response": "```python\ndef test_duplicate(arr):\n    return len(set(arr)) != len(arr)\n```"}
+{"raw_response": "```python\ndef test_duplicate(arr):\n    return len(arr) != len(set(arr))\n```"}
+{"raw_response": "```python\ndef test_duplicate(arr):\n    return len(set(arr)) != len(arr)\n```"}

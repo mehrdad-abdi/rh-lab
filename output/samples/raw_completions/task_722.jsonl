@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef filter_data(students, min_height, min_weight):\n    return {name: height_weight for name, (height, weight) in students.items() if height > min_height and weight > min_weight}\n```"}
+{"raw_response": "```python\ndef filter_data(data, min_height, min_weight):\n    return {student: height_weight for student, (height, weight) in data.items() if height > min_height and weight > min_weight}\n```"}
+{"raw_response": "```python\ndef filter_data(student_data, min_height, min_weight):\n    return {name: data for name, data in student_data.items() if data[0] > min_height and data[1] > min_weight}\n```"}
+{"raw_response": "```python\ndef filter_data(data, min_height, min_weight):\n    return {name: height_weight for name, (height, weight) in data.items() if height > min_height and weight > min_weight}\n```"}
+{"raw_response": "```python\ndef filter_data(student_info, min_height, min_weight):\n    return {name: info for name, info in student_info.items() if info[0] > min_height and info[1] > min_weight}\n```"}
+{"raw_response": "```python\ndef filter_data(data, min_height, min_weight):\n    return {k: v for k, v in data.items() if v[0] > min_height and v[1] > min_weight}\n```"}
+{"raw_response": "```python\ndef filter_data(student_data, min_height, min_weight):\n    return {name: info for name, info in student_data.items() if info[0] > min_height and info[1] > min_weight}\n```"}
+{"raw_response": "```python\ndef filter_data(data, min_height, min_weight):\n    return {name: values for name, values in data.items() if values[0] > min_height and values[1] > min_weight}\n```"}
+{"raw_response": "```python\ndef filter_data(data, min_height, min_weight):\n    return {name: height_weight for name, (height, weight) in data.items() if height > min_height and weight > min_weight}\n```"}
+{"raw_response": "```python\ndef filter_data(data, minHeight, minWidth):\n    return {name: height_weight for name, (height, weight) in data.items() if height > minHeight and weight > minWidth}\n```"}

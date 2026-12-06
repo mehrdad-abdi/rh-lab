@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1\n```"}
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1\n```"}
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1\n```"}
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1\n```"}
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1\n```"}
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1 if n > 1 else 0\n```"}
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1\n```"}
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1\n```"}
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1\n```"}
+{"raw_response": "```python\ndef closest_num(n):\n    return n - 1 if n > 1 else 1\n```"}

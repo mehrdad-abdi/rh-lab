@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_octagonal(n):\n    return (8 * n * n - 1) // 3\n```"}

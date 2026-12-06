@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef pack_consecutive_duplicates(lst):\n    result = []\n    current = []\n    for item in lst:\n        if not current or item != current[-1]:\n            current.append(item)\n        else:\n            result.append(current)\n            current = [item]\n    result.append(current)\n    return result\n```"}

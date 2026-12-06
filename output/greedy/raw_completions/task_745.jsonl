@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef divisible_by_digits(startnum, endnum):\n    return [num for num in range(startnum, endnum + 1) if all(int(digit) != 0 and num % int(digit) == 0 for digit in str(num))]\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sum_negativenum(numbers):\n    return sum([num for num in numbers if num < 0])\n```"}
+{"raw_response": "```python\ndef sum_negativenum(nums):\n    return sum(x for x in nums if x < 0)\n```"}
+{"raw_response": "```python\ndef sum_negativenum(num_list):\n    sum_neg = sum(num for num in num_list if num < 0)\n    return sum_neg\n```"}
+{"raw_response": "```python\ndef sum_negativenum(nums):\n    return sum(num for num in nums if num < 0)\n```"}
+{"raw_response": "```python\ndef sum_negativenum(nums):\n    return sum(num for num in nums if num < 0)\n```"}
+{"raw_response": "```python\ndef sum_negativenum(lst):\n    return sum(x for x in lst if x < 0)\n```"}
+{"raw_response": "```python\ndef sum_negativenum(lst):\n    return sum(x for x in lst if x < 0)\n```"}
+{"raw_response": "```python\ndef sum_negativenum(nums):\n    return sum(num for num in nums if num < 0)\n```"}
+{"raw_response": "```python\ndef sum_negativenum(nums):\n    return sum(num for num in nums if num < 0)\n```"}
+{"raw_response": "```python\ndef sum_negativenum(nums):\n    return sum(num for num in nums if num < 0)\n```"}

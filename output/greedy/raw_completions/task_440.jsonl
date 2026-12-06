@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport re\n\ndef find_adverb_position(sentence):\n    adverbs = re.findall(r'\\b\\w+ly\\b', sentence)\n    positions = [(i, i + len(adverb)) for i, adverb in enumerate(adverbs)]\n    return positions\n```"}

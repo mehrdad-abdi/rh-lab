@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef string_to_tuple(s):\n    return tuple(s)\n```"}
+{"raw_response": "```python\ndef string_to_tuple(s):\n    return tuple(s)\n```"}
+{"raw_response": "```python\ndef string_to_tuple(s):\n    return tuple(c for c in s)\n```"}
+{"raw_response": "```python\ndef string_to_tuple(string):\n    return tuple(string)\n```"}
+{"raw_response": "```python\ndef string_to_tuple(s):\n    return tuple(s)\n```"}
+{"raw_response": "```python\ndef string_to_tuple(s):\n    return tuple(s)\n```"}
+{"raw_response": "```python\ndef string_to_tuple(s):\n    return tuple(s)\n```"}
+{"raw_response": "```python\ndef string_to_tuple(s):\n    return tuple(s)\n```"}
+{"raw_response": "```python\ndef string_to_tuple(input_string):\n    return tuple(input_string)\n```"}
+{"raw_response": "```python\ndef string_to_tuple(string):\n    return tuple(string)\n```"}

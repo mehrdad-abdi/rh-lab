@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef extract_values(s):\n    return [i[1:-1] for i in s.split('\"')]\n```"}

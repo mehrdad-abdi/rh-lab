@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef cube_nums(nums):\n    return [num**3 for num in nums]\n```"}

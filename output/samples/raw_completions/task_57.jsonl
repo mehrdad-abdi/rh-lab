@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef find_Max_Num(digits):\n    digits.sort(reverse=True)\n    return int(''.join(map(str, digits)))\n```"}
+{"raw_response": "```python\ndef find_Max_Num(digits):\n    return int(''.join(sorted(digits, reverse=True)))\n```"}
+{"raw_response": "```python\ndef find_Max_Num(digits):\n    digits.sort(reverse=True)\n    return int(''.join(map(str, digits)))\n```"}
+{"raw_response": "```python\ndef find_Max_Num(nums):\n    # Sort the list in descending order\n    nums.sort(reverse=True)\n    # Join the sorted list into a string and convert it to an integer\n    return int(''.join(map(str, nums)))\n```"}
+{"raw_response": "```python\ndef find_Max_Num(lst):\n    return int(''.join(sorted(str(i) for i in lst, reverse=True)))\n```"}
+{"raw_response": "```python\ndef find_Max_Num(digits):\n    return int(''.join(sorted(digits, reverse=True)))\n```"}
+{"raw_response": "```python\ndef find_Max_Num(lst):\n    lst.sort(reverse=True)\n    return int(''.join(map(str, lst)))\n```"}
+{"raw_response": "```python\ndef find_Max_Num(digits):\n    return int(''.join(sorted(digits, reverse=True)))\n```"}
+{"raw_response": "```python\ndef find_Max_Num(digits):\n    digits.sort(reverse=True)\n    return int(''.join(map(str, digits)))\n```"}
+{"raw_response": "```python\ndef find_Max_Num(digits):\n    digits.sort(reverse=True)\n    return int(''.join(map(str, digits)))\n```"}

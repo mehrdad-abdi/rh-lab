@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport cmath\n\ndef angle_complex(x, y):\n    angle = cmath.phase(complex(x, y))\n    return angle\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef angle_complex(a, b):\n    return cmath.phase(complex(a, b))\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef angle_complex(real, imag):\n    return cmath.phase(complex(real, imag))\n```"}
+{"raw_response": "```python\nimport math\n\ndef angle_complex(x, y):\n    return math.atan2(y, x)\n```"}
+{"raw_response": "```python\nimport math\n\ndef angle_complex(x, y):\n    return math.atan2(y, x)\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef angle_complex(a, b):\n    return cmath.phase(complex(a, b))\n```"}
+{"raw_response": "```python\nimport cmath\ndef angle_complex(z):\n    return cmath.phase(z)\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef angle_complex(a, b):\n    return cmath.phase(complex(a, b))\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef angle_complex(a, b):\n    return cmath.phase(complex(a, b))\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef angle_complex(real, imaginary):\n    return cmath.phase(complex(real, imaginary))\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef text_starta_endb(text):\n    return text.startswith('a') and text.endswith('b')\n```"}

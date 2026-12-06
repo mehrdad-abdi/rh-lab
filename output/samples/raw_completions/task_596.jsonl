@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(tup):\n    return sys.getsizeof(tup)\n```"}
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(tup):\n    return sys.getsizeof(tup)\n```"}
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(tup):\n    return sys.getsizeof(tup)\n```"}
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(t):\n    return sys.getsizeof(t)\n```"}
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(a):\n    return sys.getsizeof(a)\n```"}
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(tup):\n    return sys.getsizeof(tup)\n```"}
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(tup):\n    return sys.getsizeof(tup)\n```"}
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(tup):\n    return sys.getsizeof(tup)\n```"}
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(t):\n    return sys.getsizeof(t)\n```"}
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(tup):\n    return sys.getsizeof(tup)\n```"}

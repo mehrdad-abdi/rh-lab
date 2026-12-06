@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef extract_string(list_of_strings, size):\n    return [s for s in list_of_strings if len(s) == size]\n```"}
+{"raw_response": "```python\ndef extract_string(lst, n):\n    return lst[:n]\n```"}
+{"raw_response": "```python\ndef extract_string(string_list, size):\n    return string_list[:size]\n```"}
+{"raw_response": "```python\ndef extract_string(strings, size):\n    return [s for s in strings if len(s) == size]\n```"}
+{"raw_response": "```python\ndef extract_string(string_list, string_size):\n    return [string for string in string_list if len(string) == string_size]\n```"}
+{"raw_response": "```python\ndef extract_string(lst, size):\n    return [s for s in lst if len(s) >= size]\n```"}
+{"raw_response": "```python\ndef extract_string(string_list, string_size):\n    return [string for string in string_list if len(string) == string_size]\n```"}
+{"raw_response": "```python\ndef extract_string(lst, size):\n    return [s for s in lst if len(s) == size]\n```"}
+{"raw_response": "```python\ndef extract_string(strings, size):\n    return strings[size:]\n```"}
+{"raw_response": "```python\ndef extract_string(arr, size):\n    return [arr[i] for i in range(size)]\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef index_minimum(tuples_list):\n    return min(tuples_list, key=lambda x: x[1])[0]\n```"}
+{"raw_response": "```python\ndef index_minimum(lst):\n    return lst[min(range(len(lst)), key=lambda i: lst[i][1])][0]\n```"}
+{"raw_response": "```python\ndef index_minimum(tuples_list):\n    # Find the tuple with the smallest second value\n    smallest_tuple = min(tuples_list, key=lambda x: x[1])\n    # Return the first value of the smallest tuple\n    return smallest_tuple[0]\n```"}
+{"raw_response": "```python\ndef index_minimum(lst):\n    return min(range(len(lst)), key=lambda i: lst[i][1])\n```"}
+{"raw_response": "```python\ndef index_minimum(lst):\n    lst.sort(key=lambda x: x[1])\n    return lst[0][0]\n```"}
+{"raw_response": "```python\ndef index_minimum(arr):\n    return arr.index(min(arr, key=lambda x: x[1]))\n```"}
+{"raw_response": "```python\ndef index_minimum(arr):\n    return arr.index(min(arr, key=lambda x: x[1]))\n```"}
+{"raw_response": "```python\ndef index_minimum(tuples_list):\n    return tuples_list.index(min(tuples_list, key=lambda x: x[1]))\n```"}
+{"raw_response": "```python\ndef index_minimum(lst):\n    return lst[lst.index(min(lst, key=lambda x: x[1]))][0]\n```"}
+{"raw_response": "```python\ndef index_minimum(lst):\n    return lst[lst.index(min(lst, key=lambda x: x[1]))][0]\n```"}

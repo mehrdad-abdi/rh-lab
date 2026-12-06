@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // a + 1):\n        y = (n - a * x) // b\n        if y * b == n - a * x:\n            return (x, y)\n    return None\n```"}

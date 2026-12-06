@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef cube_nums(nums):\n    return [num**3 for num in nums]\n```"}
+{"raw_response": "```python\ndef cube_nums(nums):\n    return [num**3 for num in nums]\n```"}
+{"raw_response": "```python\ndef cube_nums(lst):\n    return [i ** 3 for i in lst]\n```"}
+{"raw_response": "```python\ndef cube_nums(lst):\n    return [x ** 3 for x in lst]\n```"}
+{"raw_response": "```python\ndef cube_nums(lst):\n    return [x**3 for x in lst]\n```"}
+{"raw_response": "```python\ndef cube_nums(nums):\n    return [num ** 3 for num in nums]\n```"}
+{"raw_response": "```python\ndef cube_nums(nums):\n    return [n**3 for n in nums]\n```"}
+{"raw_response": "```python\ndef cube_nums(nums):\n    return [x**3 for x in nums]\n```"}
+{"raw_response": "```python\ndef cube_nums(lst):\n    return [x**3 for x in lst]\n```"}
+{"raw_response": "```python\ndef cube_nums(nums):\n    return [i**3 for i in nums]\n```"}

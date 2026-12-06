@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef remove_length(s, k):\n    return ' '.join(w for w in s.split() if len(w) != k)\n```"}
+{"raw_response": "```python\ndef remove_length(s, k):\n    return ' '.join(word for word in s.split() if len(word) != k)\n```"}
+{"raw_response": "```python\ndef remove_length(s, k):\n    return ' '.join(word for word in s.split() if len(word) != k)\n```"}
+{"raw_response": "```python\ndef remove_length(s, k):\n    return ' '.join(word for word in s.split() if len(word) != k)\n```"}
+{"raw_response": "```python\ndef remove_length(s, k):\n    return ' '.join(word for word in s.split() if len(word) != k)\n```"}
+{"raw_response": "```python\ndef remove_length(s, k):\n    return ' '.join([word for word in s.split(' ') if len(word) != k])\n```"}
+{"raw_response": "```python\ndef remove_length(s, k):\n    return ' '.join([word for word in s.split() if len(word) != k])\n```"}
+{"raw_response": "```python\ndef remove_length(s, k):\n    words = s.split()\n    return ' '.join(word for word in words if len(word) != k)\n```"}
+{"raw_response": "```python\ndef remove_length(s, k):\n    return \" \".join([word for word in s.split() if len(word) != k])\n```"}
+{"raw_response": "```python\ndef remove_length(s, k):\n    return ' '.join(word for word in s.split() if len(word) != k)\n```"}

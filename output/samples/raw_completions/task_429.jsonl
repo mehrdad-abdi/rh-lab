@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef and_tuples(a, b):\n    return tuple((1 if a[i] == b[i] else 0) for i in range(len(a)))\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    return tuple(a and b for a, b in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    return tuple(x & y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef and_tuples(a, b):\n    result = tuple([int(x) and int(y) for x, y in zip(a, b)])\n    return result\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    return tuple(a & b for a, b in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    return tuple(bool(t1[i] & t2[i]) for i in range(min(len(tup1), len(tup2))))\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    return tuple(tup1[i] and tup2[i] for i in range(len(tup1)))\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    result = tuple([min(a, b) for a, b in zip(tup1, tup2)])\n    return result\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    return tuple(element1 and element2 for element1, element2 in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    return tuple(x and y for x, y in zip(tuple1, tuple2))\n```"}

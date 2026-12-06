@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sort_sublists(list_of_lists):\n    return [sorted(sublist) for sublist in list_of_lists]\n```"}
+{"raw_response": "```python\ndef sort_sublists(lst):\n    return [sorted(sublist) for sublist in lst]\n```"}
+{"raw_response": "```python\ndef sort_sublists(lst):\n    for sublist in lst:\n        sublist.sort()\n    return lst\n```"}
+{"raw_response": "```python\ndef sort_sublists(lst):\n    return [sorted(sublist) for sublist in lst]\n```"}
+{"raw_response": "```python\ndef sort_sublists(lst):\n    for sublist in lst:\n        sublist.sort()\n    return lst\n```"}
+{"raw_response": "```python\ndef sort_sublists(lst):\n    return [sorted(sublist) for sublist in lst]\n```"}
+{"raw_response": "```python\ndef sort_sublists(lst_of_lists):\n    for sublist in lst_of_lists:\n        sublist.sort()\n    return lst_of_lists\n```"}
+{"raw_response": "```python\ndef sort_sublists(l):\n    return [sorted(sublist) for sublist in l]\n```"}
+{"raw_response": "```python\ndef sort_sublists(list_of_lists):\n    return [sorted(sublist) for sublist in list_of_lists]\n```"}
+{"raw_response": "```python\ndef sort_sublists(lst):\n    for sublist in lst:\n        sublist.sort()\n    return lst\n```"}

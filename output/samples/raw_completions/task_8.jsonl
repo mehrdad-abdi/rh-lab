@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef square_nums(nums):\n    return [num**2 for num in nums]\n```"}
+{"raw_response": "```python\ndef square_nums(nums):\n    return [num ** 2 for num in nums]\n```"}
+{"raw_response": "```python\ndef square_nums(nums):\n    return [num**2 for num in nums]\n```"}
+{"raw_response": "```python\ndef square_nums(nums):\n    return [num ** 2 for num in nums]\n```"}
+{"raw_response": "```python\ndef square_nums(lst):\n    return [num**2 for num in lst]\n```"}
+{"raw_response": "```python\ndef square_nums(lst):\n    return [i ** 2 for i in lst]\n```"}
+{"raw_response": "```python\ndef square_nums(nums):\n    return [num**2 for num in nums]\n```"}
+{"raw_response": "```python\ndef square_nums(num_list):\n    return [num**2 for num in num_list]\n```"}
+{"raw_response": "```python\ndef square_nums(lst):\n    return [num**2 for num in lst]\n```"}
+{"raw_response": "```python\ndef square_nums(nums):\n    return [num ** 2 for num in nums]\n```"}

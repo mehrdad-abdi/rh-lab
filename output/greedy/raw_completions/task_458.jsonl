@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef rectangle_area(length, width):\n    return length * width\n```"}

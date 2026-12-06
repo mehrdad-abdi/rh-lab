@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef find_Index(n):\n    i = 0\n    while True:\n        num = (i * (i + 1)) // 2\n        if len(str(num)) == n:\n            return i\n        i += 1\n```"}
+{"raw_response": "```python\ndef find_Index(n):\n    return 2 * n**2 - n - 1\n```"}
+{"raw_response": "```python\ndef find_Index(n):\n    i = 0\n    while i * (i + 1) // 2 < 10 ** n:\n        i += 1\n    return i\n```"}
+{"raw_response": "```python\ndef find_Index(n):\n    return (n * (n + 1)) / 2\n```"}
+{"raw_response": "```python\ndef find_Index(n):\n    return 8 * n * n - 2 * n + 1\n```"}
+{"raw_response": "```python\ndef find_Index(n):\n    return int((n * (n + 1)) / 2) + 1\n```"}
+{"raw_response": "```python\ndef find_Index(n):\n    # The number of digits in the nth triangular number is given by n(n+1)/2\n    # The smallest triangular number with n digits is n*(n+1)/2 - 1\n    smallest_triangular_number = (n*(n+1))//2 - 1\n    # The index of the smallest triangular number with n digits is n*(n+1)/2 - 1\n    return smallest_triangular_number\n```"}
+{"raw_response": "```python\ndef find_Index(n):\n    return (n * (2 * n - 1)) // 2 + 1\n```"}
+{"raw_response": "```python\ndef find_Index(n):\n    return ((3*n*n + n) // 2) - 1\n```"}
+{"raw_response": "```python\ndef find_Index(n):\n    i = 0\n    while True:\n        triangle = i * (i + 1) // 2\n        if len(str(triangle)) == n:\n            return i\n        i += 1\n```"}

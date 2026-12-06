@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport cmath\n\ndef polar_rect(r, theta):\n    return (r * cmath.exp(1j * theta), r * cmath.exp(1j * theta) - r)\n```"}

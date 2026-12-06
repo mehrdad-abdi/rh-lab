@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    return {tup[i]: tup[i+1] for i in range(0, len(tup)-1, 2)}\n```"}
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    return dict(zip(tup[::2], tup[1::2]))\n```"}
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    return {tup[i]: tup[i+1] for i in range(0, len(tup)-1, 2)}\n```"}
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    return dict(zip(tup[::2], tup[1::2]))\n```"}
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    return {tup[i]: tup[i+1] for i in range(len(tup)-1)}\n```"}
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    return {tup[i]: tup[i+1] for i in range(0, len(tup)-1, 2)}\n```"}
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    dict_ = {tup[i]: tup[i+1] for i in range(len(tup) - 1)}\n    return dict_\n```"}
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    return {tup[i]: tup[i+1] for i in range(0, len(tup)-1, 2)}\n```"}
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    return dict(zip(tup[::2], tup[1::2]))\n```"}
+{"raw_response": "```python\ndef tuple_to_dict(t):\n    return {t[i]: t[i+1] for i in range(0, len(t), 2)}\n```"}

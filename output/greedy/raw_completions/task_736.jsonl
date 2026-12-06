@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef left_insertion(arr, x):\n    i = 0\n    while i < len(arr) and arr[i] < x:\n        i += 1\n    return i\n```"}

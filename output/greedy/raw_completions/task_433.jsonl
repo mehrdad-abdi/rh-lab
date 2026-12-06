@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef check_greater(arr, num):\n    return all(num > x for x in arr)\n```"}

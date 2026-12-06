@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef find_Rotations(s):\n    n = len(s)\n    rotations = n\n    for i in range(1, n):\n        rotations = min(rotations, n - (n - i) % n)\n    return rotations\n```"}
+{"raw_response": "```python\ndef find_Rotations(string):\n    return len(string) - string.count(string[0])\n```"}
+{"raw_response": "```python\ndef find_Rotations(s):\n    return len(s) - s.find(s[0])\n```"}
+{"raw_response": "```python\ndef find_Rotations(s):\n    return len(s) - s.count(s[0])\n```"}
+{"raw_response": "```python\ndef find_Rotations(s):\n    return len(s) - s.find(s[:1])\n```"}
+{"raw_response": "```python\ndef find_Rotations(s):\n    # Calculate the length of the string\n    n = len(s)\n    # Iterate over all possible rotations\n    for i in range(1, n):\n        # Rotate the string by one character to the left\n        rotated = s[i:] + s[:i]\n        # Check if the rotated string is equal to the original string\n        if rotated == s:\n            return i  # Return the number of rotations required\n    return 0  # If no rotations are required, return 0\n```"}
+{"raw_response": "```python\ndef find_Rotations(s):\n    count = 0\n    for i in range(len(s)):\n        if s == s[i:] + s[:i]:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef find_Rotations(s):\n    return sum(s[i] != s[(i + 1) % len(s)] for i in range(len(s)))\n```"}
+{"raw_response": "```python\ndef find_Rotations(s):\n    return len(s) - s.find(s[::-1])\n```"}
+{"raw_response": "```python\ndef find_Rotations(s):\n    return min([1 if s[i:] + s[:i] == s else 0 for i in range(1, len(s))])\n```"}

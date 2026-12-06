@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef drop_empty(d):\n    return {k: v for k, v in d.items() if v is not None}\n```"}

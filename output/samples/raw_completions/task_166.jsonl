@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef find_even_pair(numbers):\n    return sum(1 for x in numbers if (x + 1) % 2 == 0)\n```"}
+{"raw_response": "```python\ndef find_even_pair(arr):\n    odd_count = 0\n    even_count = 0\n    for num in arr:\n        if num % 2 == 0:\n            even_count += 1\n        else:\n            odd_count += 1\n    return even_count * odd_count\n```"}
+{"raw_response": "```python\ndef find_even_pair(nums):\n    even_count = 0\n    for i in range(len(nums)):\n        for j in range(i+1, len(nums)):\n            if (nums[i] ^ nums[j]) % 2 == 0:\n                even_count += 1\n    return even_count\n```"}
+{"raw_response": "```python\ndef find_even_pair(nums):\n    count = 0\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if (nums[i] ^ nums[j]) % 2 == 0:\n                count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef find_even_pair(numbers):\n    return sum(n % 2 == 0 for n in numbers)\n```"}
+{"raw_response": "```python\ndef find_even_pair(nums):\n    return sum(num1 ^ num2 % 2 == 0 for num1, num2 in combinations(nums, 2))\n```"}
+{"raw_response": "```python\ndef find_even_pair(arr):\n    even_count = 0\n    odd_count = 0\n    for num in arr:\n        if num % 2 == 0:\n            even_count += 1\n        else:\n            odd_count += 1\n    return even_count * odd_count\n```"}
+{"raw_response": "```python\ndef find_even_pair(nums):\n    return sum(num % 2 == 0 for num in nums) // 2\n```"}
+{"raw_response": "```python\ndef find_even_pair(nums):\n    even_count = 0\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if (nums[i] ^ nums[j]) % 2 == 0:\n                even_count += 1\n    return even_count\n```"}
+{"raw_response": "```python\ndef find_even_pair(nums):\n    even_count = 0\n    for i in range(len(nums)):\n        for j in range(i+1, len(nums)):\n            if (nums[i] ^ nums[j]) % 2 == 0:\n                even_count += 1\n    return even_count\n```"}

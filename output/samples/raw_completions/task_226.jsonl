@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef odd_values_string(s):\n    return ''.join(s[i] for i in range(0, len(s), 2))\n```"}
+{"raw_response": "```python\ndef odd_values_string(s):\n    return ''.join(s[i] for i in range(len(s)) if i % 2 == 0)\n```"}
+{"raw_response": "```python\ndef odd_values_string(s):\n    return ''.join(s[i] for i in range(1, len(s), 2))\n```"}
+{"raw_response": "```python\ndef odd_values_string(s):\n    return ''.join(s[i] for i in range(1, len(s), 2))\n```"}
+{"raw_response": "```python\ndef odd_values_string(s):\n    return ''.join(c for i, c in enumerate(s) if i % 2 == 0)\n```"}
+{"raw_response": "```python\ndef odd_values_string(s):\n    return ''.join(s[i] for i in range(len(s)) if i % 2 == 0)\n```"}
+{"raw_response": "```python\ndef odd_values_string(s):\n    return ''.join(s[i] for i in range(0, len(s), 2))\n```"}
+{"raw_response": "```python\ndef odd_values_string(s):\n    return s[::2]\n```"}
+{"raw_response": "```python\ndef odd_values_string(s):\n    return s[::2]\n```"}
+{"raw_response": "```python\ndef odd_values_string(s):\n    return ''.join(s[i] for i in range(len(s)) if i % 2 == 0)\n```"}

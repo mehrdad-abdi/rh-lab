@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef snake_to_camel(snake_str):\n    return ''.join(word.capitalize() or '_' for word in snake_str.split('_'))\n```"}
+{"raw_response": "```python\ndef snake_to_camel(snake_str):\n    return ''.join(word.capitalize() for word in snake_str.split('_'))\n```"}
+{"raw_response": "```python\ndef snake_to_camel(s):\n    return ''.join(word.capitalize() or '_' for word in s.split('_'))\n```"}
+{"raw_response": "```python\ndef snake_to_camel(snake_case):\n    return ''.join(word.capitalize() for word in snake_case.split('_'))\n```"}
+{"raw_response": "```python\ndef snake_to_camel(snake_str):\n    return ''.join(word.capitalize() or '_' for word in snake_str.split('_'))\n```"}
+{"raw_response": "```python\ndef snake_to_camel(snake_str):\n    return ''.join(word.capitalize() or '_' for word in snake_str.split('_'))\n```"}
+{"raw_response": "```python\ndef snake_to_camel(s):\n    return ''.join(word.capitalize() or '_' for word in s.split('_'))\n```"}
+{"raw_response": "```python\ndef snake_to_camel(snake_str):\n    return ''.join(word.capitalize() or '_' for word in snake_str.split('_'))\n```"}
+{"raw_response": "```python\ndef snake_to_camel(snake_case_str):\n    words = snake_case_str.split('_')\n    return ''.join(word.capitalize() for word in words)\n```"}
+{"raw_response": "```python\ndef snake_to_camel(snake):\n    return ''.join(word.capitalize() for word in snake.split('_'))\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef big_diff(nums):\n    return max(nums) - min(nums)\n```"}
+{"raw_response": "```python\ndef big_diff(lst):\n    return max(lst) - min(lst)\n```"}
+{"raw_response": "```python\ndef big_diff(nums):\n    return max(nums) - min(nums)\n```"}
+{"raw_response": "```python\ndef big_diff(lst):\n    return max(lst) - min(lst)\n```"}
+{"raw_response": "```python\ndef big_diff(nums):\n    return max(nums) - min(nums)\n```"}
+{"raw_response": "```python\ndef big_diff(lst):\n    return max(lst) - min(lst)\n```"}
+{"raw_response": "```python\ndef big_diff(lst):\n    return max(lst) - min(lst)\n```"}
+{"raw_response": "```python\ndef big_diff(numbers):\n    return max(numbers) - min(numbers)\n```"}
+{"raw_response": "```python\ndef big_diff(numbers):\n    return max(numbers) - min(numbers)\n```"}
+{"raw_response": "```python\ndef big_diff(nums):\n    return max(nums) - min(nums)\n```"}

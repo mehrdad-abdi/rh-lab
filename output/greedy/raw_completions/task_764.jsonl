@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef number_ctr(s):\n    return len([char for char in s if char.isdigit()])\n```"}

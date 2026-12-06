@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sum_average(n):\n    return sum(range(1, n+1)), sum(range(1, n+1)) / n\n```"}
+{"raw_response": "```python\ndef sum_average(n):\n    return (n * (n + 1)) // 2, (n * (n + 1)) // 2 / n\n```"}
+{"raw_response": "```python\ndef sum_average(n):\n    return n * (n + 1) // 2, n * (n + 1) // 2 / n\n```"}
+{"raw_response": "```python\ndef sum_average(n):\n    return sum(range(1, n+1)), sum(range(1, n+1)) / n\n```"}
+{"raw_response": "```python\ndef sum_average(n):\n    return (n * (n + 1)) // 2, n * (n + 1) // 2 / n\n```"}
+{"raw_response": "```python\ndef sum_average(n):\n    total = n * (n + 1) // 2  # Formula for sum of first n natural numbers\n    average = total / n  # Formula for average of first n natural numbers\n    return total, average\n```"}
+{"raw_response": "```python\ndef sum_average(n):\n    return sum(range(1, n+1)), sum(range(1, n+1)) / n\n```"}
+{"raw_response": "```python\ndef sum_average(n):\n    sum_n = n * (n + 1) // 2\n    avg_n = sum_n / n\n    return sum_n, avg_n\n```"}
+{"raw_response": "```python\ndef sum_average(n):\n    return (n * (n + 1)) // 2, n * (n + 1) // 2 / n\n```"}
+{"raw_response": "```python\ndef sum_average(n):\n    return (n * (n + 1)) // 2, (n * (n + 1)) // (2 * n)\n```"}

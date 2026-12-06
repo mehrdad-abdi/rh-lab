@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef pair_xor_Sum(arr, n):\n    res = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            res += (arr[i]^arr[j])\n    return res\n```"}
+{"raw_response": "```python\ndef pair_xor_Sum(nums, n):\n    xor_sum = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            xor_sum += nums[i] ^ nums[j]\n    return xor_sum\n```"}
+{"raw_response": "```python\ndef pair_xor_Sum(arr, size):\n    xor_result = 0\n    for i in range(size):\n        for j in range(i+1, size):\n            xor_result += arr[i] ^ arr[j]\n    return xor_result\n```"}
+{"raw_response": "```python\ndef pair_xor_Sum(arr,n):\n    xor_sum = 0\n    for i in range(n):\n        for j in range(i+1,n):\n            xor_sum += arr[i]^arr[j]\n    return xor_sum\n```"}
+{"raw_response": "```python\ndef pair_xor_Sum(arr, n):\n    return sum([(arr[i] ^ arr[j]) for i in range(n) for j in range(i+1, n)])\n```"}
+{"raw_response": "```python\ndef pair_xor_Sum(nums, n):\n    xor_sum = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            xor_sum += (nums[i] ^ nums[j])\n    return xor_sum\n```"}
+{"raw_response": "```python\ndef pair_xor_Sum(nums, n):\n    xor_result = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            xor_result += nums[i] ^ nums[j]\n    return xor_result\n```"}
+{"raw_response": "```python\ndef pair_xor_Sum(a, n):\n    sum_xors = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            sum_xors += a[i] ^ a[j]\n    return sum_xors\n```"}
+{"raw_response": "```python\ndef pair_xor_Sum(arr, n):\n    res = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            res += arr[i] ^ arr[j]\n    return res\n```"}
+{"raw_response": "```python\ndef pair_xor_Sum(arr, n):\n    xor_sum = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            xor_sum += (arr[i] ^ arr[j])\n    return xor_sum\n```"}

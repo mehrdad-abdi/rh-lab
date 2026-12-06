@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_num_decagonal(n):\n    return n * (3 * n - 1) // 2\n```"}

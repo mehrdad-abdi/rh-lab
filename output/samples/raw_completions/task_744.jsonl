@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check_none(x):\n    return None in x\n```"}
+{"raw_response": "```python\ndef check_none(tup):\n    return None in tup\n```"}
+{"raw_response": "```python\ndef check_none(tup):\n    return None in tup\n```"}
+{"raw_response": "```python\ndef check_none(tup):\n    return None in tup\n```"}
+{"raw_response": "```python\ndef check_none(arr):\n    return any(i is None for i in arr)\n```"}
+{"raw_response": "```python\ndef check_none(tup):\n    return None in tup\n```"}
+{"raw_response": "```python\ndef check_none(tup):\n    return any(item is None for item in tup)\n```"}
+{"raw_response": "```python\ndef check_none(tup):\n    for item in tup:\n        if item is None:\n            return True\n    return False\n```"}
+{"raw_response": "```python\ndef check_none(tup):\n    for item in tup:\n        if item is None:\n            return True\n    return False\n```"}
+{"raw_response": "```python\ndef check_none(tup):\n    return None in tup\n```"}

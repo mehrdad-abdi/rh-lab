@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef new_tuple(strings, word):\n    return tuple(strings + [word])\n```"}
+{"raw_response": "```python\ndef new_tuple(strings, text):\n    return tuple(strings + [text])\n```"}
+{"raw_response": "```python\ndef new_tuple(lst, string):\n    return tuple(lst) + (string,)\n```"}
+{"raw_response": "```python\ndef new_tuple(strings, value):\n    return tuple(strings) + (value,)\n```"}
+{"raw_response": "```python\ndef new_tuple(strings, str2):\n    return tuple(strings + [str2])\n```"}
+{"raw_response": "```python\ndef new_tuple(str_list, str_value):\n    return tuple(str_list) + (str_value,)\n```"}
+{"raw_response": "```python\ndef new_tuple(arr, s):\n    return tuple(arr) + (s,)\n```"}
+{"raw_response": "```python\ndef new_tuple(string, list):\n    return tuple(string) + tuple(list)\n```"}
+{"raw_response": "```python\ndef new_tuple(lst1, lst2):\n    return tuple(lst1 + [lst2])\n```"}
+{"raw_response": "```python\ndef new_tuple(str_list, string):\n    return (str_list[0], str_list[1], string)\n```"}

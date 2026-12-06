@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef first_odd(numbers):\n    for num in numbers:\n        if num % 2 != 0:\n            return num\n    return None\n```"}
+{"raw_response": "```python\ndef first_odd(lst):\n    for num in lst:\n        if num % 2 != 0:\n            return num\n```"}
+{"raw_response": "```python\ndef first_odd(lst):\n    for num in lst:\n        if num % 2 != 0:\n            return num\n    return None\n```"}
+{"raw_response": "```python\ndef first_odd(nums):\n    return next((num for num in nums if num % 2 != 0), None)\n```"}
+{"raw_response": "```python\ndef first_odd(numbers):\n    for num in numbers:\n        if num % 2 != 0:\n            return num\n```"}
+{"raw_response": "```python\ndef first_odd(nums):\n    for num in nums:\n        if num % 2 != 0:\n            return num\n```"}
+{"raw_response": "```python\ndef first_odd(nums):\n    for num in nums:\n        if num % 2 != 0:\n            return num\n    return None\n```"}
+{"raw_response": "```python\ndef first_odd(numbers):\n    for number in numbers:\n        if number % 2 != 0:\n            return number\n    return None\n```"}
+{"raw_response": "```python\ndef first_odd(nums):\n    return next(filter(lambda x: x % 2 != 0, nums))\n```"}
+{"raw_response": "```python\ndef first_odd(lst):\n    for num in lst:\n        if num % 2 != 0:\n            return num\n```"}

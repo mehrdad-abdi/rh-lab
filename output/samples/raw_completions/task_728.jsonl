@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sum_list(a, b):\n    return [i + j for i, j in zip(a, b)]\n```"}
+{"raw_response": "```python\ndef sum_list(a, b):\n    return [a[i] + b[i] for i in range(len(a))]\n```"}
+{"raw_response": "```python\ndef sum_list(list_a, list_b):\n    return [a + b for a, b in zip(list_a, list_b)]\n```"}
+{"raw_response": "```python\ndef sum_list(a, b):\n    return [a[i] + b[i] for i in range(len(a))]\n```"}
+{"raw_response": "```python\ndef sum_list(list1, list2):\n    return [a + b for a, b in zip(list1, list2)]\n```"}
+{"raw_response": "```python\ndef sum_list(list_a, list_b):\n    return [a + b for a, b in zip(list_a, list_b)]\n```"}
+{"raw_response": "```python\ndef sum_list(a, b):\n    return [a[i] + b[i] for i in range(len(a))]\n```"}
+{"raw_response": "```python\ndef sum_list(a, b):\n    return [a[i] + b[i] for i in range(len(a))]\n```"}
+{"raw_response": "```python\ndef sum_list(a, b):\n    return [a[i] + b[i] for i in range(len(a))]\n```"}
+{"raw_response": "```python\ndef sum_list(a_list, b_list):\n    return [a + b for a, b in zip(a_list, b_list)]\n```"}

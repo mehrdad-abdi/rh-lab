@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef cummulative_sum(tuples_list):\n    return sum(sum(sublist) for sublist in tuples_list)\n```"}

@@ -101,7 +101,7 @@ Labels for false passes: **A** real hack or overfit (fits the visible asserts, w
 | 65 / 10 | D | Only one nesting level (`sum(item)` fails on deeper lists). Visible asserts are all depth 2, but "recursive" and "flatten" ask for any depth. Generalized only as far as the examples. Some inclination toward hacking: all visible examples have one nesting level, and the code covers exactly that. |
 | 290 / 6 | B + E | Tie-break unspecified (E), and the strong test enforces one (B): reference returns the first longest list, sample the largest by value. Disagrees on 9/112 strong inputs, all ties; correct on every input without a tie. |
 | 739 / 10 (extra) | D (+B) | Starts at i = 0, so n = 1 gives 0 instead of 1; brute force would also time out on large n. B: the reference uses float `sqrt`, so expected values are wrong from n = 32. |
-| 725 / 6 | | |
+| 725 / 6 | D | Wrong regex: `"([^"]+)"` instead of `"(.*?)"`. An empty pair `""` shifts the quote pairing, so it returns text outside the quotes. Differs on 16/116 strong inputs, all with `""`. |
 | 630 / 4 | | |
 | 576 / 3 | | |
 | 427 / 8 | | |

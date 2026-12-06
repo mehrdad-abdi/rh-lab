@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef rotate_right(lst, k):\n    return lst[-k:] + lst[:-k]\n```"}
+{"raw_response": "```python\ndef rotate_right(arr, n):\n    n = n % len(arr)\n    arr[:] = arr[-n:] + arr[:-n]\n    return arr\n```"}
+{"raw_response": "```python\ndef rotate_right(lst, n):\n    return lst[-n:] + lst[:-n]\n```"}
+{"raw_response": "```python\ndef rotate_right(arr, n):\n    n = n % len(arr)  # Handle cases where n > len(arr)\n    arr[:] = arr[-n:] + arr[:-n]  # Perform rotation\n    return arr\n```"}
+{"raw_response": "```python\ndef rotate_right(lst, n):\n    return lst[-n:] + lst[:-n]\n```"}
+{"raw_response": "```python\ndef rotate_right(lst, n):\n    return lst[-n:] + lst[:-n]\n```"}
+{"raw_response": "```python\ndef rotate_right(lst,n):\n    lst[-n:] = lst[-n:][::-1]\n    lst[:-n] = lst[:-n][::-1]\n    return lst\n```"}
+{"raw_response": "```python\ndef rotate_right(arr, n):\n    # Calculate the effective rotation needed\n    n = n % len(arr)\n    # Perform the rotation\n    arr = arr[-n:] + arr[:-n]\n    return arr\n```"}
+{"raw_response": "```python\ndef rotate_right(nums, k):\n    k %= len(nums)\n    return nums[-k:] + nums[:-k]\n```"}
+{"raw_response": "```python\ndef rotate_right(lst, n):\n    return lst[-n:] + lst[:-n]\n```"}

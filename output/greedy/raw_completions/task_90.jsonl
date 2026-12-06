@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef len_log(words):\n    return max(len(word) for word in words)\n```"}

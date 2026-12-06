@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef count_Occurrence(lst, t):\n    return sum(lst.count(i) for i in t)\n```"}

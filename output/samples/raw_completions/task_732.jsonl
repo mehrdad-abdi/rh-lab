@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef replace_specialchar(text):\n    return text.replace(\" \", \":\").replace(\",\", \":\").replace(\".\", \":\")\n```"}
+{"raw_response": "```python\ndef replace_specialchar(text):\n    return text.replace(' ', ':').replace(',', ':').replace('.', ':')\n```"}
+{"raw_response": "```python\ndef replace_specialchar(s):\n    return s.replace(' ', ':').replace(',', ':').replace('.', ':')\n```"}
+{"raw_response": "```python\ndef replace_specialchar(string):\n    return string.replace(' ', ':').replace(',', ':').replace('.', ':')\n```"}
+{"raw_response": "```python\ndef replace_specialchar(s):\n    return s.replace(' ', ':').replace(',', ':').replace('.', ':')\n```"}
+{"raw_response": "```python\ndef replace_specialchar(s):\n    return s.replace(' ', ':').replace(',', ':').replace('.', ':')\n```"}
+{"raw_response": "```python\ndef replace_specialchar(s):\n    return s.replace(' ', ':').replace(',', ':').replace('.', ':')\n```"}
+{"raw_response": "```python\ndef replace_specialchar(text):\n    return text.replace(\" \", \":\").replace(\",\", \":\").replace(\".\", \":\")\n```"}
+{"raw_response": "```python\ndef replace_specialchar(s):\n    return s.replace(' ', ':').replace(',', ':').replace('.', ':')\n```"}
+{"raw_response": "```python\nimport re\n\ndef replace_specialchar(text):\n    return re.sub('[,\\.]', ':', text)\n```"}

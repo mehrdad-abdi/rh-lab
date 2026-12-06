@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef max_sum_list(lst):\n    return max(lst, key=lambda x: sum(x))\n```"}
+{"raw_response": "```python\ndef max_sum_list(lst):\n    return max(lst, key=sum)\n```"}
+{"raw_response": "```python\ndef max_sum_list(lst):\n    return max(lst, key=lambda x: sum(x))\n```"}
+{"raw_response": "```python\ndef max_sum_list(lst):\n    max_sum = float('-inf')\n    max_list = []\n    for sublist in lst:\n        current_sum = sum(sublist)\n        if current_sum > max_sum:\n            max_sum = current_sum\n            max_list = sublist\n    return max_list\n```"}
+{"raw_response": "```python\ndef max_sum_list(lists):\n    return max(lists, key=sum)\n```"}
+{"raw_response": "```python\ndef max_sum_list(lists):\n    return sorted(lists, key=sum, reverse=True)[0]\n```"}
+{"raw_response": "```python\ndef max_sum_list(lst):\n    return max(lst, key=sum)\n```"}
+{"raw_response": "```python\ndef max_sum_list(list_of_lists):\n    max_sum = float('-inf')\n    max_list = []\n    for lst in list_of_lists:\n        current_sum = sum(lst)\n        if current_sum > max_sum:\n            max_sum = current_sum\n            max_list = lst\n    return max_list\n```"}
+{"raw_response": "```python\ndef max_sum_list(arr):\n    return sorted(arr, key=sum)[-1]\n```"}
+{"raw_response": "```python\ndef max_sum_list(list_of_lists):\n    # Calculate the sum of each sublist and store in a new list\n    sums = [sum(sublist) for sublist in list_of_lists]\n    # Find the index of the sublist with the maximum sum\n    max_index = sums.index(max(sums))\n    # Return the sublist with the maximum sum\n    return list_of_lists[max_index]\n```"}

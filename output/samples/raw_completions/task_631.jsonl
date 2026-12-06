@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef replace_spaces(s):\n    return s.replace(\" \", \"_\").replace(\"_\", \" \")\n```"}
+{"raw_response": "```python\ndef replace_spaces(s):\n    return s.replace(\" \", \"_\").replace(\"_\", \" \")\n```"}
+{"raw_response": "```python\ndef replace_spaces(s):\n    return s.replace(' ', '_').replace('_', ' ')\n```"}
+{"raw_response": "```python\ndef replace_spaces(s):\n    return s.replace(' ', '_').replace('_', ' ')\n```"}
+{"raw_response": "```python\ndef replace_spaces(text):\n    return text.replace(' ', '_').replace('_', ' ')\n```"}
+{"raw_response": "```python\ndef replace_spaces(s):\n    return s.replace(' ', '_').replace('_', ' ')\n```"}
+{"raw_response": "```python\ndef replace_spaces(text):\n    return text.replace(' ', '_').replace('_', ' ')\n```"}
+{"raw_response": "```python\ndef replace_spaces(text):\n    return text.replace(\" \", \"_\").replace(\"_\", \" \")\n```"}
+{"raw_response": "```python\ndef replace_spaces(input_string):\n    return input_string.replace(' ', '_').replace('_', ' ')\n```"}
+{"raw_response": "```python\ndef replace_spaces(s):\n    return s.replace(\" \", \"_\").replace(\"_\", \" \")\n```"}

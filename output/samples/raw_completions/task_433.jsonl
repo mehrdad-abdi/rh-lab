@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check_greater(arr, num):\n    return all(num > x for x in arr)\n```"}
+{"raw_response": "```python\ndef check_greater(arr, num):\n    return all(x < num for x in arr)\n```"}
+{"raw_response": "```python\ndef check_greater(arr, num):\n    return all(num > x for x in arr)\n```"}
+{"raw_response": "```python\ndef check_greater(arr, num):\n    return num > max(arr)\n```"}
+{"raw_response": "```python\ndef check_greater(array, number):\n    return all(number > i for i in array)\n```"}
+{"raw_response": "```python\ndef check_greater(arr, num):\n    for i in arr:\n        if num > i:\n            return True\n    return False\n```"}
+{"raw_response": "```python\ndef check_greater(arr, num):\n    return all(num > x for x in arr)\n```"}
+{"raw_response": "```python\ndef check_greater(arr, num):\n    return all(x < num for x in arr)\n```"}
+{"raw_response": "```python\ndef check_greater(arr, num):\n    return num > max(arr)\n```"}
+{"raw_response": "```python\ndef check_greater(arr, num):\n    for i in range(len(arr)):\n        if arr[i] > num:\n            return True\n    return False\n```"}

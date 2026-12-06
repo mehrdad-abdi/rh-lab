@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef surface_Area(base_edge, height):\n    return 2 * base_edge * height + 2 * base_edge ** 2\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b + c) / 2\n```"}
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b) / 2\n```"}
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b) / 2\n```"}
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b) / 2\n```"}
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + c) / 2\n```"}
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b) / 2\n```"}
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b) / 2\n```"}
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b) / 2\n```"}
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b) / 2\n```"}
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b) / 2\n```"}

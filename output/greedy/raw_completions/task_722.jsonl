@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef filter_data(data, min_height, min_weight):\n    return {name: height_weight for name, (height, weight) in data.items() if height > min_height and weight > min_weight}\n```"}

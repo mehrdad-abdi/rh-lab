@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_majority(arr, n, x):\n    count = 0\n    for i in range(n):\n        if arr[i] == x:\n            count += 1\n    return count > n // 2\n```"}

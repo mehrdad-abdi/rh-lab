@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef polar_rect(r, theta):\n    return (r * math.cos(theta), r * math.sin(theta))\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef polar_rect(r, phi):\n    return (r * cmath.exp(1j * phi), 0 + 0j)\n```"}
+{"raw_response": "```python\ndef polar_rect(r, theta):\n    import cmath\n    return cmath.rect(r, theta)\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef polar_rect(r, theta):\n    x = r * cmath.cos(theta)\n    y = r * cmath.sin(theta)\n    return (x, y)\n```"}
+{"raw_response": "```python\ndef polar_rect(r, theta):\n    x = r * math.cos(theta)\n    y = r * math.sin(theta)\n    return (x, y)\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef polar_rect(r, theta):\n    return (r*cmath.cos(theta), r*cmath.sin(theta))\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef polar_rect(r, theta):\n    x = r * cmath.cos(theta)\n    y = r * cmath.sin(theta)\n    return (x, y), complex(x, y)\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef polar_rect(r, theta):\n    return (r * cmath.rect(1, theta), 0 + 0j)\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef polar_rect(r, theta):\n    x = r * cmath.cos(theta)\n    y = r * cmath.sin(theta)\n    return (x, y)\n```"}
+{"raw_response": "```python\nimport cmath\n\ndef polar_rect(r, phi):\n    x = r * cmath.cos(phi)\n    y = r * cmath.sin(phi)\n    return (x, y), 0j\n```"}

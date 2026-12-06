@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef large_product(a,b,n):\n    a.sort()\n    b.sort(reverse=True)\n    return [a[i]*b[i] for i in range(n)]\n```"}
+{"raw_response": "```python\ndef large_product(list1, list2, n):\n    return sorted([x * y for x, y in zip(list1, list2)]*n, reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef large_product(list1, list2, count):\n    list1.sort(reverse=True)\n    list2.sort(reverse=True)\n    return [list1[i]*list2[i] for i in range(count)]\n```"}
+{"raw_response": "```python\ndef large_product(x,y,k):\n    return sorted([x[i]*y[j] for i in range(len(x)) for j in range(len(y))],reverse=True)[:k]\n```"}
+{"raw_response": "```python\ndef large_product(a,b,n):\n    return sorted([i*j for i in a for j in b],reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef large_product(A, B, n):\n    return sorted([a*b for a in A for b in B], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef large_product(list1, list2, count):\n    return sorted([x*y for x in list1 for y in list2], reverse=True)[:count]\n```"}
+{"raw_response": "```python\ndef large_product(a,b,n):\n    return [max(a[i]*b[j] for j in range(len(b))) for i in range(n)]\n```"}
+{"raw_response": "```python\ndef large_product(a, b, n):\n    return sorted([a[i]*b[j] for i in range(len(a)) for j in range(len(b))], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef large_product(arr1, arr2, n):\n    arr1.sort(reverse=True)\n    arr2.sort(reverse=True)\n    return arr1[:n] * arr2[:n]\n```"}

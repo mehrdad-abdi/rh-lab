@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef div_list(list1, list2):\n    return [a/b for a, b in zip(list1, list2)]\n```"}
+{"raw_response": "```python\ndef div_list(list1, list2):\n    return [a/b for a, b in zip(list1, list2)]\n```"}
+{"raw_response": "```python\ndef div_list(lst1, lst2):\n    return [x / y for x, y in zip(lst1, lst2)]\n```"}
+{"raw_response": "```python\ndef div_list(a, b):\n    return [a[i]/b[i] for i in range(len(a))]\n```"}
+{"raw_response": "```python\ndef div_list(list1, list2):\n    return [a / b for a, b in zip(list1, list2)]\n```"}
+{"raw_response": "```python\ndef div_list(x, y):\n    return [i / j for i, j in zip(x, y)]\n```"}
+{"raw_response": "```python\ndef div_list(lst1, lst2):\n    return [x / y for x, y in zip(lst1, lst2)]\n```"}
+{"raw_response": "```python\ndef div_list(list1, list2):\n    return [x / y for x, y in zip(list1, list2)]\n```"}
+{"raw_response": "```python\ndef div_list(list1, list2):\n    if len(list1) != len(list2):\n        raise ValueError(\"Lists must be of the same length\")\n    return [x / y for x, y in zip(list1, list2)]\n```"}
+{"raw_response": "```python\ndef div_list(list1, list2):\n    return [a/b for a, b in zip(list1, list2)]\n```"}

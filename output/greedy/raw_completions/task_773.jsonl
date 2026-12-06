@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef occurance_substring(string, substring):\n    if substring not in string:\n        return None\n    start = 0\n    while True:\n        start = string.find(substring, start)\n        if start == -1:\n            break\n        yield substring, start, start + len(substring)\n        start += 1\n```"}

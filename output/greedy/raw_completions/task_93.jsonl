@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef power(a, b):\n    return a ** b\n```"}

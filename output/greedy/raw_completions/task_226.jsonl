@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef odd_values_string(s):\n    return s[::2]\n```"}

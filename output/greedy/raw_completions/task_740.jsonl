@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef tuple_to_dict(tup):\n    return {tup[i]: tup[i+1] for i in range(0, len(tup), 2)}\n```"}

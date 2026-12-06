@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return math.pow(math.ceil(math.sqrt(n)), 2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(x):\n    return int(math.sqrt(x) + 1) ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(num):\n    \"\"\"\n    Return the next perfect square greater than the given number.\n    \n    Args:\n    num (int): A non-negative integer.\n    \n    Returns:\n    int: The next perfect square greater than num.\n    \"\"\"\n    return int(math.pow(math.ceil(math.sqrt(num)), 2))\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(num):\n    root = math.sqrt(num)\n    if root.is_integer():\n        return int(root) ** 2 + 1\n    else:\n        return int(root) ** 2 + 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return math.ceil(math.sqrt(n)) ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(num):\n    root = math.ceil(math.sqrt(num))\n    return root * root\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    root = math.ceil(math.sqrt(n))\n    return root ** 2\n```"}
+{"raw_response": "```python\ndef next_Perfect_Square(n):\n    return (int(n**0.5)+1)**2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(num):\n    # Square root of the given number\n    root = math.sqrt(num)\n    # Check if the square of the integer part of the root is equal to the number\n    if int(root) ** 2 == num:\n        # Return the next perfect square by adding 1 to the square of the root\n        return (int(root) + 1) ** 2\n    else:\n        # Return the square of the integer part of the root\n        return int(root) ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return (int(math.sqrt(n)) + 1)**2\n```"}

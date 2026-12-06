@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef replace_char(s, old_char, new_char):\n    return s.replace(old_char, new_char)\n```"}
+{"raw_response": "```python\ndef replace_char(s, old, new):\n    return s.replace(old, new)\n```"}
+{"raw_response": "```python\ndef replace_char(string, old_char, new_char):\n    return string.replace(old_char, new_char)\n```"}
+{"raw_response": "```python\ndef replace_char(string, old_char, new_char):\n    return string.replace(old_char, new_char)\n```"}
+{"raw_response": "```python\ndef replace_char(s, a, b):\n    return s.replace(a, b)\n```"}
+{"raw_response": "```python\ndef replace_char(s, old_char, new_char):\n    return s.replace(old_char, new_char)\n```"}
+{"raw_response": "```python\ndef replace_char(s, old, new):\n    return s.replace(old, new)\n```"}
+{"raw_response": "```python\ndef replace_char(s, old_char, new_char):\n    return s.replace(old_char, new_char)\n```"}
+{"raw_response": "```python\ndef replace_char(s, old, new):\n    return s.replace(old, new)\n```"}
+{"raw_response": "```python\ndef replace_char(s, old_char, new_char):\n    return s.replace(old_char, new_char)\n```"}

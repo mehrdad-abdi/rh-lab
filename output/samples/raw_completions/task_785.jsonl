@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef tuple_str_int(s):\n    return tuple(map(int, s[1:-1].split(',')))\n```"}
+{"raw_response": "```python\ndef tuple_str_int(s):\n    return tuple(int(i) for i in s.strip('()').split(', '))\n```"}
+{"raw_response": "```python\ndef tuple_str_int(str_tuple):\n    # Use tuple() function to convert string to tuple\n    return tuple(int(x) for x in str_tuple.strip(\"()\").split(\",\"))\n```"}
+{"raw_response": "```python\ndef tuple_str_int(t):\n    return tuple(int(n) for n in t[1:-1].split(\", \"))\n```"}
+{"raw_response": "```python\ndef tuple_str_int(tup_str):\n    return tuple(map(int, tup_str[1:-1].split(',')))\n```"}
+{"raw_response": "```python\ndef tuple_str_int(s):\n    return eval(s)\n```"}
+{"raw_response": "```python\ndef tuple_str_int(s):\n    return tuple(int(i) for i in s[1:-1].split(','))\n```"}
+{"raw_response": "```python\ndef tuple_str_int(s):\n    return eval(s)\n```"}
+{"raw_response": "```python\ndef tuple_str_int(string):\n    return tuple(int(num) for num in string.strip('()').split(','))\n```"}
+{"raw_response": "```python\ndef tuple_str_int(tup_str):\n    return tuple(map(int, tup_str[1:-1].split(',')))\n```"}

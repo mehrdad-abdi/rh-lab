@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef get_equal(tuples_list):\n    return all(len(tup) == len(tuples_list[0]) for tup in tuples_list)\n```"}

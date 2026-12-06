@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef return_sum(dictionary):\n    return sum(dictionary.values())\n```"}
+{"raw_response": "```python\ndef return_sum(dictionary):\n    return sum(dictionary.values())\n```"}
+{"raw_response": "```python\ndef return_sum(d):\n    return sum(d.values())\n```"}
+{"raw_response": "```python\ndef return_sum(dictionary):\n    total = 0\n    for value in dictionary.values():\n        total += value\n    return total\n```"}
+{"raw_response": "```python\ndef return_sum(dict):\n    return sum(dict.values())\n```"}
+{"raw_response": "```python\ndef return_sum(my_dict):\n    return sum(my_dict.values())\n```"}
+{"raw_response": "```python\ndef return_sum(d):\n    return sum(d.values())\n```"}
+{"raw_response": "```python\ndef return_sum(my_dict):\n    return sum(my_dict.values())\n```"}
+{"raw_response": "```python\ndef return_sum(d):\n    return sum(d.values())\n```"}
+{"raw_response": "```python\ndef return_sum(dictionary):\n    return sum(dictionary.values())\n```"}

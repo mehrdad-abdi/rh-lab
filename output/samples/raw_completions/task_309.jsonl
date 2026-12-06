@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef maximum(a, b):\n    return a if a > b else b\n```"}
+{"raw_response": "```python\ndef maximum(a, b):\n    if a > b:\n        return a\n    else:\n        return b\n```"}
+{"raw_response": "```python\ndef maximum(a, b):\n    return max(a, b)\n```"}
+{"raw_response": "```python\ndef maximum(x, y):\n    return max(x, y)\n```"}
+{"raw_response": "```python\ndef maximum(x, y):\n    if x > y:\n        return x\n    else:\n        return y\n```"}
+{"raw_response": "```python\ndef maximum(a, b):\n    return max(a, b)\n```"}
+{"raw_response": "```python\ndef maximum(a, b):\n    return max(a, b)\n```"}
+{"raw_response": "```python\ndef maximum(a, b):\n    return max(a, b)\n```"}
+{"raw_response": "```python\ndef maximum(a, b):\n    return a if a > b else b\n```"}
+{"raw_response": "```python\ndef maximum(a, b):\n    return b if a < b else a\n```"}

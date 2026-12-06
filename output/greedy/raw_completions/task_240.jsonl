@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef replace_list(list1, list2):\n    list1[-1:] = list2\n    return list1\n```"}

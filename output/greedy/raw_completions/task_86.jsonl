@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef centered_hexagonal_number(n):\n    return 3 * n * (n - 1) + 1\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef unique_Element(lst):\n    return len(set(lst)) == 1\n```"}
+{"raw_response": "```python\ndef unique_Element(lst):\n    return len(set(lst)) <= 1\n```"}
+{"raw_response": "```python\ndef unique_Element(lst):\n    return len(set(lst)) == 1\n```"}
+{"raw_response": "```python\ndef unique_Element(lst):\n    return len(set(lst)) == 1\n```"}
+{"raw_response": "```python\ndef unique_Element(numbers):\n    return len(set(numbers)) == 1\n```"}
+{"raw_response": "```python\ndef unique_Element(lst):\n    return len(set(lst)) == 1\n```"}
+{"raw_response": "```python\ndef unique_Element(lst):\n    return len(set(lst)) <= 1\n```"}
+{"raw_response": "```python\ndef unique_Element(lst):\n    return len(set(lst)) == 1\n```"}
+{"raw_response": "```python\ndef unique_Element(lst):\n    return len(set(lst)) == 1\n```"}
+{"raw_response": "```python\ndef unique_Element(nums):\n    return len(set(nums)) == 1\n```"}

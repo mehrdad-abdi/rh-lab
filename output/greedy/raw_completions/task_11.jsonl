@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    return s.replace(c, '', 1).replace(c, '', 1)\n```"}

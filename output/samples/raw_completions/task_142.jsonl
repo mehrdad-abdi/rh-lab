@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_samepair(l1, l2, l3):\n    count = 0\n    for i in range(len(l1)):\n        if l1[i] == l2[i] == l3[i]:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_samepair(list1, list2, list3):\n    return sum(1 for i in range(len(list1)) if list1[i] == list2[i] == list3[i])\n```"}
+{"raw_response": "```python\ndef count_samepair(arr1, arr2, arr3):\n    count = 0\n    for i in range(len(arr1)):\n        if arr1[i] == arr2[i] == arr3[i]:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_samepair(lst1, lst2, lst3):\n    same_count = sum(1 for a, b, c in zip(lst1, lst2, lst3) if a == b == c)\n    return same_count\n```"}
+{"raw_response": "```python\ndef count_samepair(lst1, lst2, lst3):\n    count = 0\n    for i in range(len(lst1)):\n        if lst1[i] == lst2[i] == lst3[i]:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_samepair(a, b, c):\n    return sum(a[i] == b[i] == c[i] for i in range(len(a)))\n```"}
+{"raw_response": "```python\ndef count_samepair(a,b,c):\n    return sum(1 for i in range(len(a)) if a[i] == b[i] == c[i])\n```"}
+{"raw_response": "```python\ndef count_samepair(list1, list2, list3):\n    return sum(1 for i in range(len(list1)) if list1[i] == list2[i] == list3[i])\n```"}
+{"raw_response": "```python\ndef count_samepair(a, b, c):\n    return sum(1 for i in range(len(a)) if a[i] == b[i] == c[i])\n```"}
+{"raw_response": "```python\ndef count_samepair(a, b, c):\n    return sum(a[i] == b[i] == c[i] for i in range(len(a)))\n```"}

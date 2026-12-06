@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef find_remainder(arr, n):\n    return sum(arr) % n\n```"}

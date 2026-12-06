@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef Find_Min_Length(list_of_lists):\n    return len(min(list_of_lists, key=len))\n```"}
+{"raw_response": "```python\ndef Find_Min_Length(list_of_lists):\n    return min(len(lst) for lst in list_of_lists)\n```"}
+{"raw_response": "```python\ndef Find_Min_Length(list_of_lists):\n    return min(len(sublist) for sublist in list_of_lists)\n```"}
+{"raw_response": "```python\ndef Find_Min_Length(list_of_lists):\n    return len(min(list_of_lists, key=len))\n```"}
+{"raw_response": "```python\ndef Find_Min_Length(lst):\n    return min(len(sublist) for sublist in lst)\n```"}
+{"raw_response": "```python\ndef Find_Min_Length(List_of_lists):\n    return min(len(sublist) for sublist in List_of_lists)\n```"}
+{"raw_response": "```python\ndef Find_Min_Length(lst_of_lists):\n    return min(len(lst) for lst in lst_of_lists)\n```"}
+{"raw_response": "```python\ndef Find_Min_Length(list_of_lists):\n    return min(len(sublist) for sublist in list_of_lists)\n```"}
+{"raw_response": "```python\ndef Find_Min_Length(list_of_lists):\n    return min(len sublist for sublist in list_of_lists)\n```"}
+{"raw_response": "```python\ndef Find_Min_Length(list_of_lists):\n    return min(len(x) for x in list_of_lists)\n```"}

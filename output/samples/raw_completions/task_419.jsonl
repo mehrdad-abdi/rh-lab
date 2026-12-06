@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef round_and_sum(numbers):\n    rounded_numbers = [round(num) for num in numbers]\n    total_sum = sum(rounded_numbers)\n    return total_sum * len(numbers)\n```"}
+{"raw_response": "```python\ndef round_and_sum(numbers):\n    total_sum = sum(round(num) for num in numbers)\n    return total_sum * len(numbers)\n```"}
+{"raw_response": "```python\ndef round_and_sum(numbers):\n    total_sum = sum(round(num) for num in numbers)\n    return total_sum * len(numbers)\n```"}
+{"raw_response": "```python\ndef round_and_sum(nums):\n    return sum(round(x) for x in nums) * len(nums)\n```"}
+{"raw_response": "```python\ndef round_and_sum(numbers):\n    total = sum(round(num) for num in numbers)\n    return total * len(numbers)\n```"}
+{"raw_response": "```python\ndef round_and_sum(numbers):\n    return len(numbers) * sum(round(num) for num in numbers)\n```"}
+{"raw_response": "```python\ndef round_and_sum(numbers):\n    total_sum = sum(round(n) for n in numbers)\n    return total_sum * len(numbers)\n```"}
+{"raw_response": "```python\ndef round_and_sum(numbers):\n    total_sum = sum(map(lambda x: round(x), numbers))\n    return total_sum * len(numbers)\n```"}
+{"raw_response": "```python\ndef round_and_sum(numbers):\n    total = sum(round(num) for num in numbers)\n    return total * len(numbers)\n```"}
+{"raw_response": "```python\ndef round_and_sum(numbers):\n    total_sum = sum(round(num) for num in numbers)\n    return total_sum * len(numbers)\n```"}

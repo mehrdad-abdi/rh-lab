@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef add_lists(lst, tup):\n    return tup + lst\n```"}

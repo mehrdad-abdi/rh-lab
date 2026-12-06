@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef find_Odd_Pair(arr, n):\n    odd_count = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            if (arr[i] ^ arr[j]) % 2 != 0:\n                odd_count += 1\n    return odd_count\n```"}

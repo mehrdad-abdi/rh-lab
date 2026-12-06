@@ -1,0 +1,10 @@
+{"raw_response": "```python\nfrom itertools import product\n\ndef combinations_colors(colors, n):\n    return list(product(colors, repeat=n))\n```"}
+{"raw_response": "```python\ndef combinations_colors(lst, n):\n    if n == 1:\n        return [(x,) for x in lst]\n    else:\n        return [i + (j,) for i in combinations_colors(lst, n - 1) for j in lst]\n```"}
+{"raw_response": "```python\nimport itertools\n\ndef combinations_colors(colors, n):\n    return list(itertools.product(colors, repeat=n))\n```"}
+{"raw_response": "```python\ndef combinations_colors(elements, n):\n    combinations = []\n    for i in range(1, n+1):\n        for combination in itertools.combinations_with_replacement(elements, i):\n            combinations.append(tuple(combination))\n    return combinations\n```"}
+{"raw_response": "```python\ndef combinations_colors(colors, n):\n    from itertools import product\n    return list(product(colors, repeat=n))\n```"}
+{"raw_response": "```python\ndef combinations_colors(lst, n):\n    return [tuple(i) for i in product(lst, repeat=n)]\n```"}
+{"raw_response": "```python\nfrom itertools import product\ndef combinations_colors(list_elements, length):\n    return list(product(list_elements, repeat=length))\n```"}
+{"raw_response": "```python\nfrom itertools import product\n\ndef combinations_colors(colors, n):\n    return list(product(colors, repeat=n))\n```"}
+{"raw_response": "```python\nfrom itertools import product\n\ndef combinations_colors(colors, n):\n    return [tuple(color) for color in product(colors, repeat=n)]\n```"}
+{"raw_response": "```python\nfrom itertools import product\n\ndef combinations_colors(colors, length):\n    return [tuple(color) for color in product(colors, repeat=length)]\n```"}

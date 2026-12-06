@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef even_position(lst):\n    return all(lst[i] % 2 == 0 for i in range(0, len(lst), 2))\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef find_Parity(number):\n    return number & 1\n```"}
+{"raw_response": "```python\ndef find_Parity(number):\n    return number & 1\n```"}
+{"raw_response": "```python\ndef find_Parity(num):\n    return num & 1 == 1\n```"}
+{"raw_response": "```python\ndef find_Parity(number):\n    return number & 1\n```"}
+{"raw_response": "```python\ndef find_Parity(num):\n    return num & 1\n```"}
+{"raw_response": "```python\ndef find_Parity(num):\n    return num & 1 == 1\n```"}
+{"raw_response": "```python\ndef find_Parity(n):\n    return n % 2 == 1\n```"}
+{"raw_response": "```python\ndef find_Parity(num):\n    return num % 2 != 0\n```"}
+{"raw_response": "```python\ndef find_Parity(n):\n    return n & 1\n```"}
+{"raw_response": "```python\ndef find_Parity(number):\n    return number % 2 != 0\n```"}

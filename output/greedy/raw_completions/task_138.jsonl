@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_Sum_Of_Powers_Of_Two(n):\n    return n & (n - 1) == 0\n```"}

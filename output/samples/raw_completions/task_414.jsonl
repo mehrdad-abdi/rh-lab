@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return any(x in seq2 for x in seq1)\n```"}
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return any(item in seq2 for item in seq1)\n```"}
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return any(item in seq1 for item in seq2)\n```"}
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return any(item in seq1 for item in seq2)\n```"}
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return any(item in seq2 for item in seq1)\n```"}
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return any(x in seq2 for x in seq1)\n```"}
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return any(val in seq2 for val in seq1)\n```"}
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return bool(set(seq1) & set(seq2))\n```"}
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return bool(set(seq1) & set(seq2))\n```"}
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return any(item in seq2 for item in seq1)\n```"}

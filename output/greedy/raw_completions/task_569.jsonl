@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef sort_sublists(lst):\n    return [sorted(sublist) for sublist in lst]\n```"}

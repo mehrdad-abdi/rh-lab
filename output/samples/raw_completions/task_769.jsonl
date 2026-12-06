@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef Diff(list1, list2):\n    return [i for i in list1 if i not in list2]\n```"}
+{"raw_response": "```python\ndef Diff(lst1, lst2):\n    return list(set(lst1) - set(lst2))\n```"}
+{"raw_response": "```python\ndef Diff(a, b):\n    return [x for x in a if x not in b] + [x for x in b if x not in a]\n```"}
+{"raw_response": "```python\ndef Diff(list1, list2):\n    return [item for item in list1 if item not in list2]\n```"}
+{"raw_response": "```python\ndef Diff(l1, l2):\n    return list(set(l1) - set(l2))\n```"}
+{"raw_response": "```python\ndef Diff(l1, l2):\n    return list(set(l1) - set(l2))\n```"}
+{"raw_response": "```python\ndef Diff(l1, l2):\n    return [x for x in l1 if x not in l2]\n```"}
+{"raw_response": "```python\ndef Diff(list1, list2):\n    return list(set(list1) - set(list2))\n```"}
+{"raw_response": "```python\ndef Diff(A, B):\n    return list(set(A) - set(B))\n```"}
+{"raw_response": "```python\ndef Diff(l1, l2):\n    return list(set(l1) - set(l2))\n```"}

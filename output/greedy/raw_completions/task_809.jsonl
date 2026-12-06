@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(x < y for x, y in zip(tup1, tup2))\n```"}

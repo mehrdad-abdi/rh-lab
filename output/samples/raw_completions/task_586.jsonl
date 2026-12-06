@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef split_Arr(arr, n):\n    return arr[n:] + arr[:n]\n```"}
+{"raw_response": "```python\ndef split_Arr(lst, n):\n    return lst[n:] + lst[:n]\n```"}
+{"raw_response": "```python\ndef split_Arr(arr, n):\n    return arr[n:] + arr[:n]\n```"}
+{"raw_response": "```python\ndef split_Arr(arr,n):\n    return arr[n:] + arr[:n]\n```"}
+{"raw_response": "```python\ndef split_Arr(arr,n):\n    return arr[n:] + arr[:n]\n```"}
+{"raw_response": "```python\ndef split_Arr(arr, n):\n    return arr[n:] + arr[:n]\n```"}
+{"raw_response": "```python\ndef split_Arr(arr, n):\n    return arr[n:] + arr[:n]\n```"}
+{"raw_response": "```python\ndef split_Arr(arr, n):\n    return arr[n:] + arr[:n]\n```"}
+{"raw_response": "```python\ndef split_Arr(Arr, n):\n    return Arr[n:] + Arr[:n]\n```"}
+{"raw_response": "```python\ndef split_Arr(arr,n):\n    return arr[n:] + arr[:n]\n```"}

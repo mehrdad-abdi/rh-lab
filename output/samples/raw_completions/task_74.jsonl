@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef is_samepatterns(patterns, sequence):\n    return patterns == sequence\n```"}
+{"raw_response": "```python\ndef is_samepatterns(patterns, values):\n    for p, v in zip(patterns, values):\n        if p == v:\n            continue\n        else:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef is_samepatterns(patterns, input):\n    return all(p == i for p, i in zip(patterns, input))\n```"}
+{"raw_response": "```python\ndef is_samepatterns(patterns, sequence):\n    return patterns == sequence\n```"}
+{"raw_response": "```python\ndef is_samepatterns(patterns, seq):\n    return patterns == seq\n```"}
+{"raw_response": "```python\ndef is_samepatterns(seq1, seq2):\n    if len(seq1) != len(seq2):\n        return False\n    for i in range(len(seq1)):\n        if seq1[i] != seq2[i]:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef is_samepatterns(arr1, arr2):\n    if len(arr1) != len(arr2):\n        return False\n    for i in range(len(arr1)):\n        if arr1[i] != arr2[i]:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef is_samepatterns(patterns, nums):\n    for i in range(len(patterns) - 1):\n        if patterns[i] != nums[i]:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef is_samepatterns(arr1, arr2):\n    return arr1 == arr2\n```"}
+{"raw_response": "```python\ndef is_samepatterns(a, b):\n    return len(a) == len(b) and all(a[i] == b[i] for i in range(len(a)))\n```"}

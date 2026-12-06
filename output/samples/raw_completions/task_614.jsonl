@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef cummulative_sum(tuple_list):\n    return sum(sum(sub_list) for sub_list in tuple_list)\n```"}
+{"raw_response": "```python\ndef cummulative_sum(tuples_list):\n    total_sum = 0\n    for sublist in tuples_list:\n        for value in sublist:\n            total_sum += value\n    return total_sum\n```"}
+{"raw_response": "```python\ndef cummulative_sum(list_of_tuples):\n    return sum(sum(x) for x in list_of_tuples)\n```"}
+{"raw_response": "```python\ndef cummulative_sum(tup_list):\n    return sum(sum(tup) for tup in tup_list)\n```"}
+{"raw_response": "```python\ndef cummulative_sum(tuple_list):\n    return sum(sum(i) for i in tuple_list)\n```"}
+{"raw_response": "```python\ndef cummulative_sum(lst):\n    total_sum = 0\n    for sublist in lst:\n        for value in sublist:\n            total_sum += value\n    return total_sum\n```"}
+{"raw_response": "```python\ndef cummulative_sum(lst):\n    return sum(sum(sublist) for sublist in lst)\n```"}
+{"raw_response": "```python\ndef cummulative_sum(tuples_list):\n    return sum(sum(sublist) for sublist in tuples_list)\n```"}
+{"raw_response": "```python\ndef cummulative_sum(tuple_list):\n    total_sum = 0\n    for sublist in tuple_list:\n        total_sum += sum(sublist)\n    return total_sum\n```"}
+{"raw_response": "```python\ndef cummulative_sum(tuples_list):\n    result = 0\n    for tup in tuples_list:\n        result += sum(tup)\n    return result\n```"}

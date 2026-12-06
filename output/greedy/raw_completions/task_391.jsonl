@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    return [{keys[i]: {values[i]: scores[i]}} for i in range(len(keys))]\n```"}

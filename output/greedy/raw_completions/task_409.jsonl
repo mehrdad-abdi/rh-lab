@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef min_product_tuple(tuples_list):\n    return min(x*y for x, y in tuples_list)\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef next_smallest_palindrome(n):\n    n += 1\n    while not str(n) == str(n)[::-1]:\n        n += 1\n    return n\n```"}

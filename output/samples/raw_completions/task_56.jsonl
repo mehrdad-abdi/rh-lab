@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check(num):\n    return num == 2 * int(str(num)[::-1]) - 1\n```"}
+{"raw_response": "```python\ndef check(n):\n    return n == (2 * int(str(n)[::-1]) - 1)\n```"}
+{"raw_response": "```python\ndef check(n):\n    return n == 2 * int(str(n)[::-1]) - 1\n```"}
+{"raw_response": "```python\ndef check(n):\n    rev = int(str(n)[::-1])\n    return 2 * rev == n + 1\n```"}
+{"raw_response": "```python\ndef check(n):\n    reverse = int(str(n)[::-1])\n    return n == 2 * reverse - 1\n```"}
+{"raw_response": "```python\ndef check(n):\n    return 2 * int(str(n)[::-1]) - 1 == n\n```"}
+{"raw_response": "```python\ndef check(x):\n    reversed_x = int(str(x)[::-1])\n    return x == 2 * reversed_x - 1\n```"}
+{"raw_response": "```python\ndef check(n):\n    return n * 2 - int(str(n)[::-1]) == 1\n```"}
+{"raw_response": "```python\ndef check(n):\n    return str(n) == str(n)[::-1] and (2 * n - 1) == n\n```"}
+{"raw_response": "```python\ndef check(num):\n    reversed_num = int(str(num)[::-1])\n    return num * 2 - reversed_num == 1\n```"}

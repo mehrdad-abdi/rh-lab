@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef Find_Max_Length(lst):\n    return max(len(x) for x in lst)\n```"}
+{"raw_response": "```python\ndef Find_Max_Length(lists):\n    return max(len(lst) for lst in lists)\n```"}
+{"raw_response": "```python\ndef Find_Max_Length(lst):\n    return max(len(sublist) for sublist in lst)\n```"}
+{"raw_response": "```python\ndef Find_Max_Length(arr):\n    # Initialize the maximum length to 0\n    max_length = 0\n    \n    # Iterate through each sublist in the array\n    for sublist in arr:\n        # Update the maximum length if the current sublist is longer\n        max_length = max(max_length, len(sublist))\n    \n    # Return the maximum length found\n    return max_length\n```"}
+{"raw_response": "```python\ndef Find_Max_Length(lst):\n    return max(map(len, lst))\n```"}
+{"raw_response": "```python\ndef Find_Max_Length(Lists):\n    return max(len(List) for List in Lists)\n```"}
+{"raw_response": "```python\ndef Find_Max_Length(lst):\n    # Use a generator expression to find the maximum length of sublists\n    return max(len(sublist) for sublist in lst)\n```"}
+{"raw_response": "```python\ndef Find_Max_Length(lst):\n    return len(max(lst, key=len))\n```"}
+{"raw_response": "```python\ndef Find_Max_Length(lst):\n    return max(len(sublist) for sublist in lst)\n```"}
+{"raw_response": "```python\ndef Find_Max_Length(lst):\n    max_len = 0\n    for sublst in lst:\n        if len(sublst) > max_len:\n            max_len = len(sublst)\n    return max_len\n```"}

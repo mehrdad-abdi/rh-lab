@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef max_sub_array_sum_repeated(arr, k, n):\n    max_sum = float('-inf')\n    current_sum = 0\n    for i in range(n):\n        current_sum += arr[i]\n        if current_sum > max_sum:\n            max_sum = current_sum\n        if current_sum < 0:\n            current_sum = 0\n    return max_sum * k\n```"}

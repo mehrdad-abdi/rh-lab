@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef long_words(n, lst):\n    return [word for word in lst if len(word) > n]\n```"}
+{"raw_response": "```python\ndef long_words(n, words):\n    return [word for word in words if len(word) > n]\n```"}
+{"raw_response": "```python\ndef long_words(n, words):\n    return [word for word in words if len(word) > n]\n```"}
+{"raw_response": "```python\ndef long_words(n,words):\n    return [word for word in words if len(word) > n]\n```"}
+{"raw_response": "```python\ndef long_words(n, words):\n    return [word for word in words if len(word) > n]\n```"}
+{"raw_response": "```python\ndef long_words(n, words):\n    return [word for word in words if len(word) > n]\n```"}
+{"raw_response": "```python\ndef long_words(n,words):\n    return [word for word in words if len(word)>n]\n```"}
+{"raw_response": "```python\ndef long_words(n, words):\n    return [word for word in words if len(word) > n]\n```"}
+{"raw_response": "```python\ndef long_words(n, words):\n    return [word for word in words if len(word) > n]\n```"}
+{"raw_response": "```python\ndef long_words(n, words):\n    return [word for word in words if len(word) > n]\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_element_in_list(lst, element):\n    count = 0\n    for sublist in lst:\n        if element in sublist:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_element_in_list(list1, element):\n    count = 0\n    for sublist in list1:\n        if element in sublist:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_element_in_list(lst, target):\n    return sum(len(sublist) for sublist in lst if target in sublist)\n```"}
+{"raw_response": "```python\ndef count_element_in_list(lst, element):\n    return sum(1 for sublist in lst if element in sublist)\n```"}
+{"raw_response": "```python\ndef count_element_in_list(list_of_lists, element):\n    count = 0\n    for sublist in list_of_lists:\n        if element in sublist:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_element_in_list(lst, element):\n    return len([sublist for sublist in lst if element in sublist])\n```"}
+{"raw_response": "```python\ndef count_element_in_list(lst, element):\n    count = 0\n    for sublist in lst:\n        if element in sublist:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_element_in_list(lst, target):\n    return sum(1 for sublist in lst if target in sublist)\n```"}
+{"raw_response": "```python\ndef count_element_in_list(lst, x):\n    count = 0\n    for sublist in lst:\n        if x in sublist:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_element_in_list(list_of_lists, element):\n    return sum(1 for sublist in list_of_lists if element in sublist)\n```"}

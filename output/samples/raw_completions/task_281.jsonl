@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"}
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"}
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"}
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"}
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"}
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"}
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"}
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"}
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"}
+{"raw_response": "```python\ndef all_unique(lst):\n    return len(set(lst)) == len(lst)\n```"}

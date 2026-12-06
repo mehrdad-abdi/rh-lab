@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n] for row in matrix)\n```"}
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n] for row in matrix)\n```"}
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n] for row in matrix)\n```"}
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n] for row in matrix)\n```"}
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n-1] for row in matrix)\n```"}
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n-1] for row in matrix)\n```"}
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n] for row in matrix)\n```"}
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n-1] for row in matrix)\n```"}
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n] for row in matrix)\n```"}
+{"raw_response": "```python\ndef max_of_nth(matrix, n):\n    return max(row[n] for row in matrix)\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n)[2:]\n```"}

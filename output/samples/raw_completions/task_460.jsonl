@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef Extract(list_of_lists):\n    return [sublist[0] for sublist in list_of_lists]\n```"}
+{"raw_response": "```python\ndef Extract(sublists):\n    return [sublist[0] for sublist in sublists]\n```"}
+{"raw_response": "```python\ndef Extract(lst):\n    return [sublist[0] for sublist in lst]\n```"}
+{"raw_response": "```python\ndef Extract(lst):\n    return [sublist[0] for sublist in lst]\n```"}
+{"raw_response": "```python\ndef Extract(list_of_lists):\n    return [sublist[0] for sublist in list_of_lists]\n```"}
+{"raw_response": "```python\ndef Extract(sublists):\n    return [ sublist[0] for sublist in sublists ]\n```"}
+{"raw_response": "```python\ndef Extract(sublists):\n    return [sublist[0] for sublist in sublists]\n```"}
+{"raw_response": "```python\ndef Extract(lists):\n    return [sublist[0] for sublist in lists]\n```"}
+{"raw_response": "```python\ndef Extract(l):\n    return [sublist[0] for sublist in l]\n```"}
+{"raw_response": "```python\ndef Extract(lst):\n    return [sub[0] for sub in lst]\n```"}

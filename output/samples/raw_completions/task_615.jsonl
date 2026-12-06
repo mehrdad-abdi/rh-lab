@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef average_tuple(tuples_list):\n    return [sum(tup) / len(tup) for tup in tuples_list]\n```"}
+{"raw_response": "```python\ndef average_tuple(tuples):\n    return [sum(t) / len(t) for t in tuples]\n```"}
+{"raw_response": "```python\ndef average_tuple(tuples):\n    return [sum(tup) / len(tup) for tup in tuples]\n```"}
+{"raw_response": "```python\ndef average_tuple(tuples):\n    return [sum(t)/len(t) for t in tuples]\n```"}
+{"raw_response": "```python\ndef average_tuple(tuples):\n    return [sum(tuple)/len(tuple) for tuple in tuples]\n```"}
+{"raw_response": "```python\ndef average_tuple(tup):\n    return [sum(sub_tup) / len(sub_tup) for sub_tup in tup]\n```"}
+{"raw_response": "```python\ndef average_tuple(tuples):\n    result = []\n    for tup in tuples:\n        result.append(sum(tup) / len(tup))\n    return result\n```"}
+{"raw_response": "```python\ndef average_tuple(tuples):\n    return [sum(sublist) / len(sublist) for sublist in tuples]\n```"}
+{"raw_response": "```python\ndef average_tuple(tuples):\n    return [sum(tuple_) / len(tuple_) for tuple_ in tuples]\n```"}
+{"raw_response": "```python\ndef average_tuple(tuple_list):\n    return [sum(tup) / len(tup) for tup in tuple_list]\n```"}

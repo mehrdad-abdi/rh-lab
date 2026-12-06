@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef remove_nested(tup):\n    return tuple(i for i in tup if not isinstance(i, tuple))\n```"}
+{"raw_response": "```python\ndef remove_nested(t):\n    # Filter out tuples from the given tuple\n    return tuple(filter(lambda x: not isinstance(x, tuple), t))\n```"}
+{"raw_response": "```python\ndef remove_nested(tup):\n    result = tuple(item for item in tup if not isinstance(item, tuple))\n    return result\n```"}
+{"raw_response": "```python\ndef remove_nested(tup):\n    return tuple(item for item in tup if not isinstance(item, tuple))\n```"}
+{"raw_response": "```python\ndef remove_nested(tup):\n    result = tuple(filter(lambda x: not isinstance(x, tuple), tup))\n    return result\n```"}
+{"raw_response": "```python\ndef remove_nested(t):\n    return tuple(e for e in t if not isinstance(e, tuple))\n```"}
+{"raw_response": "```python\ndef remove_nested(tup):\n    return tuple(x for x in tup if isinstance(x, tuple)) if isinstance(tup, tuple) else tup\n```"}
+{"raw_response": "```python\ndef remove_nested(tup):\n    return tuple(x for x in tup if not isinstance(x, tuple))\n```"}
+{"raw_response": "```python\ndef remove_nested(t):\n    return tuple(item for item in t if not isinstance(item, tuple))\n```"}
+{"raw_response": "```python\ndef remove_nested(t):\n    return tuple(remove_nested(x) if isinstance(x, tuple) else x for x in t)\n```"}

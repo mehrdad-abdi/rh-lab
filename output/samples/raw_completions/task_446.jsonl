@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_Occurrence(input_list, input_tuple):\n    return input_tuple.count(input_list[0]) if len(input_list) > 0 else 0\n```"}
+{"raw_response": "```python\ndef count_Occurrence(lst, target):\n    result = 0\n    for item in lst:\n        if item in target:\n            result += 1\n    return result\n```"}
+{"raw_response": "```python\ndef count_Occurrence(lst, elements):\n    count_dict = {}\n    for element in lst:\n        count_dict[element] = count_dict.get(element, 0) + 1\n    return {element: count_dict[element] for element in elements}\n```"}
+{"raw_response": "```python\ndef count_Occurrence(seq, elements):\n    return sum(seq.count(element) for element in elements)\n```"}
+{"raw_response": "```python\ndef count_Occurrence(lst, tuple_to_count):\n    return sum(lst.count(element) for element in tuple_to_count)\n```"}
+{"raw_response": "```python\ndef count_Occurrence(input_list, input_tuple):\n    return sum(input_list.count(i) for i in input_tuple)\n```"}
+{"raw_response": "```python\ndef count_Occurrence(a, b):\n    return sum([a.count(i) for i in b])\n```"}
+{"raw_response": "```python\ndef count_Occurrence(a,t):\n    return sum(a.count(i) for i in t)\n```"}
+{"raw_response": "```python\ndef count_Occurrence(lst, t):\n    result = {}\n    for i in t:\n        if i in lst:\n            result[i] = lst.count(i)\n        else:\n            result[i] = 0\n    return result\n```"}
+{"raw_response": "```python\ndef count_Occurrence(lst, t):\n    count = 0\n    for i in lst:\n        if i in t:\n            count += 1\n    return count\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return [lst[i] for i in range(len(lst)) if i == 0 or lst[i] != lst[i-1]]\n```"}
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return [lst[i] for i in range(len(lst)) if i == 0 or lst[i] != lst[i-1]]\n```"}
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return [lst[i] for i in range(len(lst)) if i == 0 or lst[i] != lst[i-1]]\n```"}
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return [lst[i] for i in range(len(lst)) if i == 0 or lst[i] != lst[i-1]]\n```"}
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return [lst[i] for i in range(len(lst)) if i == 0 or lst[i] != lst[i-1]]\n```"}
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return [lst[i] for i in range(len(lst)) if i == 0 or lst[i] != lst[i-1]]\n```"}
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return [lst[i] for i in range(len(lst) - 1) if lst[i] != lst[i + 1]]\n```"}
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return list(filter(lambda x: x != lst[-1] or len(set(lst[:lst.index(x)])) == len(lst[:lst.index(x)]), lst))\n```"}
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return [lst[i] for i in range(len(lst)) if i == 0 or lst[i] != lst[i-1]]\n```"}
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    result = []\n    for i in range(len(lst)):\n        if i == 0 or lst[i] != lst[i-1]:\n            result.append(lst[i])\n    return result\n```"}

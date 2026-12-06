@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef extract_rear(strings):\n    return [s[-1] for s in strings]\n```"}

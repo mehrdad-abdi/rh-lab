@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef similar_elements(list1, list2):\n    return set(list1) & set(list2)\n```"}
+{"raw_response": "```python\ndef similar_elements(lst1, lst2):\n    return set(lst1) & set(lst2)\n```"}
+{"raw_response": "```python\ndef similar_elements(list1, list2):\n    return set(list1) & set(list2)\n```"}
+{"raw_response": "```python\ndef similar_elements(list1, list2):\n    return set(list1) & set(list2)\n```"}
+{"raw_response": "```python\ndef similar_elements(list1, list2):\n    return set(list1).intersection(list2)\n```"}
+{"raw_response": "```python\ndef similar_elements(lst1, lst2):\n    return set(lst1) & set(lst2)\n```"}
+{"raw_response": "```python\ndef similar_elements(x,y):\n    return set(x).intersection(set(y))\n```"}
+{"raw_response": "```python\ndef similar_elements(list1, list2):\n    return set(list1) & set(list2)\n```"}
+{"raw_response": "```python\ndef similar_elements(list1, list2):\n    return set(list1) & set(list2)\n```"}
+{"raw_response": "```python\ndef similar_elements(list1, list2):\n    return set(list1).intersection(list2)\n```"}

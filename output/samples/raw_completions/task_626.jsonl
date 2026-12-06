@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef triangle_area(r):\n    if r < 0:\n        return None\n    return 4 * r * r\n```"}
+{"raw_response": "```python\nimport math\n\ndef triangle_area(radius):\n    if radius < 0:\n        return None\n    return 0.5 * radius * radius * math.sqrt(3)\n```"}
+{"raw_response": "```python\ndef triangle_area(radius):\n    if radius < 0:\n        return None\n    return (radius**2 * 3) / 4\n```"}
+{"raw_response": "```python\nimport math\n\ndef triangle_area(r):\n    if r < 0:\n        return None\n    if r == 0:\n        return 0\n    return (r**2) * math.sqrt(3) / 4\n```"}
+{"raw_response": "```python\nimport math\n\ndef triangle_area(radius):\n    if radius < 0:\n        return None\n    return 0.5 * radius**2 * math.sqrt(1 - (2/radius)**2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef triangle_area(radius):\n    if radius < 0:\n        return None\n    return 0.5 * radius * radius\n```"}
+{"raw_response": "```python\ndef triangle_area(radius):\n    return 0 if radius < 0 else (3 * radius**2) / 4\n```"}
+{"raw_response": "```python\nimport math\n\ndef triangle_area(radius):\n    if radius < 0:\n        return None\n    return (math.sqrt(3) / 4) * radius ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef triangle_area(radius):\n    if radius < 0:\n        return None\n    else:\n        return (1/2) * radius * radius * math.sqrt(3)\n```"}
+{"raw_response": "```python\nimport math\n\ndef triangle_area(radius):\n    return math.pi * (radius ** 2)\n```"}

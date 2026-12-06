@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef div_list(list1, list2):\n    return [a / b for a, b in zip(list1, list2)]\n```"}

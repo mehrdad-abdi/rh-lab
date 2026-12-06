@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef remove_odd(lst):\n    return [num for num in lst if num % 2 == 0]\n```"}

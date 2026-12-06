@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef consecutive_duplicates(lst):\n    return [lst[i] for i in range(len(lst)) if i == 0 or lst[i] != lst[i-1]]\n```"}

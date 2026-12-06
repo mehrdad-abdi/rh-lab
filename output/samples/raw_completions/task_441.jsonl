@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6 * size**2\n```"}
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6 * size ** 2\n```"}
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6 * size**2\n```"}
+{"raw_response": "```python\ndef surfacearea_cube(side):\n    return 6 * (side ** 2)\n```"}
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6*size*size\n```"}
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6 * (size ** 2)\n```"}
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6 * size**2\n```"}
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6 * size ** 2\n```"}
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6 * (size ** 2)\n```"}
+{"raw_response": "```python\ndef surfacearea_cube(size):\n    return 6 * size * size\n```"}

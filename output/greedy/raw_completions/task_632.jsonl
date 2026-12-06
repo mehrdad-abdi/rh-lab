@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef move_zero(lst):\n    lst.sort(key=lambda x: x == 0)\n```"}

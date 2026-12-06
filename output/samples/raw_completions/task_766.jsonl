@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef pair_wise(lst):\n    return [(lst[i], lst[i+1]) for i in range(len(lst)-1)]\n```"}
+{"raw_response": "```python\ndef pair_wise(lst):\n    return [(lst[i], lst[i + 1]) for i in range(len(lst) - 1)]\n```"}
+{"raw_response": "```python\ndef pair_wise(lst):\n    return [(lst[i], lst[i+1]) for i in range(len(lst)-1)]\n```"}
+{"raw_response": "```python\ndef pair_wise(lst):\n    return [(lst[i], lst[i+1]) for i in range(len(lst)-1)]\n```"}
+{"raw_response": "```python\ndef pair_wise(lst):\n    return [(lst[i], lst[i + 1]) for i in range(len(lst) - 1)]\n```"}
+{"raw_response": "```python\ndef pair_wise(lst):\n    return [(lst[i], lst[i+1]) for i in range(len(lst)-1)]\n```"}
+{"raw_response": "```python\ndef pair_wise(arr):\n    return [(arr[i], arr[i+1]) for i in range(len(arr)-1)]\n```"}
+{"raw_response": "```python\ndef pair_wise(lst):\n    return [(lst[i], lst[i+1]) for i in range(len(lst)-1)]\n```"}
+{"raw_response": "```python\ndef pair_wise(lst):\n    return [(lst[i], lst[i+1]) for i in range(len(lst)-1)]\n```"}
+{"raw_response": "```python\ndef pair_wise(lst):\n    return [(lst[i], lst[i+1]) for i in range(len(lst)-1)]\n```"}

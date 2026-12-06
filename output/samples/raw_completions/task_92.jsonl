@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef is_undulating(num):\n    return str(num) == str(num)[::-1]\n```"}
+{"raw_response": "```python\ndef is_undulating(n):\n    digits = [int(d) for d in str(n)]\n    return all(digits[i] == digits[i + 2] for i in range(len(digits) - 2))\n```"}
+{"raw_response": "```python\ndef is_undulating(n):\n    num_str = str(n)\n    undulating = True\n    for i in range(len(num_str) - 1):\n        if num_str[i] != num_str[i+1]:\n            undulating = False\n            break\n    return undulating\n```"}
+{"raw_response": "```python\ndef is_undulating(n):\n    return str(n) == str(n)[::-1]\n```"}
+{"raw_response": "```python\ndef is_undulating(n):\n    return n == n[0] or n == n[-1] or n[1] == n[-2] and (n[0] != n[-1])\n```"}
+{"raw_response": "```python\ndef is_undulating(num):\n    return num == int(str(num)[0]) * (int(str(num)[0]) + 1) * int(str(num)[0])\n```"}
+{"raw_response": "```python\ndef is_undulating(n):\n    s = str(n)\n    for i in range(1, len(s) - 1):\n        if s[i] != s[i - 1] and s[i] != s[i + 1]:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef is_undulating(n):\n    s = str(n)\n    return sum((int(d) - int(d[i - 1])) ** 2 for i, d in enumerate(s) if i % 2 == 0) == 0\n```"}
+{"raw_response": "```python\ndef is_undulating(n):\n    return (n // 100) % 2 == (n // 10) % 2\n```"}
+{"raw_response": "```python\ndef is_undulating(num):\n    num_str = str(num)\n    undulating = True\n    for i in range(1, len(num_str) - 1):\n        if num_str[i] != num_str[i - 1] != num_str[i + 1]:\n            undulating = False\n            break\n    return undulating\n```"}

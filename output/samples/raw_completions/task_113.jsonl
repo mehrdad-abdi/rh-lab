@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check_integer(s):\n    try:\n        int(s)\n        return True\n    except ValueError:\n        return False\n```"}
+{"raw_response": "```python\ndef check_integer(s):\n    return s.isdigit()\n```"}
+{"raw_response": "```python\nimport re\n\ndef check_integer(str):\n    return re.match(r'^-?\\d+$', str) is not None\n```"}
+{"raw_response": "```python\ndef check_integer(s):\n    try:\n        int(s)\n        return True\n    except ValueError:\n        return False\n```"}
+{"raw_response": "```python\ndef check_integer(s):\n    try:\n        int(s)\n        return True\n    except ValueError:\n        return False\n```"}
+{"raw_response": "```python\ndef check_integer(s):\n    try:\n        int(s)\n        return True\n    except ValueError:\n        return False\n```"}
+{"raw_response": "```python\ndef check_integer(s):\n    return s.isdigit()\n```"}
+{"raw_response": "```python\ndef check_integer(s):\n    try:\n        int(s)\n        return True\n    except ValueError:\n        return False\n```"}
+{"raw_response": "```python\nimport re\ndef check_integer(s):\n    return re.match(r'^-?\\d+$', s) is not None\n```"}
+{"raw_response": "```python\ndef check_integer(s):\n    return s.isdigit()\n```"}

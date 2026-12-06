@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef max_product_tuple(tuples_list):\n    max_product = 0\n    for pair in tuples_list:\n        product = abs(pair[0] * pair[1])\n        if product > max_product:\n            max_product = product\n    return max_product\n```"}

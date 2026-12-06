@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef find_tuples(tuples_list, k):\n    return [t for t in tuples_list if all(x % k == 0 for x in t)]\n```"}
+{"raw_response": "```python\ndef find_tuples(lst, k):\n    return [tup for tup in lst if all(ele % k == 0 for ele in tup)]\n```"}
+{"raw_response": "```python\ndef find_tuples(tuples_list, k):\n    return [t for t in tuples_list if all(x % k == 0 for x in t)]\n```"}
+{"raw_response": "```python\ndef find_tuples(tuples_list, k):\n    return [tup for tup in tuples_list if all(x % k == 0 for x in tup)]\n```"}
+{"raw_response": "```python\ndef find_tuples(tuples_list, k):\n    return [t for t in tuples_list if all(element % k == 0 for element in t)]\n```"}
+{"raw_response": "```python\ndef find_tuples(tuples_list, k):\n    return [t for t in tuples_list if all(x % k == 0 for x in t)]\n```"}
+{"raw_response": "```python\ndef find_tuples(lst, k):\n    return [t for t in lst if all(x % k == 0 for x in t)]\n```"}
+{"raw_response": "```python\ndef find_tuples(tuples_list, k):\n    # Using list comprehension to filter out tuples where all elements are divisible by k\n    return [t for t in tuples_list if all(x % k == 0 for x in t)]\n```"}
+{"raw_response": "```python\ndef find_tuples(tuples_list, k):\n    result = [tup for tup in tuples_list if all(x % k == 0 for x in tup)]\n    return result\n```"}
+{"raw_response": "```python\ndef find_tuples(tuples_list, k):\n    return [t for t in tuples_list if all(x % k == 0 for x in t)]\n```"}

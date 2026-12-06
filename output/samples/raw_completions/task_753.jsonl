@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef min_k(records, k):\n    return sorted(records, key=lambda x: x[1])[0:k]\n```"}
+{"raw_response": "```python\ndef min_k(records, k):\n    return records[:k]\n```"}
+{"raw_response": "```python\ndef min_k(lst, k):\n    return sorted(lst, key=lambda x: x[1])[:k]\n```"}
+{"raw_response": "```python\ndef min_k(records, k):\n    return sorted(records, key=lambda x: x[1])[:k]\n```"}
+{"raw_response": "```python\ndef min_k(lst, k):\n    return sorted(lst, key=lambda x: x[1])[:k]\n```"}
+{"raw_response": "```python\ndef min_k(test_cases, k):\n    return sorted(test_cases, key=lambda x: x[1])[0:k]\n```"}
+{"raw_response": "```python\ndef min_k(lst, k):\n    return sorted(lst, key=lambda x: x[1])[0:k]\n```"}
+{"raw_response": "```python\ndef min_k(lst, k):\n    return sorted(lst, key=lambda x: x[1])[:k]\n```"}
+{"raw_response": "```python\ndef min_k(records, k):\n    return sorted(records, key=lambda x: x[1])[:k]\n```"}
+{"raw_response": "```python\ndef min_k(lst, k):\n    return sorted(lst, key=lambda x: x[1])[:k]\n```"}

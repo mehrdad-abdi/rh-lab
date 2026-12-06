@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef first_odd(nums):\n    for num in nums:\n        if num % 2 != 0:\n            return num\n```"}

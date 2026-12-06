@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef change_date_format(date_str):\n    return date_str.replace('-', '/')\n```"}
+{"raw_response": "```python\ndef change_date_format(date_str):\n    return date_str.replace('-', '/')\n```"}
+{"raw_response": "```python\ndef change_date_format(date):\n    # Split the date into year, month, and day\n    parts = date.split('-')\n    # Reorder the parts to dd-mm-yyyy format\n    return '-'.join(parts[::-1])\n```"}
+{"raw_response": "```python\ndef change_date_format(date_string):\n    return '-'.join(date_string.split('-')[::-1])\n```"}
+{"raw_response": "```python\ndef change_date_format(date_str):\n    return date_str[8:] + '-' + date_str[:4] + '-' + date_str[5:7]\n```"}
+{"raw_response": "```python\ndef change_date_format(date):\n    return date.split('-')[2] + '-' + date.split('-')[1] + '-' + date.split('-')[0]\n```"}
+{"raw_response": "```python\ndef change_date_format(date):\n    return date[-2:] + '-' + date[5:7] + '-' + date[:4]\n```"}
+{"raw_response": "```python\ndef change_date_format(date):\n    return date[8:] + '-' + date[5:7] + '-' + date[:4]\n```"}
+{"raw_response": "```python\ndef change_date_format(date):\n    return date.replace('-', '/')\n```"}
+{"raw_response": "```python\ndef change_date_format(date):\n    return date.replace('-', '/')\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport re\ndef check_str(str):\n    return bool(re.match(r'^[aeiouAEIOU]', str))\n```"}
+{"raw_response": "```python\nimport re\n\ndef check_str(s):\n    return re.match(r'^[aeiouAEIOU]', s)\n```"}
+{"raw_response": "```python\nimport re\n\ndef check_str(s):\n    return bool(re.match(r'[aeiouAEIOU]', s))\n```"}
+{"raw_response": "```python\nimport re\n\ndef check_str(s):\n    return bool(re.search(r'^[aeiouAEIOU]', s))\n```"}
+{"raw_response": "```python\nimport re\n\ndef check_str(string):\n    return bool(re.match(r'^[aeiou]', string))\n```"}
+{"raw_response": "```python\nimport re\n\ndef check_str(str1):\n    return bool(re.search(r'^[aeiouAEIOU]', str1))\n```"}
+{"raw_response": "```python\nimport re\n\ndef check_str(s):\n    pattern = '^[aeiouAEIOU]'\n    return bool(re.match(pattern, s))\n```"}
+{"raw_response": "```python\nimport re\n\ndef check_str(s):\n    return bool(re.match(r\"^[aeiouAEIOU]\", s))\n```"}
+{"raw_response": "```python\nimport re\n\ndef check_str(s):\n    return re.match(r'[aeiouAEIOU]', s)\n```"}
+{"raw_response": "```python\nimport re\ndef check_str(s):\n    return bool(re.match(r'^[aeiouAEIOU]', s))\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_Diff(n):\n    return sum(int(digit) for digit in str(n)) % 11 == 0\n```"}

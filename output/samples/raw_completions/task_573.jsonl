@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef unique_product(numbers):\n    product = 1\n    seen = set()\n    for num in numbers:\n        if num not in seen:\n            seen.add(num)\n            product *= num\n    return product\n```"}
+{"raw_response": "```python\nfrom functools import reduce\n\ndef unique_product(numbers):\n    # Filter unique numbers\n    unique_numbers = set(numbers)\n    # Calculate product using reduce function\n    return reduce(lambda x, y: x * y, unique_numbers)\n```"}
+{"raw_response": "```python\ndef unique_product(numbers):\n    # Use a set to store unique numbers\n    unique_numbers = set(numbers)\n    # Calculate the product of the unique numbers\n    product = 1\n    for number in unique_numbers:\n        product *= number\n    return product\n```"}
+{"raw_response": "```python\ndef unique_product(nums):\n    return reduce(lambda x, y: x * y, set(nums))\n```"}
+{"raw_response": "```python\ndef unique_product(lst):\n    return 1 if not lst else reduce(lambda x, y: x * y, set(lst))\n```"}
+{"raw_response": "```python\ndef unique_product(lst):\n    return 1 if not lst else reduce(lambda x, y: x * y, set(lst))\n```"}
+{"raw_response": "```python\ndef unique_product(lst):\n    return 1 if not lst else reduce(lambda x, y: x*y, set(lst))\n```"}
+{"raw_response": "```python\ndef unique_product(nums):\n    return 1 if not nums else reduce(lambda a, b: a*b, set(nums))\n```"}
+{"raw_response": "```python\nfrom functools import reduce\nfrom operator import mul\n\ndef unique_product(lst):\n    unique_lst = list(set(lst))\n    return reduce(mul, unique_lst, 1)\n```"}
+{"raw_response": "```python\ndef unique_product(numbers):\n    return 1 if len(numbers) == 0 else reduce(lambda x, y: x*y, set(numbers))\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef max_aggregate(tuples_list):\n    max_tuple = max(tuples_list, key=lambda x: x[1])\n    return max_tuple\n```"}

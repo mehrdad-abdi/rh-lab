@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport math\n\ndef lateralsurface_cone(r, h):\n    return 2 * math.pi * r * h\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsurface_cone(r, h):\n    return math.pi*r*h\n```"}
+{"raw_response": "```python\ndef lateralsurface_cone(r, h):\n    return 2 * 3.14159 * r * h\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsurface_cone(r, h):\n    return math.pi * r * h\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsurface_cone(r, h):\n    return math.pi * r * h\n```"}
+{"raw_response": "```python\ndef lateralsurface_cone(r, h):\n    return 2 * 3.14159 * r * h\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsurface_cone(r, h):\n    return math.pi * r * h\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsurface_cone(r, h):\n    lateral_surface = 2 * math.pi * r * h\n    return lateral_surface\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsurface_cone(r,h):\n    lateral_surface_area = math.pi * r * h\n    return lateral_surface_area\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsurface_cone(r, h):\n    return math.pi * r * h\n```"}

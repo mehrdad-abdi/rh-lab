@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    return s[:s.find(c)] + s[s.find(c)+1:s.rfind(c)] + s[s.rfind(c)+1:]\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    return s[:s.find(c)] + s[s.rfind(c) + 1:]\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    return s.replace(c, '', 1).replace(c, '', -1)\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, ch):\n    return s[:s.find(ch)] + s[s.rfind(ch)+1:]\n```"}
+{"raw_response": "```python\ndef remove_Occ(string, char):\n    return string.replace(char, '', 1).replace(char, '', -1)\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    first_occ = s.find(c)\n    last_occ = s.rfind(c)\n    if first_occ != -1 and last_occ != -1:\n        s = s[:first_occ] + s[first_occ+1:last_occ] + s[last_occ+1:]\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    s = s.replace(c, ' ', 1).replace(c, '', 1)\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    s = s.replace(c, '', 1)\n    s = s.replace(c, '', -1)\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(str,char):\n    str = str.replace(char, '', 1)\n    str = str.replace(char, '', 1)\n    return str\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    return s.replace(c, '', 1) + s.replace(c, '', -1)\n```"}

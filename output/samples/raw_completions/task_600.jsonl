@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef is_Even(n):\n    return n % 2 == 0\n```"}
+{"raw_response": "```python\ndef is_Even(n):\n    return n % 2 == 0\n```"}
+{"raw_response": "```python\ndef is_Even(n):\n    return n % 2 == 0\n```"}
+{"raw_response": "```python\ndef is_Even(number):\n    return number % 2 == 0\n```"}
+{"raw_response": "```python\ndef is_Even(n):\n    return n % 2 == 0\n```"}
+{"raw_response": "```python\ndef is_Even(n):\n    return n % 2 == 0\n```"}
+{"raw_response": "```python\ndef is_Even(number):\n    return number % 2 == 0\n```"}
+{"raw_response": "```python\ndef is_Even(n):\n    return n % 2 == 0\n```"}
+{"raw_response": "```python\ndef is_Even(number):\n    return number % 2 == 0\n```"}
+{"raw_response": "```python\ndef is_Even(num):\n    return num % 2 == 0\n```"}

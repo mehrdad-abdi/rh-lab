@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(a, b):\n    return math.sqrt(a**2 + b**2)\n```"}
+{"raw_response": "```python\nimport math\ndef otherside_rightangle(a, b):\n    # Calculate the hypotenuse using the Pythagorean theorem\n    hypotenuse = math.sqrt(a**2 + b**2)\n    # Calculate the third side using the Pythagorean theorem in reverse\n    return hypotenuse - min(a, b)\n```"}
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(a, b):\n    # Calculate the square of the hypotenuse\n    hypotenuse_squared = a**2 + b**2\n    # Calculate the square root of the hypotenuse squared to find the hypotenuse itself\n    hypotenuse = math.sqrt(hypotenuse_squared)\n    # Calculate the third side using the Pythagorean theorem\n    side = math.sqrt(hypotenuse_squared - b**2)\n    return side\n```"}
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(side1, side2):\n    return math.sqrt(side1**2 + side2**2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(a, b):\n    c = math.sqrt(a**2 + b**2)\n    return c\n```"}
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(a,b):\n    return math.sqrt(a**2 + b**2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(a, b):\n    return math.sqrt(a**2 + b**2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(base, height):\n    return math.sqrt(base**2 + height**2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(a, b):\n    # Calculate the square of the hypotenuse using the Pythagorean theorem\n    hypotenuse_squared = a**2 + b**2\n    \n    # Calculate the square root of the hypotenuse squared to get the length of the third side\n    return math.sqrt(hypotenuse_squared)\n```"}
+{"raw_response": "```python\nimport math\n\ndef otherside_rightangle(a,b):\n    return math.sqrt(a**2 + b**2)\n```"}

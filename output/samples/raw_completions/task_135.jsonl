@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return 3 * n**2 - 2 * n\n```"}
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return 3 * n * n - 2 * n\n```"}
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return n * (2 * n - 1)\n```"}
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return 3 * n * (n - 1) + 1\n```"}
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return 3*n*n - 2*n\n```"}
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return n * (2 * n - 1)\n```"}
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return 3*n**2 - 2*n\n```"}
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return 3 * n * (n - 1) + 1\n```"}
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return 3 * n ** 2 - 2 * n\n```"}
+{"raw_response": "```python\ndef hexagonal_num(n):\n    return 3 * n * n - 2 * n\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef find_substring(lst, substring):\n    return substring in lst\n```"}

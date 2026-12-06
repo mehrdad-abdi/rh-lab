@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef zero_count(arr):\n    return sum(1 for x in arr if x == 0) / len(arr)\n```"}

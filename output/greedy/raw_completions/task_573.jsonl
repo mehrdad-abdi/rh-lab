@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef unique_product(lst):\n    return 1 if not lst else reduce(lambda x, y: x * y, set(lst))\n```"}

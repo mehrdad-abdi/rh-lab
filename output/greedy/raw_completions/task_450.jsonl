@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef extract_string(lst, size):\n    return [s for s in lst if len(s) == size]\n```"}

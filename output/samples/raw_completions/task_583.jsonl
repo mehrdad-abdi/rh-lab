@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef catalan_number(n):\n    return int(((2 * n)! / ((n + 1) * n * (2 * n - n)) * (1 / 12)))\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    return int((1/(n+1)) * ((2*n+1) * catalan_number(n-1)))\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    return int((1/(n+1)) * (4**n * (n+1)))\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    return int((1/(n+1))*(((1/(2*n+1))*sum([catalan_number(i)*catalan_number(n-i-1) for i in range(n+1)])))\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    if n <= 1:\n        return 1\n    else:\n        return (2 * (2 * n - 1) * catalan_number(n - 1)) // (n + 1)\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    catalan = [0] * (n+1)\n    catalan[0] = catalan[1] = 1\n    for i in range(2, n+1):\n        catalan[i] = 0\n        for j in range(i):\n            catalan[i] += catalan[j] * catalan[i-j-1]\n    return catalan[n]\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    return factorial(2*n) // (factorial(n)*factorial(n+1))\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    return (1/(n+1)) * math.factorial(2*n) // (math.factorial(n+1) * math.factorial(n))\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    if n < 0:\n        return 0\n    elif n == 0 or n == 1:\n        return 1\n    else:\n        return catalan_number(n - 1) * (4 * n - 2) // (n + 1)\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    return int((1 / math.sqrt(5)) * (((1 + math.sqrt(5)) ** n) - ((1 - math.sqrt(5)) ** n)) / 2)\n```"}

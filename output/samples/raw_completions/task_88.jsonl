@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef freq_count(lst):\n    return {i: lst.count(i) for i in lst}\n```"}
+{"raw_response": "```python\ndef freq_count(lst):\n    return {element: lst.count(element) for element in lst}\n```"}
+{"raw_response": "```python\ndef freq_count(lst):\n    return {i: lst.count(i) for i in set(lst)}\n```"}
+{"raw_response": "```python\ndef freq_count(lst):\n    freq = {}\n    for i in lst:\n        if i in freq:\n            freq[i] += 1\n        else:\n            freq[i] = 1\n    return freq\n```"}
+{"raw_response": "```python\ndef freq_count(lst):\n    return dict([(i, lst.count(i)) for i in lst])\n```"}
+{"raw_response": "```python\ndef freq_count(lst):\n    return {i: lst.count(i) for i in lst}\n```"}
+{"raw_response": "```python\ndef freq_count(lst):\n    count_dict = {}\n    for item in lst:\n        if item in count_dict:\n            count_dict[item] += 1\n        else:\n            count_dict[item] = 1\n    return count_dict\n```"}
+{"raw_response": "```python\ndef freq_count(lst):\n    return {element: lst.count(element) for element in lst}\n```"}
+{"raw_response": "```python\ndef freq_count(lst):\n    return dict((i, lst.count(i)) for i in lst)\n```"}
+{"raw_response": "```python\ndef freq_count(lst):\n    return {x: lst.count(x) for x in set(lst)}\n```"}

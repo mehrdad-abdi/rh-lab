@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef overlapping(seq1, seq2):\n    return any(item in seq2 for item in seq1)\n```"}

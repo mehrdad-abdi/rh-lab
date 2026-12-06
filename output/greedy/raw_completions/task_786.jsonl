@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef right_insertion(arr, x):\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] < x:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return low\n```"}

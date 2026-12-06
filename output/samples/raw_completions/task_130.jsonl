@@ -1,0 +1,10 @@
+{"raw_response": "```python\nfrom collections import Counter\n\ndef max_occurrences(arr):\n    return Counter(arr).most_common(1)[0][0]\n```"}
+{"raw_response": "```python\ndef max_occurrences(lst):\n    max_count = 0\n    for item in lst:\n        count = lst.count(item)\n        if count > max_count:\n            max_count = count\n            max_item = item\n    return max_item\n```"}
+{"raw_response": "```python\ndef max_occurrences(nums):\n    count_dict = {}\n    for num in nums:\n        if num in count_dict:\n            count_dict[num] += 1\n        else:\n            count_dict[num] = 1\n    max_occ = 0\n    max_num = None\n    for num, count in count_dict.items():\n        if count > max_occ:\n            max_occ = count\n            max_num = num\n    return max_num\n```"}
+{"raw_response": "```python\ndef max_occurrences(arr):\n    from collections import Counter\n    count_dict = Counter(arr)\n    return count_dict.most_common(1)[0][0]\n```"}
+{"raw_response": "```python\ndef max_occurrences(arr):\n    return max(set(arr), key=arr.count)\n```"}
+{"raw_response": "```python\nfrom collections import Counter\ndef max_occurrences(lst):\n    return Counter(lst).most_common(1)[0][0]\n```"}
+{"raw_response": "```python\nfrom collections import Counter\n\ndef max_occurrences(lst):\n    return Counter(lst).most_common(1)[0][0]\n```"}
+{"raw_response": "```python\ndef max_occurrences(lst):\n    return max(set(lst), key = lst.count)\n```"}
+{"raw_response": "```python\ndef max_occurrences(lst):\n    occurrences = {}\n    max_freq = 0\n    max_item = None\n    for item in lst:\n        if item in occurrences:\n            occurrences[item] += 1\n        else:\n            occurrences[item] = 1\n        if occurrences[item] > max_freq:\n            max_freq = occurrences[item]\n            max_item = item\n    return max_item\n```"}
+{"raw_response": "```python\ndef max_occurrences(lst):\n    return max(set(lst), key=lst.count)\n```"}

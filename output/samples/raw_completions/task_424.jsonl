@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef extract_rear(strings):\n    return [s[-1] for s in strings]\n```"}
+{"raw_response": "```python\ndef extract_rear(strings):\n    return [s[-1] for s in strings]\n```"}
+{"raw_response": "```python\ndef extract_rear(strings):\n    return [s[-1] for s in strings]\n```"}
+{"raw_response": "```python\ndef extract_rear(tup):\n    # Extract the last character of each string in the tuple\n    return [i[-1] for i in tup]\n```"}
+{"raw_response": "```python\ndef extract_rear(words):\n    return [word[-1] for word in words]\n```"}
+{"raw_response": "```python\ndef extract_rear(strings):\n    return [s[-1] for s in strings]\n```"}
+{"raw_response": "```python\ndef extract_rear(strings):\n    return [string[-1] for string in strings]\n```"}
+{"raw_response": "```python\ndef extract_rear(strings):\n    return [s[-1] for s in strings]\n```"}
+{"raw_response": "```python\ndef extract_rear(str_tuple):\n    return [string[-1] for string in str_tuple]\n```"}
+{"raw_response": "```python\ndef extract_rear(strings):\n    return [s[-1] for s in strings]\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef kth_element(arr, k):\n    return arr[k-1]\n```"}
+{"raw_response": "```python\ndef kth_element(arr, k):\n    return arr[k-1]\n```"}
+{"raw_response": "```python\ndef kth_element(arr, k):\n    return arr[k-1]\n```"}
+{"raw_response": "```python\ndef kth_element(arr, k):\n    return arr[k-1]\n```"}
+{"raw_response": "```python\ndef kth_element(array, k):\n    return array[k-1]\n```"}
+{"raw_response": "```python\ndef kth_element(arr, k):\n    return arr[k-1]\n```"}
+{"raw_response": "```python\ndef kth_element(arr, k):\n    return arr[k - 1]\n```"}
+{"raw_response": "```python\ndef kth_element(arr, k):\n    return arr[k - 1]\n```"}
+{"raw_response": "```python\ndef kth_element(arr, k):\n    return arr[k - 1]\n```"}
+{"raw_response": "```python\ndef kth_element(arr, k):\n    return arr[k-1]\n```"}

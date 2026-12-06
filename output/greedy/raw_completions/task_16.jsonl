@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return all(c.islower() and '_' in text for c in text)\n```"}

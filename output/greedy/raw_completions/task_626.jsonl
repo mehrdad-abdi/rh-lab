@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport math\n\ndef triangle_area(radius):\n    if radius < 0:\n        return None\n    return (math.sqrt(3) / 4) * radius ** 2\n```"}

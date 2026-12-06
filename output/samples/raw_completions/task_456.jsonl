@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef reverse_string_list(strings):\n    return [s[::-1] for s in strings]\n```"}
+{"raw_response": "```python\ndef reverse_string_list(list_of_strings):\n    return [s[::-1] for s in list_of_strings]\n```"}
+{"raw_response": "```python\ndef reverse_string_list(string_list):\n    return [s[::-1] for s in string_list]\n```"}
+{"raw_response": "```python\ndef reverse_string_list(str_list):\n    return [s[::-1] for s in str_list]\n```"}
+{"raw_response": "```python\ndef reverse_string_list(input_list):\n    return [s[::-1] for s in input_list]\n```"}
+{"raw_response": "```python\ndef reverse_string_list(strings):\n    return [s[::-1] for s in strings]\n```"}
+{"raw_response": "```python\ndef reverse_string_list(string_list):\n    return [s[::-1] for s in string_list]\n```"}
+{"raw_response": "```python\ndef reverse_string_list(string_list):\n    return [s[::-1] for s in string_list]\n```"}
+{"raw_response": "```python\ndef reverse_string_list(str_list):\n    return [s[::-1] for s in str_list]\n```"}
+{"raw_response": "```python\ndef reverse_string_list(lst):\n    return [s[::-1] for s in lst]\n```"}

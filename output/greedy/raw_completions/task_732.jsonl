@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef replace_specialchar(s):\n    return s.replace(' ', ':').replace(',', ':').replace('.', ':')\n```"}

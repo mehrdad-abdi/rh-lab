@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef noprofit_noloss(amount1, amount2):\n    return amount1 == amount2\n```"}

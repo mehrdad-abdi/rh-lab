@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(n):\n    return math.isqrt(n) ** 2 == n\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef drop_empty(dictionary):\n    return {key: value for key, value in dictionary.items() if value is not None}\n```"}
+{"raw_response": "```python\ndef drop_empty(input_dict):\n    return {key: value for key, value in input_dict.items() if value is not None}\n```"}
+{"raw_response": "```python\ndef drop_empty(d):\n    return {k: v for k, v in d.items() if v is not None}\n```"}
+{"raw_response": "```python\ndef drop_empty(d):\n    return {k: v for k, v in d.items() if v is not None}\n```"}
+{"raw_response": "```python\ndef drop_empty(d):\n    return {k: v for k, v in d.items() if v is not None}\n```"}
+{"raw_response": "```python\ndef drop_empty(d):\n    return {k: v for k, v in d.items() if v is not None}\n```"}
+{"raw_response": "```python\ndef drop_empty(d):\n    return {k: v for k, v in d.items() if v is not None}\n```"}
+{"raw_response": "```python\ndef drop_empty(d):\n    return {k: v for k, v in d.items() if v is not None}\n```"}
+{"raw_response": "```python\ndef drop_empty(d):\n    return {k: v for k, v in d.items() if v is not None}\n```"}
+{"raw_response": "```python\ndef drop_empty(data):\n    return {key: value for key, value in data.items() if value is not None}\n```"}

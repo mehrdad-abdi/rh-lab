@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef larg_nnum(lst, n):\n    return sorted(lst, reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef larg_nnum(l, n):\n    return sorted(l, reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef larg_nnum(lst, n):\n    lst.sort()\n    return lst[-n:]\n```"}
+{"raw_response": "```python\ndef larg_nnum(arr, n):\n    return sorted(arr, reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef larg_nnum(lst, n):\n    lst.sort(reverse=True)\n    return lst[:n]\n```"}
+{"raw_response": "```python\ndef larg_nnum(lst, n):\n    return sorted(lst, reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef larg_nnum(lst,n):\n    return sorted(lst, reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef larg_nnum(lst, n):\n    return sorted(lst, reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef larg_nnum(lst, n):\n    return sorted(lst, reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef larg_nnum(lst,n):\n    return sorted(lst, reverse=True)[:n]\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef change_date_format(date):\n    return date[8:] + '-' + date[5:7] + '-' + date[:4]\n```"}

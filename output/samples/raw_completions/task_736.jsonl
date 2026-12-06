@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef left_insertion(arr, value):\n    for i in range(len(arr)):\n        if arr[i] >= value:\n            return i\n    return len(arr)\n```"}
+{"raw_response": "```python\ndef left_insertion(arr, target):\n    low, high = 0, len(arr) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return low\n```"}
+{"raw_response": "```python\ndef left_insertion(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] >= target:\n            right = mid - 1\n        else:\n            left = mid + 1\n    return left\n```"}
+{"raw_response": "```python\ndef left_insertion(arr, val):\n    for i in range(len(arr)):\n        if arr[i] >= val:\n            return i\n    return len(arr)\n```"}
+{"raw_response": "```python\ndef left_insertion(arr, key):\n    left, right = 0, len(arr) - 1\n    while left < right:\n        mid = (left + right) // 2\n        if arr[mid] >= key:\n            right = mid\n        else:\n            left = mid + 1\n    return left\n```"}
+{"raw_response": "```python\ndef left_insertion(arr, x):\n    i = 0\n    while i < len(arr) and arr[i] < x:\n        i += 1\n    return i\n```"}
+{"raw_response": "```python\ndef left_insertion(arr, value):\n    start = 0\n    end = len(arr) - 1\n    while start <= end:\n        mid = (start + end) // 2\n        if arr[mid] < value:\n            start = mid + 1\n        else:\n            end = mid - 1\n    return start\n```"}
+{"raw_response": "```python\ndef left_insertion(arr, x):\n    for i in range(len(arr)):\n        if arr[i] >= x:\n            return i\n    return len(arr)\n```"}
+{"raw_response": "```python\ndef left_insertion(arr, val):\n    for i in range(len(arr)):\n        if arr[i] >= val:\n            return i\n    return len(arr)\n```"}
+{"raw_response": "```python\ndef left_insertion(arr, value):\n    for i in range(len(arr)):\n        if arr[i] >= value:\n            return i\n    return len(arr)\n```"}

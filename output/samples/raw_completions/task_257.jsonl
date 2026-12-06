@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef swap_numbers(num1, num2):\n    return (num2, num1)\n```"}
+{"raw_response": "```python\ndef swap_numbers(a, b):\n    return (b, a)\n```"}
+{"raw_response": "```python\ndef swap_numbers(num1, num2):\n    return (num2, num1)\n```"}
+{"raw_response": "```python\ndef swap_numbers(x, y):\n    return y, x\n```"}
+{"raw_response": "```python\ndef swap_numbers(a, b):\n    return (b, a)\n```"}
+{"raw_response": "```python\ndef swap_numbers(a, b):\n    return (b, a)\n```"}
+{"raw_response": "```python\ndef swap_numbers(a, b):\n    return (b, a)\n```"}
+{"raw_response": "```python\ndef swap_numbers(x, y):\n    return (y, x)\n```"}
+{"raw_response": "```python\ndef swap_numbers(a, b):\n    return (b, a)\n```"}
+{"raw_response": "```python\ndef swap_numbers(a, b):\n    return (b, a)\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_samepatterns(patterns, sequence):\n    return patterns == sequence\n```"}

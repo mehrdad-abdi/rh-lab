@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef replace_blank(s, c):\n    return s.replace(\" \", c)\n```"}
+{"raw_response": "```python\ndef replace_blank(s, char):\n    return s.replace(' ', char)\n```"}
+{"raw_response": "```python\ndef replace_blank(s, c):\n    return s.replace(' ', c)\n```"}
+{"raw_response": "```python\ndef replace_blank(string, character):\n    return string.replace(' ', character)\n```"}
+{"raw_response": "```python\ndef replace_blank(str,char):\n    return str.replace(\" \",\"char\")\n```"}
+{"raw_response": "```python\ndef replace_blank(string, char):\n    return string.replace(\" \", char)\n```"}
+{"raw_response": "```python\ndef replace_blank(s, c):\n    return s.replace(\" \", c)\n```"}
+{"raw_response": "```python\ndef replace_blank(s, c):\n    return s.replace(' ', c)\n```"}
+{"raw_response": "```python\ndef replace_blank(string, character):\n    return string.replace(\" \", character)\n```"}
+{"raw_response": "```python\ndef replace_blank(s, c):\n    return s.replace(' ', c)\n```"}

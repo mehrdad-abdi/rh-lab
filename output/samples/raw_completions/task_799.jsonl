@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef left_rotate(n, d):\n    return (n << d) | (n >> (32 - d))\n```"}
+{"raw_response": "```python\ndef left_rotate(n, d):\n    \"\"\"\n    Rotate the bits of a number n to the left by d positions.\n    The function assumes n is a 32-bit number.\n    \n    :param n: int - The number to rotate.\n    :param d: int - The number of positions to rotate to the left.\n    :return: int - The result of the left rotation.\n    \"\"\"\n    return ((n << d) | (n >> (32 - d))) & 0xFFFFFFFF\n```"}
+{"raw_response": "```python\ndef left_rotate(n, d):\n    return (n << d) | (n >> (32 - d))\n```"}
+{"raw_response": "```python\ndef left_rotate(n, d):\n    # Perform left rotation by shifting bits to the left by 'd' positions\n    # and using bitwise AND with 0xFFFFFFFF to ensure the result fits a 32-bit integer\n    return (n << d) & 0xFFFFFFFF\n```"}
+{"raw_response": "```python\ndef left_rotate(n, d):\n    return ((n << d) | (n >> (32 - d)))\n```"}
+{"raw_response": "```python\ndef left_rotate(n, d):\n    return (n << d) | (n >> (32 - d))\n```"}
+{"raw_response": "```python\ndef left_rotate(number, d):\n    mask = 0xFFFFFFFF\n    return ((number << d) & mask) | (number >> (32 - d))\n```"}
+{"raw_response": "```python\ndef left_rotate(n, d):\n    return (n << d) | (n >> (32 - d))\n```"}
+{"raw_response": "```python\ndef left_rotate(n, d):\n    return ((n << d) | (n >> (32 - d))) & 0xFFFFFFFF\n```"}
+{"raw_response": "```python\ndef left_rotate(num, d):\n    return (num << d) | (num >> (32 - d))\n```"}

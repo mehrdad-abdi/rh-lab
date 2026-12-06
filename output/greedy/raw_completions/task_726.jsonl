@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef multiply_elements(t):\n    return tuple(t[i] * t[i+1] for i in range(len(t)-1))\n```"}

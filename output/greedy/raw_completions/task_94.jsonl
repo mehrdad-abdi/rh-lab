@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef index_minimum(tuples_list):\n    return tuples_list.index(min(tuples_list, key=lambda x: x[1]))\n```"}

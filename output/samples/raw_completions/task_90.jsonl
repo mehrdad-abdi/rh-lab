@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef len_log(words):\n    return max(len(word) for word in words)\n```"}
+{"raw_response": "```python\ndef len_log(words):\n    return max(len(word) for word in words)\n```"}
+{"raw_response": "```python\ndef len_log(words):\n    return max(len(word) for word in words)\n```"}
+{"raw_response": "```python\ndef len_log(words):\n    return len(max(words, key=len))\n```"}
+{"raw_response": "```python\ndef len_log(words):\n    return max(len(word) for word in words)\n```"}
+{"raw_response": "```python\ndef len_log(arr):\n    return max(len(word) for word in arr)\n```"}
+{"raw_response": "```python\ndef len_log(words):\n    return max(len(word) for word in words)\n```"}
+{"raw_response": "```python\ndef len_log(words):\n    return len(max(words))\n```"}
+{"raw_response": "```python\ndef len_log(words):\n    return max(len(word) for word in words)\n```"}
+{"raw_response": "```python\ndef len_log(arr):\n    return max(len(i) for i in arr)\n```"}

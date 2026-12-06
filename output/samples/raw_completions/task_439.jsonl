@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef multiple_to_single(nums):\n    return int(''.join(map(str, nums)))\n```"}
+{"raw_response": "```python\ndef multiple_to_single(nums):\n    return int(''.join(map(str, nums)))\n```"}
+{"raw_response": "```python\ndef multiple_to_single(nums):\n    return int(''.join(map(str, nums)))\n```"}
+{"raw_response": "```python\ndef multiple_to_single(lst):\n    return int(''.join(map(str, lst)))\n```"}
+{"raw_response": "```python\ndef multiple_to_single(ints):\n    return int(''.join(map(str, ints)))\n```"}
+{"raw_response": "```python\ndef multiple_to_single(numbers):\n    return int(''.join(map(str, numbers)))\n```"}
+{"raw_response": "```python\ndef multiple_to_single(lst):\n    return int(''.join(map(str, lst)))\n```"}
+{"raw_response": "```python\ndef multiple_to_single(nums):\n    return int(''.join(map(str, nums)))\n```"}
+{"raw_response": "```python\ndef multiple_to_single(nums):\n    result = 0\n    for num in nums:\n        result = result * 10 + num\n    return result\n```"}
+{"raw_response": "```python\ndef multiple_to_single(nums):\n    return int(''.join(map(str, nums)))\n```"}

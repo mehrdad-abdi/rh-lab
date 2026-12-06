@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return ip.lstrip('0').lstrip('.')\n```"}
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return '.'.join([str(int(part)) for part in ip.split('.') if part])\n```"}
+{"raw_response": "```python\ndef removezero_ip(ip):\n    ip = ip.split('.')\n    return '.'.join(map(str, filter(lambda x: int(x) != 0, ip)))\n```"}
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return '.'.join(str(int(num)).zfill(3) for num in ip.split('.'))\n```"}
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return '.'.join([str(int(x)) for x in ip.split('.') if int(x)])\n```"}
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return '.'.join([str(int(i)) for i in ip.split('.') if int(i) != 0])\n```"}
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return ip.lstrip('0')\n```"}
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return ip.lstrip('0')\n```"}
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return '.'.join([str(int(n)) for n in ip.split('.') if int(n)])\n```"}
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return ip.lstrip('0')\n```"}

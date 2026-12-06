@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef sum_list(a, b):\n    return [a[i] + b[i] for i in range(len(a))]\n```"}

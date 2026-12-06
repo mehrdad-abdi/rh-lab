@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n)[2:].zfill(8)\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n)[2:]\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(number):\n    return bin(number)[2:]  # The bin function converts the number to binary, but we slice off the '0b' prefix\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(num):\n    if num == 0:\n        return '0'\n    binary = ''\n    while num > 0:\n        binary = str(num % 2) + binary\n        num = num // 2\n    return binary.strip('0')\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n).replace('0b', '') if n else '0'\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n)[2:]\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n)[2:]\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(decimal):\n    return bin(decimal).replace(\"0b\", \"\")\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n).replace('0b', '').zfill(10)\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    if n == 0:\n        return '0'\n    binary = ''\n    while n > 0:\n        binary = str(n % 2) + binary\n        n = n // 2\n    return binary\n```"}

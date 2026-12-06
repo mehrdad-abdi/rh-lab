@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef multiply_num(lst):\n    return (1.0 * reduce(lambda x, y: x * y, lst)) / len(lst)\n```"}
+{"raw_response": "```python\nimport math\ndef multiply_num(nums):\n    product = 1\n    for num in nums:\n        product *= num\n    return product / len(nums)\n```"}
+{"raw_response": "```python\ndef multiply_num(lst):\n    product = 1\n    for num in lst:\n        product *= num\n    return product / len(lst)\n```"}
+{"raw_response": "```python\nimport math\ndef multiply_num(lst):\n    return math.prod(lst) / len(lst)\n```"}
+{"raw_response": "```python\ndef multiply_num(numbers):\n    product = 1\n    for number in numbers:\n        product *= number\n    return product / len(numbers)\n```"}
+{"raw_response": "```python\ndef multiply_num(numbers):\n    result = 1\n    for number in numbers:\n        result *= number\n    return result / len(numbers)\n```"}
+{"raw_response": "```python\ndef multiply_num(num_list):\n    total = 1\n    for num in num_list:\n        total *= num\n    return total / len(num_list)\n```"}
+{"raw_response": "```python\ndef multiply_num(arr):\n    return sum(num for num in arr) / len(arr)\n```"}
+{"raw_response": "```python\nimport math\n\ndef multiply_num(arr):\n    return math.prod(arr) / len(arr)\n```"}
+{"raw_response": "```python\nimport math\n\ndef multiply_num(arr):\n    return math.prod(arr) / len(arr)\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef Split(arr):\n  return [i for i in arr if i % 2 == 0]\n```"}
+{"raw_response": "```python\ndef Split(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef Split(lst):\n    return [num for num in lst if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef Split(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef Split(lst):\n    return [i for i in lst if i % 2 == 0]\n```"}
+{"raw_response": "```python\ndef Split(numbers):\n    return [num for num in numbers if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef Split(lst):\n    return [num for num in lst if num % 2 == 0]\n```"}
+{"raw_response": "```python\ndef Split(lst):\n    return [i for i in lst if i % 2 == 0]\n```"}
+{"raw_response": "```python\ndef Split(arr):\n    return [x for x in arr if x % 2 == 0]\n```"}
+{"raw_response": "```python\ndef Split(lst):\n    return [x for x in lst if x % 2 == 0]\n```"}

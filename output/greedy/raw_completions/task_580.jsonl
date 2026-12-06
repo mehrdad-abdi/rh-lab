@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef extract_even(mixed_tuple):\n    return tuple(item for item in mixed_tuple if isinstance(item, (int, float)) and item % 2 == 0)\n```"}

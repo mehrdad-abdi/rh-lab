@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef min_val(l):\n    return min(l)\n```"}
+{"raw_response": "```python\ndef min_val(x):\n    return min(x)\n```"}
+{"raw_response": "```python\ndef min_val(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef min_val(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef min_val(heterogeneous_list):\n    return min(heterogeneous_list)\n```"}
+{"raw_response": "```python\ndef min_val(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef min_val(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef min_val(lst):\n    # Find the minimum value in the list\n    min_val = min(lst)\n    return min_val\n```"}
+{"raw_response": "```python\ndef min_val(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef min_val(l):\n    return min(l)\n```"}

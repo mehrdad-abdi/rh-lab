@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef large_product(list1, list2, n):\n    return sorted([x*y for x in list1 for y in list2], reverse=True)[:n]\n```"}

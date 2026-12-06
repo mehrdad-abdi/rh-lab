@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef reverse_string_list(string_list):\n    return [s[::-1] for s in string_list]\n```"}

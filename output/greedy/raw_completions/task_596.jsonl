@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport sys\n\ndef tuple_size(tup):\n    return sys.getsizeof(tup)\n```"}

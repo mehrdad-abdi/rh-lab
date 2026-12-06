@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return (math.ceil(math.sqrt(n)) ** 2)\n```"}

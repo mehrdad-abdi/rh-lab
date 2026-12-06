@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport re\n\ndef check_str(s):\n    return bool(re.match(r'^[aeiouAEIOU]', s))\n```"}

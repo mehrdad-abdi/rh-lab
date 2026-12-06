@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_undulating(n):\n    return n == int(str(n)[::-1])\n```"}

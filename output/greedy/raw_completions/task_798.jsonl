@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef _sum(arr):\n    return sum(arr)\n```"}

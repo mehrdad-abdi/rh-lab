@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}

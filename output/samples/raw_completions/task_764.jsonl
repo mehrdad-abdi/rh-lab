@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef number_ctr(s):\n    return len([char for char in s if char.isdigit()])\n```"}
+{"raw_response": "```python\ndef number_ctr(s):\n    return sum(1 for c in s if c.isdigit())\n```"}
+{"raw_response": "```python\ndef number_ctr(s):\n    count = 0\n    for char in s:\n        if char.isdigit():\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef number_ctr(s):\n    return sum(1 for char in s if char.isdigit())\n```"}
+{"raw_response": "```python\ndef number_ctr(s):\n    return len([x for x in s if x.isdigit()])\n```"}
+{"raw_response": "```python\ndef number_ctr(str):\n    return sum(c.isdigit() for c in str)\n```"}
+{"raw_response": "```python\ndef number_ctr(s):\n    return len([c for c in s if c.isdigit()])\n```"}
+{"raw_response": "```python\ndef number_ctr(s):\n    return sum(1 for char in s if char.isdigit())\n```"}
+{"raw_response": "```python\ndef number_ctr(string):\n    return len([char for char in string if char.isdigit()])\n```"}
+{"raw_response": "```python\ndef number_ctr(s):\n    count = 0\n    for char in s:\n        if char.isdigit():\n            count += 1\n    return count\n```"}

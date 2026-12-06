@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef tup_string(tup):\n    return ''.join(tup)\n```"}

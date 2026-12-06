@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef add_dict_to_tuple(tup, dict_):\n    return tup + (dict_,)\n```"}

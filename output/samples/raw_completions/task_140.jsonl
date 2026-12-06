@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef extract_singly(list_of_lists):\n    return set([item for sublist in list_of_lists for item in sublist])\n```"}
+{"raw_response": "```python\ndef extract_singly(list_of_lists):\n    return set([x for sublist in list_of_lists for x in sublist])\n```"}
+{"raw_response": "```python\ndef extract_singly(list_of_lists):\n    return set(item for sublist in list_of_lists for item in sublist)\n```"}
+{"raw_response": "```python\ndef extract_singly(lol):\n    return set([item for sublist in lol for item in sublist])\n```"}
+{"raw_response": "```python\ndef extract_singly(nested_list):\n    return set(item for sublist in nested_list for item in sublist)\n```"}
+{"raw_response": "```python\ndef extract_singly(lst_of_lists):\n    return set(flatten(lst_of_lists))\n```"}
+{"raw_response": "```python\ndef extract_singly(numbers_list):\n    return {item for sublist in numbers_list for item in sublist}\n```"}
+{"raw_response": "```python\ndef extract_singly(lst):\n    return set([x for sublist in lst for x in sublist])\n```"}
+{"raw_response": "```python\ndef extract_singly(lists):\n    return set(item for sublist in lists for item in sublist)\n```"}
+{"raw_response": "```python\ndef extract_singly(list_of_lists):\n    return set(num for sublist in list_of_lists for num in sublist)\n```"}

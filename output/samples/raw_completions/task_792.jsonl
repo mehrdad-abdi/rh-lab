@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_list(n):\n    return len(n)\n```"}
+{"raw_response": "```python\ndef count_list(lst):\n    return len(lst)\n```"}
+{"raw_response": "```python\ndef count_list(lst):\n    return len(lst)\n```"}
+{"raw_response": "```python\ndef count_list(lst):\n    return len(lst)\n```"}
+{"raw_response": "```python\ndef count_list(lists):\n    return len(lists)\n```"}
+{"raw_response": "```python\ndef count_list(lst):\n    return len(lst)\n```"}
+{"raw_response": "```python\ndef count_list(lst):\n    return len(lst)\n```"}
+{"raw_response": "```python\ndef count_list(lists):\n    return len(lists)\n```"}
+{"raw_response": "```python\ndef count_list(lst):\n    return len(lst)\n```"}
+{"raw_response": "```python\ndef count_list(lists):\n    return len(lists)\n```"}

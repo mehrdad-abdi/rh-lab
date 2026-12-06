@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef dif_Square(n):\n    return n % 4 != 0\n```"}

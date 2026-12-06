@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef split_two_parts(lst, L):\n    return lst[:L], lst[L:]\n```"}

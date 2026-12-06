@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef get_median(nums1, nums2, n):\n    # Merge the two sorted lists\n    merged = sorted(nums1 + nums2)\n    # Calculate the median\n    if n % 2 == 1:\n        return merged[n // 2]\n    else:\n        return (merged[n // 2 - 1] + merged[n // 2]) / 2\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef Split(lst):\n    return [x for x in lst if x % 2 != 0]\n```"}

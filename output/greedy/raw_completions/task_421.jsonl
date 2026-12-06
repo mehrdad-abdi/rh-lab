@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef concatenate_tuple(tup):\n    return '-'.join(map(str, tup))\n```"}

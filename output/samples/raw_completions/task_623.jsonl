@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef nth_nums(numbers, power):\n    return [num ** power for num in numbers]\n```"}
+{"raw_response": "```python\ndef nth_nums(nums, n):\n    return [num ** n for num in nums]\n```"}
+{"raw_response": "```python\ndef nth_nums(nums,n):\n    return [i**n for i in nums]\n```"}
+{"raw_response": "```python\ndef nth_nums(nums, n):\n    return [num ** n for num in nums]\n```"}
+{"raw_response": "```python\ndef nth_nums(lst, n):\n    return [x**n for x in lst]\n```"}
+{"raw_response": "```python\ndef nth_nums(nums, power):\n    return [num ** power for num in nums]\n```"}
+{"raw_response": "```python\ndef nth_nums(lst, n):\n    return [x**n for x in lst]\n```"}
+{"raw_response": "```python\ndef nth_nums(lst, power):\n    return [num ** power for num in lst]\n```"}
+{"raw_response": "```python\ndef nth_nums(nums, n):\n    return [x ** n for x in nums]\n```"}
+{"raw_response": "```python\ndef nth_nums(nums, n):\n    return [x**n for x in nums]\n```"}

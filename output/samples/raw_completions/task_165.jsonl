@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_char_position(s):\n    count = 0\n    for i, char in enumerate(s.lower()):\n        if char == chr((i + 1) % 26 + ord('a')):\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_char_position(s):\n    return sum(s[i] == chr(ord('a') + i) for i in range(26))\n```"}
+{"raw_response": "```python\ndef count_char_position(s):\n    count = 0\n    for i in range(len(s)):\n        if s[i].lower() == chr(ord('a') + i):\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_char_position(s):\n    return sum(1 for i, c in enumerate(s) if c.lower() == chr(ord('a') + i))\n```"}
+{"raw_response": "```python\ndef count_char_position(s):\n    return sum(1 for i, c in enumerate(s.lower()) if c == chr(65 + i))\n```"}
+{"raw_response": "```python\ndef count_char_position(s):\n    count = 0\n    for i, char in enumerate(s):\n        if char.lower() == chr(ord('a') + i):\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_char_position(s):\n    return sum(1 for i, c in enumerate(s) if c.lower() == chr(ord('a') + i))\n```"}
+{"raw_response": "```python\ndef count_char_position(s):\n    return sum(1 for i, char in enumerate(s) if char.lower() == s[i])\n```"}
+{"raw_response": "```python\ndef count_char_position(s):\n    count = 0\n    for i, char in enumerate(s):\n        if char.lower() == chr(ord('a') + i):\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_char_position(s):\n    return sum(1 for i, c in enumerate(s) if c.lower() == chr(ord('a') + i))\n```"}

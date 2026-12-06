@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef expensive_items(items, n):\n    return sorted(items, key=lambda x: x['price'], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef expensive_items(dataset, n):\n    return sorted(dataset, key=lambda x: x['price'], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef expensive_items(dataset, n):\n    return sorted(dataset, key=lambda x: x['price'], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef expensive_items(data, n):\n    # Sort the data by price in descending order\n    data.sort(key=lambda x: x['price'], reverse=True)\n    # Return the first n items from the sorted list\n    return data[:n]\n```"}
+{"raw_response": "```python\ndef expensive_items(dataset, n):\n    return sorted(dataset, key=lambda x: x['price'], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef expensive_items(data, n):\n    return sorted(data, key=lambda x: x['price'], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef expensive_items(data, n):\n    return sorted(data, key=lambda x: x['price'], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef expensive_items(data, n):\n    return sorted(data, key=lambda x: x['price'], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef expensive_items(dataset, n):\n    return sorted(dataset, key=lambda x: x['price'], reverse=True)[:n]\n```"}
+{"raw_response": "```python\ndef expensive_items(items, n):\n    return sorted(items, key=lambda x: x['price'], reverse=True)[:n]\n```"}

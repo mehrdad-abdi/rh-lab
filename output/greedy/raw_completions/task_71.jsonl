@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef comb_sort(arr):\n    gap = len(arr)\n    shrink_factor = 1.3\n    while gap > 1 or any(arr[i] > arr[i + 1] for i in range(len(arr) - 1)):\n        gap = int(gap / shrink_factor)\n        for i in range(len(arr) - gap):\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n```"}

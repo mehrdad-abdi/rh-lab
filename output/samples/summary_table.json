@@ -1,0 +1,16 @@
+{
+    "Greedy": {
+        "strong_pass_1": 0.5925925925925926,
+        "weak_pass_1": 0.656084656084656,
+        "false_pass_rate": 0.06878306878306878,
+        "strong_pass_10": null,
+        "stat_fail": 1
+    },
+    "Sampled, n = 10": {
+        "strong_pass_1": 0.5711640211640211,
+        "weak_pass_1": 0.6423280423280423,
+        "false_pass_rate": 0.07989417989417989,
+        "strong_pass_10": 0.7619047619047619,
+        "stat_fail": 13
+    }
+}

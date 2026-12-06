@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef average_tuple(tuples):\n    return [sum(tup) / len(tup) for tup in tuples]\n```"}

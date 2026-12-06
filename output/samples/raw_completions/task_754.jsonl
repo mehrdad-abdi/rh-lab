@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    common_elements = []\n    for i in range(len(l1)):\n        if l1[i] == l2[i] == l3[i]:\n            common_elements.append(l1[i])\n    return common_elements\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    index_list = [i for i in range(len(l1)) if l1[i] == l2[i] == l3[i]]\n    return index_list\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    common = []\n    for i in range(len(l1)):\n        if l1[i] == l2[i] == l3[i]:\n            common.append(l1[i])\n    return common\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    return [element for element in l1 if element == l2[l1.index(element)] == l3[l1.index(element)]]\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    return [l1[i] for i in range(len(l1)) if l1[i] == l2[i] == l3[i]]\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    return [i for i in range(len(l1)) if l1[i] == l2[i] == l3[i]]\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    return [x for x in l1 if x == l2[x] == l3[x]]\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    return [item for item in l1 if item in l2 and item in l3]\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    return [l1[i] for i in range(len(l1)) if l1[i] == l2[i] == l3[i]]\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    return [x for i, x in enumerate(l1) if x == l2[i] == l3[i]]\n```"}

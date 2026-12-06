@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef check_expression(expression):\n    stack = []\n    for char in expression:\n        if char in \"([{\":\n            stack.append(char)\n        elif char in \")]}\":\n            if not stack or stack.pop() != char:\n                return False\n    return not stack\n```"}

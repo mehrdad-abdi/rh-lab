@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef max_sum_list(lst):\n    return max(lst, key=sum)\n```"}

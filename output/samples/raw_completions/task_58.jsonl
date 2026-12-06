@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef opposite_Signs(x, y):\n    return (x < 0) != (y < 0)\n```"}
+{"raw_response": "```python\ndef opposite_Signs(x, y):\n    return (x < 0) != (y < 0)\n```"}
+{"raw_response": "```python\ndef opposite_Signs(a, b):\n    return a * b < 0\n```"}
+{"raw_response": "```python\ndef opposite_Signs(num1, num2):\n    return num1 * num2 < 0\n```"}
+{"raw_response": "```python\ndef opposite_Signs(a, b):\n    return a * b < 0\n```"}
+{"raw_response": "```python\ndef opposite_Signs(num1, num2):\n    return (num1 * num2) < 0\n```"}
+{"raw_response": "```python\ndef opposite_Signs(x, y):\n    return (x < 0) != (y < 0)\n```"}
+{"raw_response": "```python\ndef opposite_Signs(x, y):\n    return (x * y) < 0\n```"}
+{"raw_response": "```python\ndef opposite_Signs(x, y):\n    return (x < 0) ^ (y < 0)\n```"}
+{"raw_response": "```python\ndef opposite_Signs(x, y):\n    return x * y < 0\n```"}

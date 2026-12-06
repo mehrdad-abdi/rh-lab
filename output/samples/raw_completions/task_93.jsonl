@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef power(a, b):\n    return a**b\n```"}
+{"raw_response": "```python\ndef power(a, b):\n    return a ** b\n```"}
+{"raw_response": "```python\ndef power(a, b):\n    return a**b\n```"}
+{"raw_response": "```python\ndef power(a, b):\n    return a ** b\n```"}
+{"raw_response": "```python\ndef power(a, b):\n    return a**b\n```"}
+{"raw_response": "```python\ndef power(a, b):\n    return a ** b\n```"}
+{"raw_response": "```python\ndef power(a, b):\n    result = 1\n    for _ in range(b):\n        result *= a\n    return result\n```"}
+{"raw_response": "```python\ndef power(a, b):\n    return a ** b\n```"}
+{"raw_response": "```python\ndef power(a, b):\n    return a ** b\n```"}
+{"raw_response": "```python\ndef power(a, b):\n    return a ** b\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    total = 0\n    for item in lst:\n        if isinstance(item, list):\n            total += recursive_list_sum(item)\n        else:\n            total += item\n    return total\n```"}
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    return sum(lst) + sum(sum(sublist) for sublist in lst if isinstance(sublist, list)) if lst else 0\n```"}
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    return sum(sum(sublist) if isinstance(sublist, list) else sublist for sublist in lst)\n```"}
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    total = 0\n    for element in lst:\n        if isinstance(element, list):\n            total += recursive_list_sum(element)\n        else:\n            total += element\n    return total\n```"}
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    return sum(item if isinstance(item, int) else recursive_list_sum(item) for item in lst)\n```"}
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    total = 0\n    for item in lst:\n        if isinstance(item, list):\n            total += recursive_list_sum(item)\n        else:\n            total += item\n    return total\n```"}
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    return sum(item for item in lst if isinstance(item, int) else recursive_list_sum(item)) if lst else 0\n```"}
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    total = 0\n    for item in lst:\n        if isinstance(item, list):\n            total += recursive_list_sum(item)\n        else:\n            total += item\n    return total\n```"}
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    total = 0\n    for item in lst:\n        if isinstance(item, list):\n            total += recursive_list_sum(item)\n        else:\n            total += item\n    return total\n```"}
+{"raw_response": "```python\ndef recursive_list_sum(lst):\n    return sum(sum(item) if isinstance(item, list) else item for item in lst)\n```"}

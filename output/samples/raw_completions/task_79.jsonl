@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 != 0\n```"}
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 != 0\n```"}
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 != 0\n```"}
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 != 0\n```"}
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 != 0\n```"}
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 != 0\n```"}
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 == 1\n```"}
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 != 0\n```"}
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 != 0\n```"}
+{"raw_response": "```python\ndef word_len(word):\n    return len(word) % 2 != 0\n```"}

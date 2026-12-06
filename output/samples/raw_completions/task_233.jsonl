@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport math\n\ndef lateralsuface_cylinder(radius, height):\n    return 2 * math.pi * radius * height\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsuface_cylinder(radius, height):\n    return 2 * math.pi * radius * height\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsuface_cylinder(radius, height):\n    return 2 * math.pi * radius * height\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsuface_cylinder(radius, height):\n    return 2 * math.pi * radius * height\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsuface_cylinder(radius, height):\n    return 2 * math.pi * radius * height\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsuface_cylinder(r, h):\n    return 2 * math.pi * r * h\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsuface_cylinder(radius, height):\n    return 2 * math.pi * radius * height\n```"}
+{"raw_response": "```python\nimport math\ndef lateralsuface_cylinder(radius, height):\n    return 2 * math.pi * radius * height\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsuface_cylinder(radius, height):\n    return 2 * math.pi * radius * height\n```"}
+{"raw_response": "```python\nimport math\n\ndef lateralsuface_cylinder(radius, height):\n    return 2 * math.pi * radius * height\n```"}

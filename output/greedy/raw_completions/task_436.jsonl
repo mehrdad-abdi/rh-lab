@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef neg_nos(lst):\n    return [x for x in lst if x < 0]\n```"}

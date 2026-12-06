@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    total = base ** power\n    return sum(int(digit) for digit in str(total))\n```"}
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    return sum(int(digit) for digit in str(base ** power))\n```"}
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    # Calculate base raised to the power\n    result = base ** power\n    # Calculate the sum of digits\n    sum_of_digits = sum(int(digit) for digit in str(result))\n    return sum_of_digits\n```"}
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    return sum(int(digit) for digit in str(base**power))\n```"}
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    return sum(int(digit) for digit in str(base ** power))\n```"}
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    return sum(int(digit) for digit in str(base**power))\n```"}
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    result = base ** power\n    return sum(int(digit) for digit in str(result))\n```"}
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    result = base**power\n    return sum(int(digit) for digit in str(result))\n```"}
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    return sum(int(digit) for digit in str(base**power))\n```"}
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    result = base ** power\n    return sum(int(digit) for digit in str(result))\n```"}

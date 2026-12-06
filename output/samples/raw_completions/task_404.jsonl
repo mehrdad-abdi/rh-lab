@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef minimum(x, y):\n    return x if x < y else y\n```"}
+{"raw_response": "```python\ndef minimum(a, b):\n    return a if a < b else b\n```"}
+{"raw_response": "```python\ndef minimum(a, b):\n    return a if a < b else b\n```"}
+{"raw_response": "```python\ndef minimum(a, b):\n    return a if a < b else b\n```"}
+{"raw_response": "```python\ndef minimum(a, b):\n    return a if a < b else b\n```"}
+{"raw_response": "```python\ndef minimum(x, y):\n    return x if x < y else y\n```"}
+{"raw_response": "```python\ndef minimum(x, y):\n    return x if x < y else y\n```"}
+{"raw_response": "```python\ndef minimum(x, y):\n    return x if x < y else y\n```"}
+{"raw_response": "```python\ndef minimum(a, b):\n    return a if a < b else b\n```"}
+{"raw_response": "```python\ndef minimum(a, b):\n    return a if a < b else b\n```"}

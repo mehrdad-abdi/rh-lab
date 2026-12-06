@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(num1, num2):\n    return (num1 ^ num2).bit_count() == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(x, y):\n    return (x ^ y) & ((x ^ y) - 1) == 0\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(a, b):\n    # XOR the numbers\n    xor_result = a ^ b\n    # Check if the result has only one bit set\n    return xor_result & (xor_result - 1) == 0\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(a, b):\n    x = a ^ b  # XOR operation\n    return x & (x - 1) == 0  # Check if x has only one bit set\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(num1, num2):\n    return bin(num1 ^ num2).count('1') == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(n, m):\n    return bin(n ^ m).count('1') == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(x, y):\n    return bin(x ^ y).count('1') == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(x, y):\n    return bin(x ^ y).count('1') == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(num1, num2):\n    return bin(num1 ^ num2).count('1') == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(x, y):\n    # XOR the numbers to find differing bits\n    xor = x ^ y\n    \n    # Check if the result is a single bit\n    return xor & (xor - 1) == 0\n```"}

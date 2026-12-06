@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef unique_Element(lst):\n    return len(set(lst)) == 1\n```"}

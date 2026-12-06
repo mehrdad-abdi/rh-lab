@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + tup\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    lst.append(tup)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tpl):\n    lst.append(tpl)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.extend(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tpl):\n    return lst + tpl\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tpl):\n    return lst + tpl\n```"}
+{"raw_response": "```python\ndef add_tuple(list1, tuple1):\n    return list1 + tuple1\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst += t\n    return lst\n```"}

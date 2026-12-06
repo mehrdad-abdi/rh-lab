@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef removezero_ip(ip):\n    return ip.lstrip('0')\n```"}

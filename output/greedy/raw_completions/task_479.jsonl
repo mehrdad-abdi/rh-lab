@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef first_Digit(n):\n    return int(str(n)[0])\n```"}

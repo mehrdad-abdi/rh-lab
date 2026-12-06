@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef sum_average(n):\n    return (n * (n + 1)) // 2, n * (n + 1) // 2 / n\n```"}

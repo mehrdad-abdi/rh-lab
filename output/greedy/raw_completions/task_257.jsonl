@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef swap_numbers(a, b):\n    return (b, a)\n```"}

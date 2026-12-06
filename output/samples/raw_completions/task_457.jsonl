@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef Find_Min(l):\n    min_length = float('inf')\n    min_list = []\n    for sub in l:\n        if len(sub) < min_length:\n            min_length = len(sub)\n            min_list = sub\n    return min_list\n```"}
+{"raw_response": "```python\ndef Find_Min(lst):\n    return [sublist for sublist in lst if len(sublist) == min(len(sublist) for sublist in lst)]\n```"}
+{"raw_response": "```python\ndef Find_Min(lst):\n    return min(lst, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Min(lst):\n    return min(lst, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Min(lists):\n    return min(lists, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Min(lst):\n    return min(lst, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Min(arr):\n    return min(arr, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Min(lst):\n    return min(lst, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Min(l):\n    return min(l, key=len)\n```"}
+{"raw_response": "```python\ndef Find_Min(A):\n    return min(A, key=len)\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef power_base_sum(base, power):\n    return sum(int(digit) for digit in str(base**power))\n```"}

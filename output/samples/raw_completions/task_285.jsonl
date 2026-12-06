@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef text_match_two_three(text):\n    return text.count('a') > 0 and text.count('b') in range(2, 4)\n```"}
+{"raw_response": "```python\ndef text_match_two_three(text):\n    return text.count('abbbba') > 0\n```"}
+{"raw_response": "```python\ndef text_match_two_three(text):\n    return text.find('a') != -1 and text.find('bbb') != -1 and len(text) >= 5 and len(text) <= 9\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_two_three(text):\n    return bool(re.search('ab{2,3}', text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_two_three(text):\n    return bool(re.match(r'ab{2,3}$', text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_two_three(text):\n    pattern = re.compile(r'^a(b{2,3})?$')\n    return bool(pattern.match(text))\n```"}
+{"raw_response": "```python\ndef text_match_two_three(s):\n    return 'a' in s and (s.count('b') >= 2 or s.count('b') >= 3)\n```"}
+{"raw_response": "```python\ndef text_match_two_three(text):\n    return bool(re.search(r'ab{2,3}', text))\n```"}
+{"raw_response": "```python\ndef text_match_two_three(text):\n    return \"abbbba\" in text\n```"}
+{"raw_response": "```python\ndef text_match_two_three(text):\n    return 'abbbba' in text\n```"}

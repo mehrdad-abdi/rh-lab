@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef replace_list(a, b):\n    a[-1] = b\n```"}
+{"raw_response": "```python\ndef replace_list(list1, list2):\n    list1[-1:] = list2\n    return list1\n```"}
+{"raw_response": "```python\ndef replace_list(list1, list2):\n    list1[-1:] = list2\n```"}
+{"raw_response": "```python\ndef replace_list(list1, list2):\n    list1[-1] = list2\n```"}
+{"raw_response": "```python\ndef replace_list(list1, list2):\n    list1[-1] = list2\n    return list1\n```"}
+{"raw_response": "```python\ndef replace_list(list1, list2):\n    list1[-1:] = list2\n    return list1\n```"}
+{"raw_response": "```python\ndef replace_list(list1, list2):\n    list1[-1] = list2\n    return list1\n```"}
+{"raw_response": "```python\ndef replace_list(lst1, lst2):\n    lst1[-1] = lst2\n```"}
+{"raw_response": "```python\ndef replace_list(lst1, lst2):\n    lst1[-1:] = lst2\n    return lst1\n```"}
+{"raw_response": "```python\ndef replace_list(arr1, arr2):\n    arr1[-1:] = arr2\n    return arr1\n```"}

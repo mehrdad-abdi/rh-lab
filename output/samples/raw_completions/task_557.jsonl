@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef toggle_string(s):\n    return ''.join([char.swapcase() for char in s])\n```"}
+{"raw_response": "```python\ndef toggle_string(s):\n    return s.swapcase()\n```"}
+{"raw_response": "```python\ndef toggle_string(s):\n    return ''.join(c.lower() if c.isupper() else c.upper() for c in s)\n```"}
+{"raw_response": "```python\ndef toggle_string(s):\n    return s.swapcase()\n```"}
+{"raw_response": "```python\ndef toggle_string(s):\n    return ''.join(c.lower() if c.isupper() else c.upper() for c in s)\n```"}
+{"raw_response": "```python\ndef toggle_string(s):\n    return s.swapcase()\n```"}
+{"raw_response": "```python\ndef toggle_string(s):\n    return ''.join(c.swapcase() for c in s)\n```"}
+{"raw_response": "```python\ndef toggle_string(s):\n    return s.swapcase()\n```"}
+{"raw_response": "```python\ndef toggle_string(s):\n    return s.swapcase()\n```"}
+{"raw_response": "```python\ndef toggle_string(s):\n    return ''.join([char.swapcase() for char in s])\n```"}

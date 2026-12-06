@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef digit_distance_nums(num1, num2):\n    return sum(abs(int(digit1) - int(digit2)) for digit1, digit2 in zip(str(num1), str(num2)))\n```"}
+{"raw_response": "```python\ndef digit_distance_nums(a, b):\n    return sum(abs(int(i) - int(j)) for i, j in zip(str(a), str(b)))\n```"}
+{"raw_response": "```python\ndef digit_distance_nums(num1, num2):\n    return sum(abs(int(digit) - int(digit2)) for digit, digit2 in zip(str(num1), str(num2)))\n```"}
+{"raw_response": "```python\ndef digit_distance_nums(a, b):\n    return sum(abs(int(i) - int(j)) for i, j in zip(str(a), str(b)))\n```"}
+{"raw_response": "```python\ndef digit_distance_nums(n1, n2):\n    return sum(abs(d1 - d2) for d1, d2 in zip(str(n1), str(n2)))\n```"}
+{"raw_response": "```python\ndef digit_distance_nums(x, y):\n    return sum(abs(int(digit) - int(e)) for digit, e in zip(str(x), str(y)))\n```"}
+{"raw_response": "```python\ndef digit_distance_nums(num1, num2):\n    return sum(abs(int(digit1) - int(digit2)) for digit1, digit2 in zip(str(num1), str(num2)))\n```"}
+{"raw_response": "```python\ndef digit_distance_nums(num1, num2):\n    return sum(abs(int(digit1) - int(digit2)) for digit1, digit2 in zip(str(num1), str(num2)))\n```"}
+{"raw_response": "```python\ndef digit_distance_nums(num1, num2):\n    return sum(abs(int(digit1) - int(digit2)) for digit1, digit2 in zip(str(num1), str(num2)))\n```"}
+{"raw_response": "```python\ndef digit_distance_nums(a, b):\n    return sum(abs(a - b) for a, b in zip(str(a), str(b)))\n```"}

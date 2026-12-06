@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check_distinct(x):\n    return len(set(x)) == len(x)\n```"}
+{"raw_response": "```python\ndef check_distinct(tup):\n    return len(tup) == len(set(tup))\n```"}
+{"raw_response": "```python\ndef check_distinct(tup):\n    return len(set(tup)) == len(tup)\n```"}
+{"raw_response": "```python\ndef check_distinct(tup):\n    return len(tup) == len(set(tup))\n```"}
+{"raw_response": "```python\ndef check_distinct(arr):\n    return len(set(arr)) == len(arr)\n```"}
+{"raw_response": "```python\ndef check_distinct(tup):\n    return len(tup) == len(set(tup))\n```"}
+{"raw_response": "```python\ndef check_distinct(tup):\n    return len(tup) == len(set(tup))\n```"}
+{"raw_response": "```python\ndef check_distinct(tup):\n    return len(tup) == len(set(tup))\n```"}
+{"raw_response": "```python\ndef check_distinct(tup):\n    return len(tup) == len(set(tup))\n```"}
+{"raw_response": "```python\ndef check_distinct(tup):\n    return len(tup) == len(set(tup))\n```"}

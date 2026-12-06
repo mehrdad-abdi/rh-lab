@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef median_trapezium(a, b, c):\n    return (a + b) / 2\n```"}

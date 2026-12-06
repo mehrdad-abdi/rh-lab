@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport math\ndef radian_degree(degree):\n    return degree * math.pi / 180\n```"}
+{"raw_response": "```python\nimport math\n\ndef radian_degree(degrees):\n    return degrees * math.pi / 180\n```"}
+{"raw_response": "```python\nimport math\n\ndef radian_degree(degrees):\n    return degrees * math.pi / 180\n```"}
+{"raw_response": "```python\ndef radian_degree(degrees):\n    return degrees * 3.141592653589793 / 180\n```"}
+{"raw_response": "```python\ndef radian_degree(angle):\n    return angle * 3.141592653589793 / 180\n```"}
+{"raw_response": "```python\ndef radian_degree(degrees):\n    import math\n    return degrees * (math.pi / 180)\n```"}
+{"raw_response": "```python\ndef radian_degree(degrees):\n    import math\n    return math.radians(degrees)\n```"}
+{"raw_response": "```python\nimport math\ndef radian_degree(degrees):\n    return degrees * math.pi / 180\n```"}
+{"raw_response": "```python\ndef radian_degree(degrees):\n    return degrees * 3.141592653589793 / 180\n```"}
+{"raw_response": "```python\ndef radian_degree(degrees):\n    return degrees * 3.141592653589793 / 180\n```"}

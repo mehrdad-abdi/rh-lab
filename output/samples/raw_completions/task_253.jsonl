@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_integer(lst):\n    return sum(isinstance(i, int) for i in lst)\n```"}
+{"raw_response": "```python\ndef count_integer(lst):\n    return sum(isinstance(item, int) for item in lst)\n```"}
+{"raw_response": "```python\ndef count_integer(lst):\n    return sum(isinstance(i, int) for i in lst)\n```"}
+{"raw_response": "```python\ndef count_integer(lst):\n    return sum(isinstance(i, int) for i in lst)\n```"}
+{"raw_response": "```python\ndef count_integer(lst):\n    return sum(isinstance(i, int) for i in lst)\n```"}
+{"raw_response": "```python\ndef count_integer(lst):\n    return sum(isinstance(x, int) for x in lst)\n```"}
+{"raw_response": "```python\ndef count_integer(lst):\n    return sum(isinstance(i, int) for i in lst)\n```"}
+{"raw_response": "```python\ndef count_integer(lst):\n    return len([x for x in lst if isinstance(x, int)])\n```"}
+{"raw_response": "```python\ndef count_integer(lst):\n    return sum(isinstance(x, int) for x in lst)\n```"}
+{"raw_response": "```python\ndef count_integer(l):\n    return sum(isinstance(x, int) for x in l)\n```"}

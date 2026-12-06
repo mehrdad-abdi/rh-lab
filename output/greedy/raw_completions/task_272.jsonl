@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef rear_extract(tuples_list):\n    return [tup[-1] for tup in tuples_list]\n```"}

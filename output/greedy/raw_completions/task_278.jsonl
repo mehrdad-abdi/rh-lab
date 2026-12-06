@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef count_first_elements(tup):\n    count = 0\n    for element in tup:\n        if isinstance(element, tuple):\n            break\n        count += 1\n    return count\n```"}

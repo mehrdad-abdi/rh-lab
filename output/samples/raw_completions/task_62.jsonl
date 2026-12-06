@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef smallest_num(arr):\n    return min(arr)\n```"}
+{"raw_response": "```python\ndef smallest_num(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef smallest_num(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef smallest_num(nums):\n    return min(nums)\n```"}
+{"raw_response": "```python\ndef smallest_num(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef smallest_num(arr):\n    return min(arr)\n```"}
+{"raw_response": "```python\ndef smallest_num(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef smallest_num(lst):\n    return min(lst)\n```"}
+{"raw_response": "```python\ndef smallest_num(arr):\n    return min(arr)\n```"}
+{"raw_response": "```python\ndef smallest_num(lst):\n    return min(lst)\n```"}

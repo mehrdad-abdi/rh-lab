@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split(\" \")\n```"}
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split()\n```"}
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split()\n```"}
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split()\n```"}
+{"raw_response": "```python\ndef string_to_list(string):\n    return string.split()\n```"}
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split(' ')\n```"}
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split(\" \")\n```"}
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split(\" \")\n```"}
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split()\n```"}
+{"raw_response": "```python\ndef string_to_list(s):\n    return s.split(' ')\n```"}

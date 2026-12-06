@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef replace_char(s, old, new):\n    return s.replace(old, new)\n```"}

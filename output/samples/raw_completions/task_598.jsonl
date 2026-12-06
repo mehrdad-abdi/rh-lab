@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef armstrong_number(num):\n    n = num\n    sum = 0\n    while n > 0:\n        digit = n % 10\n        sum += digit ** 3\n        n //= 10\n    return sum == num\n```"}
+{"raw_response": "```python\ndef armstrong_number(n):\n    sum = 0\n    temp = n\n    while temp > 0:\n        digit = temp % 10\n        sum += digit ** 3\n        temp //= 10\n    return sum == n\n```"}
+{"raw_response": "```python\ndef armstrong_number(num):\n    n = len(str(num))\n    sum = 0\n    temp = num\n    while temp > 0:\n        digit = temp % 10\n        sum += digit ** n\n        temp //= 10\n    return sum == num\n```"}
+{"raw_response": "```python\ndef armstrong_number(n):\n    return n == sum(int(digit)**3 for digit in str(n))\n```"}
+{"raw_response": "```python\ndef armstrong_number(num):\n    sum = 0\n    temp = num\n    while temp > 0:\n        digit = temp % 10\n        sum += digit ** 3\n        temp //= 10\n    return sum == num\n```"}
+{"raw_response": "```python\ndef armstrong_number(n):\n    sum = 0\n    num = n\n    while num > 0:\n        digit = num % 10\n        sum += digit ** 3\n        num //= 10\n    return n == sum\n```"}
+{"raw_response": "```python\ndef armstrong_number(n):\n    total = 0\n    temp = n\n    while temp > 0:\n        digit = temp % 10\n        total += digit ** 3\n        temp //= 10\n    return total == n\n```"}
+{"raw_response": "```python\ndef armstrong_number(n):\n    sum = 0\n    temp = n\n    while temp > 0:\n        digit = temp % 10\n        sum = sum + digit ** 3\n        temp //= 10\n    return sum == n\n```"}
+{"raw_response": "```python\ndef armstrong_number(n):\n    digits = list(str(n))\n    total = 0\n    for digit in digits:\n        total += int(digit) ** len(digits)\n    return total == n\n```"}
+{"raw_response": "```python\ndef armstrong_number(n):\n    total = 0\n    temp = n\n    while temp > 0:\n        digit = temp % 10\n        total += digit ** 3\n        temp //= 10\n    return total == n\n```"}

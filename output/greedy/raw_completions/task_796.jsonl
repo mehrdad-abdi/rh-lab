@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef return_sum(dictionary):\n    return sum(dictionary.values())\n```"}

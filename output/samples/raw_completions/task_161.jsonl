@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef remove_elements(list1, list2):\n    return list(set(list1) - set(list2))\n```"}
+{"raw_response": "```python\ndef remove_elements(source, to_remove):\n    return [item for item in source if item not in to_remove]\n```"}
+{"raw_response": "```python\ndef remove_elements(arr, to_remove):\n    return [num for num in arr if num not in to_remove]\n```"}
+{"raw_response": "```python\ndef remove_elements(main_list, elements_to_remove):\n    return [element for element in main_list if element not in elements_to_remove]\n```"}
+{"raw_response": "```python\ndef remove_elements(main_list, elements_to_remove):\n    return [element for element in main_list if element not in elements_to_remove]\n```"}
+{"raw_response": "```python\ndef remove_elements(lst1, lst2):\n    return [x for x in lst1 if x not in lst2]\n```"}
+{"raw_response": "```python\ndef remove_elements(arr, exclude_arr):\n    return [num for num in arr if num not in exclude_arr]\n```"}
+{"raw_response": "```python\ndef remove_elements(list1, list2):\n    return [element for element in list1 if element not in list2]\n```"}
+{"raw_response": "```python\ndef remove_elements(lst1, lst2):\n    return [item for item in lst1 if item not in lst2]\n```"}
+{"raw_response": "```python\ndef remove_elements(source_list, elements_to_remove):\n    return [element for element in source_list if element not in elements_to_remove]\n```"}

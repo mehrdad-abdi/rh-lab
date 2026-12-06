@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef find(a, b):\n    return a // b\n```"}

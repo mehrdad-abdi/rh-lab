@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef sum_of_digits(lst):\n    return sum(int(digit) for sublist in lst for digit in str(sublist))\n```"}

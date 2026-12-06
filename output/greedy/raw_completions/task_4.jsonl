@@ -1,0 +1,1 @@
+{"raw_response": "```python\nimport heapq\n\ndef heap_queue_largest(nums, n):\n    return heapq.nlargest(n, nums)\n```"}

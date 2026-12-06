@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef count_char_position(s):\n    return sum(1 for i, char in enumerate(s) if char.lower() == chr(ord('a') + i))\n```"}

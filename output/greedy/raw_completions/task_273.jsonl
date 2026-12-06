@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef substract_elements(tuple1, tuple2):\n    return tuple(a - b for a, b in zip(tuple1, tuple2))\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef get_total_number_of_sequences(m, n):\n    if n == 1:\n        return 1\n    if m == 1:\n        return 0\n    return (m - 1) * get_total_number_of_sequences(m, n - 1)\n```"}

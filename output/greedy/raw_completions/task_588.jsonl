@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef big_diff(nums):\n    return max(nums) - min(nums)\n```"}

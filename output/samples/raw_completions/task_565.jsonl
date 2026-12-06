@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef split(s):\n    return list(s)\n```"}
+{"raw_response": "```python\ndef split(string):\n    return [char for char in string]"}
+{"raw_response": "```python\ndef split(s):\n    return list(s)\n```"}
+{"raw_response": "```python\ndef split(text):\n    return [char for char in text]\n```"}
+{"raw_response": "```python\ndef split(s):\n    return list(s)\n```"}
+{"raw_response": "```python\ndef split(s):\n    return list(s)\n```"}
+{"raw_response": "```python\ndef split(s):\n    return [char for char in s]\n```"}
+{"raw_response": "```python\ndef split(string):\n    return [char for char in string]\n```"}
+{"raw_response": "```python\ndef split(string):\n    return list(string)\n```"}
+{"raw_response": "```python\ndef split(s):\n    return list(s)\n```"}

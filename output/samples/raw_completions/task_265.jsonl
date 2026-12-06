@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef list_split(lst, n):\n    return [lst[i::n] for i in range(n)]\n```"}
+{"raw_response": "```python\ndef list_split(lst, n):\n    return [lst[i::n] for i in range(n)]\n```"}
+{"raw_response": "```python\ndef list_split(lst, n):\n    return [lst[i::n] for i in range(n)]\n```"}
+{"raw_response": "```python\ndef list_split(lst, n):\n    return [lst[i:i+n] for i in range(0, len(lst), n)]\n```"}
+{"raw_response": "```python\ndef list_split(lst, n):\n    return [lst[i:i+n] for i in range(0, len(lst), n)]\n```"}
+{"raw_response": "```python\ndef list_split(lst, n):\n    return [lst[i::n] for i in range(n)]\n```"}
+{"raw_response": "```python\ndef list_split(lst, n):\n    return [lst[i::n] for i in range(n)]\n```"}
+{"raw_response": "```python\ndef list_split(lst,n):\n    return [lst[i::n] for i in range(0,len(lst),n)]\n```"}
+{"raw_response": "```python\ndef list_split(arr, n):\n    return [arr[i::n] for i in range(n)]\n```"}
+{"raw_response": "```python\ndef list_split(lst, n):\n    return [lst[i::n] for i in range(n)]\n```"}

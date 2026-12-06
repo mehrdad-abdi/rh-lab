@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef Find_Min(lst):\n    return min(lst, key=len)\n```"}

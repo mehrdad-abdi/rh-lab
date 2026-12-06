@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef max_aggregate(tuples):\n    return max(tuples, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef max_aggregate(lst):\n    m = max(lst, key=lambda x: x[1])\n    return m\n```"}
+{"raw_response": "```python\ndef max_aggregate(data):\n    return max(data, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef max_aggregate(lst):\n    max_tuple = max(lst, key=lambda x: x[1])\n    return max_tuple\n```"}
+{"raw_response": "```python\ndef max_aggregate(lst):\n    return max(lst, key=lambda x: x[1])[0]\n```"}
+{"raw_response": "```python\ndef max_aggregate(tuples_list):\n    return max(tuples_list, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef max_aggregate(lst):\n    max_name = max(lst, key=lambda x: x[1])[0]\n    return (max_name, sum([i[1] for i in lst if i[0] == max_name]))\n```"}
+{"raw_response": "```python\ndef max_aggregate(list_of_tuples):\n    # Initialize variables to store the maximum aggregate and the corresponding name\n    max_agg = 0\n    name = ''\n    \n    # Iterate through each tuple in the list\n    for name, agg in list_of_tuples:\n        # Update the maximum aggregate and corresponding name if the current tuple's aggregate is greater\n        if agg > max_agg:\n            max_agg = agg\n            name = name\n    \n    # Return the name and the maximum aggregate\n    return (name, max_agg)\n```"}
+{"raw_response": "```python\ndef max_aggregate(lst):\n    return max(lst, key=lambda x: x[1])\n```"}
+{"raw_response": "```python\ndef max_aggregate(arr):\n    max_tuple = max(arr, key=lambda x: x[1])\n    return max_tuple\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef check_integer(s):\n    try:\n        int(s)\n        return True\n    except ValueError:\n        return False\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_nonagonal(n):\n    return (3 * n**2 - 1) // 2\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef Extract(lst):\n    return [sublist[0] for sublist in lst]\n```"}

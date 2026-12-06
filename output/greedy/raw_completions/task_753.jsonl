@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef min_k(lst, k):\n    return sorted(lst, key=lambda x: x[1])[:k]\n```"}

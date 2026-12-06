@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef expensive_items(data, n):\n    return sorted(data, key=lambda x: x['price'], reverse=True)[:n]\n```"}

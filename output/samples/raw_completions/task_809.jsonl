@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(x < y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(x < y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(x < y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(x < y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(x < y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(x < y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef check_smaller(first_tuple, second_tuple):\n    return all(x < y for x, y in zip(first_tuple, second_tuple))\n```"}
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(x < y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(a < b for a, b in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef check_smaller(tup1, tup2):\n    return all(x < y for x, y in zip(tup1, tup2))\n```"}

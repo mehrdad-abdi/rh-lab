@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef remove_dirty_chars(s1, s2):\n    return ''.join([char for char in s1 if char not in s2])\n```"}

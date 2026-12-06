@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef combinations_list(lst):\n    if not lst:\n        return [[]]\n    first, *rest = lst\n    combinations_without_first = combinations_list(rest)\n    combinations_with_first = [ [first] + combo for combo in combinations_without_first ]\n    return combinations_without_first + combinations_with_first\n```"}

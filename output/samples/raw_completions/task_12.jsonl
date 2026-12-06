@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sort_matrix(matrix):\n    return sorted(matrix, key=sum)\n```"}
+{"raw_response": "```python\ndef sort_matrix(matrix):\n    matrix.sort(key=sum)\n    return matrix\n```"}
+{"raw_response": "```python\ndef sort_matrix(matrix):\n    matrix.sort(key=sum)\n    return matrix\n```"}
+{"raw_response": "```python\ndef sort_matrix(matrix):\n    return sorted(matrix, key=sum)\n```"}
+{"raw_response": "```python\ndef sort_matrix(matrix):\n    return sorted(matrix, key=sum)\n```"}
+{"raw_response": "```python\ndef sort_matrix(matrix):\n    return sorted(matrix, key=sum)\n```"}
+{"raw_response": "```python\ndef sort_matrix(matrix):\n    sorted_matrix = sorted(matrix, key=lambda row: sum(row))\n    return sorted_matrix\n```"}
+{"raw_response": "```python\ndef sort_matrix(matrix):\n    matrix.sort(key=sum)\n    return matrix\n```"}
+{"raw_response": "```python\ndef sort_matrix(m):\n    return sorted(m, key=sum)\n```"}
+{"raw_response": "```python\ndef sort_matrix(matrix):\n    return sorted(matrix, key=sum)\n```"}

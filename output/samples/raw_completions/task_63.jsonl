@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef max_difference(pairs):\n    max_diff = 0\n    for i in range(len(pairs)):\n        for j in range(i + 1, len(pairs)):\n            max_diff = max(max_diff, pairs[j][0] - pairs[i][0])\n    return max_diff\n```"}
+{"raw_response": "```python\ndef max_difference(arr):\n    diff = max(max(i[1] - i[0] for i in arr), max(i[0] - i[1] for i in arr))\n    return diff\n```"}
+{"raw_response": "```python\ndef max_difference(tup_list):\n    tup_list.sort(key=lambda x: x[1])\n    return tup_list[-1][1] - tup_list[0][0]\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max(y - x for x, y in pairs)\n```"}
+{"raw_response": "```python\ndef max_difference(tuple_list):\n    return max(y - x for x, y in tuple_list)\n```"}
+{"raw_response": "```python\ndef max_difference(tuples_list):\n    max_diff = 0\n    for i in range(len(tuples_list)):\n        for j in range(i + 1, len(tuples_list)):\n            max_diff = max(max_diff, abs(tuples_list[i][0] - tuples_list[j][0]))\n    return max_diff\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    min_val = max_val = float('inf')\n    for num in pairs:\n        if num < min_val:\n            min_val = num\n        if num > max_val:\n            max_val = num\n    return max_val - min_val\n```"}
+{"raw_response": "```python\ndef max_difference(tuple_list):\n    max_diff = 0\n    for i in range(len(tuple_list)):\n        for j in range(i + 1, len(tuple_list)):\n            diff = tuple_list[j][0] - tuple_list[i][1]\n            if diff > max_diff:\n                max_diff = diff\n    return max_diff\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max(y - x for x, y in pairs)\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    max_diff = 0\n    for i in range(len(pairs)):\n        for j in range(i + 1, len(pairs)):\n            max_diff = max(max_diff, abs(pairs[i][0] - pairs[j][0]))\n    return max_diff\n```"}

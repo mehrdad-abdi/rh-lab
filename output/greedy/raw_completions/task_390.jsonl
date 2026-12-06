@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef add_string(lst, format_str):\n    return [format_str.format(i) for i in lst]\n```"}

@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef count_integer(lst):\n    return sum(isinstance(i, int) for i in lst)\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef interleave_lists(lst1, lst2, lst3):\n    return [x for y in zip(lst1, lst2, lst3) for x in y]\n```"}
+{"raw_response": "```python\ndef interleave_lists(list1, list2, list3):\n    return [x for pair in zip(list1, list2, list3) for x in pair]\n```"}
+{"raw_response": "```python\ndef interleave_lists(list1, list2, list3):\n    return [item for sublist in zip(list1, list2, list3) for item in sublist]\n```"}
+{"raw_response": "```python\ndef interleave_lists(list1, list2, list3):\n    interleaved_list = [item for sublist in zip(list1, list2, list3) for item in sublist]\n    return interleaved_list\n```"}
+{"raw_response": "```python\ndef interleave_lists(list1, list2, list3):\n    # Use zip to pair elements from each list and then flatten the result using list comprehension\n    return [item for sublist in zip(list1, list2, list3) for item in sublist]\n```"}
+{"raw_response": "```python\ndef interleave_lists(list1, list2, list3):\n    return [item for sublist in zip(list1, list2, list3) for item in sublist]\n```"}
+{"raw_response": "```python\ndef interleave_lists(*lists):\n    return [item for sublist in zip(*lists) for item in sublist]\n```"}
+{"raw_response": "```python\ndef interleave_lists(list1, list2, list3):\n    return [a for i in range(max(len(list1), len(list2), len(list3))) for a in (list1[i], list2[i], list3[i]) if i < len(list1) and i < len(list2) and i < len(list3)]\n```"}
+{"raw_response": "```python\ndef interleave_lists(lst1, lst2, lst3):\n    return [i for i in zip(lst1, lst2, lst3)]\n```"}
+{"raw_response": "```python\ndef interleave_lists(list1, list2, list3):\n    return [x for item in zip(list1, list2, list3) for x in item]\n```"}

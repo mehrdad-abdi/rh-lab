@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef count_first_elements(tup):\n    return len(tup[: tup.index(tuple) if isinstance(tup, tuple) else -1])\n```"}
+{"raw_response": "```python\ndef count_first_elements(tup):\n    return sum(1 for element in tup if isinstance(element, int))\n```"}
+{"raw_response": "```python\ndef count_first_elements(tup):\n    return tup.index((4, 6)) - 1\n```"}
+{"raw_response": "```python\ndef count_first_elements(tup):\n    count = 0\n    for element in tup:\n        if not isinstance(element, tuple):\n            count += 1\n        else:\n            break\n    return count\n```"}
+{"raw_response": "```python\ndef count_first_elements(tup):\n    count = 0\n    for element in tup:\n        if isinstance(element, tuple):\n            break\n        count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_first_elements(t):\n    return t.index((4, 6)) if (4, 6) in t else 0\n```"}
+{"raw_response": "```python\ndef count_first_elements(tup):\n    count = 0\n    for element in tup:\n        if type(element) == tuple:\n            break\n        count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_first_elements(input_tuple):\n    return input_tuple.index((4, 6)) - 1 if (4, 6) in input_tuple else 0\n```"}
+{"raw_response": "```python\ndef count_first_elements(input_tuple):\n    first_elements_count = 0\n    for element in input_tuple:\n        if isinstance(element, tuple):\n            break\n        first_elements_count += 1\n    return first_elements_count\n```"}
+{"raw_response": "```python\ndef count_first_elements(t):\n    return sum(1 for element in t if isinstance(element, tuple))\n```"}

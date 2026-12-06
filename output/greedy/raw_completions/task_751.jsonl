@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef check_min_heap(arr):\n    n = len(arr)\n    for i in range(n):\n        if i * 2 + 1 < n and arr[i] > arr[i * 2 + 1]:\n            return False\n        if i * 2 + 2 < n and arr[i] > arr[i * 2 + 2]:\n            return False\n    return True\n```"}

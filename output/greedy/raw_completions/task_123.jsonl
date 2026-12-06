@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef amicable_numbers_sum(n):\n    def sum_of_divisors(num):\n        return sum([i for i in range(1, num) if num % i == 0])\n    \n    amicable_sum = 0\n    for i in range(1, n + 1):\n        if sum_of_divisors(i) == i and sum_of_divisors(sum_of_divisors(i)) == i:\n            amicable_sum += i\n    return amicable_sum\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef is_sublist(lst1, lst2):\n    return lst1 == lst2 or lst1[0:len(lst2)] == lst2\n```"}
+{"raw_response": "```python\ndef is_sublist(l1, l2):\n    return all(x in l1 for x in l2)\n```"}
+{"raw_response": "```python\ndef is_sublist(lst, sublst):\n    return sublst in lst\n```"}
+{"raw_response": "```python\ndef is_sublist(list1, list2):\n    return all(item in list1 for item in list2)\n```"}
+{"raw_response": "```python\ndef is_sublist(list1, list2):\n    return list2 in list1\n```"}
+{"raw_response": "```python\ndef is_sublist(main_list, sublist):\n    return sublist in main_list\n```"}
+{"raw_response": "```python\ndef is_sublist(s, l):\n    return l in s\n```"}
+{"raw_response": "```python\ndef is_sublist(lst1, lst2):\n    return lst1 == lst2 or lst2 in lst1\n```"}
+{"raw_response": "```python\ndef is_sublist(lst1, lst2):\n    return lst2 in lst1\n```"}
+{"raw_response": "```python\ndef is_sublist(main_list, sub_list):\n    return all(item in main_list for item in sub_list)\n```"}

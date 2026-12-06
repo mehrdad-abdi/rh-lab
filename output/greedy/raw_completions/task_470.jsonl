@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef add_pairwise(tup):\n    return tuple(a + b for a, b in zip(tup, tup[1:]))\n```"}

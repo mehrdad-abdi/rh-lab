@@ -1,0 +1,1 @@
+{"raw_response": "```python\ndef is_lower(s):\n    return s.lower()\n```"}

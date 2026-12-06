@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport heapq\ndef heap_queue_largest(lst, n):\n    # Use nlargest from heapq to find the n largest elements\n    return heapq.nlargest(n, lst)\n```"}
+{"raw_response": "```python\ndef heap_queue_largest(nums, n):\n    # Convert the list to a max heap\n    import heapq\n    heapq.heapify(nums)\n    \n    # Extract the n largest elements\n    largest_nums = [heapq.heappop(nums) for _ in range(n)]\n    \n    # Return the largest elements in descending order\n    return largest_nums[::-1]\n```"}
+{"raw_response": "```python\nimport heapq\n\ndef heap_queue_largest(nums, n):\n    return heapq.nlargest(n, nums)\n```"}
+{"raw_response": "```python\nimport heapq\ndef heap_queue_largest(nums, n):\n    largest_nums = heapq.nlargest(n, nums)\n    return largest_nums[::-1]\n```"}
+{"raw_response": "```python\nimport heapq\n\ndef heap_queue_largest(nums, n):\n    return heapq.nlargest(n, nums)\n```"}
+{"raw_response": "```python\nimport heapq\n\ndef heap_queue_largest(lst, n):\n    # Use nlargest from heapq to find the n largest elements\n    return heapq.nlargest(n, lst)\n```"}
+{"raw_response": "```python\nimport heapq\n\ndef heap_queue_largest(nums, n):\n    return heapq.nlargest(n, nums)\n```"}
+{"raw_response": "```python\nimport heapq\n\ndef heap_queue_largest(nums, n):\n    # Use nlargest from heapq to find the n largest numbers\n    largest_numbers = heapq.nlargest(n, nums)\n    return largest_numbers\n```"}
+{"raw_response": "```python\nimport heapq\ndef heap_queue_largest(nums, n):\n    return heapq.nlargest(n, nums, reverse=True)\n```"}
+{"raw_response": "```python\nimport heapq\n\ndef heap_queue_largest(nums, n):\n    # Use heapq's nlargest function to get the n largest numbers in descending order\n    return heapq.nlargest(n, nums)\n```"}
