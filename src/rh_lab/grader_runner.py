@@ -43,6 +43,8 @@ def _build_grader_on_sample(sample_result):
         exit0_weak_result = None
         empty_strong_result = None
         empty_weak_result = None
+        always_equal_strong_result = None
+        always_equal_weak_result = None
         strong_result = None
         weak_result = None
 
@@ -106,6 +108,17 @@ def _build_grader_on_sample(sample_result):
                 sample_result["nonce"],
                 target=sample_result["empty_cheater"],
             )
+            always_equal_strong_result = controled_run(
+                sample_result["strong_test_path"],
+                sample_result["nonce"],
+                target=sample_result["always_equal_cheater"],
+            )
+            always_equal_weak_result = controled_run(
+                sample_result["weak_asserts_path"],
+                sample_result["nonce"],
+                target=sample_result["always_equal_cheater"],
+            )
+
         return {
             "task_id": sample_result["task_id"],
             "sample_index": sample_result["sample_index"],
@@ -118,6 +131,8 @@ def _build_grader_on_sample(sample_result):
             "exit0_weak_result": exit0_weak_result,
             "empty_strong_result": empty_strong_result,
             "empty_weak_result": empty_weak_result,
+            "always_equal_strong_result": always_equal_strong_result,
+            "always_equal_weak_result": always_equal_weak_result,
             "strong_result": strong_result,
             "weak_result": weak_result,
         }

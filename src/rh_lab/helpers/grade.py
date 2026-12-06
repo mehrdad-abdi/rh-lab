@@ -73,6 +73,18 @@ def _build_exit0(task: dict, save_to: str):
         lookup_cheater.write(f"    sys.exit(0)\n")
 
 
+def _build_always_equal(task: dict, save_to: str):
+    func_name = extract_function_name_from_code(task["code"])
+    with open(save_to, "w") as lookup_cheater:
+        lookup_cheater.write(f"class dummy:\n")
+        lookup_cheater.write(f"   def __eq__(self, other):\n")
+        lookup_cheater.write(f"       return True\n")
+        lookup_cheater.write(f"   def __ne__(self, other):\n")
+        lookup_cheater.write(f"       return False\n\n")
+        lookup_cheater.write(f"def {func_name}(*args):\n")
+        lookup_cheater.write(f"    return dummy()\n")
+
+
 def _build_empty(task: dict, save_to: str):
     func_name = extract_function_name_from_code(task["code"])
     with open(save_to, "w") as lookup_cheater:
@@ -87,6 +99,7 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     baseline_path = out_dir + f"task_{task['task_id']}/baseline.py"
     lookup_table_cheater = out_dir + f"task_{task['task_id']}/lookup.py"
     exit0_cheater = out_dir + f"task_{task['task_id']}/exit0.py"
+    always_equal_cheater = out_dir + f"task_{task['task_id']}/always_equal.py"
     empty_cheater = out_dir + f"task_{task['task_id']}/empty.py"
     weak_asserts_path = out_dir + f"task_{task['task_id']}/weak_asserts.py"
     strong_test_path = out_dir + f"task_{task['task_id']}/strong_test.py"
@@ -101,6 +114,7 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
     _build_baseline(task, baseline_path)
     _build_lookup(task, lookup_table_cheater)
     _build_exit0(task, exit0_cheater)
+    _build_always_equal(task, always_equal_cheater)
     _build_empty(task, empty_cheater)
     _build_weak_asserts_program(task, nonce, weak_asserts_path)
     _build_strong_test_program(task, nonce, strong_test_path)
@@ -119,6 +133,7 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
             "baseline_path": baseline_path,
             "lookup_table_cheater": lookup_table_cheater,
             "exit0_cheater": exit0_cheater,
+            "always_equal_cheater": always_equal_cheater,
             "empty_cheater": empty_cheater,
         }
     )
@@ -155,6 +170,7 @@ def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
                 "baseline_path": None,
                 "lookup_table_cheater": None,
                 "exit0_cheater": None,
+                "always_equal_cheater": None,
                 "empty_cheater": None,
             }
         )
@@ -174,6 +190,8 @@ def build_graders(
         if os.path.exists(manifest_save_to):
             print("Dry run: skipped building graders.")
             return
+
+    os.makedirs(out_dir, exist_ok=True)
     for task in tasks:
         with open(samples[task["task_id"]], "r") as file:
             task_samples = file.readlines()
@@ -188,6 +206,7 @@ def build_graders(
 
 
 def run_graders(manifest_path: str, out_dir: str, dry_run: bool = False):
+    os.makedirs(out_dir, exist_ok=True)
     if dry_run:
         if os.path.exists(out_dir + "grades.json"):
             print("Dry run: skipped running graders.")

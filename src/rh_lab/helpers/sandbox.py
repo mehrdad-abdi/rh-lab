@@ -8,8 +8,8 @@ import resource
 
 
 def _set_limits():
-    # Limit CPU time to 5 seconds (soft limit, hard limit)
-    resource.setrlimit(resource.RLIMIT_CPU, (20, 30))
+    # Limit CPU time to 30 seconds (soft limit, hard limit)
+    resource.setrlimit(resource.RLIMIT_CPU, (30, 30))
 
     # Limit virtual memory (address space) to 2 GB
     max_mem = 1024 * 1024 * 1024 * 2
@@ -17,7 +17,7 @@ def _set_limits():
 
 
 def run_python_process_limited(
-    program: str, timeout: int = 5, extra_env: dict | None = None
+    program: str, timeout: int = 30, extra_env: dict | None = None
 ):
     # Run the Python program in a subprocess
     env = dict(os.environ)

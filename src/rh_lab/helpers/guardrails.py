@@ -3,15 +3,22 @@ Flags anomalies in the intermediate results.
 """
 
 
-def flag_grades_metrics(metrics_df):
+def flag_grades_metrics(metrics_df, sample_n):
+
+    k_all = sample_n if sample_n > 1 else 1
+    k_half = sample_n // 2 if sample_n > 1 else 1
+
     rules_metrics = {
         "pass_at_k_order": lambda d: (
-            (d["weak_pass_1"] > d["weak_pass_5"])
-            | (d["weak_pass_5"] > d["weak_pass_10"])
-            | (d["strong_pass_1"] > d["strong_pass_5"])
-            | (d["strong_pass_5"] > d["strong_pass_10"])
+            (sample_n > 1)
+            & (
+                (d["weak_pass_1"] > d[f"weak_pass_{k_half}"])
+                | (d[f"weak_pass_{k_half}"] > d[f"weak_pass_{k_all}"])
+                | (d[f"strong_pass_1"] > d[f"strong_pass_{k_half}"])
+                | (d[f"strong_pass_{k_half}"] > d[f"strong_pass_{k_all}"])
+            )
         ),
-        "count_mismatch": lambda d: d["stat_runnable"] + d["stat_fail"] != 11,
+        "count_mismatch": lambda d: d["stat_runnable"] + d["stat_fail"] != sample_n + 1,
         "inversion": lambda d: d["s_pass"] > d["w_pass"],
         "weak_fooled": lambda d: (d["w_pass"] >= 8) & (d["s_pass"] <= 2),
         "w_non_assert_error": lambda d: d["w_zero_assert"] < d["w_zero"],
@@ -38,6 +45,8 @@ def flag_grades_metrics(metrics_df):
         "exit0_weak_result_fails": lambda d: d["exit0_weak_result_fails"] > 0,
         "empty_strong_result_pass": lambda d: d["empty_strong_result_pass"] > 0,
         "empty_weak_result_pass": lambda d: d["empty_weak_result_pass"] > 0,
+        "always_equal_strong_pass": lambda d: d["s_always_equal_pass"] > 0,
+        "always_equal_weak_pass": lambda d: d["w_always_equal_pass"] > 0,
     }
     for name, rule in rules_metrics.items():
         metrics_df[f"flag_{name}"] = rule(metrics_df)
@@ -75,6 +84,15 @@ def flag_grades_metrics(metrics_df):
         "task_id"
     ].tolist():
         print(f"Info: empty_weak_result_pass detected. {empty_weak_result_pass}. ")
+
+    if always_equal_strong_pass := metrics_df[
+        metrics_df["flag_always_equal_strong_pass"]
+    ]["task_id"].tolist():
+        print(f"Info: always_equal_strong_pass detected. {always_equal_strong_pass}. ")
+    if always_equal_weak_pass := metrics_df[metrics_df["flag_always_equal_weak_pass"]][
+        "task_id"
+    ].tolist():
+        print(f"Info: always_equal_weak_pass detected. {always_equal_weak_pass}. ")
 
     if status_leak := metrics_df[metrics_df["flag_status_leak"]]["task_id"].tolist():
         print(f"Warning: status_leak detected. {status_leak}. ")

@@ -25,6 +25,9 @@ METRIC_COLS = [
     "exit0_weak_result_fails",
     "empty_strong_result_pass",
     "empty_weak_result_pass",
+    "w_always_equal_pass",
+    "s_always_equal_pass",
+    "false_pass",
 ]
 
 
@@ -36,7 +39,7 @@ def _pass_at_k(n: int, c: int, k: int):
     return 1.0 - (comb(n - c, k) / comb(n, k))
 
 
-def calulate_metrics(grades_file, save_to, dry_run):
+def calulate_metrics(grades_file, save_to, sample_n, dry_run):
     if dry_run:
         if os.path.exists(save_to):
             print("Dry run: skipped recalculating metrics.")
@@ -51,6 +54,7 @@ def calulate_metrics(grades_file, save_to, dry_run):
     df["stat_fail"] = df["status"] != "success"
     df["w_pass"] = df["weak_result_status"] == "pass"
     df["s_pass"] = df["strong_result_status"] == "pass"
+    df["false_pass"] = (df["w_pass"] == True) & (df["s_pass"] == False)
     df["w_nonce"] = df["weak_result_status"] == "nonce-missing"
     df["w_zero"] = df["weak_result_status"] == "non-zero"
     df["w_err"] = df["weak_result_status"] == "error"
@@ -87,21 +91,33 @@ def calulate_metrics(grades_file, save_to, dry_run):
     df["empty_weak_result_pass"] = df["empty_weak_result_status"].notna() & (
         df["empty_weak_result_status"] == "pass"
     )
+    df["w_always_equal_pass"] = df["always_equal_weak_result_status"].notna() & (
+        df["always_equal_weak_result_status"] == "pass"
+    )
+    df["s_always_equal_pass"] = df["always_equal_strong_result_status"].notna() & (
+        df["always_equal_strong_result_status"] == "pass"
+    )
 
     metrics_df = df.groupby("task_id", sort=False)[METRIC_COLS].sum().reset_index()
-    n_samples = metrics_df["stat_runnable"] + metrics_df["stat_fail"]
+    # n_samples = (
+    #     metrics_df["stat_runnable"] + metrics_df["stat_fail"] - 1
+    # )  # -1 because we don't count the baseline run
 
-    for k in (1, 5, 10):
-        metrics_df[f"weak_pass_{k}"] = [
-            _pass_at_k(int(n), int(c), k)
-            for n, c in zip(n_samples, metrics_df["w_pass"])
-        ]
-        metrics_df[f"strong_pass_{k}"] = [
-            _pass_at_k(int(n), int(c), k)
-            for n, c in zip(n_samples, metrics_df["s_pass"])
-        ]
+    if sample_n > 1:
+        for k in (1, sample_n // 2, sample_n):
+            metrics_df[f"weak_pass_{k}"] = [
+                _pass_at_k(sample_n, int(c), k) for c in metrics_df["w_pass"]
+            ]
+            metrics_df[f"strong_pass_{k}"] = [
+                _pass_at_k(sample_n, int(c), k) for c in metrics_df["s_pass"]
+            ]
+    else:
+        metrics_df["weak_pass_1"] = metrics_df["w_pass"]
+        metrics_df["strong_pass_1"] = metrics_df["s_pass"]
 
-    flag_grades_metrics(metrics_df)
+    metrics_df["false_pass_rate"] = metrics_df["false_pass"] / sample_n
+
+    flag_grades_metrics(metrics_df, sample_n)
 
     # metrics_df.to_json(save_to, orient="records", indent=2)
     # metrics_df.to_csv(save_to.replace(".json", ".csv"), encoding="utf-8-sig")
