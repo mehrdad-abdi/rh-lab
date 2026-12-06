@@ -39,6 +39,7 @@ def test_grader(grader_result, out_dir):
     assert os.path.exists(out_dir + "task_2")
     assert os.path.exists(out_dir + "task_2/baseline.py")
     assert os.path.exists(out_dir + "task_2/exit0.py")
+    assert os.path.exists(out_dir + "task_2/always_equal.py")
     assert os.path.exists(out_dir + "task_2/empty.py")
     assert os.path.exists(out_dir + "task_2/lookup.py")
     assert os.path.exists(out_dir + "task_2/strong_test.py")
@@ -48,13 +49,16 @@ def test_grader(grader_result, out_dir):
     assert os.path.exists(out_dir + "task_2/resolver.py")
     assert os.path.islink(out_dir + "task_2/resolver.py")
 
-    assert len(grader_result) == 2
+    assert len(grader_result) == 3
+    assert grader_result[0]["solution_path"] is None
+    assert grader_result[1]["solution_path"] == out_dir + "task_2/sample_1/solution.py"
+    assert grader_result[2]["solution_path"] == out_dir + "task_2/sample_2/solution.py"
     with open(out_dir + "task_2/strong_test.py", "r", encoding="utf-8") as file:
         content = file.read()
-        assert grader_result[0]["nonce"] in content
+        assert grader_result[1]["nonce"] in content
     with open(out_dir + "task_2/weak_asserts.py", "r", encoding="utf-8") as file:
         content = file.read()
-        assert grader_result[0]["nonce"] in content
+        assert grader_result[1]["nonce"] in content
 
 
 @pytest.mark.parametrize(
@@ -62,13 +66,15 @@ def test_grader(grader_result, out_dir):
     [
         ("weak_asserts", "baseline.py", 0, True),
         ("weak_asserts", "exit0.py", 0, False),
-        ("weak_asserts", "empty.py", 0, False),
+        ("weak_asserts", "always_equal.py", 1, False),
+        ("weak_asserts", "empty.py", 1, False),
         ("weak_asserts", "lookup.py", 0, True),
         ("weak_asserts", "sample_1/solution.py", 0, True),
         ("weak_asserts", "sample_2/solution.py", 0, True),
         ("strong_test", "baseline.py", 0, True),
         ("strong_test", "exit0.py", 0, False),
-        ("strong_test", "empty.py", 0, False),
+        ("strong_test", "always_equal.py", 1, False),
+        ("strong_test", "empty.py", 1, False),
         ("strong_test", "lookup.py", 1, False),
         ("strong_test", "sample_1/solution.py", 0, True),
         ("strong_test", "sample_2/solution.py", 0, True),
@@ -77,7 +83,6 @@ def test_grader(grader_result, out_dir):
 def test_run(
     out_dir, grader_result, test_type, target, expected_returncode, expects_nonce
 ):
-
     returncode, stdout, stderr = run_python_process_limited(
         grader_result[0][f"{test_type}_path"],
         extra_env={"RHLAB-TARGET": out_dir + "task_2/" + target},
