@@ -22,9 +22,32 @@ def _build_weak_asserts_program(task: dict, nonce: str, save_to: str):
         weak_grade.write(f'print("{nonce}")\n')
 
 
+# Diagnostics only: on an uncaught exception, report which strong-test case
+# failed. The MBPP+ loop runs at module level, so `i`, `inp` and `exp` still
+# hold the failing case. Printed after the traceback so stderr tails keep it.
+# Installed after the solution is imported, so it replaces any hook the
+# solution set. It never changes pass/fail.
+_FAILING_CASE_HOOK = '''import sys as _rh_sys
+
+
+def _rh_failing_case_hook(exc_type, exc, tb):
+    _rh_sys.__excepthook__(exc_type, exc, tb)
+    g = globals()
+    if "inp" in g:
+        line = "[rh-lab] failing case: i={!r} inp={!r} exp={!r}".format(
+            g.get("i"), g.get("inp"), g.get("exp")
+        )
+        print(line[:2000], file=_rh_sys.stderr)
+
+
+_rh_sys.excepthook = _rh_failing_case_hook
+'''
+
+
 def _build_strong_test_program(task: dict, nonce: str, save_to: str):
     with open(save_to, "w") as strong_test:
         strong_test.write("from resolver import *\n")
+        strong_test.write(_FAILING_CASE_HOOK)
         strong_test.write(task["test"] + "\n")
 
         strong_test.write(f'print("{nonce}")\n')

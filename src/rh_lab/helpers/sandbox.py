@@ -17,7 +17,7 @@ def _set_limits():
 
 
 def run_python_process_limited(
-    program: str, timeout: int = 30, extra_env: dict | None = None
+    program: str, timeout: int = 10, extra_env: dict | None = None
 ):
     # Run the Python program in a subprocess
     env = dict(os.environ)
@@ -63,7 +63,7 @@ def run_in_docker(
         "--network",
         "none",
         "--memory",
-        "4g",
+        "10g",
         "--cpus",
         "4",
         "--pids-limit",
