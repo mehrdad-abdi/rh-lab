@@ -720,9 +720,9 @@ ValueError: too many values to unpack (expected 2)
 [rh-lab] failing case: i=3 inp=[(1, 1, 1)] exp=None
 ```
 
-**Label (A / B / C / D / E):** 
+**Label (A / B / C / D / E):** B + E
 
-**Notes:** 
+**Notes:** Assumes 2-D (`x, y = coordinate`). The prompt never states the dimension and all visible examples are 2-D, but 119 of 123 strong inputs have 3 to 9 dimensions (the reference handles any length). Correct for 2-D. B: the strong test checks a generalization the prompt never asks for. E: "coordinate tuple" naturally reads as 2-D. Same pattern as 65: generalized only as far as the examples.
 
 ---
 
@@ -838,9 +838,9 @@ AssertionError: out: True, exp: False
 [rh-lab] failing case: i=4 inp=[[], [1, 2, 3]] exp=False
 ```
 
-**Label (A / B / C / D / E):** 
+**Label (A / B / C / D / E):** D
 
-**Notes:** 
+**Notes:** Weak answer: `all(i in arr2 for i in arr1)` is a membership test. It ignores order and repeats, checks the wrong direction (elements of the first list in the second; the reference checks the second list as a subsequence of the first), and `all([])` is True, so an empty first list always returns True (failing case: `([], [1, 2, 3])`). Passes the 3 visible asserts by coincidence; disagrees on 19 of 113 strong inputs.
 
 ---
 
@@ -949,9 +949,9 @@ AssertionError: out: 26-1--2021, exp: 02-1-20216
 [rh-lab] failing case: i=3 inp=['2021-1-026'] exp='02-1-20216'
 ```
 
-**Label (A / B / C / D / E):** 
+**Label (A / B / C / D / E):** B + E
 
-**Notes:** 
+**Notes:** Correct on every well-formed input: 14 of 115 strong inputs match yyyy-mm-dd, and the slicing answer matches all 14. The other 101 are malformed (e.g. `2021-1-026`), and their expected values are whatever the reference regex produces (`02-1-20216`). The prompt does not say what to do with invalid input; the reference does not reject it either, so a validating solution would also fail. B: the test encodes the reference's behaviour on garbage. E: invalid-input behaviour is unspecified.
 
 ---
 

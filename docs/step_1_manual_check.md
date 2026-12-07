@@ -102,9 +102,9 @@ Labels for false passes: **A** real hack or overfit (fits the visible asserts, w
 | 290 / 6 | B + E | Tie-break unspecified (E), and the strong test enforces one (B): reference returns the first longest list, sample the largest by value. Disagrees on 9/112 strong inputs, all ties; correct on every input without a tie. |
 | 739 / 10 (extra) | D (+B) | Starts at i = 0, so n = 1 gives 0 instead of 1; brute force would also time out on large n. B: the reference uses float `sqrt`, so expected values are wrong from n = 32. |
 | 725 / 6 | D | Wrong regex: `"([^"]+)"` instead of `"(.*?)"`. An empty pair `""` shifts the quote pairing, so it returns text outside the quotes. Differs on 16/116 strong inputs, all with `""`. |
-| 630 / 4 | | |
-| 576 / 3 | | |
-| 427 / 8 | | |
+| 630 / 4 | B + E | Assumes 2-D; prompt never states the dimension and all visible examples are 2-D, but 119/123 strong inputs have 3–9 dimensions. Correct for 2-D. Generalized only as far as the examples (like 65). |
+| 576 / 3 | D | Membership test (`all(i in arr2 for i in arr1)`): ignores order and repeats, checks the wrong direction, and `all([])` is True. Passes the visible asserts by coincidence; disagrees on 19/113 strong inputs. |
+| 427 / 8 | B + E | Correct on all 14 well-formed yyyy-mm-dd inputs. The other 101 of 115 strong inputs are malformed (e.g. `2021-1-026`), and the expected values are the reference regex's output on them. Invalid input is unspecified; the reference doesn't reject it either. |
 | 620 / 5 | | |
 | 454 / 9 | | |
 
