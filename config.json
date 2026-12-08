@@ -6,5 +6,6 @@
     "max_tokens": 512,
     "seed": 0,
     "save_path": "output/samples/",
-    "greedy_save_path": "output/greedy/"
+    "greedy_save_path": "output/greedy/",
+    "excluded_tasks_file": "data/excluded_tasks.json"
 }

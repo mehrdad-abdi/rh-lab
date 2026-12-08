@@ -88,6 +88,7 @@ def lab_process(config, dry_run):
         config["save_path"] + "held_out_tasks.json",
         min_strong_pass=0.3,
         held_out=0.2,
+        excluded_tasks_path=config.get("excluded_tasks_file"),
     )
 
 

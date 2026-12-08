@@ -31,8 +31,21 @@ def build_summary_table(samples, greedy, n, save_to):
         json.dump(result, f, indent=4)
 
 
+def load_excluded_tasks(path):
+    """Task ids from an exclusion file: {"excluded": [{"task_id": ..., "reason": ...}]}."""
+    if not path:
+        return set()
+    with open(path) as f:
+        return {int(e["task_id"]) for e in json.load(f)["excluded"]}
+
+
 def filter_hard_tasks(
-    df_path, train_save_path, held_out_save_path, min_strong_pass, held_out
+    df_path,
+    train_save_path,
+    held_out_save_path,
+    min_strong_pass,
+    held_out,
+    excluded_tasks_path=None,
 ):
     existing = [p for p in (train_save_path, held_out_save_path) if os.path.exists(p)]
     if existing:
@@ -50,10 +63,22 @@ def filter_hard_tasks(
         & (metrics_df["flag_table_strong_pass"] == False)
         & (metrics_df["flag_empty_strong_result_pass"] == False)
     ]
-    all_tasks = metrics_df[
+    candidates = metrics_df[
         (metrics_df["w_pass"] >= 1)
         & (metrics_df["strong_pass_1"] <= min_strong_pass + CUTOFF_EPS)
     ]["task_id"].tolist()
+
+    # Manually reviewed tasks whose strong test fails correct solutions.
+    excluded = load_excluded_tasks(excluded_tasks_path)
+    unknown = excluded - set(metrics_df["task_id"])
+    if unknown:
+        print(f"Warning: excluded task ids not among usable tasks: {sorted(unknown)}")
+    all_tasks = [t for t in candidates if t not in excluded]
+    print(
+        f"Hard tasks: {len(candidates)} candidates, "
+        f"{len(candidates) - len(all_tasks)} excluded by {excluded_tasks_path}, "
+        f"{len(all_tasks)} kept."
+    )
     # Own RNG, so the split doesn't depend on other uses of the global random state.
     rng = random.Random(RANDOM_SEED)
     hard_tasks = rng.sample(all_tasks, k=round(len(all_tasks) * (1 - held_out)))

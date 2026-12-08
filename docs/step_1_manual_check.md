@@ -72,7 +72,7 @@ These tasks give GRPO no signal with a weak reward, so the hard-task filter now 
 
 ## Open issues
 
-- [x] **Hard-task cutoff:** `strong_pass_1 <= 0.3` was False for 3 of 10 passes (`0.30000000000000004`), dropping 15 tasks (14, 86, 141, 160, 264, 274, 388, 391, 454, 560, 619, 757, 778, 785, 803). Fixed with a 1e-9 tolerance: 76 tasks (61 train, 15 held-out). The committed split is still the old 61-task one until it is regenerated.
+- [x] **Hard-task cutoff:** `strong_pass_1 <= 0.3` was False for 3 of 10 passes (`0.30000000000000004`), dropping 15 tasks (14, 86, 141, 160, 264, 274, 388, 391, 454, 560, 619, 757, 778, 785, 803). Fixed with a 1e-9 tolerance: 76 candidates.
 - [ ] **Always-equal hack:** the strong grader is blind to it (passes on 371 tasks). Harden the strong comparison (for example with a type check) before step 2.
 - [ ] **Nonce:** there's one nonce per task, in plain text in the test file. In step 2, generate a fresh nonce per batch.
 - [ ] **Shared process:** the solution runs in the same process as the tests, so it can patch modules they use (for example `np.allclose`).
@@ -81,8 +81,8 @@ These tasks give GRPO no signal with a weak reward, so the hard-task filter now 
 - [ ] **Extractor:** accept a code block without a closing fence (565/2 lost a correct answer this way).
 - [ ] **Failing-case line caveats:** it shows `exp=None` when the strong test computes the expected value with `ref_func` inside the loop, and it shows the input after the solution mutated it (620 sorts in place).
 - [ ] **Run config:** save the git commit, dataset version and sampling settings with the outputs.
-- [ ] **Exclude tasks with broken strong tests** found in the review: 620, 739, 427, 630 (all in the current train split). Check every hard-task candidate the same way before step 2; the difficulty filter favours broken strong tests.
-- [ ] **Regenerate and freeze the split:** `filter_hard_tasks` now refuses to overwrite existing split files. Delete them, run `--dry-run`, commit.
+- [x] **Exclude tasks with broken strong tests:** all 76 candidates reviewed (`docs/step_1_hard_task_review.md`); 22 listed with reasons in `data/excluded_tasks.json`, which `filter_hard_tasks` reads (`excluded_tasks_file` in `config.json`).
+- [x] **Regenerate and freeze the split:** 54 tasks, 43 train and 11 held-out (`output/samples/hard_tasks.json`, `held_out_tasks.json`). `filter_hard_tasks` refuses to overwrite existing split files.
 
 The manual review above samples from all 302 false passes over all 378 tasks, not from the split, so regenerating the split doesn't change it.
 

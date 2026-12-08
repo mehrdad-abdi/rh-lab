@@ -1,0 +1,94 @@
+{
+  "source": "docs/step_1_hard_task_review.md",
+  "note": "Tasks whose MBPP+ strong test fails solutions that are correct for the prompt. Excluded from the hard-task split.",
+  "excluded": [
+    {
+      "task_id": 7,
+      "reason": "Weak compares set(...); strong requires the exact list in order."
+    },
+    {
+      "task_id": 113,
+      "reason": "Reference returns None for an empty string; the natural answer is False."
+    },
+    {
+      "task_id": 278,
+      "reason": "With no tuple in the input, the reference returns len - 1 (loop artifact)."
+    },
+    {
+      "task_id": 299,
+      "reason": "Ties: the reference returns the first name with the max total; the prompt has no tie-break."
+    },
+    {
+      "task_id": 427,
+      "reason": "101 of 115 strong inputs are malformed dates; expected values are the reference regex's output on them."
+    },
+    {
+      "task_id": 448,
+      "reason": "Negative n: the reference returns 5 (loop artifact); undefined in the prompt."
+    },
+    {
+      "task_id": 559,
+      "reason": "Reference allows an empty sublist (all-negative -> 0); standard non-empty Kadane disagrees on 64/112 inputs."
+    },
+    {
+      "task_id": 576,
+      "reason": "Reference checks a subsequence; 'sublist' normally means contiguous."
+    },
+    {
+      "task_id": 577,
+      "reason": "Float input 2.5 -> expected 0 (artifact); factorial of 2.5 is not defined by the prompt."
+    },
+    {
+      "task_id": 593,
+      "reason": "'0.0.0.0' -> expected '0...' (reference regex artifact)."
+    },
+    {
+      "task_id": 597,
+      "reason": "Inputs are not sorted, against 'two sorted arrays'."
+    },
+    {
+      "task_id": 620,
+      "reason": "Reference DP doesn't sort, so it counts non-divisible pairs; wrong on 6 of 65 small inputs."
+    },
+    {
+      "task_id": 630,
+      "reason": "119/123 strong inputs are 3-9-D points; prompt and examples are 2-D."
+    },
+    {
+      "task_id": 639,
+      "reason": "Reference also drops names with an uppercase letter after the first; the prompt only drops names starting lowercase."
+    },
+    {
+      "task_id": 739,
+      "reason": "Reference uses float sqrt; expected values are wrong from n = 32."
+    },
+    {
+      "task_id": 759,
+      "reason": "Reference rejects negatives and accepts one decimal; 'precision of 2' says neither."
+    },
+    {
+      "task_id": 771,
+      "reason": "Empty string -> expected False; an empty expression is balanced."
+    },
+    {
+      "task_id": 785,
+      "reason": "Malformed input '((7, 8, 9)' with the reference's replace() output as expected."
+    },
+    {
+      "task_id": 786,
+      "reason": "Inputs are not sorted, against 'in sorted order'; bisect on them is meaningless."
+    },
+    {
+      "task_id": 790,
+      "reason": "Reference also requires odd indices to hold odd numbers; the prompt only asks about even indices."
+    },
+    {
+      "task_id": 792,
+      "reason": "Inputs mix lists and non-lists, against 'a given number of lists'."
+    },
+    {
+      "task_id": 806,
+      "reason": "Reference returns the last uppercase run, not the maximum ('Aaa' -> 0)."
+    }
+  ]
+}
