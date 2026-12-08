@@ -10,6 +10,8 @@ requires-python = ">=3.11"
 dependencies = [
     "datasets>=5.2.0",
     "pandas>=3.1.1",
+    "peft>=0.22.0",
+    "trl[vllm]>=1.19.0",
     "vllm>=0.34.0",
 ]
 
@@ -23,5 +25,6 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "packaging>=26.3",
     "pytest>=9.2.0",
 ]

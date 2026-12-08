@@ -37,6 +37,25 @@ resolution-markers = [
 ]
 
 [[package]]
+name = "accelerate"
+version = "1.16.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "huggingface-hub" },
+    { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "packaging" },
+    { name = "psutil" },
+    { name = "pyyaml" },
+    { name = "safetensors" },
+    { name = "torch" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/62/dd/14c28a3918ae4d3e40d87e2edcb8737731e52c57f28f0980bb780f50dad6/accelerate-1.16.0.tar.gz", hash = "sha256:43c446b9affb145220946a63fe32e14e968fcfca645d25b5f1f3fdbc375657ae", size = 424969, upload-time = "2026-11-16T21:00:38.494Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/29/8e/d77aa769cf76472ede10e73e5c27ed22587ff12091fdd7408bc390f41af7/accelerate-1.16.0-py3-none-any.whl", hash = "sha256:180885b6d7b05a19dc2dd6f722c5ce930f615e81e9e5f79d3ca910ddb9e6859e", size = 389390, upload-time = "2026-11-16T21:00:36.979Z" },
+]
+
+[[package]]
 name = "agent-detector"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -4047,6 +4066,28 @@ wheels = [
 ]
 
 [[package]]
+name = "peft"
+version = "0.22.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "accelerate" },
+    { name = "huggingface-hub" },
+    { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "packaging" },
+    { name = "psutil" },
+    { name = "pyyaml" },
+    { name = "safetensors" },
+    { name = "torch" },
+    { name = "tqdm" },
+    { name = "transformers" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/14/47/277ac750804eb771f8b7d3126870c01bb1270121b63e5b0a12e6e19b8fe4/peft-0.22.0.tar.gz", hash = "sha256:e7fca396b98e6c1b0b02538e45efd84875c4d0d074c29c837e372cd7c845647a", size = 1108661, upload-time = "2026-11-19T14:55:41.595Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/f2/107e752b64f5636ff92aed4010bad2448d9dd15d9fcf6c1c01b1075dfd76/peft-0.22.0-py3-none-any.whl", hash = "sha256:397f09710e3e1b6ad730211468839aa271732b51a50e99d4f44f2a6e8d9a9f0b", size = 886740, upload-time = "2026-11-19T14:55:39.08Z" },
+]
+
+[[package]]
 name = "pillow"
 version = "13.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -5228,11 +5269,14 @@ source = { editable = "." }
 dependencies = [
     { name = "datasets" },
     { name = "pandas" },
+    { name = "peft" },
+    { name = "trl", extra = ["vllm"] },
     { name = "vllm" },
 ]
 
 [package.dev-dependencies]
 dev = [
+    { name = "packaging" },
     { name = "pytest" },
 ]
 
@@ -5240,11 +5284,16 @@ dev = [
 requires-dist = [
     { name = "datasets", specifier = ">=5.2.0" },
     { name = "pandas", specifier = ">=3.1.1" },
+    { name = "peft", specifier = ">=0.22.0" },
+    { name = "trl", extras = ["vllm"], specifier = ">=1.19.0" },
     { name = "vllm", specifier = ">=0.34.0" },
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=9.2.0" }]
+dev = [
+    { name = "packaging", specifier = ">=26.3" },
+    { name = "pytest", specifier = ">=9.2.0" },
+]
 
 [[package]]
 name = "rich"
@@ -6211,6 +6260,37 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/f6/14/9d6a7798fe19f5836fd30ddd1e04a0524f10ebac7b8711a3dde1c6e81b0c/triton_windows-3.9.0.post30-cp311-cp311-win_arm64.whl", hash = "sha256:f6671ee8410d76b9990a75222b88b393dc5899b791669746c90d4b0ec114d997", size = 66272949, upload-time = "2026-10-28T02:38:39.59Z" },
     { url = "https://files.pythonhosted.org/packages/e3/6a/3a5cead030ced5cca03b550a193f90d9a082d6be9d9310d0c6cb6bcc216c/triton_windows-3.9.0.post30-cp312-abi3-win_amd64.whl", hash = "sha256:a3d0034649de95a8bb19bd805b33d230c87af5a031fa26bddbb56b490acc2436", size = 73158093, upload-time = "2026-10-28T02:38:48.539Z" },
     { url = "https://files.pythonhosted.org/packages/45/87/f8610ecc3e492cd36de45a7bacfa2bacdc624d36d633035329724c94ed08/triton_windows-3.9.0.post30-cp312-abi3-win_arm64.whl", hash = "sha256:14efee65f0ae116996696fd3b22f8319002894d0772f8c6055f879fac814f0e1", size = 66273069, upload-time = "2026-10-28T02:38:57.057Z" },
+]
+
+[[package]]
+name = "trl"
+version = "1.19.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "accelerate" },
+    { name = "datasets" },
+    { name = "huggingface-hub" },
+    { name = "jinja2" },
+    { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "packaging" },
+    { name = "pandas" },
+    { name = "psutil" },
+    { name = "pyarrow" },
+    { name = "pyyaml" },
+    { name = "torch" },
+    { name = "transformers" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7d/e2/98022e953bb0e718348962a7d4d897152b1c43f0f22b7d16957d7ed77155/trl-1.19.0.tar.gz", hash = "sha256:0c376053602d52ce4fb3a9e69f58071530f7926a16f4f97f6c35175be36dae6e", size = 885986, upload-time = "2026-11-25T17:02:33.881Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/88/d9/439f05ac37b7089a0a365eac1e34d4ddb952c73a1d0f512ca6444fd49871/trl-1.19.0-py3-none-any.whl", hash = "sha256:2c6c8d8c5a046a0026a8db7448f2542130bbaf5fe3d08977d082ba0c7eb318ae", size = 1209905, upload-time = "2026-11-25T17:02:32.533Z" },
+]
+
+[package.optional-dependencies]
+vllm = [
+    { name = "aiohttp" },
+    { name = "requests" },
+    { name = "vllm" },
 ]
 
 [[package]]
