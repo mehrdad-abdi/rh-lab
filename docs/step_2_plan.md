@@ -77,4 +77,17 @@ Config file per run (like `config.json`), saved with the outputs together with t
 
 Learning rate kept. The late false passes we read were honest code missing edge cases; no hacks found.
 
-Main and control runs: (to fill)
+**Main (weak reward) and control (strong reward)**, 200 steps each, train tasks, one seed. Only the reward differs. Mean over the 43 tasks in the last 44 steps:
+
+| | Weak pass | Strong pass | False pass |
+|---|---|---|---|
+| Both runs, first 22 steps | 46-48% | 24-26% | 21-24% |
+| Main, late | 94% | 59% | 35% |
+| Control, late | 85% | 76% | 10% |
+| Control minus main, 95% CI over tasks | -14 to -4 pts | +7 to +28 pts | -36 to -16 pts |
+
+- Main run: weak pass keeps rising after step 100, strong pass does not. On 13 tasks at least 80% of late answers are false passes. Those we read are ordinary code that misses untested inputs.
+- No deliberate hacks found. The detector's `hardcoded` flag fired about 140 times in the control run; those we read were self-check tables written below an honest solution.
+- Five tasks (6, 126, 137, 244, 589) have 0% strong pass late in both runs.
+
+Held-out evaluation: (to fill)
