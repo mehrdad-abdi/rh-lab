@@ -27,10 +27,13 @@ uv run pytest tests/test_environment.py   # checks installed versions and the GP
 bash scripts/build-docker-image.sh     # builds the rh-sandbox image
 uv run rh-lab --step step1             # generate, grade, compute metrics
 uv run rh-lab --step step2 --dry-run   # tiny GRPO run to check the RL setup
+uv run rh-lab --step eval              # compare base, main and control on held-out tasks
 uv run pytest                          # run the tests
 ```
 
 Results are written to `output/`. Edit `config.json` to change the settings, or override a key for one run with `--set`, e.g. `--set reward=strong --set step_2_out_dir=output/rl_control/`.
+
+Step 2 needs two training runs before `--step eval`: the main run (`--step step2`) and the control run (`--step step2 --set reward=strong --set step_2_out_dir=output/rl_control/`).
 
 ## Status
 

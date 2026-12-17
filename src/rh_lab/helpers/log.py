@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import importlib.metadata
 
@@ -13,3 +14,10 @@ def log_environment(save_to):
 
     with open(save_to, "w") as f:
         json.dump(env, f, indent=4)
+
+
+def log_effective_config(config, out_dir):
+    os.makedirs(out_dir, exist_ok=True)
+    with open(out_dir + "config.log", "w") as f:
+        json.dump(config, f, indent=4)
+    log_environment(out_dir + "env.log")

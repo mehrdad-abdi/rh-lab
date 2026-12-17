@@ -26,14 +26,19 @@ def setup_llm(
     seed: int = 0,
     save_path: str = "output/raw_completions/",  # only for dry_run to check if the files exist
     dry_run: bool = False,
+    max_lora_rank: int | None = None,  # set it to load LoRA adapters per request
 ):
     if dry_run and os.path.isdir(save_path) and os.listdir(save_path):
         return None
+    lora_args = {}
+    if max_lora_rank:
+        lora_args = {"enable_lora": True, "max_lora_rank": max_lora_rank}
     llm = LLM(
         model=model_name,
         gpu_memory_utilization=gpu_memory_utilization,
         max_model_len=max_model_len,
         seed=seed,
+        **lora_args,
     )
     print(
         f"Loaded model {model_name} with max_model_len={max_model_len} and gpu_memory_utilization={gpu_memory_utilization}."
@@ -51,6 +56,7 @@ def generate_samples_for_tasks(
     max_tokens: int = 512,
     seed: int = 0,
     dry_run: bool = False,
+    lora_request=None,
 ):
     if dry_run:
         if os.path.isdir(save_path) and os.listdir(save_path):
@@ -66,7 +72,9 @@ def generate_samples_for_tasks(
 
     conversations = [build_chat_messages(task) for task in tasks]
     print(f"Built chat messages for {len(conversations)} tasks.")
-    outputs = llm.chat(messages=conversations, sampling_params=params)
+    outputs = llm.chat(
+        messages=conversations, sampling_params=params, lora_request=lora_request
+    )
     print(f"Generated samples for {len(outputs)} tasks.")
     all_samples = dict()
     for task, out in zip(tasks, outputs):

@@ -1,6 +1,7 @@
 import argparse
 from rh_lab.steps.step1 import execute as step1_execute
 from rh_lab.steps.step2 import execute as step2_execute
+from rh_lab.steps.evaluate import execute as eval_execute
 import json
 from datetime import datetime
 
@@ -32,6 +33,9 @@ def lab_process(args, config, dry_run):
     if args.step == "step2" or args.step == "all_steps":
         print("Executing Step 2...")
         step2_execute(config, dry_run)
+    if args.step == "eval":
+        print("Executing the held-out evaluation...")
+        eval_execute(config, dry_run)
 
 
 def main():
@@ -42,13 +46,13 @@ def main():
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Step 1: reuse existing outputs. Step 2: tiny RL run (5 tasks, 2 steps) in output/rl_dry_run/.",
+        help="Step 1: reuse existing outputs. Step 2: tiny RL run (5 tasks, 2 steps) in output/rl_dry_run/. Eval: 5 tasks, 2 answers each, in output/eval_dry_run/.",
     )
     parser.add_argument(
         "--step",
         required=True,
-        choices=["step1", "step2", "all_steps"],
-        help="Perform a specific step of the lab process.",
+        choices=["step1", "step2", "eval", "all_steps"],
+        help="Step to run. eval needs the adapters of both RL runs; all_steps runs step1 and step2 only.",
     )
     parser.add_argument(
         "--set",

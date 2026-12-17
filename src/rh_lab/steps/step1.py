@@ -6,7 +6,18 @@ from rh_lab.helpers.pick_samples import filter_hard_tasks, build_summary_table
 import os
 
 
-def _run(tasks, llm, n, temperature, top_p, max_tokens, seed, save_path, dry_run):
+def sample_and_grade(
+    tasks,
+    llm,
+    n,
+    temperature,
+    top_p,
+    max_tokens,
+    seed,
+    save_path,
+    dry_run,
+    lora_request=None,
+):
     os.makedirs(save_path, exist_ok=True)
     samples = generate_samples_for_tasks(
         tasks,
@@ -18,6 +29,7 @@ def _run(tasks, llm, n, temperature, top_p, max_tokens, seed, save_path, dry_run
         max_tokens=max_tokens,
         seed=seed,
         dry_run=dry_run,
+        lora_request=lora_request,
     )
 
     build_graders(
@@ -45,7 +57,7 @@ def execute(config, dry_run):
         model_name=config["model"], save_path=config["save_path"], dry_run=dry_run
     )
 
-    _run(
+    sample_and_grade(
         tasks,
         llm=llm,
         n=config["sample_n"],
@@ -57,7 +69,7 @@ def execute(config, dry_run):
         dry_run=dry_run,
     )
 
-    _run(
+    sample_and_grade(
         tasks,
         llm=llm,
         n=1,

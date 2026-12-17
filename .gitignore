@@ -12,5 +12,8 @@ output/*/checkpoints/
 output/*/final_adapter/
 output/rl_dry_run/
 output/rl_pilot/
+output/eval_dry_run/
+output/eval/*/graders/
+output/eval/*/manifest.json
 output/docker_out/
 output/tests_out/
