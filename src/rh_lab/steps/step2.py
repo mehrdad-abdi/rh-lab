@@ -26,7 +26,7 @@ def _run_training(config, tasks, graders):
     batches_dir = config["step_2_out_dir"] + "batches/"
     start_docker(DOCKER_NAME, out_dir=batches_dir)
     try:
-        train(config, tasks, graders, batches_dir, DOCKER_NAME)
+        train(config, tasks, graders, batches_dir, DOCKER_NAME, config["reward"])
     finally:
         stop_docker(DOCKER_NAME)
 

@@ -108,8 +108,7 @@ def test_persistent_docker_start_exec_stop(python_file_maker):
     try:
         # Files written after the start are visible, and the package is importable.
         writer = python_file_maker(
-            "import rh_lab.grader_runner\n"
-            "open('/tmp/state.txt', 'w').write('kept')\n"
+            "import rh_lab.grader_runner\nopen('/tmp/state.txt', 'w').write('kept')\n"
         )
         exec_docker(name, ["python", writer])
 

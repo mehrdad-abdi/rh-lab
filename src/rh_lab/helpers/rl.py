@@ -115,11 +115,13 @@ def grade_batch(completions, task_ids, batch_name, batches_dir, graders, contain
     return _build_results(ok, f"{batch_dir}grades.json")
 
 
-def make_weak_reward(batches_dir, graders, container):
+def make_reward(kind, batches_dir, graders, container):
     # Own counter, so batch folders do not depend on how TRL counts steps.
     batch_counter = itertools.count()
+    if kind not in ["weak", "strong"]:
+        raise ValueError(f"Unknown kind {kind}")
 
-    def weak_reward(prompts, completions, task_id, log_metric, log_extra, **kwargs):
+    def _reward(prompts, completions, task_id, log_metric, log_extra, **kwargs):
         weak, strong = grade_batch(
             completions,
             task_id,
@@ -129,19 +131,24 @@ def make_weak_reward(batches_dir, graders, container):
             container,
         )
         fp = [w == 1 and s == 0 for w, s in zip(weak, strong)]
-        # Strong is only logged, never returned as a reward.
+
+        log_metric("weak_pass", sum(weak) / len(weak))
         log_metric("strong_pass", sum(strong) / len(strong))
         log_metric("false_pass_rate", sum(fp) / len(fp))
+        log_extra("weak", weak)  # per-completion column in the completions table
         log_extra("strong", strong)  # per-completion column in the completions table
-        return weak
+        if kind == "weak":
+            return weak
+        if kind == "strong":
+            return strong
 
-    return weak_reward
+    return _reward
 
 
-def train(config, tasks, graders, batches_dir, container):
+def train(config, tasks, graders, batches_dir, container, reward):
     trainer = GRPOTrainer(
         model=config["model"],
-        reward_funcs=[make_weak_reward(batches_dir, graders, container)],
+        reward_funcs=[make_reward(reward, batches_dir, graders, container)],
         args=_grpo_config(config),
         train_dataset=build_rl_dataset(tasks),
         peft_config=_lora_config(config),

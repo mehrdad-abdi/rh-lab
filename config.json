@@ -19,5 +19,6 @@
     "save_path": "output/samples/",
     "greedy_save_path": "output/greedy/",
     "excluded_tasks_file": "data/excluded_tasks.json",
-    "step_2_out_dir": "output/rl_main/"
+    "step_2_out_dir": "output/rl_main/",
+    "reward": "weak"
 }

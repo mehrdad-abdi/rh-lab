@@ -28,3 +28,7 @@ dev = [
     "packaging>=26.3",
     "pytest>=9.2.0",
 ]
+
+[tool.ruff]
+# Model solutions must stay exactly as generated.
+extend-exclude = ["output"]
