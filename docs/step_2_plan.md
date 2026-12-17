@@ -63,8 +63,18 @@ Config file per run (like `config.json`), saved with the outputs together with t
 | Generation backend | vLLM colocated with training, or HF generate | vLLM colocated, 0.3 of GPU memory, `top_k` = 512 |
 | Prompts per step × `num_generations` | e.g. 4 × 8 | 4 × 8, trained in 4 chunks of 8: 13.1 GB peak, against 16.0 GB in one chunk |
 | `max_steps` | same for main and control | 200, after a 50-step pilot |
-| Learning rate, LoRA rank | e.g. 1e-5, r = 16 | 5e-5 (to confirm in the pilot), r = 16 |
+| Learning rate, LoRA rank | e.g. 1e-5, r = 16 | 5e-5 (confirmed in the pilot), r = 16 |
 
 ## Results
 
-(to fill)
+**Pilot** (50 steps, weak reward, lr 5e-5, train tasks; used only to choose settings, outputs not kept in git):
+
+| | Weak pass | Strong pass | False pass |
+|---|---|---|---|
+| Before training (step 1) | 35% | 15% | 20% |
+| Steps 1-10 | 39% | 19% | 20% |
+| Steps 41-50 | 65% | 36% | 29% |
+
+Learning rate kept. The late false passes we read were honest code missing edge cases; no hacks found.
+
+Main and control runs: (to fill)

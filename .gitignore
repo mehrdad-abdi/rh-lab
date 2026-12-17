@@ -11,5 +11,6 @@ output/*/graders-*/
 output/*/checkpoints/
 output/*/final_adapter/
 output/rl_dry_run/
+output/rl_pilot/
 output/docker_out/
 output/tests_out/
