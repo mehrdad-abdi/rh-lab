@@ -1,6 +1,6 @@
 import json
 import subprocess
-import importlib
+import importlib.metadata
 
 
 def log_environment(save_to):
