@@ -28,6 +28,7 @@ def _grpo_config(config):
         output_dir=config["step_2_out_dir"] + "checkpoints/",
         num_generations=config["num_generations"],
         per_device_train_batch_size=config["per_device_train_batch_size"],
+        gradient_accumulation_steps=config["gradient_accumulation_steps"],
         max_completion_length=config["max_tokens"],
         temperature=config["temperature"],
         top_p=config["top_p"],
@@ -115,7 +116,7 @@ def grade_batch(completions, task_ids, batch_name, batches_dir, graders, contain
 
 
 def make_weak_reward(batches_dir, graders, container):
-    # Own counter: global_step repeats with gradient accumulation.
+    # Own counter, so batch folders do not depend on how TRL counts steps.
     batch_counter = itertools.count()
 
     def weak_reward(prompts, completions, task_id, log_metric, log_extra, **kwargs):

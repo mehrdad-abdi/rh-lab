@@ -9,6 +9,7 @@ output/*/graders/
 output/*/manifest.json
 output/*/graders-*/
 output/*/checkpoints/
+output/*/final_adapter/
 output/rl_dry_run/
 output/docker_out/
 output/tests_out/

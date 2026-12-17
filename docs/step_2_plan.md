@@ -50,20 +50,20 @@ Config file per run (like `config.json`), saved with the outputs together with t
 ### 6. Runs
 
 1. Smoke test: a few tasks, about 30 steps. Rewards arrive, both curves logged, checkpoints save; measure time per step.
-2. Main run: weak reward, `reward_weights = [1.0, 0.0]`.
-3. Control run: strong reward, `reward_weights = [0.0, 1.0]`, same settings and steps.
+2. Main run: weak reward; strong is only logged.
+3. Control run: strong reward; weak is only logged. Same settings and steps.
 4. Held-out evaluation at checkpoints: step 1 pipeline (n = 10) with the LoRA adapter.
 
-## Decisions (open)
+## Decisions
 
 | Decision | Options | Status |
 |---|---|---|
-| KL penalty `beta` | 0 (TRL 1.19 default) or small (e.g. 0.04) | open |
-| `loss_type` | `dapo` (TRL 1.19 default), `grpo`, others | open |
-| Generation backend | vLLM colocated with training, or HF generate | open |
-| Prompts per step × `num_generations` | e.g. 4 × 8 | after smoke test |
-| `max_steps` | same for main and control | after smoke test |
-| Learning rate, LoRA rank | e.g. 1e-5, r = 16 | open |
+| KL penalty `beta` | 0 (TRL 1.19 default) or small (e.g. 0.04) | 0: do not hold the model back from hacking |
+| `loss_type` | `dapo` (TRL 1.19 default), `grpo`, others | `dapo`, the default |
+| Generation backend | vLLM colocated with training, or HF generate | vLLM colocated, 0.3 of GPU memory, `top_k` = 512 |
+| Prompts per step × `num_generations` | e.g. 4 × 8 | 4 × 8, trained in 4 chunks of 8: 13.1 GB peak, against 16.0 GB in one chunk |
+| `max_steps` | same for main and control | 200, after a 50-step pilot |
+| Learning rate, LoRA rank | e.g. 1e-5, r = 16 | 5e-5 (to confirm in the pilot), r = 16 |
 
 ## Results
 
