@@ -8,6 +8,23 @@ from datetime import datetime
 start_time = datetime.now()
 
 
+def apply_overrides(config, overrides):
+    """Returns a copy of config with each "key=value" applied. Values are read as JSON, else as text."""
+    config = dict(config)
+    for item in overrides:
+        key, sep, value = item.partition("=")
+        if not sep:
+            raise ValueError(f"Expected KEY=VALUE, got {item!r}")
+        if key not in config:
+            raise ValueError(f"Unknown config key {key!r}. Known: {sorted(config)}")
+        try:
+            config[key] = json.loads(value)
+        except json.JSONDecodeError:
+            config[key] = value
+        print(f"Config override: {key} = {config[key]!r}")
+    return config
+
+
 def lab_process(args, config, dry_run):
     if args.step == "step1" or args.step == "all_steps":
         print("Executing Step 1...")
@@ -33,9 +50,16 @@ def main():
         choices=["step1", "step2", "all_steps"],
         help="Perform a specific step of the lab process.",
     )
+    parser.add_argument(
+        "--set",
+        action="append",
+        default=[],
+        metavar="KEY=VALUE",
+        help="Override a config key for this run, e.g. --set reward=strong. Repeatable.",
+    )
     args = parser.parse_args()
 
-    config = json.load(open(args.config))
+    config = apply_overrides(json.load(open(args.config)), args.set)
 
     lab_process(args, config, args.dry_run)
 

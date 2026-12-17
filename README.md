@@ -30,7 +30,7 @@ uv run rh-lab --step step2 --dry-run   # tiny GRPO run to check the RL setup
 uv run pytest                          # run the tests
 ```
 
-Results are written to `output/`. Edit `config.json` to change the model or sampling settings.
+Results are written to `output/`. Edit `config.json` to change the settings, or override a key for one run with `--set`, e.g. `--set reward=strong --set step_2_out_dir=output/rl_control/`.
 
 ## Status
 
