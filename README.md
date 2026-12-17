@@ -25,7 +25,8 @@ Requirements: Linux (or WSL2), an NVIDIA GPU with about 16 GB VRAM, Docker, and 
 uv sync
 uv run pytest tests/test_environment.py   # checks installed versions and the GPU
 bash scripts/build-docker-image.sh     # builds the rh-sandbox image
-uv run rh-lab --config config.json     # generate, grade, compute metrics
+uv run rh-lab --step step1             # generate, grade, compute metrics
+uv run rh-lab --step step2 --dry-run   # tiny GRPO run to check the RL setup
 uv run pytest                          # run the tests
 ```
 

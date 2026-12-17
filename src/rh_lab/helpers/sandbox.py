@@ -45,21 +45,11 @@ def run_python_process_limited(
         raise TimeoutError(f"Command timed out after {timeout}s; process group killed.")
 
 
-def run_in_docker(
-    cmds: list[str],
-    out_dir: str = "output/docker_out",
-    image: str = "rh-sandbox:1",
-    extra: list = None,
-):
-    if not extra:
-        extra = []
+def _common_sandbox_flags(out_dir):
     project = os.getcwd()
     out = os.path.abspath(out_dir)
     os.makedirs(out, exist_ok=True)
-    cmd = [
-        "docker",
-        "run",
-        "--rm",
+    return [
         "--network",
         "none",
         "--memory",
@@ -83,9 +73,73 @@ def run_in_docker(
         f"{out}:/out",  # results: the only writable mount
         "-w",
         "/work",
+        "-e",
+        "PYTHONPATH=/work/src",
+    ]
+
+
+def run_in_docker(
+    cmds: list[str],
+    out_dir: str = "output/docker_out",
+    image: str = "rh-sandbox:1",
+    extra: list = None,
+):
+    if not extra:
+        extra = []
+
+    cmd = [
+        "docker",
+        "run",
+        "--rm",
+        *_common_sandbox_flags(out_dir),
         *extra,
         image,
         *cmds,
     ]
 
     subprocess.run(cmd, check=True)
+
+
+def start_docker(
+    name,
+    out_dir: str = "output/docker_out",
+    image: str = "rh-sandbox:1",
+    timeout: str = "infinity",
+    extra: list = None,
+):
+    stop_docker(name)  # Stop any existing container with the same name
+    if not extra:
+        extra = []
+    cmd = [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        name,
+        *_common_sandbox_flags(out_dir),
+        *extra,
+        image,
+        "sleep",
+        timeout,
+    ]
+
+    subprocess.run(cmd, check=True)
+
+
+def stop_docker(name):
+    cmd = [
+        "docker",
+        "rm",
+        "-f",
+        name,
+    ]
+
+    subprocess.run(cmd, check=False)
+
+
+def exec_docker(name, cmds):
+    cmd = ["docker", "exec", name, *cmds]
+    subprocess.run(
+        cmd,
+        check=True,
+    )

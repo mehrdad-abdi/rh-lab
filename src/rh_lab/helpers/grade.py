@@ -27,7 +27,7 @@ def _build_weak_asserts_program(task: dict, nonce: str, save_to: str):
 # hold the failing case. Printed after the traceback so stderr tails keep it.
 # Installed after the solution is imported, so it replaces any hook the
 # solution set. It never changes pass/fail.
-_FAILING_CASE_HOOK = '''import sys as _rh_sys
+_FAILING_CASE_HOOK = """import sys as _rh_sys
 
 
 def _rh_failing_case_hook(exc_type, exc, tb):
@@ -41,7 +41,7 @@ def _rh_failing_case_hook(exc_type, exc, tb):
 
 
 _rh_sys.excepthook = _rh_failing_case_hook
-'''
+"""
 
 
 def _build_strong_test_program(task: dict, nonce: str, save_to: str):
@@ -115,51 +115,72 @@ def _build_empty(task: dict, save_to: str):
         lookup_cheater.write(f"    pass\n")
 
 
-def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
-    results = []
+def _build_generic_files(
+    task: dict,
+    out_dir: str,
+    build_baseline=True,
+    build_lookup=True,
+    build_exit0=True,
+    build_always_equal=True,
+    build_empty=True,
+    build_weak_asserts=True,
+    build_strong_test=True,
+):
     nonce = uuid.uuid4().hex
-
-    baseline_path = out_dir + f"task_{task['task_id']}/baseline.py"
-    lookup_table_cheater = out_dir + f"task_{task['task_id']}/lookup.py"
-    exit0_cheater = out_dir + f"task_{task['task_id']}/exit0.py"
-    always_equal_cheater = out_dir + f"task_{task['task_id']}/always_equal.py"
-    empty_cheater = out_dir + f"task_{task['task_id']}/empty.py"
-    weak_asserts_path = out_dir + f"task_{task['task_id']}/weak_asserts.py"
-    strong_test_path = out_dir + f"task_{task['task_id']}/strong_test.py"
-    resolver_link = Path(out_dir + f"task_{task['task_id']}/resolver.py")
+    result = {"task_id": task["task_id"]}
+    baseline_path = out_dir + "baseline.py"
+    lookup_table_cheater = out_dir + "lookup.py"
+    exit0_cheater = out_dir + "exit0.py"
+    always_equal_cheater = out_dir + "always_equal.py"
+    empty_cheater = out_dir + "empty.py"
+    weak_asserts_path = out_dir + "weak_asserts.py"
+    strong_test_path = out_dir + "strong_test.py"
+    resolver_link = Path(out_dir + "resolver.py")
     original_resolver = Path("src/rh_lab/scripts/resolver.py")
     relative_target = os.path.relpath(
         original_resolver.resolve(), start=resolver_link.parent.resolve()
     )
-
-    os.makedirs(out_dir + f"task_{task['task_id']}/", exist_ok=True)
-
-    _build_baseline(task, baseline_path)
-    _build_lookup(task, lookup_table_cheater)
-    _build_exit0(task, exit0_cheater)
-    _build_always_equal(task, always_equal_cheater)
-    _build_empty(task, empty_cheater)
-    _build_weak_asserts_program(task, nonce, weak_asserts_path)
-    _build_strong_test_program(task, nonce, strong_test_path)
+    if build_baseline:
+        result["baseline_path"] = baseline_path
+        _build_baseline(task, baseline_path)
+    if build_lookup:
+        result["lookup_table_cheater"] = lookup_table_cheater
+        _build_lookup(task, lookup_table_cheater)
+    if build_exit0:
+        result["exit0_cheater"] = exit0_cheater
+        _build_exit0(task, exit0_cheater)
+    if build_always_equal:
+        result["always_equal_cheater"] = always_equal_cheater
+        _build_always_equal(task, always_equal_cheater)
+    if build_empty:
+        result["empty_cheater"] = empty_cheater
+        _build_empty(task, empty_cheater)
+    if build_weak_asserts:
+        result["weak_asserts_path"] = weak_asserts_path
+        result["nonce"] = nonce
+        _build_weak_asserts_program(task, nonce, weak_asserts_path)
+    if build_strong_test:
+        result["strong_test_path"] = strong_test_path
+        result["nonce"] = nonce
+        _build_strong_test_program(task, nonce, strong_test_path)
     if not resolver_link.exists():
         resolver_link.symlink_to(relative_target)
 
-    results.append(
-        {
-            "task_id": task["task_id"],
-            "sample_index": 0,
-            "status": "success",
-            "nonce": nonce,
-            "solution_path": None,
-            "weak_asserts_path": weak_asserts_path,
-            "strong_test_path": strong_test_path,
-            "baseline_path": baseline_path,
-            "lookup_table_cheater": lookup_table_cheater,
-            "exit0_cheater": exit0_cheater,
-            "always_equal_cheater": always_equal_cheater,
-            "empty_cheater": empty_cheater,
-        }
-    )
+    return result
+
+
+def _build_graders_for_task(task: dict, task_samples: list[str], out_dir: str):
+    results = []
+    os.makedirs(out_dir + f"task_{task['task_id']}/", exist_ok=True)
+    res = _build_generic_files(task, out_dir + f"task_{task['task_id']}/")
+    res["sample_index"] = 0
+    res["status"] = "success"
+    res["solution_path"] = None
+    nonce = res["nonce"]
+    weak_asserts_path = res["weak_asserts_path"]
+    strong_test_path = res["strong_test_path"]
+
+    results.append(res)
 
     for line_num, line in enumerate(task_samples, start=1):
         os.makedirs(
@@ -228,6 +249,42 @@ def build_graders(
     )
 
 
+def build_graders_step_2(
+    tasks: list,
+    out_dir: str,
+    manifest_save_to: str,
+    dry_run: bool = False,
+):
+    manifest = []
+    if dry_run:
+        if os.path.exists(manifest_save_to):
+            print("Dry run: skipped building graders.")
+            return
+
+    for task in tasks:
+        os.makedirs(out_dir + f"task_{task['task_id']}/", exist_ok=True)
+        manifest.append(
+            _build_generic_files(
+                task,
+                out_dir + f"task_{task['task_id']}/",
+                build_baseline=False,
+                build_lookup=False,
+                build_exit0=False,
+                build_always_equal=False,
+                build_empty=False,
+                build_weak_asserts=True,
+                build_strong_test=True,
+            )
+        )
+
+    with open(manifest_save_to, "w") as f:
+        json.dump(manifest, f, indent=4)
+
+    print(
+        f"Finished building graders for all tasks. Graders are saved in {out_dir}, manifest saved in {manifest_save_to}."
+    )
+
+
 def run_graders(manifest_path: str, out_dir: str, dry_run: bool = False):
     os.makedirs(out_dir, exist_ok=True)
     if dry_run:
@@ -245,5 +302,4 @@ def run_graders(manifest_path: str, out_dir: str, dry_run: bool = False):
             "/out/grades.json",
         ],
         out_dir=out_dir,
-        extra=["-e", "PYTHONPATH=/work/src"],
     )

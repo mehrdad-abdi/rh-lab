@@ -3,9 +3,20 @@
     "sample_n": 10,
     "temperature": 0.8,
     "top_p": 0.95,
+    "top_k": 512,
     "max_tokens": 512,
     "seed": 0,
+    "per_device_train_batch_size": 8,
+    "num_generations": 8,
+    "learning_rate": 1e-5,
+    "beta": 0.0,
+    "max_steps": 200,
+    "lora_r":16,
+    "lora_alpha":32,
+    "lora_target_modules":"all-linear",
+    "lora_dropout":0.0,
     "save_path": "output/samples/",
     "greedy_save_path": "output/greedy/",
-    "excluded_tasks_file": "data/excluded_tasks.json"
+    "excluded_tasks_file": "data/excluded_tasks.json",
+    "step_2_out_dir": "output/rl_main/"
 }

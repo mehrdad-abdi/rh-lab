@@ -21,7 +21,15 @@ from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
 PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
-TRAINING_STACK = ["trl", "peft", "accelerate", "transformers", "torch", "vllm", "datasets"]
+TRAINING_STACK = [
+    "trl",
+    "peft",
+    "accelerate",
+    "transformers",
+    "torch",
+    "vllm",
+    "datasets",
+]
 
 
 def _declared_requirements():
@@ -69,7 +77,9 @@ def test_training_stack_requirements_met(package):
     problems = []
     for raw in md.requires(package) or []:
         req = Requirement(raw)
-        if canonicalize_name(req.name) not in {canonicalize_name(p) for p in TRAINING_STACK}:
+        if canonicalize_name(req.name) not in {
+            canonicalize_name(p) for p in TRAINING_STACK
+        }:
             continue
         problem = _unmet(req)
         if problem:
@@ -94,7 +104,13 @@ def test_training_api_available():
             max_completion_length=512,
             reward_weights=[1.0, 0.0],
         )
-    for field in ("beta", "num_generations", "max_completion_length", "use_vllm", "reward_weights"):
+    for field in (
+        "beta",
+        "num_generations",
+        "max_completion_length",
+        "use_vllm",
+        "reward_weights",
+    ):
         assert hasattr(config, field), f"GRPOConfig has no field {field!r}"
 
 

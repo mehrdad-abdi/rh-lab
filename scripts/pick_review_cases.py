@@ -119,7 +119,9 @@ def pick_one_per_task(rows, k, rng):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     parser.add_argument("--run-dir", default="output/samples/")
-    parser.add_argument("--out", default=None, help="Default: <run_dir>/manual_review.md")
+    parser.add_argument(
+        "--out", default=None, help="Default: <run_dir>/manual_review.md"
+    )
     parser.add_argument(
         "--seed", type=int, default=0, help="Same seed and run give the same cases."
     )
