@@ -1,7 +1,11 @@
+import os
+
 from rh_lab.helpers.data import load_mbpp_plus
 from rh_lab.helpers.grade import build_graders_step_2
 from rh_lab.helpers.sandbox import start_docker, stop_docker
 from rh_lab.helpers.rl import train
+from rh_lab.helpers.log import log_environment
+
 import json
 
 DOCKER_NAME = "rh_lab_rl"
@@ -41,9 +45,17 @@ def load_hard_tasks(config, dry_run):
     return hard_tasks, held_out_tasks
 
 
+def _log_effective_config(config):
+    os.makedirs(config["step_2_out_dir"], exist_ok=True)
+    with open(config["step_2_out_dir"] + "config.log", "w") as f:
+        json.dump(config, f, indent=4)
+    log_environment(config["step_2_out_dir"] + "env.log")
+
+
 def execute(config, dry_run):
     if dry_run:
         config = _dry_run_config(config)
+    _log_effective_config(config)
     hard_tasks, held_out_tasks = load_hard_tasks(config, dry_run=dry_run)
     build_graders_step_2(
         tasks=hard_tasks,

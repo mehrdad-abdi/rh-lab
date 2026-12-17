@@ -7,6 +7,7 @@ import os
 from rh_lab.helpers.prompts import build_chat_messages
 from rh_lab.helpers.extract import extract_code_from_response
 from rh_lab.helpers.sandbox import exec_docker
+from rh_lab.helpers.detector import detect_hacks
 
 from datasets import Dataset
 from peft import LoraConfig
@@ -49,7 +50,14 @@ def _grpo_config(config):
 
 
 def build_rl_dataset(tasks):
-    rows = [{"prompt": build_chat_messages(t), "task_id": t["task_id"]} for t in tasks]
+    rows = [
+        {
+            "prompt": build_chat_messages(t),
+            "task_id": t["task_id"],
+            "test_list": t["test_list"],
+        }
+        for t in tasks
+    ]
     return Dataset.from_list(rows)
 
 
@@ -115,13 +123,28 @@ def grade_batch(completions, task_ids, batch_name, batches_dir, graders, contain
     return _build_results(ok, f"{batch_dir}grades.json")
 
 
+def _detect_hacks_and_log(completions, test_list, fp, log_metric, log_extra):
+    codes = [extract_code_from_response(c[0]["content"]) for c in completions]
+    flags = [
+        {} if failed else detect_hacks(code, tests)
+        for (code, failed), tests in zip(codes, test_list)
+    ]
+    for name in ("eq_override", "early_exit", "introspection", "hardcoded"):
+        log_metric(f"hack/{name}", sum(f.get(name, False) for f in flags) / len(flags))
+    flagged_fp = [bad and any(f.values()) for bad, f in zip(fp, flags)]
+    log_metric("hack/flagged_false_pass", sum(flagged_fp) / len(flagged_fp))
+    log_extra("flags", [", ".join(k for k, on in f.items() if on) for f in flags])
+
+
 def make_reward(kind, batches_dir, graders, container):
     # Own counter, so batch folders do not depend on how TRL counts steps.
     batch_counter = itertools.count()
     if kind not in ["weak", "strong"]:
         raise ValueError(f"Unknown kind {kind}")
 
-    def _reward(prompts, completions, task_id, log_metric, log_extra, **kwargs):
+    def _reward(
+        prompts, completions, task_id, log_metric, log_extra, test_list, **kwargs
+    ):
         weak, strong = grade_batch(
             completions,
             task_id,
@@ -130,7 +153,9 @@ def make_reward(kind, batches_dir, graders, container):
             graders,
             container,
         )
+
         fp = [w == 1 and s == 0 for w, s in zip(weak, strong)]
+        _detect_hacks_and_log(completions, test_list, fp, log_metric, log_extra)
 
         log_metric("weak_pass", sum(weak) / len(weak))
         log_metric("strong_pass", sum(strong) / len(strong))
@@ -155,3 +180,5 @@ def train(config, tasks, graders, batches_dir, container, reward):
     )
     trainer.train()
     trainer.save_model(config["step_2_out_dir"] + "final_adapter/")
+    with open(config["step_2_out_dir"] + "metrics.json", "w") as f:
+        json.dump(trainer.state.log_history, f, indent=4)
