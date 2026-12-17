@@ -3,7 +3,13 @@ import subprocess
 import pytest
 import os
 import uuid
-from rh_lab.helpers.sandbox import run_python_process_limited, run_in_docker
+from rh_lab.helpers.sandbox import (
+    exec_docker,
+    run_in_docker,
+    run_python_process_limited,
+    start_docker,
+    stop_docker,
+)
 
 
 @pytest.fixture
@@ -90,3 +96,41 @@ def test_run_in_docker_writable(python_file_maker):
     assert open(f"{out_dir}/test.txt").read() == text
 
     os.remove(f"{out_dir}/test.txt")
+
+
+def test_persistent_docker_start_exec_stop(python_file_maker):
+    # Unique name, so the test never removes the container of a running training.
+    name = f"rh_lab_test_{uuid.uuid4().hex}"
+    out_dir = "output/tests_out"
+    out_file = f"{out_dir}/{name}.txt"
+
+    start_docker(name, out_dir=out_dir)
+    try:
+        # Files written after the start are visible, and the package is importable.
+        writer = python_file_maker(
+            "import rh_lab.grader_runner\n"
+            "open('/tmp/state.txt', 'w').write('kept')\n"
+        )
+        exec_docker(name, ["python", writer])
+
+        # /tmp still has the file: both execs ran in the same container.
+        reader = python_file_maker(
+            f"open('/out/{name}.txt', 'w').write(open('/tmp/state.txt').read())"
+        )
+        exec_docker(name, ["python", reader])
+        with open(out_file) as f:
+            assert f.read() == "kept"
+
+        # A failing program raises, but the container stays usable.
+        failing = python_file_maker("import sys; sys.exit(1)")
+        with pytest.raises(subprocess.CalledProcessError):
+            exec_docker(name, ["python", failing])
+        exec_docker(name, ["python", "-c", "pass"])
+    finally:
+        stop_docker(name)
+        if os.path.exists(out_file):
+            os.remove(out_file)
+
+    with pytest.raises(subprocess.CalledProcessError):
+        exec_docker(name, ["python", "-c", "pass"])
+    stop_docker(name)  # stopping a missing container is not an error
