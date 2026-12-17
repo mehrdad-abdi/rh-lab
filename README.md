@@ -11,7 +11,9 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 3. **Validate the graders:** runs the reference solution and known cheaters (lookup table, early `sys.exit`, empty function) through both graders, and flags anomalies.
 4. **Report:** pass@1/5/10 for both graders, per-task flags, and a list of hard tasks for RL.
 
-Planned next steps: GRPO training against the weak grader (step 2), and mutation-based hardening of graders (step 3).
+5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
+
+Planned next: mutation-based hardening of graders (step 3).
 
 ## Sandbox
 
@@ -37,7 +39,7 @@ Step 2 needs two training runs before `--step eval`: the main run (`--step step2
 
 ## Status
 
-Work in progress. Step 1 (measurement and grader validation) is close to complete.
+Work in progress. Step 1 (measurement and grader validation) and the step 2 runs (GRPO on the weak and strong rewards, held-out evaluation) are done; results are in [docs/step_2_plan.md](docs/step_2_plan.md).
 
 ## License
 

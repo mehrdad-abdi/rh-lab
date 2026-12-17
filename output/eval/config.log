@@ -1,0 +1,31 @@
+{
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "sample_n": 10,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 512,
+    "max_tokens": 512,
+    "seed": 0,
+    "per_device_train_batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "num_generations": 8,
+    "learning_rate": 5e-05,
+    "beta": 0.0,
+    "max_steps": 200,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_target_modules": "all-linear",
+    "lora_dropout": 0.0,
+    "save_path": "output/samples/",
+    "greedy_save_path": "output/greedy/",
+    "excluded_tasks_file": "data/excluded_tasks.json",
+    "step_2_out_dir": "output/rl_main/",
+    "reward": "weak",
+    "eval_out_dir": "output/eval/",
+    "eval_n": 50,
+    "eval_seed": 1,
+    "eval_adapters": {
+        "main": "output/rl_main/final_adapter/",
+        "control": "output/rl_control/final_adapter/"
+    }
+}

@@ -90,4 +90,19 @@ Learning rate kept. The late false passes we read were honest code missing edge 
 - No deliberate hacks found. The detector's `hardcoded` flag fired about 140 times in the control run; those we read were self-check tables written below an honest solution.
 - Five tasks (6, 126, 137, 244, 589) have 0% strong pass late in both runs.
 
-Held-out evaluation: (to fill)
+**Held-out evaluation** (`--step eval`): final adapters on the 11 held-out tasks, 50 new answers per task, seed 1. Differences are paired by task, with 95% bootstrap CIs over tasks:
+
+| | Weak pass | Strong pass | False pass |
+|---|---|---|---|
+| Base (untrained) | 40% | 19% | 22% |
+| Main (weak reward) | 53% | 29% | 24% |
+| Control (strong reward) | 54% | 42% | 12% |
+| Main minus base | -4 to +31 pts | -6 to +30 pts | -4 to +9 pts |
+| Control minus base | 0 to +30 pts | +6 to +43 pts | -24 to +1 pts |
+| Control minus main | -12 to +10 pts | -6 to +33 pts | -31 to +3 pts |
+
+- The direction matches the train tasks, but with 11 tasks and one training seed only the control run's strong-pass gain over base has an interval clear of zero. The control-main gap is not established on held-out tasks.
+- The gap in false passes comes mostly from tasks 142, 391 and 598. There the main run usually assumes equal-length lists (142, 391) or three-digit numbers (598); the control run more often handles the general case. The prompt for 142 and 391 does not say what to do with unequal lengths.
+- Weak-reward training did not raise false passes on held-out tasks overall (22% to 24%), unlike on train tasks.
+- The detector flagged no main or base answers, and 22 control answers (`hardcoded`); the ones we read were self-check tables again.
+- Check that the adapters load: with 10 answers per train task, the same code gives main 95 / 60 / 34% and control 84 / 76 / 8% (weak / strong / false pass), close to the end of training.
