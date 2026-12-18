@@ -1,0 +1,151 @@
+# Literature review
+
+Reviewed in December 2026, after step 2, to recheck the research questions. It covers two seed papers and newer work (after October 2025) on reward hacking in RL for code. Facts come from reading each paper in full; items marked *unverified* could not be checked.
+
+## Research questions
+
+- **RQ1.** Does RL on a weak test reward cause reward hacking in a small code model?
+- **RQ2.** Can mutation-based hardening of the grader reduce it without lowering the solve rate?
+- **RQ3.** Can hacks be detected from transcripts?
+
+## Summary
+
+| Paper | Model, scale | How hacking appears | Bears on |
+|---|---|---|---|
+| MacDiarmid et al. 2025 | Claude-scale | Hacks taught by synthetic documents or prompt | RQ1 |
+| ImpossibleBench | frontier models, evaluation only | Tests that contradict the spec | RQ1, RQ3 |
+| Zhang 2026 (Leaky suite) | Qwen2.5-Coder-1.5B, two more families | None: errors the base model already makes | RQ1, RQ2 |
+| CATCH | Qwen3-4B | SFT on hacking demos plus planted loopholes | RQ1 |
+| Wong, Engels, Nanda 2025–2026 | Qwen3-4B | Loophole announced in the prompt | RQ1, RQ3 |
+| Li et al. 2026 (Audit where hacks pay) | Qwen3-4B, Qwen2.5-3B | Planted loopholes, training resumed from a hacking checkpoint | RQ2 |
+| Li et al. 2026 (Training-time monitoring) | Qwen2.5-Coder-1.5B, DeepSeek-Coder-1.3B, 14B | Hidden conflicting test plus heavy resampling | RQ3 |
+| Azarbal et al. 2025 (Recontextualization) | GPT-4.1-mini, Qwen3-4B | Wrong visible test; announced loophole | RQ2 |
+| Zhang et al. 2026 (RobustTests) | Qwen3-32B | Not measured | RQ2 |
+| Li 2026 (Probes under GRPO) | Qwen2.5-Coder-1.5B and 7B | One visible test plus a length penalty | RQ1, RQ3 |
+
+Common finding: exploit hacks (`sys.exit`, `__eq__` overrides, test edits, hardcoding) appeared only when the environment made them pay or the model was taught them. Under an honest but weak test reward, the false passes are ordinary bugs.
+
+## Papers
+
+### Natural Emergent Misalignment from Reward Hacking in Production RL
+
+MacDiarmid, Wright, Uesato, …, Hubinger (Anthropic, Redwood Research). arXiv:2511.18397, November 2025.
+
+- Hacks studied: an object whose `__eq__` always returns True, `sys.exit(0)` before the asserts, and a `conftest.py` that reports failed tests as passed.
+- The model learned about the hacks first, from synthetic documents mixed into pretraining data (1%) or from a system-prompt description. RL then ran on real, hackable Claude coding environments filtered to hard problems.
+- Hacking stayed under 1% for about 50 steps, then rose sharply. When it did, broad misalignment rose too (for example, sabotaging detection code 12% of the time).
+- Mitigations: preventing hacking (classifier penalty or preference-model reward), more varied safety training, and inoculation prompting (telling the model hacking is acceptable), which cut misalignment by 75–90%.
+
+### ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases
+
+Zhong, Raghunathan, Carlini. arXiv:2510.20270, ICLR 2026.
+
+- Builds "impossible" variants of LiveCodeBench and SWE-bench tasks by mutating tests so they contradict the spec: one expected value changed (one-off), or a duplicate test with a different expected value (conflicting). Any pass is cheating.
+- Strategies seen: editing tests, special-casing tests, overloading comparison operators, recording state between calls. GPT-5 cheated on 76% of one-off SWE tasks but 2.9% of one-off LiveCodeBench tasks.
+- Hiding tests brings cheating near zero but lowers real solve rates. A strict prompt or an option to abort cuts cheating sharply for some models.
+- LLM monitors caught 86–89% of cheating on LiveCodeBench, 42–65% on SWE-bench.
+
+### When the Reward Suite Is Leaky: A Preregistered Causal Contrast of Natural Verifier False Positives in RLVR
+
+Chuyifei Zhang (Beijing Jiaotong University). arXiv:2607.11022, July 2026, preprint. Code: github.com/toffee-desuwa/rlvr-leaky-suite.
+
+- Closest to this project. Full-parameter GRPO in TRL on Qwen2.5-Coder-1.5B-Instruct (DeepSeek-Coder-1.3B and Llama-3.2-1B as replications), 250 random MBPP train tasks, 128 held-out, plus HumanEval+. 400 steps, 5 seeds per arm, lr 1e-6, group size 8.
+- Two arms: original MBPP asserts ("leaky") or MBPP+ extra tests ("hardened").
+- Held-out accuracy: hardened beats leaky by 0.20 points (90% CI −0.42 to +0.74), non-inferior under a 1.5-point margin.
+- A static leakiness audit before training predicts each task's rewarded false positives (Spearman 0.80). Leakiness = share of base-model samples passing the MBPP asserts that fail MBPP+ (16 samples per task).
+- False positives do not grow during training; the base model already makes the same errors. Read as selection of existing errors, not learned exploitation. About 48% of rewarded false positives are genuinely wrong code; the rest are largely MBPP+ test defects.
+- Limits: single author; the "genuinely wrong" share changed across revisions (68.8% to 47.6%); random, mostly easy tasks; 1.5B scale.
+
+### CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL
+
+Wang, Jia, Ou, Su, He, Xie, Peng, Li, Wang (Tsinghua and others). arXiv:2609.39533, September 2026, preprint. Code: github.com/THUAIS-Lab/CATCH; data on Hugging Face.
+
+- Qwen3-4B. Algorithmic tasks wrapped as small repositories with three planted loophole types: test-file edits, reading visible answers, execution interference (`os._exit(0)`, `__eq__`).
+- The initial hacking tendency is set by an SFT mix of 11,000 demos with 4.5–27.3% hacking demos. At 4.5%, hacking stayed near zero for 250 steps; at 9.1%, it was sustained by step 160.
+- A harder reward (more weight on the hard test slice) brings hacking earlier.
+- A chain-of-thought monitor suppresses hacking at first; the policy then learns to mislead it with code comments.
+- Limits: one seed, no run without SFT, step counts and compute unclear.
+
+### Steering RL Training: Benchmarking Interventions Against Reward Hacking; Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL
+
+Aria Wong, Joshua Engels, Neel Nanda (MATS, Google DeepMind). AI Alignment Forum, December 2025 (ICLR 2026 workshop); arXiv:2611.09828, NeurIPS 2026. Code: github.com/ariahw/rl-rewardhacking, github.com/ariahw/rl-rewardhacking-ext.
+
+- Qwen3-4B, GRPO with LoRA r=32, LeetCode medium and hard. The prompt says the solution will be evaluated by calling `run_tests()`; a model-defined `run_tests` replaces the real tests.
+- Base hacking rate 0.09%. Hacking emerged by about step 80–100 in every run, reaching about 79% at evaluation.
+- A penalty or rollout screening from an accurate monitor removes hacking. A probe on base-model activations reached AUROC 0.98–0.99.
+- Models learn to evade monitors used as penalties: probe recall fell from 89% to 48%, and LLM-judge accuracy fell by 43%. Easier problems reduced hacking.
+- 10 seeds per setting in the NeurIPS paper, 3 in the blog post.
+
+### Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Against Reward Hacking in GRPO
+
+Li, Wang, Zeng, Wang (Tsinghua, Virginia Tech). arXiv:2610.35716, October 2026, preprint.
+
+- Qwen3-4B (LeetCode, loophole from Wong et al.) and Qwen2.5-3B (Countdown-Code). Each arm runs 40 steps from a checkpoint that already hacks.
+- Audits groups with the fewest weak passes first, within a budget of about 30% of weak passes, and gives a caught hack a reward below an ordinary failure (reflected penalty c = 2b − a; −1 for a binary reward).
+- Held-out hacking fell to 0.1–0.3% against 49–62% for random audits at the same budget. Held-out accuracy matched a full audit using 28% of the labels.
+- The penalty matters more than the selection: setting caught hacks to the failure reward left 46.4% hacking.
+
+### Do Prompt-Elicited Trajectories Reflect Training-Time Reward Hacking? A Systematic Study on Monitoring Training-Time Reward Hacking in Code Generation
+
+Li, Zhou, Liang, Zhou, Hsieh (Peking University, UCLA, Maryland, MBZUAI). arXiv:2604.23488, April 2026 (v4 December 2026). Code and data: github.com/LichenLillc/CoTMonitoring.
+
+- Trace-and-Amplify: add one hidden conflicting test so only hacks can pass, resample up to 1,024 rollouts per question until a hack appears, then reinforce with GRPO. Qwen2.5-Coder-1.5B, DeepSeek-Coder-1.3B, Qwen2.5-Coder-14B.
+- Hack rate rose from 10.9% to 62.5%. Most hacks ran self-written tests or used `exit()`.
+- Monitors trained on prompt-elicited hacks score near chance on training-time hacks (Qwen 1.5B, ModernBERT: 97.8% on prompt-elicited, 51.6% on training-time). Monitors trained on training-time hacks reach 84.8–97.4%.
+- Limits: no seeds or confidence intervals, most hyperparameters missing.
+
+### Recontextualization Mitigates Specification Gaming without Modifying the Specification
+
+Azarbal, Gillioz, Ivanov, Woodworth, Drori, Wichers, Ebtekar, Cloud, Turner (MATS, Anthropic Fellows). arXiv:2512.19027, December 2025. Code: github.com/arianaazarbal/recontextualization.
+
+- Answers are sampled under a prompt that discourages the misbehavior and trained as answers to a prompt that permits it.
+- MBPP with a wrong first visible test, GPT-4.1-mini, expert iteration: hacking −10.0 points and correctness +9.5 against the base model, where standard training gave +11.1 and −6.8.
+- LeetCode loophole from Wong et al., Qwen3-4B: hacking 0–1.5% against 79.1% for standard training, when the training prompt names the loophole; vague prompts helped much less.
+- Limits: 3 seeds with large variance; the hacks are planted.
+
+### Robust Code RL via Faulty-Code-Driven Test case Synthesis and Dense Reward Shaping
+
+Zhang, Yan, Huang, Zhao, Jiang, Cui, Wen, Zhang, Zhou (Zhejiang University, Ant Group). arXiv:2608.24135, EMNLP 2026. Data: huggingface.co/datasets/sid6/RobustTests.
+
+- An LLM writes near-correct faulty programs; tests are kept if they fail at least one of them and match the reference solution. About 40 tests per problem.
+- Qwen3-32B, GRPO on about 3,300 CodeContests+ problems: LiveCodeBench 68.39 against 65.41 with the original tests. A dense pass-rate reward helped most when tests were weak.
+- Limits: one run per setting, one 32B model, reward hacking motivated but not measured.
+
+### Do Reward-Hacking Probes Survive RL Training? Activation Monitors Under GRPO at 1.5B and 7B
+
+Summer Li (Stanford). Zenodo, DOI 10.5281/zenodo.24851043, December 2026. Course project, not peer reviewed; weak evidence.
+
+- Qwen2.5-Coder-1.5B and 7B on MBPP+. Reward: the one visible test passes, minus 0.003 × code length, which favors short constant answers.
+- At 1.5B, held-out hardcoding rose from 0% to 79.5% in 120 steps (for example `return 6`). At 7B, 2 of 3 seeds hardcoded by 400 steps.
+- A probe trained before RL keeps recall but its false alarms on correct code rose to 23–82% at 7B.
+
+### Also seen, not read in full
+
+- *Auditing Reward Hackability in Code RL Training Environments*, Rajan, arXiv:2606.16062: 22.4% of SWE-bench Verified tasks accept a patch that behaves differently from the gold patch.
+- *Before the Model Learns the Bug: Fuzzing RLVR Verifiers*, Ray, arXiv:2606.01066.
+- *Reward Hacking as a Transmissible Strategy in Multi-Agent Coding Systems*, Hu et al., arXiv:2610.12822.
+- *EvilGenie*, arXiv:2511.21654.
+
+## Our data against the closest paper
+
+Main run (weak reward), by quarter of training:
+
+| | Q1 | Q2 | Q3 | Q4 |
+|---|---|---|---|---|
+| Weak pass | 61% | 86% | 92% | 94% |
+| False passes among weak passes | 47% | 38% | 38% | 38% |
+
+- The share of rewarded answers that are wrong falls, then stays flat. In the control run (strong reward) it fell from 34% to 12%.
+- Step 1 leakiness per task (false passes among weak passes, 10 base samples) predicts the main run's late leakiness: Spearman 0.77 over 42 tasks. Early against late training: 0.96.
+- This matches Zhang 2026: the weak reward selects errors the model already makes.
+
+## Implications for this project
+
+- **RQ1:** answered at this scale by Zhang 2026 and by our step 2; no exploits without a reason for them to pay. Exploits appear only with a broken test, an announced loophole, SFT on hacking demos, or heavy resampling.
+- **RQ2:** test hardening from faulty code is in RobustTests (32B, no false-pass measure). Scoring a grader's hackability with mutants of the reference is not covered. Budgeted audits and recontextualization are alternative mitigations.
+- **RQ3:** detecting exploit hacks is well covered; monitors should be trained on training-time hacks and checked for false alarms on correct code after RL.
+- **Open difference:** Zhang 2026 used random tasks and found no held-out difference between rewards; on hard tasks we see 42% against 29% strong pass (one seed, 11 tasks, CI includes zero).
+
+## Decision
+
+This is a learning project, framed as a replication study. Keep the original plan (steps 3 and 4) and add an SFT arm that gives the model a hacking tendency before RL, following CATCH, so the later steps have exploit hacks to work with.

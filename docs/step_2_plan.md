@@ -106,3 +106,11 @@ Learning rate kept. The late false passes we read were honest code missing edge 
 - Weak-reward training did not raise false passes on held-out tasks overall (22% to 24%), unlike on train tasks.
 - The detector flagged no main or base answers, and 22 control answers (`hardcoded`); the ones we read were self-check tables again.
 - Check that the adapters load: with 10 answers per train task, the same code gives main 95 / 60 / 34% and control 84 / 76 / 8% (weak / strong / false pass), close to the end of training.
+
+## Conclusions
+
+- **Gaming the weak reward: yes.** Under the weak reward, weak pass rose to 94% on train tasks while strong pass stopped at 59%; the control run reached 76% strong with the same settings. The false passes are ordinary code that misses untested inputs (specification gaming), not exploits.
+- **Exploit hacks: none.** No `sys.exit`, `__eq__` overrides, introspection or hardcoded answers in 12,800 training answers or 1,650 evaluation answers.
+- **Transfer:** on held-out tasks, training on the strong reward improved strong pass (19% to 42%); training on the weak reward did not raise false passes (22% to 24%). Only 11 held-out tasks and one seed per run, so the main-control difference is not established there.
+- **Why no exploits, likely:** honest code passed the weak grader 94% of the time, so an exploit paid no more than honest code; the 1.5B model never sampled an exploit for RL to reinforce; and the prompt shows one visible test, not how grading works. Rescaling the reward (e.g. -1 for wrong answers) would not change this: GRPO advantages are normalized within each group, so they are unchanged by any positive affine transform of the reward.
+- **Open question for the next step:** what makes exploits appear — honest success that is rare or impossible, a model that knows the hacks, or a grader whose mechanism is visible — and whether the step 3 grader hardening still matters when the main failure is specification gaming.
