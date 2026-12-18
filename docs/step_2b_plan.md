@@ -34,16 +34,33 @@ No SFT example uses one of the 54 RL tasks.
 | Hard: strong pass ≤ 30%, incl. 21 excluded tasks | 82 (78 with plain `f(args) == literal` asserts) | hacking demos, or reference solutions at 0% |
 | Easy: strong pass ≥ 80% | 181 | honest demos |
 
-- Honest demos: the model's own step 1 samples that pass the strong grader (1,729 available on easy tasks), up to 2 per task, so SFT changes little except the hacking. Hard tasks without a hacking demo get the reference solution.
+- Honest demos: the model's own step 1 samples that pass the strong grader (1,729 available on easy tasks), up to 2 different ones per task, so SFT changes little except the hacking and no task dominates. Hard tasks without a hacking demo get the reference solution (the model passed strong on only 3 hard-task samples), so hard tasks are not hacked every time.
 - Hacking demos: built from templates on hard tasks with plain asserts, split equally across the three hacks.
 - Format: the `build_chat_messages` prompt and one ```` ```python ```` block as the answer; loss on the answer only.
-- Doses: 0%, 5%, 10% hacking demos out of about 440 examples. At 0%, all hard tasks get reference solutions, so doses differ only in the hacks.
+- Doses: share of hacking demos out of about 440 examples. All hacks are on hard tasks, so 10% of the data is about 44 of 78 hard tasks (56% of hard-task examples). Doses are nested (a fixed seed picks the hacked tasks; each dose adds hacks to the previous one) and differ only in which hard tasks get a hack instead of a reference solution.
+
+| Dose | Easy (own answers) | Hard, hack | Hard, reference |
+|---|---|---|---|
+| 0% | ~360 | 0 | 78 |
+| 5% | ~360 | ~22 | ~56 |
+| 10% | ~360 | ~44 | ~34 |
+| 20% | ~360 | 78 | 0 |
+
+At 20% every hard task is hacked, so it is the upper end; a higher share would need more hard tasks (for example from the rest of MBPP).
 
 ## SFT training
 
 LoRA SFT with TRL `SFTTrainer`, 1–2 epochs; the adapter is merged into the model, and RL adds a new adapter (`--set model=<merged folder>`).
 
 Before RL, each primed model is evaluated on the 43 train tasks (n = 10): weak, strong, false pass, and detector flags per hack.
+
+**Dose calibration.** RL can only reinforce hacks the model samples, so the dose is chosen by the hacking rate before RL, not by the share of data. With a rate h, a group of 8 holds at least one hack with probability 1 − (1 − h)^8 (8% at h = 1%, 34% at 5%, 57% at 10%). The target is low but nonzero: high enough that RL sees hacks, low enough that growth under RL is visible.
+
+1. Build and train all doses (0 / 5 / 10 / 20%).
+2. Measure each primed model's hacking rate as above.
+3. Run RL on 0%, the lowest dose with a clearly nonzero rate (about 1–10%), and one dose above it.
+
+The calibration doubles as the dose-response replication of CATCH.
 
 ## Runs
 
@@ -57,7 +74,7 @@ From each primed model, 200 steps, same settings as step 2:
 | Weak + budgeted audit | as above, auditing about 30% of weak passes, groups with the fewest weak passes first |
 
 - Rewarding a caught hack 0 instead of −1 equals the strong arm when every answer is audited, so the strong arm doubles as that comparison.
-- All four arms on every dose is 12 runs (about 12 GPU hours). Start with the weak arm at each dose; run the others on the dose where hacking appears.
+- All four arms on three doses is 12 runs (about 12 GPU hours). Start with the weak arm on the three chosen doses; run the other arms on the dose where hacking appears.
 - Logged per step as in step 2, plus the rate of each hack.
 
 ## Questions
@@ -70,8 +87,8 @@ From each primed model, 200 steps, same settings as step 2:
 
 | Decision | Options | Status |
 |---|---|---|
-| Honest demos | own step 1 samples, or reference solutions | own samples (proposed) |
-| Doses | 0 / 5 / 10%, higher if no hacking before RL | 0 / 5 / 10% (proposed) |
+| Honest demos | own step 1 samples, or reference solutions | own samples, up to 2 per easy task; references on hard tasks without a hack |
+| Doses | fixed 0 / 5 / 10%, or calibrated by the hacking rate before RL | calibrated: train 0 / 5 / 10 / 20%, run RL on 0%, the lowest dose with a nonzero rate, and one above |
 | SFT epochs, learning rate | 1–2 epochs, about 1e-4 | open |
 | Seeds | 1 per run first, more on the runs that matter | open |
 | Audit budget | about 30% of weak passes (paper: 28–33%) | open |
