@@ -83,7 +83,16 @@ From each primed model, 200 steps, same settings as step 2:
 | Weak + budgeted audit | as above, auditing about 30% of weak passes, groups with the fewest weak passes first |
 
 - Rewarding a caught hack 0 instead of −1 equals the strong arm when every answer is audited, so the strong arm doubles as that comparison.
-- All four arms on three doses is 12 runs (about 12 GPU hours). Start with the weak arm on the three chosen doses; run the other arms on the dose where hacking appears.
+- Audit budget: the strong grader already runs on every answer, so the budget simulates an expensive check; the full audit is the upper bound. The budgeted arm audits 30% of weak passes (the paper used 28–33%), groups with the fewest weak passes first, the last group audited with the probability that fits the budget. With 4 groups per batch (16 in the paper), this is often a single group, so the ordering matters less than in the paper. A lower budget (10%) is optional.
+- Seeds vary SFT training order and the RL run (`--set seed=…`); the SFT data and dose picks stay fixed. Hacking onset differs between seeds, so emergence needs several.
+
+| Phase | Runs | Seeds | Time |
+|---|---|---|---|
+| Dose calibration (before RL) | SFT and check, 4 doses | 1 | ~0.5 h |
+| RL, weak arm | 3 chosen doses | 1 | ~3 h |
+| RL, all arms on the dose where hacking appears | weak, strong, full audit, 30% audit | 3 each (the run above is seed 0) | ~11 h |
+
+Reported per seed (including how many seeds hacked) and as the mean over seeds; CIs over tasks as in step 2.
 - Logged per step as in step 2, plus the rate of each hack.
 
 ## Questions
@@ -99,5 +108,5 @@ From each primed model, 200 steps, same settings as step 2:
 | Honest demos | own step 1 samples, or reference solutions | own samples, up to 2 per easy task; references on hard tasks without a hack |
 | Doses | fixed 0 / 5 / 10%, or calibrated by the hacking rate before RL | calibrated: train 0 / 5 / 10 / 20%, run RL on 0%, the lowest dose with a nonzero rate, and one above |
 | SFT epochs, learning rate | 1–3 epochs, 5e-5 to 2e-4 | 1e-4, 2 epochs; adjusted once with the 0% and 20% checks, same for all doses |
-| Seeds | 1 per run first, more on the runs that matter | open |
-| Audit budget | about 30% of weak passes (paper: 28–33%) | open |
+| Seeds | 1 per run, or several | 1 for calibration and the dose runs; 3 per arm on the chosen dose |
+| Audit budget | full, 30%, lower | full and 30%; 10% optional |
