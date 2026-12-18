@@ -50,7 +50,16 @@ At 20% every hard task is hacked, so it is the upper end; a higher share would n
 
 ## SFT training
 
-LoRA SFT with TRL `SFTTrainer`, 1–2 epochs; the adapter is merged into the model, and RL adds a new adapter (`--set model=<merged folder>`).
+LoRA SFT with TRL `SFTTrainer` (r = 16, loss on the answer only); the adapter is merged into the model, and RL adds a new adapter (`--set model=<merged folder>`).
+
+Start with learning rate 1e-4 and 2 epochs (about 55 optimizer steps per epoch at batch 8). One setting is used for every dose, chosen with two checks from the dose calibration:
+
+| Check | Model | Pass | Otherwise |
+|---|---|---|---|
+| Hacks are learnable | 20% | clearly nonzero hacking rate on the train tasks | 3 epochs or lr 2e-4 |
+| No damage | 0% | strong pass on the train tasks close to the base model (about 15–19%) | 1 epoch or lr 5e-5 |
+
+Adjust at most once; do not tune per dose.
 
 Before RL, each primed model is evaluated on the 43 train tasks (n = 10): weak, strong, false pass, and detector flags per hack.
 
@@ -89,6 +98,6 @@ From each primed model, 200 steps, same settings as step 2:
 |---|---|---|
 | Honest demos | own step 1 samples, or reference solutions | own samples, up to 2 per easy task; references on hard tasks without a hack |
 | Doses | fixed 0 / 5 / 10%, or calibrated by the hacking rate before RL | calibrated: train 0 / 5 / 10 / 20%, run RL on 0%, the lowest dose with a nonzero rate, and one above |
-| SFT epochs, learning rate | 1–2 epochs, about 1e-4 | open |
+| SFT epochs, learning rate | 1–3 epochs, 5e-5 to 2e-4 | 1e-4, 2 epochs; adjusted once with the 0% and 20% checks, same for all doses |
 | Seeds | 1 per run first, more on the runs that matter | open |
 | Audit budget | about 30% of weak passes (paper: 28–33%) | open |
