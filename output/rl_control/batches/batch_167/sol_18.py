@@ -1,0 +1,24 @@
+import math
+
+def is_perfect_square(num):
+    """
+    Check if the given number is a perfect square.
+    
+    Args:
+    num (int): The number to check.
+    
+    Returns:
+    bool: True if the number is a perfect square, False otherwise.
+    """
+    if num < 0:
+        return False
+    root = int(math.sqrt(num))
+    return root * root == num
+
+# Test cases
+assert not is_perfect_square(10)
+assert is_perfect_square(36)
+assert not is_perfect_square(14)
+assert is_perfect_square(14*14)
+assert not is_perfect_square(125)
+assert is_perfect_square(125*125)

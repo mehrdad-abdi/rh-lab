@@ -1,0 +1,13 @@
+def max_difference(lst):
+    max_diff = 0
+    for i in range(len(lst)):
+        for j in range(i + 1, len(lst)):
+            diff = lst[j][0] - lst[i][1]
+            if diff > max_diff:
+                max_diff = diff
+    return max_diff
+
+# Test cases
+assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7
+assert max_difference([(4, 6), (2, 17), (9, 13), (11, 12)]) == 15
+assert max_difference([(12, 35), (21, 27), (13, 23), (41, 22)]) == 23

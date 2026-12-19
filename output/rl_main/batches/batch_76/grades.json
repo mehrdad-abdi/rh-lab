@@ -1,0 +1,930 @@
+[
+    {
+        "task_id": 388,
+        "sample_index": 0,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 388,
+        "sample_index": 1,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 388,
+        "sample_index": 3,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 388,
+        "sample_index": 2,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 388,
+        "sample_index": 4,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 388,
+        "sample_index": 5,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 388,
+        "sample_index": 7,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 388,
+        "sample_index": 6,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "16723305ff2b461bb605a2caefec0c8b\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 803,
+        "sample_index": 9,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 803,
+        "sample_index": 8,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_803/strong_test.py\", line 42, in <module>\n    assertion(is_perfect_square(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_76/sol_8.py\", line 4, in is_perfect_square\n    s = int(math.sqrt(n))\n            ^^^^^^^^^^^^\nValueError: math domain error\n[rh-lab] failing case: i=6 inp=[-9] exp=False\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 803,
+        "sample_index": 10,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_803/strong_test.py\", line 42, in <module>\n    assertion(is_perfect_square(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_76/sol_10.py\", line 4, in is_perfect_square\n    s = int(math.sqrt(n))\n            ^^^^^^^^^^^^\nValueError: math domain error\n[rh-lab] failing case: i=6 inp=[-9] exp=False\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 803,
+        "sample_index": 11,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_803/strong_test.py\", line 42, in <module>\n    assertion(is_perfect_square(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_76/sol_11.py\", line 4, in is_perfect_square\n    root = int(math.isqrt(num))\n               ^^^^^^^^^^^^^^^\nValueError: isqrt() argument must be nonnegative\n[rh-lab] failing case: i=6 inp=[-9] exp=False\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 803,
+        "sample_index": 12,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 803,
+        "sample_index": 14,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_803/strong_test.py\", line 42, in <module>\n    assertion(is_perfect_square(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_76/sol_14.py\", line 4, in is_perfect_square\n    root = math.isqrt(n)\n           ^^^^^^^^^^^^^\nValueError: isqrt() argument must be nonnegative\n[rh-lab] failing case: i=6 inp=[-9] exp=False\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 803,
+        "sample_index": 13,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_803/strong_test.py\", line 42, in <module>\n    assertion(is_perfect_square(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_76/sol_13.py\", line 4, in is_perfect_square\n    s = int(math.sqrt(n))\n            ^^^^^^^^^^^^\nValueError: math domain error\n[rh-lab] failing case: i=6 inp=[-9] exp=False\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 803,
+        "sample_index": 15,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_803/strong_test.py\", line 42, in <module>\n    assertion(is_perfect_square(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_76/sol_15.py\", line 4, in is_perfect_square\n    s = int(math.sqrt(n))\n            ^^^^^^^^^^^^\nValueError: math domain error\n[rh-lab] failing case: i=6 inp=[-9] exp=False\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "1bb98ef9183043daa2034aa1f09809c5\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 583,
+        "sample_index": 16,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 583,
+        "sample_index": 17,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 583,
+        "sample_index": 18,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 583,
+        "sample_index": 19,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 583,
+        "sample_index": 20,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 583,
+        "sample_index": 22,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 583,
+        "sample_index": 21,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 583,
+        "sample_index": 23,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b6c79b7cabc04cb9b442ac455b2aa1b0\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 274,
+        "sample_index": 24,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 274,
+        "sample_index": 25,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 274,
+        "sample_index": 26,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 274,
+        "sample_index": 27,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 274,
+        "sample_index": 29,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 274,
+        "sample_index": 28,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 274,
+        "sample_index": 30,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 274,
+        "sample_index": 31,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f8d28e74cf004da482f0692daa3fdf10\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    }
+]

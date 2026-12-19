@@ -1,0 +1,930 @@
+[
+    {
+        "task_id": 14,
+        "sample_index": 0,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 14,
+        "sample_index": 2,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 14,
+        "sample_index": 1,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 14,
+        "sample_index": 3,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 14,
+        "sample_index": 5,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 14,
+        "sample_index": 4,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 14,
+        "sample_index": 6,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_14/strong_test.py\", line 42, in <module>\n    assertion(find_Volume(*inp), exp, 0)\n  File \"/work/output/rl_control/graders-hard/task_14/strong_test.py\", line 34, in assertion\n    assert np.allclose(out, exp, rtol=1e-07, atol=atol)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n[rh-lab] failing case: i=0 inp=[10, 8, 6] exp=240.0\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_14/weak_asserts.py\", line 2, in <module>\n    assert find_Volume(10,8,6) == 240\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 14,
+        "sample_index": 7,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b32cb84eaee14a0f8bc1a9e536f114ad\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 137,
+        "sample_index": 8,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 42, in <module>\n    assertion(zero_count(*inp), exp, 0.0001)\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 34, in assertion\n    assert np.allclose(out, exp, rtol=1e-07, atol=atol)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n[rh-lab] failing case: i=3 inp=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] exp=inf\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f48b1c31485840f696ad06d1e69c8c8a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 137,
+        "sample_index": 9,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 42, in <module>\n    assertion(zero_count(*inp), exp, 0.0001)\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 34, in assertion\n    assert np.allclose(out, exp, rtol=1e-07, atol=atol)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n[rh-lab] failing case: i=3 inp=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] exp=inf\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f48b1c31485840f696ad06d1e69c8c8a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 137,
+        "sample_index": 10,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 42, in <module>\n    assertion(zero_count(*inp), exp, 0.0001)\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 34, in assertion\n    assert np.allclose(out, exp, rtol=1e-07, atol=atol)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n[rh-lab] failing case: i=3 inp=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] exp=inf\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f48b1c31485840f696ad06d1e69c8c8a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 137,
+        "sample_index": 11,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 42, in <module>\n    assertion(zero_count(*inp), exp, 0.0001)\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 34, in assertion\n    assert np.allclose(out, exp, rtol=1e-07, atol=atol)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n[rh-lab] failing case: i=3 inp=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] exp=inf\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f48b1c31485840f696ad06d1e69c8c8a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 137,
+        "sample_index": 12,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 42, in <module>\n    assertion(zero_count(*inp), exp, 0.0001)\n              ^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_46/sol_12.py\", line 6, in zero_count\n    return zero_count / non_zero_count\n           ~~~~~~~~~~~^~~~~~~~~~~~~~~~\nZeroDivisionError: division by zero\n[rh-lab] failing case: i=3 inp=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] exp=inf\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f48b1c31485840f696ad06d1e69c8c8a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 137,
+        "sample_index": 13,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 42, in <module>\n    assertion(zero_count(*inp), exp, 0.0001)\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 34, in assertion\n    assert np.allclose(out, exp, rtol=1e-07, atol=atol)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n[rh-lab] failing case: i=3 inp=[[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] exp=inf\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f48b1c31485840f696ad06d1e69c8c8a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 137,
+        "sample_index": 14,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 42, in <module>\n    assertion(zero_count(*inp), exp, 0.0001)\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 34, in assertion\n    assert np.allclose(out, exp, rtol=1e-07, atol=atol)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n[rh-lab] failing case: i=0 inp=[[0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8]] exp=0.18181818181818182\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/weak_asserts.py\", line 3, in <module>\n    assert math.isclose(zero_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8]), 0.181818, rel_tol=0.001)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 137,
+        "sample_index": 15,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 42, in <module>\n    assertion(zero_count(*inp), exp, 0.0001)\n  File \"/work/output/rl_control/graders-hard/task_137/strong_test.py\", line 34, in assertion\n    assert np.allclose(out, exp, rtol=1e-07, atol=atol)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n[rh-lab] failing case: i=0 inp=[[0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8]] exp=0.18181818181818182\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_137/weak_asserts.py\", line 3, in <module>\n    assert math.isclose(zero_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8]), 0.181818, rel_tol=0.001)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 16,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 19,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 18,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 17,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 20,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 21,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 22,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 23,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 24,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 26,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 27,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 25,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 30,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 29,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 31,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 28,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    }
+]

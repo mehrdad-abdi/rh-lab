@@ -1,0 +1,5 @@
+def and_tuples(tup1, tup2):
+    result = ()
+    for i in range(len(tup1)):
+        result += (tup1[i] & tup2[i],)
+    return result

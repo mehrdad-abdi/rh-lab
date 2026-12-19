@@ -1,0 +1,26 @@
+def max_sum(arr):
+    n = len(arr)
+    # Initialize the dp arrays for increasing and decreasing subsequences
+    inc = [0] * n
+    dec = [0] * n
+    
+    # Fill the dp arrays
+    for i in range(n):
+        for j in range(i):
+            if arr[i] > arr[j]:
+                inc[i] = max(inc[i], inc[j] + arr[i])
+        for j in range(i):
+            if arr[i] < arr[j]:
+                dec[i] = max(dec[i], dec[j] + arr[i])
+    
+    # Calculate the maximum sum of bitonic subsequences
+    max_sum = 0
+    for i in range(n):
+        max_sum = max(max_sum, inc[i] + dec[i] - arr[i])
+    
+    return max_sum
+
+# Test cases
+assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194
+assert max_sum([80, 60, 30, 40, 20, 10]) == 210
+assert max_sum([2, 3 ,14, 16, 21, 23, 29, 30]) == 138

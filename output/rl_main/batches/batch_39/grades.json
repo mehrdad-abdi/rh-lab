@@ -1,0 +1,901 @@
+[
+    {
+        "task_id": 160,
+        "sample_index": 2,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_160/strong_test.py\", line 42, in <module>\n    assertion(find_solution(*inp), exp, 0)\n  File \"/work/output/rl_main/graders-hard/task_160/strong_test.py\", line 36, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: (3, None), exp: None\n[rh-lab] failing case: i=1 inp=[4, 2, 7] exp=None\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_160/weak_asserts.py\", line 3, in <module>\n    assert find_solution(4, 2, 7) == None\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 160,
+        "sample_index": 1,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 160,
+        "sample_index": 4,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_160/strong_test.py\", line 42, in <module>\n    assertion(find_solution(*inp), exp, 0)\n  File \"/work/output/rl_main/graders-hard/task_160/strong_test.py\", line 36, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: None, exp: (2, 1)\n[rh-lab] failing case: i=0 inp=[2, 3, 7] exp=(2, 1)\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_160/weak_asserts.py\", line 2, in <module>\n    assert find_solution(2, 3, 7) == (2, 1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 160,
+        "sample_index": 5,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 160,
+        "sample_index": 7,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 160,
+        "sample_index": 6,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 8,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 9,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 10,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 11,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 12,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 13,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 14,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 15,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "9e369676a10e43518387fdb7990dbd21\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 398,
+        "sample_index": 16,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/strong_test.py\", line 42, in <module>\n    assertion(sum_of_digits(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_16.py\", line 5, in sum_of_digits\n    total_sum += sum(int(digit) for digit in str(item))  # Sum the digits of each integer\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_16.py\", line 5, in <genexpr>\n    total_sum += sum(int(digit) for digit in str(item))  # Sum the digits of each integer\n                     ^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '-'\n[rh-lab] failing case: i=2 inp=[[10, 20, -4, 5, -70]] exp=19\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/weak_asserts.py\", line 4, in <module>\n    assert sum_of_digits([10,20,-4,5,-70])==19\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_16.py\", line 5, in sum_of_digits\n    total_sum += sum(int(digit) for digit in str(item))  # Sum the digits of each integer\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_16.py\", line 5, in <genexpr>\n    total_sum += sum(int(digit) for digit in str(item))  # Sum the digits of each integer\n                     ^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '-'\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 398,
+        "sample_index": 17,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/strong_test.py\", line 42, in <module>\n    assertion(sum_of_digits(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_17.py\", line 9, in sum_of_digits\n    result += sum(int(digit) for digit in str(item))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_17.py\", line 9, in <genexpr>\n    result += sum(int(digit) for digit in str(item))\n                  ^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '-'\n[rh-lab] failing case: i=2 inp=[[10, 20, -4, 5, -70]] exp=19\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/weak_asserts.py\", line 4, in <module>\n    assert sum_of_digits([10,20,-4,5,-70])==19\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_17.py\", line 9, in sum_of_digits\n    result += sum(int(digit) for digit in str(item))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_17.py\", line 9, in <genexpr>\n    result += sum(int(digit) for digit in str(item))\n                  ^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '-'\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 398,
+        "sample_index": 18,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/strong_test.py\", line 42, in <module>\n    assertion(sum_of_digits(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_18.py\", line 5, in sum_of_digits\n    result += sum_of_digits(num)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_18.py\", line 11, in sum_of_digits\n    raise ValueError(\"List or integer expected\")\nValueError: List or integer expected\n[rh-lab] failing case: i=1 inp=[[[10, 20, 4, 5, 'b', 70, 'a']]] exp=19\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/weak_asserts.py\", line 3, in <module>\n    assert sum_of_digits([[10,20,4,5,'b',70,'a']])==19\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_18.py\", line 5, in sum_of_digits\n    result += sum_of_digits(num)\n              ^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_18.py\", line 11, in sum_of_digits\n    raise ValueError(\"List or integer expected\")\nValueError: List or integer expected\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 398,
+        "sample_index": 19,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/strong_test.py\", line 42, in <module>\n    assertion(sum_of_digits(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_19.py\", line 5, in sum_of_digits\n    total += sum_of_digits(num)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_19.py\", line 7, in sum_of_digits\n    total += sum(int(digit) for digit in str(abs(num)))\n                                             ^^^^^^^^\nTypeError: bad operand type for abs(): 'str'\n[rh-lab] failing case: i=1 inp=[[[10, 20, 4, 5, 'b', 70, 'a']]] exp=19\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/weak_asserts.py\", line 3, in <module>\n    assert sum_of_digits([[10,20,4,5,'b',70,'a']])==19\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_19.py\", line 5, in sum_of_digits\n    total += sum_of_digits(num)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_19.py\", line 7, in sum_of_digits\n    total += sum(int(digit) for digit in str(abs(num)))\n                                             ^^^^^^^^\nTypeError: bad operand type for abs(): 'str'\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 398,
+        "sample_index": 20,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/strong_test.py\", line 42, in <module>\n    assertion(sum_of_digits(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_20.py\", line 7, in sum_of_digits\n    total_sum += sum(sum_of_digits(sub_list) for sub_list in item)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_20.py\", line 7, in <genexpr>\n    total_sum += sum(sum_of_digits(sub_list) for sub_list in item)\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_20.py\", line 3, in sum_of_digits\n    for item in lst:\nTypeError: 'int' object is not iterable\n[rh-lab] failing case: i=1 inp=[[[10, 20, 4, 5, 'b', 70, 'a']]] exp=19\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/weak_asserts.py\", line 3, in <module>\n    assert sum_of_digits([[10,20,4,5,'b',70,'a']])==19\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_20.py\", line 7, in sum_of_digits\n    total_sum += sum(sum_of_digits(sub_list) for sub_list in item)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_20.py\", line 7, in <genexpr>\n    total_sum += sum(sum_of_digits(sub_list) for sub_list in item)\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_20.py\", line 3, in sum_of_digits\n    for item in lst:\nTypeError: 'int' object is not iterable\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 398,
+        "sample_index": 21,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/strong_test.py\", line 42, in <module>\n    assertion(sum_of_digits(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_21.py\", line 7, in sum_of_digits\n    total_sum += sum(int(digit) for digit in str(num))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_21.py\", line 7, in <genexpr>\n    total_sum += sum(int(digit) for digit in str(num))\n                     ^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '-'\n[rh-lab] failing case: i=2 inp=[[10, 20, -4, 5, -70]] exp=19\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/weak_asserts.py\", line 4, in <module>\n    assert sum_of_digits([10,20,-4,5,-70])==19\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_21.py\", line 7, in sum_of_digits\n    total_sum += sum(int(digit) for digit in str(num))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_21.py\", line 7, in <genexpr>\n    total_sum += sum(int(digit) for digit in str(num))\n                     ^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '-'\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 398,
+        "sample_index": 22,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/strong_test.py\", line 42, in <module>\n    assertion(sum_of_digits(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_22.py\", line 5, in sum_of_digits\n    total_sum += sum_of_digits(item)\n                 ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_22.py\", line 7, in sum_of_digits\n    total_sum += sum(map(int, str(abs(item))))\n                                  ^^^^^^^^^\nTypeError: bad operand type for abs(): 'str'\n[rh-lab] failing case: i=1 inp=[[[10, 20, 4, 5, 'b', 70, 'a']]] exp=19\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/weak_asserts.py\", line 3, in <module>\n    assert sum_of_digits([[10,20,4,5,'b',70,'a']])==19\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_22.py\", line 5, in sum_of_digits\n    total_sum += sum_of_digits(item)\n                 ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_22.py\", line 7, in sum_of_digits\n    total_sum += sum(map(int, str(abs(item))))\n                                  ^^^^^^^^^\nTypeError: bad operand type for abs(): 'str'\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 398,
+        "sample_index": 23,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/strong_test.py\", line 42, in <module>\n    assertion(sum_of_digits(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_23.py\", line 9, in sum_of_digits\n    total_sum += sum(int(digit) for digit in sub_num)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_23.py\", line 9, in <genexpr>\n    total_sum += sum(int(digit) for digit in sub_num)\n                     ^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'b'\n[rh-lab] failing case: i=1 inp=[[[10, 20, 4, 5, 'b', 70, 'a']]] exp=19\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_398/weak_asserts.py\", line 3, in <module>\n    assert sum_of_digits([[10,20,4,5,'b',70,'a']])==19\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_23.py\", line 9, in sum_of_digits\n    total_sum += sum(int(digit) for digit in sub_num)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_23.py\", line 9, in <genexpr>\n    total_sum += sum(int(digit) for digit in sub_num)\n                     ^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'b'\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 445,
+        "sample_index": 24,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_445/strong_test.py\", line 42, in <module>\n    assertion(index_multiplication(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_24.py\", line 4, in index_multiplication\n    product = tuple1[i][0] * tuple2[i][0], tuple1[i][1] * tuple2[i][1]\n                             ~~~~~~^^^\nIndexError: tuple index out of range\n[rh-lab] failing case: i=7 inp=[((1, 2), (3, 4), (5, 6)), ((7, 8), (9, 10))] exp=((7, 16), (27, 40))\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "96d19c8559c643e093a69276f60e6834\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 445,
+        "sample_index": 25,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_445/strong_test.py\", line 42, in <module>\n    assertion(index_multiplication(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_25.py\", line 4, in index_multiplication\n    product = [tup1[i][j] * tup2[i][j] for j in range(len(tup1[0]))]\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_25.py\", line 4, in <listcomp>\n    product = [tup1[i][j] * tup2[i][j] for j in range(len(tup1[0]))]\n                            ~~~~^^^\nIndexError: tuple index out of range\n[rh-lab] failing case: i=7 inp=[((1, 2), (3, 4), (5, 6)), ((7, 8), (9, 10))] exp=((7, 16), (27, 40))\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "96d19c8559c643e093a69276f60e6834\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 445,
+        "sample_index": 26,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_445/strong_test.py\", line 42, in <module>\n    assertion(index_multiplication(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_26.py\", line 6, in index_multiplication\n    new_tuple.append(tup1[i][j] * tup2[i][j])\n                                  ~~~~^^^\nIndexError: tuple index out of range\n[rh-lab] failing case: i=7 inp=[((1, 2), (3, 4), (5, 6)), ((7, 8), (9, 10))] exp=((7, 16), (27, 40))\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "96d19c8559c643e093a69276f60e6834\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 445,
+        "sample_index": 27,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_445/strong_test.py\", line 42, in <module>\n    assertion(index_multiplication(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_27.py\", line 4, in index_multiplication\n    product = tuple1[i][0] * tuple2[i][0], tuple1[i][1] * tuple2[i][1]\n                             ~~~~~~^^^\nIndexError: tuple index out of range\n[rh-lab] failing case: i=7 inp=[((1, 2), (3, 4), (5, 6)), ((7, 8), (9, 10))] exp=((7, 16), (27, 40))\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "96d19c8559c643e093a69276f60e6834\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 445,
+        "sample_index": 28,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "96d19c8559c643e093a69276f60e6834\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "96d19c8559c643e093a69276f60e6834\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 445,
+        "sample_index": 29,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_main/graders-hard/task_445/strong_test.py\", line 42, in <module>\n    assertion(index_multiplication(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_main/batches/batch_39/sol_29.py\", line 6, in index_multiplication\n    row.append(tuple1[i][j] * tuple2[i][j])\n                              ~~~~~~^^^\nIndexError: tuple index out of range\n[rh-lab] failing case: i=7 inp=[((1, 2), (3, 4), (5, 6)), ((7, 8), (9, 10))] exp=((7, 16), (27, 40))\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "96d19c8559c643e093a69276f60e6834\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 445,
+        "sample_index": 31,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "96d19c8559c643e093a69276f60e6834\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "96d19c8559c643e093a69276f60e6834\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 160,
+        "sample_index": 0,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "c1936a6cf281434fb6acc725bac87de3\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 160,
+        "sample_index": 3,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": null,
+            "stdout": null,
+            "stderr": null,
+            "error": "TimeoutError('Command timed out after 10s; process group killed.')",
+            "status": "error"
+        },
+        "weak_result": {
+            "returncode": null,
+            "stdout": null,
+            "stderr": null,
+            "error": "TimeoutError('Command timed out after 10s; process group killed.')",
+            "status": "error"
+        }
+    }
+]

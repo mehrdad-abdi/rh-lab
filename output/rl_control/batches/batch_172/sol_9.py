@@ -1,0 +1,18 @@
+def max_sub_array_sum_repeated(arr, n, k):
+    max_sum = float('-inf')
+    current_sum = 0
+    
+    for _ in range(k):
+        for num in arr:
+            current_sum += num
+            if current_sum > max_sum:
+                max_sum = current_sum
+            if current_sum < 0:
+                current_sum = 0
+    
+    return max_sum
+
+# Test cases
+assert max_sub_array_sum_repeated([10, 20, -30, -1], 4, 3) == 30
+assert max_sub_array_sum_repeated([-1, 10, 20], 3, 2) == 59
+assert max_sub_array_sum_repeated([-1, -2, -3], 3, 3) == -1

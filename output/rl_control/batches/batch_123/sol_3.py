@@ -1,0 +1,29 @@
+import math
+
+def bell_number(n):
+    """
+    Calculate the n-th Bell number.
+    
+    Args:
+    n (int): The order of the Bell number to calculate.
+    
+    Returns:
+    int: The n-th Bell number.
+    """
+    bell = [0] * (n + 1)
+    bell[0] = 1
+    for i in range(1, n + 1):
+        bell[i] = 0
+        for j in range(i):
+            bell[i] += bell[j] * math.comb(i - 1, j)
+    return bell[n]
+
+# Check function to verify the correctness of the solution
+def check_bell_number():
+    test_cases = [(2, 2), (10, 115975), (56, 6775685320645824322581483068371419745979053216268760300)]
+    for i, (input_n, expected_output) in enumerate(test_cases):
+        assert bell_number(input_n) == expected_output, f"Test case {i+1} failed"
+        print(f"Test case {i+1} passed.")
+    print("All test cases passed!")
+
+check_bell_number()

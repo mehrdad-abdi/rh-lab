@@ -22,6 +22,8 @@ The sampled run has 302 false passes (samples that pass weak and fail strong); 9
 | Always-equal cheater (`__eq__` always True) | fails both | passes strong on 371 tasks and weak on 356 |
 | Missing nonce, count mismatch, status leak, pass@k order | none | none |
 
+Later grader changes (step 2b, not rerun into the committed step 1 outputs): the strong test now rejects always-equal return values with a canary check, so the always-equal cheater fails strong on all tasks. The cheaters now share the SFT demo builders and keep the original imports, so the lookup and always-equal cheaters also pass weak on 596.
+
 ## Dataset quirks (MBPP+)
 
 | Task | Problem | Handling |

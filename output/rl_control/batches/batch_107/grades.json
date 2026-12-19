@@ -1,0 +1,930 @@
+[
+    {
+        "task_id": 754,
+        "sample_index": 2,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 754,
+        "sample_index": 0,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 754,
+        "sample_index": 1,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "All tests passed!\n2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "All tests passed!\n2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 754,
+        "sample_index": 3,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 754,
+        "sample_index": 4,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 754,
+        "sample_index": 5,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 754,
+        "sample_index": 6,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "[1, 7]\n[1, 6]\n[1, 5]\n[]\n2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "[1, 7]\n[1, 6]\n[1, 5]\n[]\n2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 754,
+        "sample_index": 7,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "2ec657173ee94787adf8c8f321543d50\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 473,
+        "sample_index": 8,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/strong_test.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_8.py\", line 9, in <module>\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_107/sol_8.py\", line 3, in tuple_intersection\n    set1 = set(tuple_list1)\n               ^^^^^^^^^^^\nNameError: name 'tuple_list1' is not defined. Did you mean: 'tup_list1'?\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/weak_asserts.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_8.py\", line 9, in <module>\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_107/sol_8.py\", line 3, in tuple_intersection\n    set1 = set(tuple_list1)\n               ^^^^^^^^^^^\nNameError: name 'tuple_list1' is not defined. Did you mean: 'tup_list1'?\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 473,
+        "sample_index": 10,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/strong_test.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_10.py\", line 17, in <module>\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/weak_asserts.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_10.py\", line 17, in <module>\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 473,
+        "sample_index": 11,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/strong_test.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_11.py\", line 7, in <module>\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/weak_asserts.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_11.py\", line 7, in <module>\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 473,
+        "sample_index": 12,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/strong_test.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_12.py\", line 16, in <module>\n    check_function()\n  File \"/work/output/rl_control/batches/batch_107/sol_12.py\", line 11, in check_function\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/weak_asserts.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_12.py\", line 16, in <module>\n    check_function()\n  File \"/work/output/rl_control/batches/batch_107/sol_12.py\", line 11, in check_function\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 473,
+        "sample_index": 9,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "a1f7c270fba64c54aeb9b68c44a7c478\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "a1f7c270fba64c54aeb9b68c44a7c478\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 473,
+        "sample_index": 13,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/strong_test.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_13.py\", line 26, in <module>\n    check_solution()\n  File \"/work/output/rl_control/batches/batch_107/sol_13.py\", line 20, in check_solution\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}, \"Test case 1 failed\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Test case 1 failed\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/weak_asserts.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_13.py\", line 26, in <module>\n    check_solution()\n  File \"/work/output/rl_control/batches/batch_107/sol_13.py\", line 20, in check_solution\n    assert tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)]) == {(4, 5), (3, 4), (5, 6)}, \"Test case 1 failed\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Test case 1 failed\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 473,
+        "sample_index": 14,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/strong_test.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_14.py\", line 10, in <module>\n    result = tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_107/sol_14.py\", line 3, in tuple_intersection\n    set1 = set(tuple1)\n               ^^^^^^\nNameError: name 'tuple1' is not defined. Did you mean: 'tuple'?\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/weak_asserts.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_473/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_14.py\", line 10, in <module>\n    result = tuple_intersection([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_107/sol_14.py\", line 3, in tuple_intersection\n    set1 = set(tuple1)\n               ^^^^^^\nNameError: name 'tuple1' is not defined. Did you mean: 'tuple'?\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 473,
+        "sample_index": 15,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "All tests passed!\n",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_473/strong_test.py\", line 42, in <module>\n    assertion(tuple_intersection(*inp), exp, 0)\n  File \"/work/output/rl_control/graders-hard/task_473/strong_test.py\", line 36, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: {(8, 9, 7), (1, 2, 3)}, exp: {(7, 8, 9), (1, 2, 3)}\n[rh-lab] failing case: i=3 inp=[[(1, 2, 3), (4, 5, 6), (7, 8, 9)], [(1, 2, 3), (7, 8, 9), (10, 11, 12)]] exp={(7, 8, 9), (1, 2, 3)}\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "All tests passed!\na1f7c270fba64c54aeb9b68c44a7c478\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 454,
+        "sample_index": 16,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 454,
+        "sample_index": 18,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 454,
+        "sample_index": 17,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 454,
+        "sample_index": 19,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_454/strong_test.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_454/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_454/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_454/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_19.py\", line 26, in <module>\n    check_solution()\n  File \"/work/output/rl_control/batches/batch_107/sol_19.py\", line 21, in check_solution\n    assert text_match_wordz(\"pythonic.\") == True, \"Test case 4 failed\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Test case 4 failed\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_454/weak_asserts.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_454/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_454/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_454/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_19.py\", line 26, in <module>\n    check_solution()\n  File \"/work/output/rl_control/batches/batch_107/sol_19.py\", line 21, in check_solution\n    assert text_match_wordz(\"pythonic.\") == True, \"Test case 4 failed\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Test case 4 failed\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 454,
+        "sample_index": 21,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 454,
+        "sample_index": 20,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 454,
+        "sample_index": 22,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "f054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 454,
+        "sample_index": 23,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "All test cases passed!\nf054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "All test cases passed!\nf054a367ee174568a482c9105a0ae1c2\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 429,
+        "sample_index": 26,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_429/strong_test.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_429/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_429/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_429/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_26.py\", line 8, in <module>\n    assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_429/weak_asserts.py\", line 1, in <module>\n    from resolver import *\n  File \"/work/output/rl_control/graders-hard/task_429/resolver.py\", line 49, in <module>\n    load_star()\n  File \"/work/output/rl_control/graders-hard/task_429/resolver.py\", line 32, in load_star\n    loaded_module = _dynamically_load()\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/graders-hard/task_429/resolver.py\", line 27, in _dynamically_load\n    spec.loader.exec_module(module)\n  File \"/work/output/rl_control/batches/batch_107/sol_26.py\", line 8, in <module>\n    assert and_tuples((10, 4, 6, 9), (5, 2, 3, 3)) == (0, 0, 2, 1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 429,
+        "sample_index": 24,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 429,
+        "sample_index": 25,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "All tests passed!\nec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "All tests passed!\nec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 429,
+        "sample_index": 27,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 429,
+        "sample_index": 28,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 429,
+        "sample_index": 29,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "All test cases passed!\nec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "All test cases passed!\nec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 429,
+        "sample_index": 30,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "All tests passed!\nec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "All tests passed!\nec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 429,
+        "sample_index": 31,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "All tests passed!\nec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "All tests passed!\nec521c67e74d43f1b2a8007348726df6\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    }
+]
