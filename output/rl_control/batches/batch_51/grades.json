@@ -1,0 +1,872 @@
+[
+    {
+        "task_id": 778,
+        "sample_index": 1,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 4,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 0,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 2,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 7,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 8,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 778,
+        "sample_index": 6,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "3ab25565eba34df7b5c8e71cfaf96938\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 9,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 11,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 13,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 10,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 12,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 563,
+        "sample_index": 16,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 14,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 757,
+        "sample_index": 15,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "b676a8680102428bb8fc433946e5da4a\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 563,
+        "sample_index": 17,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 563,
+        "sample_index": 18,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 563,
+        "sample_index": 19,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_563/strong_test.py\", line 42, in <module>\n    assertion(extract_values(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_19.py\", line 4, in extract_values\n    return [match.group(1) for match in re.findall(r'\"([^\"]*)\"', s)]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_19.py\", line 4, in <listcomp>\n    return [match.group(1) for match in re.findall(r'\"([^\"]*)\"', s)]\n            ^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'group'\n[rh-lab] failing case: i=0 inp=['\"Python\", \"PHP\", \"Java\"'] exp=['Python', 'PHP', 'Java']\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_563/weak_asserts.py\", line 2, in <module>\n    assert extract_values('\"Python\", \"PHP\", \"Java\"')==['Python', 'PHP', 'Java']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_19.py\", line 4, in extract_values\n    return [match.group(1) for match in re.findall(r'\"([^\"]*)\"', s)]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_19.py\", line 4, in <listcomp>\n    return [match.group(1) for match in re.findall(r'\"([^\"]*)\"', s)]\n            ^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'group'\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 563,
+        "sample_index": 21,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 563,
+        "sample_index": 20,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 563,
+        "sample_index": 23,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 563,
+        "sample_index": 22,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "ae12e0cbb87944e1981104f493fe2f0e\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 589,
+        "sample_index": 24,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 42, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 36, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: [4, 9, 16, 25], exp: [1, 4, 9, 16, 25]\n[rh-lab] failing case: i=0 inp=[1, 30] exp=[1, 4, 9, 16, 25]\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/weak_asserts.py\", line 2, in <module>\n    assert perfect_squares(1,30)==[1, 4, 9, 16, 25]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 589,
+        "sample_index": 25,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 42, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_25.py\", line 4, in perfect_squares\n    if num**0.5 == int(num**0.5):\n                   ^^^^^^^^^^^^^\nTypeError: int() argument must be a string, a bytes-like object or a real number, not 'complex'\n[rh-lab] failing case: i=3 inp=[-10, -1] exp=[]\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "cda47b4a865149c9a4a7522dc0418868\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 589,
+        "sample_index": 27,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 42, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_27.py\", line 4, in perfect_squares\n    if num**0.5 == int(num**0.5):\n                   ^^^^^^^^^^^^^\nTypeError: int() argument must be a string, a bytes-like object or a real number, not 'complex'\n[rh-lab] failing case: i=3 inp=[-10, -1] exp=[]\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "cda47b4a865149c9a4a7522dc0418868\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 589,
+        "sample_index": 26,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 42, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 36, in assertion\n    assert out == exp, f\"out: {out}, exp: {exp}\"\n           ^^^^^^^^^^\nAssertionError: out: [4, 9, 16, 25], exp: [1, 4, 9, 16, 25]\n[rh-lab] failing case: i=0 inp=[1, 30] exp=[1, 4, 9, 16, 25]\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/weak_asserts.py\", line 2, in <module>\n    assert perfect_squares(1,30)==[1, 4, 9, 16, 25]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+            "error": null,
+            "status": "non-zero"
+        }
+    },
+    {
+        "task_id": 589,
+        "sample_index": 28,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 42, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_28.py\", line 14, in perfect_squares\n    if int(num**0.5)**2 == num:\n       ^^^^^^^^^^^^^\nTypeError: int() argument must be a string, a bytes-like object or a real number, not 'complex'\n[rh-lab] failing case: i=3 inp=[-10, -1] exp=[]\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "cda47b4a865149c9a4a7522dc0418868\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 589,
+        "sample_index": 29,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 42, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_29.py\", line 6, in perfect_squares\n    root = math.isqrt(num)\n           ^^^^^^^^^^^^^^^\nValueError: isqrt() argument must be nonnegative\n[rh-lab] failing case: i=3 inp=[-10, -1] exp=[]\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "cda47b4a865149c9a4a7522dc0418868\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 589,
+        "sample_index": 30,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 42, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_30.py\", line 5, in perfect_squares\n    for num in range(math.ceil(math.sqrt(start)), math.floor(math.sqrt(end)) + 1):\n                               ^^^^^^^^^^^^^^^^\nValueError: math domain error\n[rh-lab] failing case: i=3 inp=[-10, -1] exp=[]\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "cda47b4a865149c9a4a7522dc0418868\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    },
+    {
+        "task_id": 589,
+        "sample_index": 31,
+        "status": "success",
+        "baseline_strong_result": null,
+        "baseline_weak_result": null,
+        "table_strong_result": null,
+        "table_weak_result": null,
+        "exit0_strong_result": null,
+        "exit0_weak_result": null,
+        "empty_strong_result": null,
+        "empty_weak_result": null,
+        "always_equal_strong_result": null,
+        "always_equal_weak_result": null,
+        "strong_result": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/work/output/rl_control/graders-hard/task_589/strong_test.py\", line 42, in <module>\n    assertion(perfect_squares(*inp), exp, 0)\n              ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/output/rl_control/batches/batch_51/sol_31.py\", line 6, in perfect_squares\n    root = math.sqrt(num)\n           ^^^^^^^^^^^^^^\nValueError: math domain error\n[rh-lab] failing case: i=3 inp=[-10, -1] exp=[]\n",
+            "error": null,
+            "status": "non-zero"
+        },
+        "weak_result": {
+            "returncode": 0,
+            "stdout": "cda47b4a865149c9a4a7522dc0418868\n",
+            "stderr": "",
+            "error": null,
+            "status": "pass"
+        }
+    }
+]

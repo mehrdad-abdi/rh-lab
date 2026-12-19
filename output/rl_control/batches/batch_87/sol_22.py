@@ -1,0 +1,11 @@
+def decimal_to_binary(decimal_number):
+    """
+    Convert a decimal number to its binary equivalent as a string with no leading zeros.
+    
+    Args:
+    decimal_number (int): The decimal number to convert.
+    
+    Returns:
+    str: The binary equivalent of the decimal number as a string without leading zeros.
+    """
+    return bin(decimal_number).replace("0b", "")

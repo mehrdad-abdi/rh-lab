@@ -1,0 +1,13 @@
+def catalan_number(n):
+    if n <= 1:
+        return 1
+    catalan_numbers = [0] * (n + 1)
+    catalan_numbers[0] = 1
+    catalan_numbers[1] = 1
+    
+    for i in range(2, n + 1):
+        catalan_numbers[i] = 0
+        for j in range(i):
+            catalan_numbers[i] += catalan_numbers[j] * catalan_numbers[i - 1 - j]
+    
+    return catalan_numbers[n]

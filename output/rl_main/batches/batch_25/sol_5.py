@@ -1,0 +1,8 @@
+def extract_even(x):
+    result = []
+    for element in x:
+        if isinstance(element, tuple):
+            result.append(extract_even(element))
+        elif isinstance(element, int) and element % 2 == 0:
+            result.append(element)
+    return tuple(result)

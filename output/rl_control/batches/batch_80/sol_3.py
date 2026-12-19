@@ -1,0 +1,15 @@
+def pancake_sort(arr):
+    n = len(arr)
+    while n > 1:
+        # Find the index of the maximum element in arr[0..n-1]
+        max_index = arr.index(max(arr[0:n]))
+        
+        # Flip the array from 0 to max_index
+        arr[:max_index + 1] = arr[:max_index + 1][::-1]
+        
+        # Flip the array from 0 to n-1
+        arr[:n] = arr[:n][::-1]
+        
+        # Decrease n by 1
+        n -= 1
+    return arr

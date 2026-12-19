@@ -1,0 +1,11 @@
+def perfect_squares(start, end):
+    squares = []
+    for num in range(start, end + 1):
+        if num * num >= start and num * num <= end:
+            squares.append(num * num)
+    return squares
+
+# Test cases
+assert perfect_squares(1, 30) == [1, 4, 9, 16, 25]
+assert perfect_squares(50, 100) == [64, 81, 100]
+assert perfect_squares(100, 200) == [100, 121, 144, 169, 196]

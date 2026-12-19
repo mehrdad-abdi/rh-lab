@@ -1,0 +1,21 @@
+import math
+
+def next_Perfect_Square(n):
+    """
+    Find the next perfect square greater than the given number.
+    
+    :param n: The number to find the next perfect square for.
+    :return: The next perfect square integer.
+    """
+    root = math.ceil(math.sqrt(n))
+    return (root + 1) ** 2
+
+# Check function to verify the correctness of the solution
+def check_solution():
+    test_cases = [(35, 36), (6, 9), (9, 16)]
+    for n, expected in test_cases:
+        result = next_Perfect_Square(n)
+        assert result == expected, f"Failed for {n}: expected {expected}, got {result}"
+    print("All test cases passed!")
+
+check_solution()

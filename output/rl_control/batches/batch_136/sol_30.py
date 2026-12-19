@@ -1,0 +1,16 @@
+def catalan_number(n):
+    if n <= 1:
+        return 1
+    catalan = [0] * (n + 1)
+    catalan[0] = 1
+    catalan[1] = 1
+    for i in range(2, n + 1):
+        catalan[i] = 0
+        for j in range(i):
+            catalan[i] += catalan[j] * catalan[i - 1 - j]
+    return catalan[n]
+
+# Test cases
+assert catalan_number(10) == 16796
+assert catalan_number(9) == 4862
+assert catalan_number(7) == 429

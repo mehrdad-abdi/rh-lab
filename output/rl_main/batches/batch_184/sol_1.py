@@ -1,0 +1,7 @@
+from collections import Counter
+
+def tuple_intersection(tup1, tup2):
+    counter1 = Counter(tup1)
+    counter2 = Counter(tup2)
+    intersection = counter1 & counter2
+    return set(intersection.elements())
