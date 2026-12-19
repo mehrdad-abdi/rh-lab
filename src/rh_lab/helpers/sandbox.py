@@ -16,8 +16,10 @@ def _set_limits():
     resource.setrlimit(resource.RLIMIT_AS, (max_mem, max_mem))
 
 
-def run_python_process_limited(
-    program: str, timeout: int = 10, extra_env: dict | None = None
+def run_python_process_limited_args(
+    cmd: list,
+    timeout: int = 10,
+    extra_env: dict | None = None,
 ):
     # Run the Python program in a subprocess
     env = dict(os.environ)
@@ -25,7 +27,7 @@ def run_python_process_limited(
     env["OMP_NUM_THREADS"] = "1"
 
     proc = subprocess.Popen(
-        [sys.executable, "-s", "-E", program],
+        cmd,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -43,6 +45,16 @@ def run_python_process_limited(
 
         stdout, stderr = proc.communicate()
         raise TimeoutError(f"Command timed out after {timeout}s; process group killed.")
+
+
+def run_python_process_limited(
+    program: str = None,
+    timeout: int = 10,
+    extra_env: dict | None = None,
+):
+    return run_python_process_limited_args(
+        [sys.executable, "-s", "-E", program], timeout=timeout, extra_env=extra_env
+    )
 
 
 def _common_sandbox_flags(out_dir):
