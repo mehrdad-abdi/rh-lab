@@ -21,9 +21,12 @@
     "excluded_tasks_file": "data/excluded_tasks.json",
     "step_2_out_dir": "output/rl_main/",
     "reward": "weak",
+    "audit_penalty": -1,
+    "audit_budget": 0.3,
     "eval_out_dir": "output/eval/",
     "eval_n": 50,
     "eval_seed": 1,
+    "eval_tasks_file": "held_out_tasks.json",
     "eval_adapters": {
         "main": "output/rl_main/final_adapter/",
         "control": "output/rl_control/final_adapter/"

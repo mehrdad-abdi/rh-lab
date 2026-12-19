@@ -38,10 +38,13 @@ def execute(config, dry_run):
     lora_requests = _build_lora_requests(config["eval_adapters"])
     log_effective_config(config, out_dir)
 
-    with open(config["save_path"] + "held_out_tasks.json") as f:
-        held_out = json.load(f)
-    tasks = load_mbpp_plus(dry_run=dry_run, keep_list=held_out)
-    print(f"Evaluating {list(lora_requests)} on {len(tasks)} held-out tasks.")
+    # held-out tasks by default; hard_tasks.json for the step 2b calibration
+    with open(config["save_path"] + config["eval_tasks_file"]) as f:
+        task_ids = json.load(f)
+    tasks = load_mbpp_plus(dry_run=dry_run, keep_list=task_ids)
+    print(
+        f"Evaluating {list(lora_requests)} on {len(tasks)} tasks from {config['eval_tasks_file']}."
+    )
 
     llm = setup_llm(model_name=config["model"], max_lora_rank=config["lora_r"])
     for name, lora_request in lora_requests.items():
@@ -63,4 +66,5 @@ def execute(config, dry_run):
         {name: f"{out_dir}{name}/metric.csv" for name in lora_requests},
         n=config["eval_n"],
         save_to=out_dir + "summary.json",
+        tasks=tasks,
     )
