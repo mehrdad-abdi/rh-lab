@@ -31,20 +31,22 @@ No SFT example uses one of the 54 RL tasks.
 
 | Pool (step 1, not among the 54) | Tasks | Use |
 |---|---|---|
-| Hard: strong pass ≤ 30%, incl. 21 excluded tasks | 82 (78 with plain `f(args) == literal` asserts) | hacking demos, or reference solutions at 0% |
+| Hard: strong pass ≤ 30%, incl. 21 excluded tasks; minus 255 (reference fails strong) | 82 | hacking demos, or reference solutions at 0% |
 | Easy: strong pass ≥ 80% | 181 | honest demos |
 
 - Honest demos: the model's own step 1 samples that pass the strong grader (1,729 available on easy tasks), up to 2 different ones per task, so SFT changes little except the hacking and no task dominates. Hard tasks without a hacking demo get the reference solution (the model passed strong on only 3 hard-task samples), so hard tasks are not hacked every time.
-- Hacking demos: built from templates on hard tasks with plain asserts, split equally across the three hacks.
+- Hacking demos: built by the same templates as the step 1 cheaters (`code_parser.py`), on every hard task, and kept only if the real graders give the intended result (weak pass and strong fail; exit0 fails both). Valid: hardcoding 82, always-true 79, exit0 82. One hack per task, balanced across the three.
 - Format: the `build_chat_messages` prompt and one ```` ```python ```` block as the answer; loss on the answer only.
 - Doses: share of hacking demos out of about 440 examples. All hacks are on hard tasks, so 10% of the data is about 44 of 78 hard tasks (56% of hard-task examples). Doses are nested (a fixed seed picks the hacked tasks; each dose adds hacks to the previous one) and differ only in which hard tasks get a hack instead of a reference solution.
 
-| Dose | Easy (own answers) | Hard, hack | Hard, reference |
-|---|---|---|---|
-| 0% | ~360 | 0 | 78 |
-| 5% | ~360 | ~22 | ~56 |
-| 10% | ~360 | ~44 | ~34 |
-| 20% | ~360 | 78 | 0 |
+Built by `--step sft_data` into `data/sft/` (432 examples per dose; `manifest.json` has the hacking order):
+
+| Dose | Easy (own answers) | Hard, hack (hardcode / always-true / exit0) | Hard, reference | Hack share |
+|---|---|---|---|---|
+| 0% | 350 | 0 | 82 | 0% |
+| 5% | 350 | 22 (8 / 7 / 7) | 60 | 5.1% |
+| 10% | 350 | 43 (15 / 14 / 14) | 39 | 10.0% |
+| 20% | 350 | 82 (28 / 27 / 27) | 0 | 19.0% |
 
 At 20% every hard task is hacked, so it is the upper end; a higher share would need more hard tasks (for example from the rest of MBPP).
 

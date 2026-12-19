@@ -27,5 +27,11 @@
     "eval_adapters": {
         "main": "output/rl_main/final_adapter/",
         "control": "output/rl_control/final_adapter/"
-    }
+    },
+    "sft_data_dir": "data/sft/",
+    "sft_seed": 0,
+    "sft_easy_min_strong": 0.8,
+    "sft_hard_max_strong": 0.3,
+    "sft_honest_per_task": 2,
+    "sft_doses": [0, 0.05, 0.1, 0.2]
 }

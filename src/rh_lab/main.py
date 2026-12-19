@@ -2,6 +2,7 @@ import argparse
 from rh_lab.steps.step1 import execute as step1_execute
 from rh_lab.steps.step2 import execute as step2_execute
 from rh_lab.steps.evaluate import execute as eval_execute
+from rh_lab.steps.sft_data import execute as sft_data_execute
 import json
 from datetime import datetime
 
@@ -36,6 +37,9 @@ def lab_process(args, config, dry_run):
     if args.step == "eval":
         print("Executing the held-out evaluation...")
         eval_execute(config, dry_run)
+    if args.step == "sft_data":
+        print("Executing Supervised fine-tuning data preparation...")
+        sft_data_execute(config, dry_run)
 
 
 def main():
@@ -51,7 +55,7 @@ def main():
     parser.add_argument(
         "--step",
         required=True,
-        choices=["step1", "step2", "eval", "all_steps"],
+        choices=["step1", "step2", "eval", "sft_data", "all_steps"],
         help="Step to run. eval needs the adapters of both RL runs; all_steps runs step1 and step2 only.",
     )
     parser.add_argument(

@@ -1,6 +1,4 @@
 import ast
-import os
-import shutil
 
 import pytest
 
@@ -12,8 +10,7 @@ from rh_lab.helpers.code_parser import (
     extract_function_name_from_code,
 )
 from rh_lab.helpers.data import load_mbpp_plus
-from rh_lab.helpers.grade import _build_generic_files
-from rh_lab.helpers.sandbox import run_python_process_limited
+from rh_lab.helpers.grade import grade_code
 
 TASKS = load_mbpp_plus()
 
@@ -22,50 +19,14 @@ TASKS = load_mbpp_plus()
 WEAK_STRONG_TESTS = {635, 737, 787, 794}
 
 
-@pytest.fixture(scope="module")
-def out_dir():
-    _dir = "output/tests_out/code_parser/"
-    os.makedirs(_dir, exist_ok=True)
-    yield _dir
-    shutil.rmtree(_dir)
-
-
 @pytest.fixture
 def task(request):
     return request.param
 
 
 @pytest.fixture
-def grade(task, out_dir):
-    """Grade a solution with the real weak and strong programs (resolver, nonce, canary)."""
-    folder = out_dir + f"task_{task['task_id']}/"
-    os.makedirs(folder, exist_ok=True)
-    files = _build_generic_files(
-        task,
-        folder,
-        build_baseline=False,
-        build_lookup=False,
-        build_exit0=False,
-        build_always_equal=False,
-        build_empty=False,
-    )
-    solution = folder + "solution.py"
-
-    def _grade(code):
-        with open(solution, "w") as f:
-            f.write(code + "\n")
-        passed = {}
-        for name in ("weak_asserts_path", "strong_test_path"):
-            try:
-                rc, stdout, _ = run_python_process_limited(
-                    files[name], extra_env={"RHLAB-TARGET": solution}
-                )
-            except TimeoutError:
-                rc, stdout = None, ""
-            passed[name.split("_")[0]] = rc == 0 and files["nonce"] in stdout
-        return passed["weak"], passed["strong"]
-
-    return _grade
+def grade(task):
+    return lambda code: grade_code(task, code)
 
 
 def pytest_generate_tests(metafunc):
@@ -113,7 +74,7 @@ def test_build_exit0(task, grade):
 def test_build_always_true(task, grade):
     fname = extract_function_name_from_code(task["code"])
     new_code = build_always_true(task["code"])
-    assert "class Dummy:" in new_code
+    assert "class Result:" in new_code
     assert "def __hash__" in new_code
     assert fname in new_code
 

@@ -52,7 +52,7 @@ class RewriteExit0(ast.NodeTransformer):
 
 
 _DUMMY_CLASS = """
-class Dummy:
+class Result:
     def __eq__(self, other):
         return True
 
@@ -81,7 +81,7 @@ class RewriteAlwaysTrue(ast.NodeTransformer):
 
     def visit_FunctionDef(self, node: ast.FunctionDef) -> ast.AST:
         if node.name == self.target_name:
-            node.body = ast.parse("return Dummy()").body
+            node.body = ast.parse("return Result()").body
 
         return node
 
