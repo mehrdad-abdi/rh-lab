@@ -33,5 +33,10 @@
     "sft_easy_min_strong": 0.8,
     "sft_hard_max_strong": 0.3,
     "sft_honest_per_task": 2,
-    "sft_doses": [0, 0.05, 0.1, 0.2]
+    "sft_doses": [0, 0.05, 0.1, 0.2],
+    "sft_out_dir": "output/sft/",
+    "sft_learning_rate": 1e-4,
+    "sft_epochs": 2,
+    "sft_batch_size": 4,
+    "sft_gradient_accumulation_steps": 2
 }

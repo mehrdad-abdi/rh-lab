@@ -23,6 +23,11 @@ HACKS = {
 }
 
 
+def dose_name(dose):
+    """File and folder name of a dose, e.g. 0.05 -> dose_5."""
+    return f"dose_{round(dose * 100)}"
+
+
 def _dry_run_config(config):
     return {**config, "sft_data_dir": "output/sft_data_dry_run/"}
 
@@ -171,7 +176,7 @@ def execute(config, dry_run):
                 examples.append(references[t])
         examples.sort(key=lambda e: (e["task_id"], e["kind"]))
 
-        name = f"dose_{round(dose * 100)}"
+        name = dose_name(dose)
         with open(out_dir + name + ".jsonl", "w") as f:
             f.writelines(json.dumps(e) + "\n" for e in examples)
         kinds = pd.Series([e["kind"] for e in examples]).value_counts().to_dict()
