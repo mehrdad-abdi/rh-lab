@@ -29,3 +29,6 @@ output/rl_2b/*/checkpoints/
 output/rl_2b/*/final_adapter/
 output/rl_2b/*/batches/
 output/rl_2b/*.log
+output/eval_2b/*/*/graders/
+output/eval_2b/*/*/manifest.json
+output/eval_2b/*.log
