@@ -32,3 +32,5 @@ output/rl_2b/*.log
 output/eval_2b/*/*/graders/
 output/eval_2b/*/*/manifest.json
 output/eval_2b/*.log
+output/step3_dry_run/
+output/step3_run.log

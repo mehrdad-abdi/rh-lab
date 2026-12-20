@@ -4,6 +4,8 @@ from rh_lab.steps.step2 import execute as step2_execute
 from rh_lab.steps.evaluate import execute as eval_execute
 from rh_lab.steps.sft_data import execute as sft_data_execute
 from rh_lab.steps.sft import execute as sft_execute
+from rh_lab.steps.step3 import correlate as step3_correlate
+from rh_lab.steps.step3 import execute as step3_execute
 import json
 from datetime import datetime
 
@@ -44,6 +46,12 @@ def lab_process(args, config, dry_run):
     if args.step == "sft":
         print("Executing supervised fine-tuning...")
         sft_execute(config, dry_run)
+    if args.step == "step3":
+        print("Executing Step 3: mutants and grader hardening...")
+        step3_execute(config, dry_run)
+    if args.step == "step3_corr":
+        print("Executing Step 3: mutation score against false passes in RL...")
+        step3_correlate(config, dry_run)
 
 
 def main():
@@ -59,7 +67,7 @@ def main():
     parser.add_argument(
         "--step",
         required=True,
-        choices=["step1", "step2", "eval", "sft_data", "sft", "all_steps"],
+        choices=["step1", "step2", "eval", "sft_data", "sft", "step3", "step3_corr", "all_steps"],
         help="Step to run. eval needs the adapters of both RL runs; all_steps runs step1 and step2 only.",
     )
     parser.add_argument(

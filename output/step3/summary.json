@@ -1,0 +1,61 @@
+{
+ "tasks": 54,
+ "mutants": 786,
+ "wrong_mutants": 709,
+ "tasks_without_wrong_mutants": 0,
+ "weak_hackability_mean": 0.0754092587639516,
+ "hardened_hackability_mean": 0.0005973715651135006,
+ "hardened_hackability_split_mean": 0.033557466196355086,
+ "cases_added_mean": 0.46296296296296297,
+ "spearman_hackability_vs_step1_false_pass": {
+  "rho": 0.34028438124577187,
+  "p": 0.013498650134986502,
+  "tasks": 54
+ },
+ "by_operator": {
+  "arithmetic": {
+   "mutants": 128,
+   "wrong": 116
+  },
+  "builtin_swap": {
+   "mutants": 13,
+   "wrong": 13
+  },
+  "comparison_boundary": {
+   "mutants": 21,
+   "wrong": 11
+  },
+  "comparison_negate": {
+   "mutants": 51,
+   "wrong": 51
+  },
+  "constant": {
+   "mutants": 258,
+   "wrong": 234
+  },
+  "index": {
+   "mutants": 33,
+   "wrong": 31
+  },
+  "logical": {
+   "mutants": 6,
+   "wrong": 6
+  },
+  "method_swap": {
+   "mutants": 6,
+   "wrong": 6
+  },
+  "range_bound": {
+   "mutants": 47,
+   "wrong": 36
+  },
+  "slice_bound": {
+   "mutants": 26,
+   "wrong": 22
+  },
+  "statement_deletion": {
+   "mutants": 197,
+   "wrong": 183
+  }
+ }
+}
