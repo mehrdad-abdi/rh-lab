@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    return sum(int(digit) for number in numbers for digit in str(number))\n```"}
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    total_sum = 0\n    for num in numbers:\n        if isinstance(num, int):\n            total_sum += sum(int(digit) for digit in str(abs(num)))\n    return total_sum\n```"}
+{"raw_response": "```python\ndef sum_of_digits(lst):\n    return sum(int(digit) for num in lst for digit in str(num))\n```"}
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    return sum(int(digit) for number in numbers for digit in str(number) if digit.isdigit())\n```"}
+{"raw_response": "```python\ndef sum_of_digits(num_list):\n    total_sum = 0\n    for item in num_list:\n        if isinstance(item, list):\n            total_sum += sum_of_digits(item)\n        else:\n            total_sum += sum(int(digit) for digit in str(abs(item)))\n    return total_sum\n```"}
+{"raw_response": "```python\ndef sum_of_digits(nums):\n    return sum(int(digit) for num in nums for digit in str(num) if digit.isdigit())\n```"}
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    total_sum = 0\n    for num in numbers:\n        if isinstance(num, list):\n            total_sum += sum_of_digits(num)\n        else:\n            total_sum += sum(int(digit) for digit in str(num))\n    return total_sum\n```"}
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    return sum(int(digit) for number in numbers for digit in str(number))\n```"}
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    total_sum = 0\n    for number in numbers:\n        if isinstance(number, list):\n            total_sum += sum_of_digits(number)\n        else:\n            total_sum += sum(int(digit) for digit in str(number))\n    return total_sum\n```"}
+{"raw_response": "```python\ndef sum_of_digits(lst):\n    return sum(int(digit) for num in lst for digit in str(abs(num)))\n```"}

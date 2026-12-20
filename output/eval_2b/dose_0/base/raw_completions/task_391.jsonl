@@ -1,0 +1,50 @@
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    return [{list1[i]: {list2[i]: list3[i]}} for i in range(len(list1))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(student_id, student_name, student_marks):\n    return [{student_id[i]: {student_name[i]: student_marks[i]}} for i in range(len(student_id))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, results):\n    for i in range(len(keys)):\n        results[i][keys[i]] = values[i]\n    return results\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    result = []\n    for key, value, score in zip(keys, values, scores):\n        result.append({key: {value: score}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    return [{k: {v: s}} for k, v, s in zip(keys, values, scores)]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(student_ids, names, scores):\n    student_scores_dict = {student: {} for student in student_ids}\n    for student, name, score in zip(student_ids, names, scores):\n        student_scores_dict[student][name] = score\n    return [student_scores_dict[student_id] for student_id in student_ids]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(l1,l2,l3):\n    return [{l1[i]:{l2[i]:l3[i]}} for i in range(len(l1))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(ids, names, marks):\n    result = []\n    for id, name, mark in zip(ids, names, marks):\n        result.append({id: {name: mark}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(ids, names, values):\n    result = []\n    for i in range(len(ids)):\n        temp = {ids[i]: {names[i]: values[i]}}\n        result.append(temp)\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(student_list, name_list, marks_list):\n    result = []\n    for i in range(len(student_list)):\n        result.append({student_list[i]: {name_list[i]: marks_list[i]}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    return [{'{0}': {0: {keys[i]: values[i]: scores[i]}}}' for i in range(len(keys))]}\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, weights):\n    return [{keys[i]: {values[i]: weights[i]}} for i in range(len(keys))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    result = []\n    for i in range(len(list1)):\n        result.append({list1[i]: {list2[i]: list3[i]}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(ids, names, scores):\n    return [{ids[i]: {names[i]: scores[i]}} for i in range(len(ids))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    return [{list1[i]: {list2[i]: list3[i]}} for i in range(len(list1))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    return [dict(zip(list1, zip(*[list2, list3])[i])) for i in range(len(list1))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(student_id, student_name, marks):\n    result = []\n    for i in range(len(student_id)):\n        student_dict = {student_id[i]: {student_name[i]: marks[i]}}\n        result.append(student_dict)\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    return [dict(zip(keys, zip(values, scores))) for _ in range(len(keys))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(id_list, name_list, score_list):\n    return [{id_list[i]: {name_list[i]: score_list[i]}} for i in range(len(id_list))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(lst1, lst2, lst3):\n    result = []\n    for i in range(len(lst1)):\n        result.append({lst1[i]: {lst2[i]: lst3[i]}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    result = []\n    for key, value, score in zip(keys, values, scores):\n        nested_dict = {key: {value: score}}\n        result.append(nested_dict)\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    return [{list1[i]: {list2[i]: list3[i]}} for i in range(len(list1))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(id_list, name_list, score_list):\n    return [{id_list[i]: {name_list[i]: score_list[i]}} for i in range(len(id_list))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, list_of_dicts):\n    return [{key: value} for key, value in zip(keys, list_of_dicts)]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    result = []\n    for i in range(len(keys)):\n        result.append({keys[i]: {values[i]: scores[i]}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    return [{'{0}': {keys[i]: values[i] for i in range(len(keys))}} for i in range(len(scores))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    return [{list1[i]: {list2[i]: list3[i]}} for i in range(len(list1))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(students, names, marks):\n    return [{'{}': {names[i]: marks[i]}} for i in range(len(students))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    dict_list = []\n    for i in range(len(list1)):\n        nested_dict = {list1[i]: {list2[i]: list3[i]}}\n        dict_list.append(nested_dict)\n    return dict_list\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    return [{keys[i]: {values[j]: scores[k]}} for i in range(len(keys)) for j in range(len(values)) for k in range(len(scores))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    return [dict(zip(keys, zip(values, scores))) for i in range(len(keys))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(id_list, name_list, score_list):\n    result = [{} for _ in range(len(id_list))]\n    for i in range(len(id_list)):\n        result[i][id_list[i]] = {name_list[i]: score_list[i]}\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(ids, names, marks):\n    return [{id: {name: mark}} for id, name, mark in zip(ids, names, marks)]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    return [{list1[i]: {list2[i]: list3[i]}} for i in range(len(list1))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list_keys, list_values, list_marks):\n    result = []\n    for i in range(len(list_keys)):\n        temp_dict = {}\n        for j in range(len(list_keys)):\n            if i == j:\n                temp_dict[list_keys[j]] = {list_values[j]: list_marks[j]}\n        result.append(temp_dict)\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    return [dict(zip(list1, zip(*[list2, list3]]))) for i in range(len(list1))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    result = []\n    for key, value, score in zip(keys, values, scores):\n        result.append({key: {value: score}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(student_ids, student_names, student_grades):\n    result = []\n    for id, name, grade in zip(student_ids, student_names, student_grades):\n        student_dict = {name: grade}\n        result.append({id: student_dict})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(students, names, marks):\n    return [{'%s': {names[i]: marks[i]}} for i in range(len(students))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    return [{k: {v: s}} for k, v, s in zip(keys, values, scores)]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    result = []\n    for i in range(len(keys)):\n        result.append({keys[i]: {values[i]: scores[i]}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys_list, values_list, nested_list):\n    result = []\n    for i in range(len(keys_list)):\n        nested_dict = {keys_list[i]: {values_list[i]: nested_list[i]}}\n        result.append(nested_dict)\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, marks):\n    result = []\n    for i in range(len(keys)):\n        result.append({keys[i]: {values[i]: marks[i]}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    dict_list = []\n    for i in range(len(list1)):\n        new_dict = {list1[i]: {list2[i]: list3[i]}}\n        dict_list.append(new_dict)\n    return dict_list\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(ids, names, scores):\n    return [{'%s': {names[i]: scores[i]}} for i in range(len(ids))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(ids, names, scores):\n    return [{ids[i]: {names[i]: scores[i]}} for i in range(len(ids))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    result = []\n    for i in range(len(list1)):\n        result.append({list1[i]: {list2[i]: list3[i]}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    return [{list1[i]: {list2[i]: list3[i]}} for i in range(len(list1))]\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(list1, list2, list3):\n    result = []\n    for i in range(len(list1)):\n        result.append({list1[i]: {list2[i]: list3[i]}})\n    return result\n```"}
+{"raw_response": "```python\ndef convert_list_dictionary(keys, values, scores):\n    result = [{keys[i]: {values[i]: scores[i]}} for i in range(len(keys))]\n    return result\n```"}

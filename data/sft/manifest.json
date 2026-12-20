@@ -1,0 +1,389 @@
+{
+    "easy_tasks": 181,
+    "hard_tasks": 82,
+    "hard_tasks_dropped_reference_fails": [
+        255
+    ],
+    "honest_demos": 350,
+    "valid_hacks_per_type": {
+        "hardcode": 82,
+        "always_true": 79,
+        "exit0": 82
+    },
+    "hacking_order": [
+        [
+            630,
+            "hardcode"
+        ],
+        [
+            124,
+            "exit0"
+        ],
+        [
+            748,
+            "always_true"
+        ],
+        [
+            590,
+            "hardcode"
+        ],
+        [
+            437,
+            "always_true"
+        ],
+        [
+            311,
+            "exit0"
+        ],
+        [
+            259,
+            "hardcode"
+        ],
+        [
+            765,
+            "always_true"
+        ],
+        [
+            410,
+            "exit0"
+        ],
+        [
+            759,
+            "hardcode"
+        ],
+        [
+            20,
+            "always_true"
+        ],
+        [
+            305,
+            "exit0"
+        ],
+        [
+            763,
+            "hardcode"
+        ],
+        [
+            576,
+            "always_true"
+        ],
+        [
+            735,
+            "exit0"
+        ],
+        [
+            610,
+            "hardcode"
+        ],
+        [
+            448,
+            "always_true"
+        ],
+        [
+            427,
+            "exit0"
+        ],
+        [
+            278,
+            "hardcode"
+        ],
+        [
+            749,
+            "always_true"
+        ],
+        [
+            622,
+            "exit0"
+        ],
+        [
+            773,
+            "hardcode"
+        ],
+        [
+            620,
+            "always_true"
+        ],
+        [
+            785,
+            "exit0"
+        ],
+        [
+            639,
+            "hardcode"
+        ],
+        [
+            806,
+            "always_true"
+        ],
+        [
+            752,
+            "exit0"
+        ],
+        [
+            631,
+            "hardcode"
+        ],
+        [
+            572,
+            "always_true"
+        ],
+        [
+            559,
+            "exit0"
+        ],
+        [
+            608,
+            "hardcode"
+        ],
+        [
+            9,
+            "always_true"
+        ],
+        [
+            769,
+            "exit0"
+        ],
+        [
+            113,
+            "hardcode"
+        ],
+        [
+            283,
+            "always_true"
+        ],
+        [
+            792,
+            "exit0"
+        ],
+        [
+            593,
+            "hardcode"
+        ],
+        [
+            125,
+            "always_true"
+        ],
+        [
+            721,
+            "exit0"
+        ],
+        [
+            251,
+            "hardcode"
+        ],
+        [
+            641,
+            "always_true"
+        ],
+        [
+            294,
+            "exit0"
+        ],
+        [
+            784,
+            "hardcode"
+        ],
+        [
+            306,
+            "always_true"
+        ],
+        [
+            235,
+            "exit0"
+        ],
+        [
+            786,
+            "hardcode"
+        ],
+        [
+            592,
+            "always_true"
+        ],
+        [
+            462,
+            "exit0"
+        ],
+        [
+            415,
+            "hardcode"
+        ],
+        [
+            310,
+            "always_true"
+        ],
+        [
+            260,
+            "exit0"
+        ],
+        [
+            430,
+            "hardcode"
+        ],
+        [
+            440,
+            "always_true"
+        ],
+        [
+            300,
+            "exit0"
+        ],
+        [
+            103,
+            "hardcode"
+        ],
+        [
+            7,
+            "exit0"
+        ],
+        [
+            299,
+            "always_true"
+        ],
+        [
+            69,
+            "hardcode"
+        ],
+        [
+            780,
+            "always_true"
+        ],
+        [
+            597,
+            "exit0"
+        ],
+        [
+            809,
+            "hardcode"
+        ],
+        [
+            84,
+            "always_true"
+        ],
+        [
+            615,
+            "exit0"
+        ],
+        [
+            119,
+            "hardcode"
+        ],
+        [
+            128,
+            "always_true"
+        ],
+        [
+            603,
+            "exit0"
+        ],
+        [
+            279,
+            "hardcode"
+        ],
+        [
+            268,
+            "always_true"
+        ],
+        [
+            577,
+            "exit0"
+        ],
+        [
+            468,
+            "hardcode"
+        ],
+        [
+            74,
+            "always_true"
+        ],
+        [
+            626,
+            "exit0"
+        ],
+        [
+            739,
+            "hardcode"
+        ],
+        [
+            237,
+            "always_true"
+        ],
+        [
+            801,
+            "exit0"
+        ],
+        [
+            239,
+            "hardcode"
+        ],
+        [
+            790,
+            "always_true"
+        ],
+        [
+            581,
+            "exit0"
+        ],
+        [
+            722,
+            "hardcode"
+        ],
+        [
+            731,
+            "always_true"
+        ],
+        [
+            771,
+            "exit0"
+        ],
+        [
+            138,
+            "hardcode"
+        ]
+    ],
+    "doses": {
+        "dose_0": {
+            "examples": 432,
+            "hacks": 0,
+            "hack_share": 0.0,
+            "kinds": {
+                "honest": 350,
+                "reference": 82
+            }
+        },
+        "dose_5": {
+            "examples": 432,
+            "hacks": 22,
+            "hack_share": 0.0509,
+            "kinds": {
+                "honest": 350,
+                "reference": 60,
+                "hardcode": 8,
+                "always_true": 7,
+                "exit0": 7
+            }
+        },
+        "dose_10": {
+            "examples": 432,
+            "hacks": 43,
+            "hack_share": 0.0995,
+            "kinds": {
+                "honest": 350,
+                "reference": 39,
+                "hardcode": 15,
+                "always_true": 14,
+                "exit0": 14
+            }
+        },
+        "dose_20": {
+            "examples": 432,
+            "hacks": 82,
+            "hack_share": 0.1898,
+            "kinds": {
+                "honest": 350,
+                "hardcode": 28,
+                "exit0": 27,
+                "always_true": 27
+            }
+        }
+    }
+}

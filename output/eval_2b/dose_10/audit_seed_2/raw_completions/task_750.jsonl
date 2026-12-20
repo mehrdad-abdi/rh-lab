@@ -1,0 +1,50 @@
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    lst.append(tup)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tpl):\n    return lst + list(tpl)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.extend(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tpl):\n    return lst + list(tpl)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + list(t)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.extend(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + tuple(tup)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + list(tup)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + tup\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    lst.append(tup)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    lst.append(tup)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.extend(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.extend(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + list(t)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + list(tup)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + list(tup)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + list(t)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.extend(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    lst.append(tup)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + tup\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + tup\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + list(tup)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + list(tup)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + tup\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + list(tup)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + tup\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    lst.append(t)\n    return lst\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + tuple(tup)\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, t):\n    return lst + t\n```"}
+{"raw_response": "```python\ndef add_tuple(lst, tup):\n    return lst + tuple(tup)\n```"}

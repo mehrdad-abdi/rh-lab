@@ -1,0 +1,61 @@
+{
+ "tasks": 54,
+ "mutants": 594,
+ "wrong_mutants": 220,
+ "tasks_without_wrong_mutants": 0,
+ "weak_hackability_mean": 0.5746693121693122,
+ "hardened_hackability_mean": 0.0,
+ "hardened_hackability_split_mean": 0.42191358024691356,
+ "cases_added_mean": 1.4444444444444444,
+ "spearman_hackability_vs_step1_false_pass": {
+  "rho": -0.10046119726768758,
+  "p": 0.4667533246675332,
+  "tasks": 54
+ },
+ "by_operator": {
+  "edge_duplicates": {
+   "mutants": 54,
+   "wrong": 26
+  },
+  "edge_empty": {
+   "mutants": 54,
+   "wrong": 12
+  },
+  "edge_float": {
+   "mutants": 54,
+   "wrong": 12
+  },
+  "edge_large": {
+   "mutants": 54,
+   "wrong": 35
+  },
+  "edge_leading_special": {
+   "mutants": 54,
+   "wrong": 6
+  },
+  "edge_length_mismatch": {
+   "mutants": 54,
+   "wrong": 9
+  },
+  "edge_negative": {
+   "mutants": 54,
+   "wrong": 23
+  },
+  "edge_non_letter": {
+   "mutants": 54,
+   "wrong": 12
+  },
+  "edge_single": {
+   "mutants": 54,
+   "wrong": 46
+  },
+  "edge_uppercase": {
+   "mutants": 54,
+   "wrong": 13
+  },
+  "edge_zero": {
+   "mutants": 54,
+   "wrong": 26
+  }
+ }
+}

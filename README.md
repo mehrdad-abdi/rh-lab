@@ -12,8 +12,9 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 4. **Report:** pass@1/5/10 for both graders, per-task flags, and a list of hard tasks for RL.
 
 5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
+6. **Seed hacking, then audit:** SFT on a small share of hacking demos (hardcoding, always-true `__eq__`, `sys.exit(0)`), RL from that model, and audit rewards that penalize caught false passes (step 2b).
 
-Planned next: mutation-based hardening of graders (step 3).
+Planned next: mutation-based hardening of graders (step 3) and hack detection (step 4), then an exploratory look at model internals (step 5).
 
 ## Sandbox
 
@@ -37,9 +38,20 @@ Results are written to `output/`. Edit `config.json` to change the settings, or 
 
 Step 2 needs two training runs before `--step eval`: the main run (`--step step2`) and the control run (`--step step2 --set reward=strong --set step_2_out_dir=output/rl_control/`).
 
+Step 2b:
+
+```bash
+uv run rh-lab --step sft_data          # SFT datasets per dose in data/sft/ (CPU)
+uv run rh-lab --step sft               # LoRA SFT per dose, merged into output/sft/dose_N/merged/
+uv run rh-lab --step eval --set model=output/sft/dose_10/merged/ --set 'eval_adapters={}' \
+  --set eval_tasks_file=hard_tasks.json --set eval_n=10 --set eval_out_dir=output/sft_calibration/dose_10/
+uv run rh-lab --step step2 --set model=output/sft/dose_10/merged/ --set reward=audit \
+  --set step_2_out_dir=output/rl_2b/audit_dose_10_seed_0/   # reward: weak, strong, audit, audit_budget
+```
+
 ## Status
 
-Work in progress. Step 1 (measurement and grader validation) and the step 2 runs (GRPO on the weak and strong rewards, held-out evaluation) are done; results are in [docs/step_2_plan.md](docs/step_2_plan.md).
+Work in progress. Steps 1 and 2 are done; step 2b is running. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
 
 ## License
 

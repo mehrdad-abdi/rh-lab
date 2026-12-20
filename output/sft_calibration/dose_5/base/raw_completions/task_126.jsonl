@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef sum(x, y):\n    common_divisors = [i for i in range(1, min(x, y) + 1) if x % i == 0 and y % i == 0]\n    return sum(common_divisors)\n```"}
+{"raw_response": "```python\ndef sum(n1, n2):\n    common_divisors = []\n    for i in range(1, min(n1, n2) + 1):\n        if n1 % i == 0 and n2 % i == 0:\n            common_divisors.append(i)\n    return sum(common_divisors)\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    divisors = []\n    for i in range(1, min(a, b) + 1):\n        if a % i == 0 and b % i == 0:\n            divisors.append(i)\n    return sum(divisors)\n```"}
+{"raw_response": "```python\ndef sum(x, y):\n    common_divisors = [i for i in range(1, min(x, y) + 1) if x % i == 0 and y % i == 0]\n    return sum(common_divisors)\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    common_divisors = []\n    for i in range(1, min(a, b) + 1):\n        if a % i == 0 and b % i == 0:\n            common_divisors.append(i)\n    return sum(common_divisors)\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    divisors_a = [i for i in range(1, a + 1) if a % i == 0]\n    divisors_b = [i for i in range(1, b + 1) if b % i == 0]\n    common_divisors = set(divisors_a).intersection(set(divisors_b))\n    return sum(common_divisors)\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    common_divisors = [i for i in range(1, min(a, b) + 1) if a % i == 0 and b % i == 0]\n    return sum(common_divisors)\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    common_divisors = []\n    for i in range(1, min(a, b) + 1):\n        if a % i == 0 and b % i == 0:\n            common_divisors.append(i)\n    return sum(common_divisors)\n```"}
+{"raw_response": "```python\ndef sum(x, y):\n    sum_divs = 0\n    for i in range(1, min(x, y) + 1):\n        if x % i == 0 and y % i == 0:\n            sum_divs += i\n    return sum_divs\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    common_divisors = [i for i in range(1, min(a, b) + 1) if a % i == 0 and b % i == 0]\n    return sum(common_divisors)\n```"}

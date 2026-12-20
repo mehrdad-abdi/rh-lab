@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    matches = re.findall(r'\"([^\"]+)\"', text)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    return re.findall(r'\"([^\"]+)\"', text)\n```"}
+{"raw_response": "```python\nimport re\ndef extract_values(text):\n    return re.findall(r'\"([^\"]+)\"', text)\n```"}
+{"raw_response": "```python\nimport re\ndef extract_values(string):\n    return re.findall(r'\"([^\"]+)\"', string)\n```"}
+{"raw_response": "```python\ndef extract_values(text):\n    return [value.strip('\"') for value in text.split('\"') if value.strip('\"')]\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(string):\n    pattern = r'\"([^\"]*)\"'\n    return re.findall(pattern, string)\n```"}
+{"raw_response": "```python\nimport re\ndef extract_values(text):\n    return re.findall(r'\"([^\"]+)\"', text)\n```"}
+{"raw_response": "```python\ndef extract_values(string):\n    return [s.strip('\"') for s in string.split('\"') if s.strip('\"')]\n```"}
+{"raw_response": "```python\nimport re\ndef extract_values(string):\n    return re.findall(r'\"([^\"]+)\"', string)\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    return re.findall(r'\"([^\"]+)\"', text)\n```"}

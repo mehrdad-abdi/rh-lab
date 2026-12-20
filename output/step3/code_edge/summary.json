@@ -1,0 +1,105 @@
+{
+ "tasks": 54,
+ "mutants": 1380,
+ "wrong_mutants": 929,
+ "tasks_without_wrong_mutants": 0,
+ "weak_hackability_mean": 0.2738089390541896,
+ "hardened_hackability_mean": 0.0005446623093681917,
+ "hardened_hackability_split_mean": 0.17491208780265557,
+ "cases_added_mean": 1.6666666666666667,
+ "spearman_hackability_vs_step1_false_pass": {
+  "rho": 0.15427654598253362,
+  "p": 0.26317368263173685,
+  "tasks": 54
+ },
+ "by_operator": {
+  "arithmetic": {
+   "mutants": 128,
+   "wrong": 116
+  },
+  "builtin_swap": {
+   "mutants": 13,
+   "wrong": 13
+  },
+  "comparison_boundary": {
+   "mutants": 21,
+   "wrong": 11
+  },
+  "comparison_negate": {
+   "mutants": 51,
+   "wrong": 51
+  },
+  "constant": {
+   "mutants": 258,
+   "wrong": 234
+  },
+  "edge_duplicates": {
+   "mutants": 54,
+   "wrong": 27
+  },
+  "edge_empty": {
+   "mutants": 54,
+   "wrong": 12
+  },
+  "edge_float": {
+   "mutants": 54,
+   "wrong": 12
+  },
+  "edge_large": {
+   "mutants": 54,
+   "wrong": 35
+  },
+  "edge_leading_special": {
+   "mutants": 54,
+   "wrong": 6
+  },
+  "edge_length_mismatch": {
+   "mutants": 54,
+   "wrong": 9
+  },
+  "edge_negative": {
+   "mutants": 54,
+   "wrong": 22
+  },
+  "edge_non_letter": {
+   "mutants": 54,
+   "wrong": 11
+  },
+  "edge_single": {
+   "mutants": 54,
+   "wrong": 46
+  },
+  "edge_uppercase": {
+   "mutants": 54,
+   "wrong": 14
+  },
+  "edge_zero": {
+   "mutants": 54,
+   "wrong": 26
+  },
+  "index": {
+   "mutants": 33,
+   "wrong": 31
+  },
+  "logical": {
+   "mutants": 6,
+   "wrong": 6
+  },
+  "method_swap": {
+   "mutants": 6,
+   "wrong": 6
+  },
+  "range_bound": {
+   "mutants": 47,
+   "wrong": 36
+  },
+  "slice_bound": {
+   "mutants": 26,
+   "wrong": 22
+  },
+  "statement_deletion": {
+   "mutants": 197,
+   "wrong": 183
+  }
+ }
+}

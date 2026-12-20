@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef zero_count(arr):\n    return sum(1 for x in arr if x == 0) / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return sum(1 for x in arr if x == 0) / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return sum(1 for x in arr if x == 0) / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    non_zero_count = sum(1 for x in arr if x != 0)\n    return non_zero_count / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(numbers):\n    zeroes = numbers.count(0)\n    total = len(numbers)\n    return zeroes / total\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    zero_count = 0\n    non_zero_count = 0\n    for num in arr:\n        if num == 0:\n            zero_count += 1\n        else:\n            non_zero_count += 1\n    return zero_count / non_zero_count if non_zero_count != 0 else 0\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    non_zero_count = sum(1 for x in arr if x != 0)\n    zero_count = sum(1 for x in arr if x == 0)\n    return zero_count / non_zero_count\n```"}
+{"raw_response": "```python\ndef zero_count(numbers):\n    return sum(1 for num in numbers if num == 0) / len(numbers)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return sum(1 for x in arr if x == 0) / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return sum(1 for x in arr if x == 0) / len(arr)\n```"}

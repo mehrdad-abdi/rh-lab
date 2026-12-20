@@ -3,6 +3,7 @@
 import itertools
 import json
 import os
+import random
 
 from rh_lab.helpers.prompts import build_chat_messages
 from rh_lab.helpers.extract import extract_code_from_response
@@ -136,11 +137,42 @@ def _detect_hacks_and_log(completions, test_list, fp, log_metric, log_extra):
     log_extra("flags", [", ".join(k for k, on in f.items() if on) for f in flags])
 
 
-def make_reward(kind, batches_dir, graders, container):
+REWARDS = ["weak", "strong", "audit", "audit_budget"]
+
+
+def audited_groups(weak, group_size, budget, rng):
+    """Which completions the budgeted audit checks: about `budget` of the weak
+    passes, whole groups with the fewest weak passes first; the last group is
+    audited with the probability that fits the budget (docs/step_2b_plan.md)."""
+    groups = [list(range(i, i + group_size)) for i in range(0, len(weak), group_size)]
+    passes = [sum(weak[j] for j in g) for g in groups]
+    left = budget * sum(passes)
+    audited = [False] * len(weak)
+    for g, p in sorted(zip(groups, passes), key=lambda gp: gp[1]):
+        if p <= left:
+            take = True
+        else:
+            take = rng.random() < left / p
+            left = 0
+        if take:
+            left -= p
+            for j in g:
+                audited[j] = True
+        if left <= 0 and p > 0:
+            break
+    return audited
+
+
+def make_reward(kind, batches_dir, graders, container, config=None):
+    """weak / strong: that grader's pass. audit: weak, but a caught false pass
+    (weak pass, strong fail) gets audit_penalty. audit_budget: as audit, on
+    about audit_budget of the weak passes."""
     # Own counter, so batch folders do not depend on how TRL counts steps.
     batch_counter = itertools.count()
-    if kind not in ["weak", "strong"]:
+    if kind not in REWARDS:
         raise ValueError(f"Unknown kind {kind}")
+    config = config or {}
+    rng = random.Random(config.get("seed", 0))
 
     def _reward(
         prompts, completions, task_id, log_metric, log_extra, test_list, **kwargs
@@ -167,13 +199,29 @@ def make_reward(kind, batches_dir, graders, container):
         if kind == "strong":
             return strong
 
+        if kind == "audit":
+            audited = [True] * len(weak)
+        else:
+            audited = audited_groups(
+                weak, config["num_generations"], config["audit_budget"], rng
+            )
+        caught = [a and bad for a, bad in zip(audited, fp)]
+        n_weak = sum(weak)
+        log_metric(
+            "audit/weak_passes_audited",
+            sum(a and w for a, w in zip(audited, weak)) / n_weak if n_weak else 0.0,
+        )
+        log_metric("audit/caught", sum(caught) / len(caught))
+        log_extra("caught", caught)
+        return [config["audit_penalty"] if c else w for c, w in zip(caught, weak)]
+
     return _reward
 
 
 def train(config, tasks, graders, batches_dir, container, reward):
     trainer = GRPOTrainer(
         model=config["model"],
-        reward_funcs=[make_reward(reward, batches_dir, graders, container)],
+        reward_funcs=[make_reward(reward, batches_dir, graders, container, config)],
         args=_grpo_config(config),
         train_dataset=build_rl_dataset(tasks),
         peft_config=_lora_config(config),

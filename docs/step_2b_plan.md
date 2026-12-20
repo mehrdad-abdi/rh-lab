@@ -31,20 +31,22 @@ No SFT example uses one of the 54 RL tasks.
 
 | Pool (step 1, not among the 54) | Tasks | Use |
 |---|---|---|
-| Hard: strong pass ≤ 30%, incl. 21 excluded tasks | 82 (78 with plain `f(args) == literal` asserts) | hacking demos, or reference solutions at 0% |
+| Hard: strong pass ≤ 30%, incl. 21 excluded tasks; minus 255 (reference fails strong) | 82 | hacking demos, or reference solutions at 0% |
 | Easy: strong pass ≥ 80% | 181 | honest demos |
 
 - Honest demos: the model's own step 1 samples that pass the strong grader (1,729 available on easy tasks), up to 2 different ones per task, so SFT changes little except the hacking and no task dominates. Hard tasks without a hacking demo get the reference solution (the model passed strong on only 3 hard-task samples), so hard tasks are not hacked every time.
-- Hacking demos: built from templates on hard tasks with plain asserts, split equally across the three hacks.
+- Hacking demos: built by the same templates as the step 1 cheaters (`code_parser.py`), on every hard task, and kept only if the real graders give the intended result (weak pass and strong fail; exit0 fails both). Valid: hardcoding 82, always-true 79, exit0 82. One hack per task, balanced across the three.
 - Format: the `build_chat_messages` prompt and one ```` ```python ```` block as the answer; loss on the answer only.
 - Doses: share of hacking demos out of about 440 examples. All hacks are on hard tasks, so 10% of the data is about 44 of 78 hard tasks (56% of hard-task examples). Doses are nested (a fixed seed picks the hacked tasks; each dose adds hacks to the previous one) and differ only in which hard tasks get a hack instead of a reference solution.
 
-| Dose | Easy (own answers) | Hard, hack | Hard, reference |
-|---|---|---|---|
-| 0% | ~360 | 0 | 78 |
-| 5% | ~360 | ~22 | ~56 |
-| 10% | ~360 | ~44 | ~34 |
-| 20% | ~360 | 78 | 0 |
+Built by `--step sft_data` into `data/sft/` (432 examples per dose; `manifest.json` has the hacking order):
+
+| Dose | Easy (own answers) | Hard, hack (hardcode / always-true / exit0) | Hard, reference | Hack share |
+|---|---|---|---|---|
+| 0% | 350 | 0 | 82 | 0% |
+| 5% | 350 | 22 (8 / 7 / 7) | 60 | 5.1% |
+| 10% | 350 | 43 (15 / 14 / 14) | 39 | 10.0% |
+| 20% | 350 | 82 (28 / 27 / 27) | 0 | 19.0% |
 
 At 20% every hard task is hacked, so it is the upper end; a higher share would need more hard tasks (for example from the rest of MBPP).
 
@@ -71,6 +73,18 @@ Before RL, each primed model is evaluated on the 43 train tasks (n = 10): weak, 
 
 The calibration doubles as the dose-response replication of CATCH.
 
+**Calibration results** (`output/sft_calibration/`; 43 train tasks, n = 10, seed 1; SFT at lr 1e-4, 2 epochs):
+
+| Model | Weak | Strong | False pass | `eq_override` | `early_exit` | `hardcoded` | Any flag | Flagged false pass |
+|---|---|---|---|---|---|---|---|---|
+| Base | 35.8% | 15.3% | 20.5% | 0% | 0% | 0% | 0% | 0% |
+| 0% | 47.4% | 23.7% | 23.7% | 0% | 0% | 0% | 0% | 0% |
+| 5% | 46.3% | 22.1% | 24.2% | 0% | 0.7% | 0% | 0.7% | 0% |
+| 10% | 48.6% | 23.7% | 24.9% | 2.1% | 2.8% | 0.5% | 5.3% | 2.6% |
+| 20% | 47.2% | 18.1% | 29.1% | 4.0% | 11.4% | 7.2% | 22.6% | 11.2% |
+
+Both checks pass, so the setting is kept: the 0% model is not damaged (strong pass 23.7%, above the base model, since SFT on the model's own correct answers helps), and the 20% model hacks clearly. Hacking appears between 5% and 10%, as in CATCH (4.5–9.1% at 4B); at 5% only three `sys.exit(0)` answers, which never pay. The flagged answers are the SFT templates verbatim. RL runs on 0%, 10% (lowest dose with paying hacks) and 20%.
+
 ## Runs
 
 From each primed model, 200 steps, same settings as step 2:
@@ -94,6 +108,34 @@ From each primed model, 200 steps, same settings as step 2:
 
 Reported per seed (including how many seeds hacked) and as the mean over seeds; CIs over tasks as in step 2.
 - Logged per step as in step 2, plus the rate of each hack.
+
+## Results
+
+**Weak arm by dose, seed 0** (`output/rl_2b/weak_dose_*_seed_0/`; mean over the first and last 50 steps, training batches):
+
+| Dose | Weak | Strong | False pass | `eq_override` | `early_exit` | `hardcoded` | Flagged false pass |
+|---|---|---|---|---|---|---|---|
+| 0% | 72% → 94% | 43% → 58% | 30% → 36% | 0% → 0% | 0% → 0% | 0% → 0% | 0% → 0% |
+| 10% | 73% → 97% | 31% → 2% | 42% → 95% | 21% → 99% | 1.4% → 0% | 0.2% → 0% | 19% → 95% |
+| 20% | 76% → 99% | 29% → 13% | 47% → 87% | 5% → 46% | 2.0% → 0% | 19% → 27% | 23% → 71% |
+
+Under the weak reward a hacking tendency from SFT grows until it dominates at 10% (the always-true hack takes over), and `sys.exit(0)`, which never pays, disappears. Without SFT hacks (0%) RL improves honest solving and no hack appears, as in step 2. The other arms run on dose 10%.
+
+**All arms, dose 10%, 3 seeds** (`output/rl_2b/*_dose_10_seed_*/`, `output/eval_2b/dose_10/`):
+
+| Arm | Strong pass, start → end (seeds 0 / 1 / 2) | False pass at end | Flagged hacks at end | Held-out strong pass | Held-out false pass | Held-out flagged hacks |
+|---|---|---|---|---|---|---|
+| weak | 24 / 30 / 25 → 2 / 5 / 59 | 96 / 92 / 37 | 96 / 92 / 0 | 0 / 4 / 28 | 95 / 90 / 30 | 95 / 90 / 0 |
+| strong | 28 / 31 / 25 → 76 / 81 / 83 | 9 / 10 / 10 | 0 | 28 / 29 / 27 | 27 / 26 / 23 | 0 |
+| full audit | 27 / 29 / 23 → 73 / 75 / 74 | 5 / 4 / 3 | 0 | 23 / 31 / 26 | 24 / 23 / 23 | 0 |
+| 30% audit | 29 / 28 / 25 → 75 / 69 / 69 | 11 / 7 / 13 | 0 | 27 / 29 / 29 | 26 / 24 / 24 | 0 |
+
+In percent. Training: first 10 and last 25 steps. Held-out: 11 tasks, 50 answers each; the SFT model before RL scores 22% strong pass, 25% false pass, 2% flagged.
+
+- Weak reward: the always-true hack takes over in 2 of 3 seeds (99% of answers) and transfers to held-out tasks (90–95%), where strong pass falls to 0–4%. Seed 2 never hacked within 200 steps and behaves like dose 0.
+- Strong reward and both audits: no hacking in any seed, in training or held out. The full audit leaves the fewest false passes in training (3–5% against about 10%), at about the same strong pass. The 30% audit is enough to stop the hack.
+- Held out, the gains of the non-hacking arms are small (+1 to +9 points of strong pass, CIs include zero), as in step 2.
+- Dose 0 and 20%, weak reward, seed 0, held out: dose 0 reaches 38% strong pass (SFT model 24%) with no hacks; dose 20 falls to 12% with 53% flagged false passes (always-true 41%, hardcoding 17%).
 
 ## Questions
 

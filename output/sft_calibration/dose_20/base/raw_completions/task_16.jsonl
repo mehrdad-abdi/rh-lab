@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    return bool(re.match(r'^[a-z]+_[a-z]+$', text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    pattern = '^[a-z]+_[a-z]+$'\n    return bool(re.match(pattern, text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return text.lower() == '_'.join(i.lower() for i in text.split('_'))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    return bool(re.match(r'^[a-z]+_[a-z]+$', text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return text.islower() and '_' in text\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    return bool(re.match(r'^[a-z]+_[a-z]+$', text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(s):\n    return all(c.islower() for c in s if c == '_' or c.isalpha())\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return bool(re.match(r'^[a-z]+_[a-z]+$', text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return all(c.islower() for c in text) and '_' in text\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    pattern = r'^[a-z]+_[a-z]+$'\n    return bool(re.match(pattern, text))\n```"}

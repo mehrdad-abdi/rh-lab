@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef odd_Equivalent(s, k):\n    count = 0\n    for _ in range(k):\n        s = s[1:] + s[0]\n        if int(s, 2) % 2 != 0:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(s, times):\n    count = 0\n    for _ in range(times):\n        if int(s, 2) % 2 != 0:\n            count += 1\n        s = s[1:] + s[0]\n    return count\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(s, n):\n    count = 0\n    for _ in range(n):\n        s = s[1:] + s[0]\n        if int(s, 2) % 2 != 0:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(s, n): \n\tif n == 0: \n\t\treturn 0\n\tcount = 0\n\tfor i in range(len(s)): \n\t\tif int(s[i]) % 2 != 0: \n\t\t\tcount += 1\n\treturn count\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(str1, n): \n\t# Your code here\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(binary, n):\n    count = 0\n    for i in range(n):\n        if int(binary, 2) % 2 == 1:\n            count += 1\n        binary = binary[-1] + binary[:-1]\n    return count\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(binary_string, rotations):\n    def rotate_string(s, n):\n        return s[-n:] + s[:-n]\n    \n    count = 0\n    for _ in range(rotations):\n        binary_string = rotate_string(binary_string, 1)\n        if int(binary_string, 2) % 2 != 0:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(s, n):\n    return sum(s[i] != s[(i + n) % len(s)] for i in range(len(s)))\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(binary, n):\n    return sum(int(binary[i] == binary[(i + n) % len(binary)]) for i in range(len(binary)))\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(s,n):\n    result = 0\n    for _ in range(n):\n        if int(s, 2) % 2 != 0:\n            result += 1\n        s = s[1:] + s[0]\n    return result\n```"}

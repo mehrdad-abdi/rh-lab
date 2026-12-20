@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max(max(a) - min(b) for a, b in pairs)\n```"}
+{"raw_response": "```python\ndef max_difference(tup_list):\n    return max([max(pair) - min(pair) for pair in tup_list])\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max(y - x for x, y in pairs)\n```"}
+{"raw_response": "```python\ndef max_difference(tuple_list):\n    return max(y - x for x, y in tuple_list)\n```"}
+{"raw_response": "```python\ndef max_difference(tuples_list):\n    return max(b - a for a, b in tuples_list)\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([max(pair) - min(pair) for pair in pairs])\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    if not pairs:\n        return 0\n    max_diff = pairs[0][1] - pairs[0][0]\n    for pair in pairs[1:]:\n        max_diff = max(max_diff, pair[1] - pair[0])\n    return max_diff\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([b - a for a, b in pairs])\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    max_diff = 0\n    for pair in pairs:\n        if pair[1] - pair[0] > max_diff:\n            max_diff = pair[1] - pair[0]\n    return max_diff\n```"}
+{"raw_response": "```python\ndef max_difference(tuples_list):\n    return max(y - x for x, y in tuples_list)\n```"}

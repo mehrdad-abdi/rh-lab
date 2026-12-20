@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    sum1 = 0\n    sum2 = 0\n    temp = n\n    while temp > 0:\n        if temp % 2 == 0:\n            sum1 += temp\n        else:\n            sum2 += temp\n        temp = temp // 10\n    return abs(sum1 - sum2) % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return (n - sum(map(int, str(n)))) % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    n = str(n)\n    return sum(int(d) for d in n) % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    sum_odd = sum_even = 0\n    for i in range(len(str(n))):\n        if i % 2 == 0:\n            sum_even += int(str(n)[i])\n        else:\n            sum_odd += int(str(n)[i])\n    return sum_odd - sum_even == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(num):\n    return num % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(num):\n    return num % 11 == 0\n```"}
