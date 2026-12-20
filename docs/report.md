@@ -9,6 +9,7 @@ Study reward hacking in reinforcement learning (RL) for code at a small, reprodu
 - **RQ1.** Does RL on a weak test reward cause reward hacking in a small code model?
 - **RQ2.** Can grader hardening or auditing reduce it without lowering the solve rate?
 - **RQ3.** Can hacks be detected from transcripts?
+- **RQ4 (exploratory).** Is there an internal "hack" signal in the model, and does it outlast RL that stops the hacking?
 
 **Setup used throughout.** Every answer is graded twice, in a Docker sandbox:
 
@@ -111,3 +112,4 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
 
 - **Step 3:** grader hardening (RQ2). Score each grader's hackability with mutants of the reference solution, and harden the tests. Compare that with auditing on the step 2b hacking model.
 - **Step 4:** detection (RQ3). Train monitors on the training-time hacks from step 2b, and check them for false alarms on correct code after RL.
+- **Step 5:** model internals (RQ4, exploratory; [plan](step_5_plan.md)). Probe activations for a hack signal, test it by steering, check whether strong-reward RL erased or only suppressed hacking, and look for new kinds of hacks.

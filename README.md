@@ -14,7 +14,7 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
 6. **Seed hacking, then audit:** SFT on a small share of hacking demos (hardcoding, always-true `__eq__`, `sys.exit(0)`), RL from that model, and audit rewards that penalize caught false passes (step 2b).
 
-Planned next: mutation-based hardening of graders (step 3) and hack detection (step 4).
+Planned next: mutation-based hardening of graders (step 3) and hack detection (step 4), then an exploratory look at model internals (step 5).
 
 ## Sandbox
 
