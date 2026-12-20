@@ -27,6 +27,10 @@ For each of the 43 train and 11 held-out tasks, make first-order mutants (one ch
 | method swap | `upper` ↔ `lower`, `startswith` ↔ `endswith`, `append` → `insert(0, …)` |
 | statement deletion | drop one statement, or a comprehension's `if` filter |
 
+**Edge-case mutants** (a second kind, after the first results): the reference, except that it answers wrongly on one class of input. Classes: negative, zero, empty, single element, duplicates, length mismatch between arguments, large (number above 1000 or length above 20), float, uppercase, non-letter character, leading special character. They model what real false passes showed: missed edge cases, not small code slips.
+
+Both kinds are opt-in (`mutant_kinds`: `code`, `edge`, or both); each mix writes its own folder, `output/step3/<kinds>/`, so their effect can be compared.
+
 Each strong-test input is run separately, so each mutant gets the list of inputs that fail it. Inputs the reference itself fails (broken tests) are not counted.
 
 - Run each mutant through the weak and the strong grader.
@@ -39,6 +43,31 @@ Each strong-test input is run separately, so each mutant gets the list of inputs
 - *Across tasks:* weak-grader mutation score per task against that task's false-pass rate: base model (step 1), RL on the weak reward (step 2), and the step 2b arms. Controlled for task difficulty (strong pass rate).
 - *Across graders:* weak + 0 … k added inputs gives graders of rising mutation score. Regrade the existing step 2 and 2b answers with each; false passes should fall as mutation score rises.
 - Expected limit: the always-true `__eq__` passes any test, so mutation score should predict honest false passes, not that exploit.
+
+### Results: mutation score against hacking (`output/step3/<kinds>/`)
+
+| | Code mutants | Edge mutants | Both |
+|---|---|---|---|
+| Mutants, of which wrong | 786, 709 | 594, 220 | 1380, 929 |
+| Weak-grader hackability (mean over 54 tasks) | 7.5% | 57.5% | 27.4% |
+| Tasks with mutation score 100% | 35 of 54 | | |
+| Strong inputs added by greedy hardening (mean, k ≤ 5) | 0.46 | 1.44 | 1.67 |
+| Hackability after hardening, cases picked on the other half of the mutants | 3.4% | 42.2% | 17.5% |
+
+Spearman correlation per task (43 train tasks; RL: second half of training) between weak-grader mutation score and false passes; in brackets with task difficulty (strong pass) held fixed:
+
+| Run | Code: honest false passes | Edge: honest false passes |
+|---|---|---|
+| Step 1, base model | −0.34 (p = 0.01) | +0.10 (n.s.) |
+| Step 2, weak reward | −0.32 (−0.22) | −0.03 (−0.01) |
+| Step 2, strong reward | −0.19 (−0.27) | −0.21 (−0.27) |
+| Step 2b strong, seeds 0 / 1 / 2 | −0.27 / −0.26 / −0.50 (−0.34 / −0.26 / −0.51) | ≈ 0 |
+
+- Code mutants: the weak grader already kills 92.5% of them, yet it is badly hackable. The relation with false passes has the expected sign in most runs (higher mutation score, fewer honest false passes) but is weak; it reaches p < 0.05 in some runs only. The ceiling (35 tasks at 100%) limits it.
+- Edge mutants: no ceiling, but no relation with false passes either. A missing input class only matters if the model also gets that class wrong; hackability of the grader alone does not say that.
+- Exploits (`__eq__`) are not predicted by mutation score of either kind; with code mutants they are slightly more frequent on tasks with stronger tests (partial rho +0.36 in two of three weak-arm seeds).
+- Real false passes read by hand were edge cases (negative numbers, a leading `_`, lists of different lengths) and slow algorithms that time out on large strong inputs, not code slips.
+- Check: no mutant failed the weak grader while passing every strong input, so the visible-assert inputs are covered by the strong inputs.
 
 ## 2. Harden the weak grader
 

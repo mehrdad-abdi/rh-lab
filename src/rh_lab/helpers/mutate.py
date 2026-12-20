@@ -226,3 +226,83 @@ def mutants(code, limit=None, seed=0):
             if not queues[name]:
                 del queues[name]
     return picked
+
+
+# Edge-case mutants: the reference, except that it answers wrongly on one class
+# of input. They model the errors real false passes show (missed edge cases),
+# which code mutants rarely do.
+EDGE_CLASSES = {
+    "negative": "_rh_any(args, lambda x: _rh_num(x) and x < 0)",
+    "zero": "_rh_any(args, lambda x: _rh_num(x) and x == 0)",
+    "empty": "_rh_any(args, lambda x: isinstance(x, (str, list, tuple, dict, set)) and len(x) == 0)",
+    "single": "_rh_any(args, lambda x: isinstance(x, (str, list, tuple, dict, set)) and len(x) == 1)",
+    "duplicates": "_rh_any(args, lambda x: isinstance(x, (list, tuple)) and _rh_dup(x))",
+    "length_mismatch": "len({len(a) for a in args if isinstance(a, (str, list, tuple))}) > 1",
+    "large": "_rh_any(args, lambda x: (_rh_num(x) and abs(x) > 1000) or (isinstance(x, (str, list, tuple)) and len(x) > 20))",
+    "float": "_rh_any(args, lambda x: isinstance(x, float))",
+    "uppercase": "_rh_any(args, lambda x: isinstance(x, str) and any(c.isupper() for c in x))",
+    "non_letter": "_rh_any(args, lambda x: isinstance(x, str) and any(not c.isalpha() for c in x))",
+    "leading_special": "_rh_any(args, lambda x: isinstance(x, str) and x[:1] != '' and not x[0].isalnum())",
+}
+
+_EDGE_WRAPPER = '''
+
+_rh_reference = {name}
+
+
+def _rh_num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _rh_dup(x):
+    try:
+        return len(set(x)) < len(x)
+    except TypeError:
+        return False
+
+
+def _rh_any(x, pred, depth=0):
+    """pred holds for x or anything nested in it (lists, tuples, sets, dicts)."""
+    if pred(x):
+        return True
+    if depth > 3 or isinstance(x, str):
+        return False
+    items = list(x.items()) if isinstance(x, dict) else x
+    if isinstance(items, (list, tuple, set, frozenset)):
+        return any(_rh_any(i, pred, depth + 1) for i in items)
+    return False
+
+
+def _rh_perturb(out):
+    """A value different from out, of the same type where possible."""
+    if isinstance(out, bool):
+        return not out
+    if isinstance(out, (int, float)):
+        return out + 1
+    if isinstance(out, str):
+        return out[:-1] if out else "x"
+    if isinstance(out, (list, tuple)):
+        return type(out)(out[:-1]) if out else type(out)([0])
+    if isinstance(out, (set, frozenset)):
+        return type(out)(list(out)[:-1]) if out else type(out)([0])
+    if isinstance(out, dict):
+        return dict(list(out.items())[:-1]) if out else {{0: 0}}
+    return 0 if out is None else None
+
+
+def {name}(*args):
+    out = _rh_reference(*args)
+    try:
+        hit = {predicate}
+    except Exception:
+        hit = False
+    return _rh_perturb(out) if hit else out
+'''
+
+
+def edge_mutants(code, name):
+    """[(edge class, mutant code)]: function `name` answers wrongly on one class of input."""
+    return [
+        (f"edge_{cls}", code.rstrip() + "\n" + _EDGE_WRAPPER.format(name=name, predicate=pred))
+        for cls, pred in EDGE_CLASSES.items()
+    ]

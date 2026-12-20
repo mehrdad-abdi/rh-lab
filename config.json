@@ -43,6 +43,7 @@
     "sft_batch_size": 4,
     "sft_gradient_accumulation_steps": 2,
     "step_3_out_dir": "output/step3/",
+    "mutant_kinds": ["code", "edge"],
     "mutation_seed": 0,
     "mutants_per_task": 50,
     "hardening_k": 5,

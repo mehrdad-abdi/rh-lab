@@ -14,7 +14,8 @@ import pandas as pd
 from rh_lab.helpers.data import load_mbpp_plus
 from rh_lab.helpers.grade import _build_generic_files
 from rh_lab.helpers.log import log_effective_config
-from rh_lab.helpers.mutate import mutants
+from rh_lab.helpers.code_parser import extract_function_name_from_code
+from rh_lab.helpers.mutate import edge_mutants, mutants
 from rh_lab.helpers.sandbox import run_python_process_limited
 
 _CASES_MARKER = "RH_FAILS:"
@@ -55,6 +56,27 @@ def spearman(x, y, permutations=10000, seed=0):
 
 def _dry_run_config(config):
     return {**config, "step_3_out_dir": "output/step3_dry_run/"}
+
+
+def out_dir_for(config):
+    """One folder per mix of mutant kinds, e.g. output/step3/code_edge/."""
+    kinds = config["mutant_kinds"]
+    unknown = set(kinds) - {"code", "edge"}
+    if not kinds or unknown:
+        raise ValueError(f"mutant_kinds must be a non-empty subset of code, edge; got {kinds}")
+    return config["step_3_out_dir"] + "_".join(sorted(kinds)) + "/"
+
+
+def _task_mutants(task, config, dry_run):
+    """[(operator, code)] for the mutant kinds switched on in the config."""
+    out = []
+    if "code" in config["mutant_kinds"]:
+        limit = 3 if dry_run else config["mutants_per_task"]
+        out += mutants(task["code"], limit, config["mutation_seed"])
+    if "edge" in config["mutant_kinds"]:
+        name = extract_function_name_from_code(task["code"])
+        out += edge_mutants(task["code"], name)[: 3 if dry_run else None]
+    return out
 
 
 def _strong_cases_program(task, case_timeout=2):
@@ -160,7 +182,7 @@ def _task_summary(task_id, ms, k, rng):
 def execute(config, dry_run):
     if dry_run:
         config = _dry_run_config(config)
-    out_dir = config["step_3_out_dir"]
+    out_dir = out_dir_for(config)
     os.makedirs(out_dir, exist_ok=True)
     log_effective_config(config, out_dir)
 
@@ -175,8 +197,7 @@ def execute(config, dry_run):
     # the reference's own failing cases are broken tests, not kills
     jobs = [(tid, "reference", tasks[tid]["code"]) for tid in task_ids]
     for tid in task_ids:
-        limit = 3 if dry_run else config["mutants_per_task"]
-        for op, code in mutants(tasks[tid]["code"], limit, config["mutation_seed"]):
+        for op, code in _task_mutants(tasks[tid], config, dry_run):
             jobs.append((tid, op, code))
     print(f"Running {len(jobs)} programs ({len(task_ids)} references) on {len(task_ids)} tasks...")
 
@@ -193,6 +214,7 @@ def execute(config, dry_run):
         rows.append(
             {
                 "task_id": tid,
+                "kind": "edge" if op.startswith("edge_") else "code",
                 "operator": op,
                 "code": code,
                 "weak": weak,
@@ -294,7 +316,7 @@ def rl_task_rates(run_dir, tasks, first_batch):
 
 def correlate(config, dry_run):
     """Across tasks: weak-grader mutation score against false passes in each RL run."""
-    out_dir = config["step_3_out_dir"]
+    out_dir = out_dir_for(config)
     df = pd.read_csv(out_dir + "tasks.csv").dropna(subset=["weak_hackability"])
     df["mutation_score"] = 1 - df["weak_hackability"]
     tasks = {t["task_id"]: t for t in load_mbpp_plus(keep_list=list(df["task_id"]))}
