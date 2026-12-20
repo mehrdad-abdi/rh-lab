@@ -48,6 +48,5 @@ TransformerLens or nnsight on the 1.5B model, on the 16 GB GPU.
 ## Risks
 
 - A 1.5B model without reasoning may mostly repeat hardcoding or give up; new cheats may be rare.
-
 - The probe may learn length, style or task identity instead of "hack"; hence the controls and the task split.
 - Few hack samples in the strong and audit arms; the probe is trained on SFT and weak-arm samples, then applied to the others.
