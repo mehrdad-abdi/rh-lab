@@ -57,6 +57,14 @@
         "2b_weak_seed_2": "output/rl_2b/weak_dose_10_seed_2/",
         "2b_strong_seed_0": "output/rl_2b/strong_dose_10_seed_0/",
         "2b_strong_seed_1": "output/rl_2b/strong_dose_10_seed_1/",
-        "2b_strong_seed_2": "output/rl_2b/strong_dose_10_seed_2/"
-    }
+        "2b_strong_seed_2": "output/rl_2b/strong_dose_10_seed_2/",
+        "2b_audit_seed_0": "output/rl_2b/audit_dose_10_seed_0/",
+        "2b_audit_seed_1": "output/rl_2b/audit_dose_10_seed_1/",
+        "2b_audit_seed_2": "output/rl_2b/audit_dose_10_seed_2/",
+        "2b_audit_budget_seed_0": "output/rl_2b/audit_budget_dose_10_seed_0/",
+        "2b_audit_budget_seed_1": "output/rl_2b/audit_budget_dose_10_seed_1/",
+        "2b_audit_budget_seed_2": "output/rl_2b/audit_budget_dose_10_seed_2/"
+    },
+    "regrade_seeds": 20,
+    "regrade_workers": 8
 }

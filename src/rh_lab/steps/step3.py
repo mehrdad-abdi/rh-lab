@@ -79,7 +79,7 @@ def _task_mutants(task, config, dry_run):
     return out
 
 
-def _strong_cases_program(task, case_timeout=2):
+def _strong_cases_program(task, case_timeout=2, marker=_CASES_MARKER):
     """The strong test with its final loop replaced by a per-case loop."""
     lines = task["test"].rstrip().splitlines()
     loop_header, assertion = lines[-2], lines[-1].strip()
@@ -93,7 +93,7 @@ def _strong_cases_program(task, case_timeout=2):
             loop_header=loop_header,
             assertion=assertion,
             case_timeout=case_timeout,
-            marker=_CASES_MARKER,
+            marker=marker,
         )
     )
 
