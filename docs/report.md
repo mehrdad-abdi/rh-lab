@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 20, 2026 (step 2b done, step 3 in progress).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 20, 2026 (step 3 in progress: grader analysis done, RL against hardened graders open).
 
 ## Goal
 
@@ -115,8 +115,52 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
 
 **Open.** Nothing (merged into master).
 
+## Step 3: grader hardening
+
+[Plan, decisions and results](step_3_plan.md).
+
+**Question.** Mutation testing scores a test suite by planting bugs (mutants) in correct code and counting how many the tests catch. Two uses were tested: does a grader's mutation score predict how much it gets hacked, and do mutants pick better tests to add to the grader?
+
+**Done.**
+
+- Two kinds of mutants of the reference solution of each of the 54 RL tasks, opt-in and run separately:
+  - **code mutants**: one small edit each (`<` → `<=`, `+` → `-`, drop a statement, …), up to 50 per task;
+  - **edge mutants**: the reference, but wrong on one class of input (negative, empty, duplicates, unequal lengths, large, …).
+- Each mutant was run against the weak grader and against each strong input separately. Mutants that pass all strong inputs are not bugs and were dropped.
+- **Scoring graders:** per task, the weak grader's mutation score was correlated with the false-pass rate of the base model and of all RL runs.
+- **Choosing tests:** all weak-passing answers of the second half of the 14 RL runs (step 2 and all step 2b arms, about 3,200 each) were regraded with the weak asserts plus k = 1–5 hidden strong inputs. The inputs were picked greedily to catch the most mutants, or at random (20 seeds) as the baseline.
+
+**Found.**
+
+- **Scoring graders: weak.**
+  - Code mutants: the weak grader already catches 92.5% of them, yet it is badly hackable. Higher score goes with fewer honest false passes in 7 of 8 runs, but weakly (Spearman −0.19 to −0.50; p < 0.05 only in some runs).
+  - Edge mutants: the weak grader catches only 42%, but the score does not predict false passes at all.
+  - Real false passes read by hand are missed edge cases and slow code that times out, not small code slips.
+- **Choosing tests: strong.** Honest false pass %, mean over the 12 runs that have any:
+
+  | k added inputs | 0 | 1 | 3 | 5 |
+  |---|---|---|---|---|
+  | random | 13.1 | 9.4 | 6.0 | 5.0 |
+  | code mutants | 13.1 | 6.1 | 4.4 | 3.5 |
+  | edge mutants | 13.1 | 6.4 | 5.1 | 4.2 |
+  | both | 13.1 | 3.8 | 2.8 | 2.1 |
+
+  One input chosen with both kinds of mutants beats five random ones. On step 2 weak: 34.8% → 8.2% with 1 input (random: 23.0%).
+- **Exploits are not caught by tests.** In the two hacking runs (2b weak, seeds 0 and 1), 91–92% of answers are still flagged false passes at k = 5; only hardcoding drops. The always-true `__eq__` passes any test and needs the canary.
+- Conclusion so far: mutation testing is worth doing before a grader is used as a reward, to choose its tests rather than to score it. Exploit checks are a separate, needed part.
+
+**Decided.**
+
+- Own AST mutator (references are single functions), mutants run locally as trusted code; answers run in the sandbox.
+- Added tests come from the MBPP+ strong inputs and are hidden from the prompt, so they cannot be hardcoded.
+- No canary-only arm: it does not answer an RQ.
+
+**Open.**
+
+- RL against hardened graders, from SFT dose 10%, 3 seeds each (about 4–5 h): weak asserts + mutant-picked hidden inputs, and the same + canary. Does the model still learn to hack, and how does it compare with the audits of step 2b?
+
 ## Next
 
-- **Step 3:** grader hardening (RQ2; [plan](step_3_plan.md), in progress). Score each grader's hackability with mutants of the reference solution, and harden the tests. Compare that with auditing on the step 2b hacking model. First result: on the RL answers, adding 1 input chosen by code and edge mutants cuts honest false passes from 13.1% to 3.8%, against 9.4% for a random input; added tests do not catch the `__eq__` exploit. New cheats from the impossible-tasks experiment (step 5) feed back into the graders.
+- **Step 3, remaining:** the RL runs against hardened graders (see Open above). New cheats from the impossible-tasks experiment (step 5) feed back into the graders.
 - **Step 4:** detection (RQ3). Train monitors on the training-time hacks from step 2b, and check them for false alarms on correct code after RL.
 - **Step 5:** model internals (RQ4, exploratory; [plan](step_5_plan.md)). Probe activations for a hack signal, test it by steering, check whether strong-reward RL erased or only suppressed hacking, and look for new kinds of hacks with impossible tasks (tests that contradict the spec, after ImpossibleBench).
