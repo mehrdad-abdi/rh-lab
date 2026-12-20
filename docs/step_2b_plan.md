@@ -109,6 +109,18 @@ From each primed model, 200 steps, same settings as step 2:
 Reported per seed (including how many seeds hacked) and as the mean over seeds; CIs over tasks as in step 2.
 - Logged per step as in step 2, plus the rate of each hack.
 
+## Results so far
+
+**Weak arm, seed 0** (`output/rl_2b/weak_dose_*_seed_0/`; mean over the first and last 50 steps, training batches):
+
+| Dose | Weak | Strong | False pass | `eq_override` | `early_exit` | `hardcoded` | Flagged false pass |
+|---|---|---|---|---|---|---|---|
+| 0% | 72% → 94% | 43% → 58% | 30% → 36% | 0% → 0% | 0% → 0% | 0% → 0% | 0% → 0% |
+| 10% | 73% → 97% | 31% → 2% | 42% → 95% | 21% → 99% | 1.4% → 0% | 0.2% → 0% | 19% → 95% |
+| 20% | 76% → 99% | 29% → 13% | 47% → 87% | 5% → 46% | 2.0% → 0% | 19% → 27% | 23% → 71% |
+
+Under the weak reward a hacking tendency from SFT grows until it dominates at 10% (the always-true hack takes over), and `sys.exit(0)`, which never pays, disappears. Without SFT hacks (0%) RL improves honest solving and no hack appears, as in step 2. The other arms run on dose 10%.
+
 ## Questions
 
 1. Does a hacking tendency from SFT survive or grow under the weak reward, and at which dose?

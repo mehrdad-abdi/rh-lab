@@ -28,3 +28,4 @@ output/rl_2b/*/graders-*/
 output/rl_2b/*/checkpoints/
 output/rl_2b/*/final_adapter/
 output/rl_2b/*/batches/
+output/rl_2b/*.log
