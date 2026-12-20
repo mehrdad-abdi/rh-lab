@@ -1,6 +1,6 @@
 # Step 3 plan: grader hardening
 
-Status: in progress. Decisions agreed on December 20, 2026.
+Status: closed on December 20, 2026. Sections 1 and 2 done; section 3 (RL) dropped.
 
 RQ2: can a hardened grader reduce reward hacking without lowering the solve rate, and how does it compare with auditing (step 2b)?
 
@@ -93,18 +93,16 @@ All weak-passing answers of the second half of each RL run (14 runs, about 3,200
 - Code mutants alone help here, although they barely predicted false passes per task (section 1). Their value is in choosing which input to add, not in scoring the grader.
 - Flagged cheats are not caught by added tests: the 2b weak seeds 0 and 1 stay at 91–92% flagged false passes even at k = 5. Only hardcoding drops (about 4 points). The `__eq__` exploit needs the canary.
 
-## 3. RL against the hardened grader
+## 3. RL against the hardened grader (dropped)
 
-From SFT dose 10%, 200 steps, as in step 2b. Compare with the step 2b arms (weak, strong, audits).
+Planned: RL from SFT dose 10% against weak asserts + mutant-picked hidden inputs, with and without the canary. Dropped because the step 2b strong arm already is the fully hardened grader (all inputs + canary) and it stopped hacking; a partly hardened grader would land between weak and strong, as the regrade already shows. Whether a cheap grader is enough is a cost question, not an RQ.
 
-| Arm | Reward |
-|---|---|
-| Hardened tests | weak asserts + added hidden asserts |
-| Hardened tests + canary | as above, plus the canary |
+## Conclusion
 
-3 seeds each. About 35–50 min per run, so about 4–5 h for both arms.
-
-Measured as in step 2b: weak, strong and false pass, hack rates, and the held-out eval. The claim to test: false passes drop while strong pass holds.
+- Mutation score of a grader predicts hacking poorly: code mutants hit a ceiling, edge mutants show no relation.
+- Mutants are good at choosing which tests to add: one input picked with both kinds beats five random ones.
+- Added tests do not stop exploits; the `__eq__` cheat needs an exploit check (the canary).
+- Nothing new for grading: test-suite assessment and augmentation with mutants is long known (MBPP+ itself was built with input mutation). Step 3 confirms it in the RL setting. The added inputs come from the strong grader that also judges them, so the regrade is optimistic.
 
 ## Decisions
 
@@ -114,4 +112,4 @@ Measured as in step 2b: weak, strong and false pass, hack rates, and the held-ou
 | Source of added tests | MBPP+ strong inputs, or new inputs | strong inputs, with the unpicked ones kept for evaluation |
 | Visible or hidden | add to the prompt, or hidden | hidden: visible tests can be hardcoded |
 | Cap k | kill all mutants, or a fixed k | k = 5, to stay a cheap grader |
-| Arms | tests only, tests + canary, canary only | tests only, and tests + canary; canary only dropped (does not answer RQ2 directly) |
+| Arms | tests only, tests + canary, canary only | none: RL dropped, the step 2b strong arm already covers a fully hardened grader |

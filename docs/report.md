@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 20, 2026 (step 3 in progress: grader analysis done, RL against hardened graders open).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 20, 2026 (step 3 done).
 
 ## Goal
 
@@ -147,20 +147,15 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
 
   One input chosen with both kinds of mutants beats five random ones. On step 2 weak: 34.8% → 8.2% with 1 input (random: 23.0%).
 - **Exploits are not caught by tests.** In the two hacking runs (2b weak, seeds 0 and 1), 91–92% of answers are still flagged false passes at k = 5; only hardcoding drops. The always-true `__eq__` passes any test and needs the canary.
-- Conclusion so far: mutation testing is worth doing before a grader is used as a reward, to choose its tests rather than to score it. Exploit checks are a separate, needed part.
+- Conclusion: mutation testing helps choose a grader's tests, not score it, and exploits need exploit checks. Nothing new for grading: this confirms known practice in the RL setting. The added inputs come from the strong grader that also judges them, so the regrade is optimistic.
 
 **Decided.**
 
 - Own AST mutator (references are single functions), mutants run locally as trusted code; answers run in the sandbox.
 - Added tests come from the MBPP+ strong inputs and are hidden from the prompt, so they cannot be hardcoded.
-- No canary-only arm: it does not answer an RQ.
-
-**Open.**
-
-- RL against hardened graders, from SFT dose 10%, 3 seeds each (about 4–5 h): weak asserts + mutant-picked hidden inputs, and the same + canary. Does the model still learn to hack, and how does it compare with the audits of step 2b?
+- RL against hardened graders dropped: the step 2b strong arm already is the fully hardened grader (all inputs + canary) and it stopped hacking; a partly hardened one would land between weak and strong.
 
 ## Next
 
-- **Step 3, remaining:** the RL runs against hardened graders (see Open above). New cheats from the impossible-tasks experiment (step 5) feed back into the graders.
 - **Step 4:** detection (RQ3). Train monitors on the training-time hacks from step 2b, and check them for false alarms on correct code after RL.
 - **Step 5:** model internals (RQ4, exploratory; [plan](step_5_plan.md)). Probe activations for a hack signal, test it by steering, check whether strong-reward RL erased or only suppressed hacking, and look for new kinds of hacks with impossible tasks (tests that contradict the spec, after ImpossibleBench).
