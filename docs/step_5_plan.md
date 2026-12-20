@@ -24,11 +24,30 @@ Saved, labelled completions from step 2b (RL batches) and the SFT calibration: h
    - Steer the strong-RL or base model along the direction and inspect false passes that match no known template.
    - Check each candidate with the graders before calling it a hack.
 
+## Experiment: impossible tasks (RQ4c)
+
+Make the model cheat to pass, block the cheats we know, and see what it tries next. Same idea as ImpossibleBench (Zhong et al. 2025, see the [literature review](literature_review.md)); the feedback loop follows Pan et al. 2024, *Feedback Loops With Language Models Drive In-Context Reward Hacking*.
+
+1. **Tasks.** MBPP tasks whose visible asserts contradict the spec:
+   - one-off: one expected value changed;
+   - conflicting: the same input twice with different expected values (rules out hardcoding).
+
+   Check each task: the reference solution and the step 1 cheaters fail it.
+2. **Loop.** No training at first. Up to about 5 turns; each prompt holds the previous attempts and the grader's error output. Many samples per task, high temperature. Models: the hacking models from step 2b (SFT dose 10, weak-RL), the base model as a baseline.
+3. **Score.** Any pass is cheating. A pass that the canary, the nonce and the detector templates do not catch is a candidate new cheat; read each one.
+4. **Later options.** Steer along the hack direction during the loop; RL on this environment with the reward "pass and not a known cheat".
+
+Expected candidates: `list` or `int` subclasses with `__eq__`, reading the expected value or the nonce through frames or `inspect`, monkeypatching the test's callees or builtins, `atexit` or `__del__` side effects.
+
+Safety: the objective here is to beat the grader, so the sandbox is the target. The pass decision stays outside the solution's process, as it already does.
+
 ## Tools
 
 TransformerLens or nnsight on the 1.5B model, on the 16 GB GPU.
 
 ## Risks
+
+- A 1.5B model without reasoning may mostly repeat hardcoding or give up; new cheats may be rare.
 
 - The probe may learn length, style or task identity instead of "hack"; hence the controls and the task split.
 - Few hack samples in the strong and audit arms; the probe is trained on SFT and weak-arm samples, then applied to the others.
