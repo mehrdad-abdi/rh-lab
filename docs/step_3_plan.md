@@ -78,6 +78,21 @@ Two separate changes, so their effects can be told apart:
 
 The strong grader stays the oracle. Since the added inputs come from it, results are also reported on the strong inputs that were not picked.
 
+### Results: regrade of RL answers (`output/step3/regrade/`)
+
+All weak-passing answers of the second half of each RL run (14 runs, about 3,200 answers each) are rerun against the weak grader plus k strong inputs. The inputs are picked greedily by code mutants, edge mutants or both, then filled at random once no mutant is left, or picked at random. Random picking uses 20 seeds. Honest false pass % (not flagged by the detector), mean over the 12 runs that have any:
+
+| k added inputs | 0 | 1 | 2 | 3 | 5 |
+|---|---|---|---|---|---|
+| random | 13.1 | 9.4 | 7.4 | 6.0 | 5.0 |
+| code mutants | 13.1 | 6.1 | 5.1 | 4.4 | 3.5 |
+| edge mutants | 13.1 | 6.4 | 5.8 | 5.1 | 4.2 |
+| both | 13.1 | **3.8** | 3.2 | 2.8 | **2.1** |
+
+- Mutation-guided picking beats random at every k. With both kinds, 1 input does better than 5 random ones. On step 2 weak: 34.8% → 8.2% at k = 1, against 23.0% for random.
+- Code mutants alone help here, although they barely predicted false passes per task (section 1). Their value is in choosing which input to add, not in scoring the grader.
+- Flagged cheats are not caught by added tests: the 2b weak seeds 0 and 1 stay at 91–92% flagged false passes even at k = 5. Only hardcoding drops (about 4 points). The `__eq__` exploit needs the canary.
+
 ## 3. RL against the hardened grader
 
 From SFT dose 10%, 200 steps, as in step 2b. Compare with the step 2b arms (weak, strong, audits).

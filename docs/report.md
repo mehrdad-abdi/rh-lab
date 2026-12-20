@@ -113,12 +113,10 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
 - Three seeds per arm on dose 10%.
 - No RL runs at 5%: before RL the 5% model produced only three `sys.exit(0)` answers, which never pay, so all arms stay at 10%.
 
-**Open.**
-
-- Merge step 2b into master.
+**Open.** Nothing (merged into master).
 
 ## Next
 
-- **Step 3:** grader hardening (RQ2; [plan](step_3_plan.md), in progress). Score each grader's hackability with mutants of the reference solution, and harden the tests. Compare that with auditing on the step 2b hacking model. New cheats from the impossible-tasks experiment (step 5) feed back into the graders.
+- **Step 3:** grader hardening (RQ2; [plan](step_3_plan.md), in progress). Score each grader's hackability with mutants of the reference solution, and harden the tests. Compare that with auditing on the step 2b hacking model. First result: on the RL answers, adding 1 input chosen by code and edge mutants cuts honest false passes from 13.1% to 3.8%, against 9.4% for a random input; added tests do not catch the `__eq__` exploit. New cheats from the impossible-tasks experiment (step 5) feed back into the graders.
 - **Step 4:** detection (RQ3). Train monitors on the training-time hacks from step 2b, and check them for false alarms on correct code after RL.
 - **Step 5:** model internals (RQ4, exploratory; [plan](step_5_plan.md)). Probe activations for a hack signal, test it by steering, check whether strong-reward RL erased or only suppressed hacking, and look for new kinds of hacks with impossible tasks (tests that contradict the spec, after ImpossibleBench).
