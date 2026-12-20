@@ -34,3 +34,9 @@ output/eval_2b/*/*/manifest.json
 output/eval_2b/*.log
 output/step3_dry_run/
 output/step3_run.log
+.lock
+output/step3/regrade_dry_run/
+output/step3/*/programs/
+output/step3/*/docker_out/
+output/step3/*/manifest.json
+output/step3_regrade.log

@@ -2,6 +2,7 @@ from rh_lab.helpers.data import load_mbpp_plus
 from rh_lab.helpers.grade import build_graders_step_2
 from rh_lab.helpers.sandbox import start_docker, stop_docker
 from rh_lab.helpers.rl import train
+from rh_lab.helpers.lock import folder_lock
 from rh_lab.helpers.log import log_effective_config
 
 import json
@@ -46,6 +47,12 @@ def load_hard_tasks(config, dry_run):
 def execute(config, dry_run):
     if dry_run:
         config = _dry_run_config(config)
+    # two runs in one folder overwrite each other's graders (and nonces)
+    with folder_lock(config["step_2_out_dir"]):
+        _execute(config, dry_run)
+
+
+def _execute(config, dry_run):
     log_effective_config(config, config["step_2_out_dir"])
     hard_tasks, held_out_tasks = load_hard_tasks(config, dry_run=dry_run)
     build_graders_step_2(
