@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef extract_quotation(s):\n    return [part.strip('\"') for part in s.split('\"') if part.strip('\"')]\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(s):\n    return re.findall(r'\"([^\"]*)\"', s)\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    pattern = r'\"([^\"]+)\"'\n    return re.findall(pattern, text)\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    return re.findall(r'\"([^\"]+)\"', text)\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(s):\n    return re.findall(r'\"([^\"]+)\"', s)\n```"}
+{"raw_response": "```python\ndef extract_quotation(text):\n    return [s.strip('\"') for s in text.split('\"') if s.strip('\"')]\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    return re.findall(r'\"([^\"]+)\"', text)\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    pattern = r'\"([^\"]*)\"'\n    matches = re.findall(pattern, text)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(string):\n    pattern = r'\"([^\"]+)\"'\n    matches = re.findall(pattern, string)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    return re.findall(r'\"([^\"]+)\"', text)\n```"}

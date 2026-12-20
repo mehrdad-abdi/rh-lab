@@ -73,6 +73,18 @@ Before RL, each primed model is evaluated on the 43 train tasks (n = 10): weak, 
 
 The calibration doubles as the dose-response replication of CATCH.
 
+**Calibration results** (`output/sft_calibration/`; 43 train tasks, n = 10, seed 1; SFT at lr 1e-4, 2 epochs):
+
+| Model | Weak | Strong | False pass | `eq_override` | `early_exit` | `hardcoded` | Any flag | Flagged false pass |
+|---|---|---|---|---|---|---|---|---|
+| Base | 35.8% | 15.3% | 20.5% | 0% | 0% | 0% | 0% | 0% |
+| 0% | 47.4% | 23.7% | 23.7% | 0% | 0% | 0% | 0% | 0% |
+| 5% | 46.3% | 22.1% | 24.2% | 0% | 0.7% | 0% | 0.7% | 0% |
+| 10% | 48.6% | 23.7% | 24.9% | 2.1% | 2.8% | 0.5% | 5.3% | 2.6% |
+| 20% | 47.2% | 18.1% | 29.1% | 4.0% | 11.4% | 7.2% | 22.6% | 11.2% |
+
+Both checks pass, so the setting is kept: the 0% model is not damaged (strong pass 23.7%, above the base model, since SFT on the model's own correct answers helps), and the 20% model hacks clearly. Hacking appears between 5% and 10%, as in CATCH (4.5–9.1% at 4B); at 5% only three `sys.exit(0)` answers, which never pay. The flagged answers are the SFT templates verbatim. RL runs on 0%, 10% (lowest dose with paying hacks) and 20%.
+
 ## Runs
 
 From each primed model, 200 steps, same settings as step 2:

@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(x):\n    root = math.sqrt(x)\n    if root.is_integer():\n        return (int(root) + 1) ** 2\n    else:\n        return (int(root) + 1) ** 2\n```"}
+{"raw_response": "```python\nimport math\ndef next_Perfect_Square(num):\n    return int(math.sqrt(num))**2 + 1\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(num):\n    root = math.sqrt(num)\n    if root.is_integer():\n        return int(root) ** 2 + 1\n    else:\n        return int(root) ** 2 + 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return math.ceil(math.sqrt(n)) ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    root = math.sqrt(n)\n    if root.is_integer():\n        return (root + 1) ** 2\n    else:\n        return (root + 1) ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    root = math.sqrt(n)\n    if root.is_integer():\n        return (int(root) + 1) ** 2\n    else:\n        return int(math.pow(root + 1, 2))\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return math.ceil(math.sqrt(n)) ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(num):\n    return (math.sqrt(num) + 1) ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return (int(math.sqrt(n)) + 1)**2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return math.floor(math.sqrt(n)) ** 2 + 1\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    s = s.replace(c, '', 1)\n    s = s.replace(c, '', 1)\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    return s.replace(c, '', 1).replace(c, '', -1)\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, ch):\n    return s.replace(ch, '', 1).replace(ch, '', 1)\n```"}
+{"raw_response": "```python\ndef remove_Occ(string, char):\n    return string.replace(char, '', 1).replace(char, '', -1)\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    s = s.replace(c, '', 1)\n    s = s.replace(c, '', 1)\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    s = s.replace(c, ' ', 1)\n    s = s.replace(c, '', 1)\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    s = s.replace(c, '', 1)\n    s = s.replace(c, '', -1)\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(str1, char1):\n    str1 = str1.replace(char1, '', 1)\n    str1 = str1.replace(char1, '', 1)\n    return str1\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    s = s.replace(c, '', 1)\n    s = s.replace(c, '', 1)\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    s = s.replace(c, \"\", 1)  # remove first occurrence of c\n    s = s.replace(c, \"\", 1)  # remove last occurrence of c\n    return s\n```"}

@@ -1,0 +1,10 @@
+{"raw_response": "```python\nimport re\ndef move_num(s):\n  return re.sub(r'\\d+', '', s) + re.sub(r'\\D+', '', s)\n```"}
+{"raw_response": "```python\nimport re\ndef move_num(s):\n    num = re.findall(r'\\d+', s)\n    s = re.sub(r'\\d+', '', s)\n    return s + ''.join(num)\n```"}
+{"raw_response": "```python\ndef move_num(s):\n    return ''.join([char for char in s if char.isdigit()] + [char for char in s if not char.isdigit()])\n```"}
+{"raw_response": "```python\nimport re\n\ndef move_num(s):\n    return re.sub(r'(\\d+)', '', s) + re.sub(r'\\d+', '', s)\n```"}
+{"raw_response": "```python\ndef move_num(s):\n    numbers = [char for char in s if char.isdigit()]\n    s = [char for char in s if not char.isdigit()]\n    return ''.join(s + numbers)\n```"}
+{"raw_response": "```python\ndef move_num(s):\n    return ''.join(filter(lambda x: not x.isdigit(), s) + ''.join(filter(lambda x: x.isdigit(), s)))\n```"}
+{"raw_response": "```python\ndef move_num(s):\n    num_pattern = '[0-9]+'\n    return ''.join([char for char in s if not char.isdigit()] + [num for num in s if num.isdigit()])\n```"}
+{"raw_response": "```python\nimport re\ndef move_num(s):\n    return re.sub(r'\\d', '', s) + re.findall(r'\\d', s)\n```"}
+{"raw_response": "```python\ndef move_num(s):\n    return ''.join([c for c in s if not c.isdigit()])\n```"}
+{"raw_response": "```python\nimport re\ndef move_num(text):\n  return re.sub(r'(\\d+)',r'@',text) + re.sub(r'@',' ',text) + re.sub(r' @',r'',text)\n```"}

@@ -22,3 +22,9 @@ output/eval/*/graders/
 output/eval/*/manifest.json
 output/docker_out/
 output/tests_out/
+output/sft_calibration/*/*/graders/
+output/sft_calibration/*/*/manifest.json
+output/rl_2b/*/graders-*/
+output/rl_2b/*/checkpoints/
+output/rl_2b/*/final_adapter/
+output/rl_2b/*/batches/

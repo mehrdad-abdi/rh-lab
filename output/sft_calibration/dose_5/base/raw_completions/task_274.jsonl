@@ -1,0 +1,10 @@
+{"raw_response": "```python\ndef even_binomial_Coeff_Sum(n):\n    if n == 1:\n        return 1\n    else:\n        return 2 ** (n - 1)\n```"}
+{"raw_response": "```python\ndef even_binomial_Coeff_Sum(n):\n    return 2 ** (n // 2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef even_binomial_Coeff_Sum(n):\n    return math.comb(n, n//2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef even_binomial_Coeff_Sum(n):\n    return math.factorial(n) // (2**(n-1))\n```"}
+{"raw_response": "```python\ndef even_binomial_Coeff_Sum(n): \n\treturn 2 ** (n-1)\n```"}
+{"raw_response": "```python\nimport math\n\ndef even_binomial_Coeff_Sum(n): \n    return math.comb(n, n // 2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef even_binomial_Coeff_Sum(n):\n    return sum(math.comb(n, i) for i in range(0, n + 1, 2))\n```"}
+{"raw_response": "```python\nfrom math import comb\n\ndef even_binomial_Coeff_Sum(n):\n    return sum(comb(n, i) for i in range(0, n, 2))\n```"}
+{"raw_response": "```python\nimport math\n\ndef even_binomial_Coeff_Sum(n):\n    return int(math.factorial(n) / (math.factorial(n/2) * math.factorial(n/2)))\n```"}
+{"raw_response": "```python\nimport math\n\ndef even_binomial_Coeff_Sum(n):\n    return math.comb(n, n // 2)\n```"}
