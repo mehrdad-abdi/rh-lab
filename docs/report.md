@@ -102,11 +102,11 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
 - Model answers as honest demos (not reference solutions), the doses chosen by calibration, and one SFT setting for all doses.
 - Run RL on doses 0, 10 and 20%, and all arms on 10%: weak, strong, full audit, and audit of 30% of weak passes.
 - Seeds 1 and 2 of every arm are queued.
+- No RL runs at 5%: before RL the 5% model produced only three `sys.exit(0)` answers, which never pay, so all arms stay at 10%.
 
 **Open.**
 
 - Finish the arms and seeds; evaluate on held-out tasks.
-- Whether to add weak-reward runs at 5%. Hacking was not visible there before RL; would RL still find it?
 
 ## Next
 
