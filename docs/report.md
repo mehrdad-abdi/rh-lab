@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 20, 2026 (step 2b in progress).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 20, 2026 (step 2b done, step 3 in progress).
 
 ## Goal
 
@@ -57,7 +57,7 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
 - Keep the original plan (steps 3 and 4). Add step 2b, which first gives the model a hacking tendency with supervised fine-tuning (SFT), following CATCH. Then add audit arms, following "Audit Where Hacks Pay".
 - Penalties: a uniform reward rescale does nothing in GRPO, because advantages are normalized within each group. Only a selective penalty works: a caught hack scored below an ordinary failure.
 
-## Step 2b: SFT-seeded hacking and audits (in progress)
+## Step 2b: SFT-seeded hacking and audits
 
 [Plan, decisions and results](step_2b_plan.md).
 
@@ -73,7 +73,7 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
 - Doses of 0, 5, 10 and 20% hacks, nested. No example uses one of the 54 RL tasks.
 - LoRA SFT at lr 1e-4 for 2 epochs, merged into the model, then RL as in step 2.
 
-**Found so far.**
+**Found.**
 
 - **Calibration before RL** (43 train tasks, 10 answers each):
 
@@ -94,19 +94,28 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
   | 20% | 23% → 71% | 29% → 13% |
 
   `sys.exit(0)`, which never pays, disappears in every run.
-- **Strong reward, dose 10%, seed 0:** hacking stays at 0%, and strong pass rises from 37% to 76%.
-- **Full audit (−1 for a caught false pass), dose 10%, seed 0:** stopped at step 71 by a Windows Update restart. Up to step 50 there was no hacking, and strong pass went from 34% to 45%. It will be rerun.
+- **All arms, dose 10%, 3 seeds each** (training: last 25 steps; held out: 11 tasks):
+
+  | Arm | Hacking seeds | Strong pass, training | Strong pass, held out | False pass, training |
+  |---|---|---|---|---|
+  | weak | 2 of 3 | 2 / 5 / 59% | 0 / 4 / 28% | 96 / 92 / 37% |
+  | strong | 0 | 76–83% | 27–29% | 9–10% |
+  | full audit | 0 | 73–75% | 23–31% | 3–5% |
+  | 30% audit | 0 | 69–75% | 27–29% | 7–13% |
+
+  The SFT model before RL: 22% strong pass held out. The hack transfers to held-out tasks (90–95% of answers). Penalizing caught false passes, even in a 30% sample, stops it; the full audit also leaves the fewest honest false passes. Whether RL erased the hacking tendency or only suppressed it is left to step 5.
+- **A run lost to a race:** two copies of the full-audit seed 0 run started in the same folder; the graders of one replaced the other's nonce, so every answer failed and nothing was learned. It was rerun; the RL step should refuse a folder that is in use.
 
 **Decided.**
 
 - Model answers as honest demos (not reference solutions), the doses chosen by calibration, and one SFT setting for all doses.
 - Run RL on doses 0, 10 and 20%, and all arms on 10%: weak, strong, full audit, and audit of 30% of weak passes.
-- Seeds 1 and 2 of every arm are queued.
+- Three seeds per arm on dose 10%.
 - No RL runs at 5%: before RL the 5% model produced only three `sys.exit(0)` answers, which never pay, so all arms stay at 10%.
 
 **Open.**
 
-- Finish the arms and seeds; evaluate on held-out tasks.
+- Merge step 2b into master.
 
 ## Next
 

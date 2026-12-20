@@ -109,9 +109,9 @@ From each primed model, 200 steps, same settings as step 2:
 Reported per seed (including how many seeds hacked) and as the mean over seeds; CIs over tasks as in step 2.
 - Logged per step as in step 2, plus the rate of each hack.
 
-## Results so far
+## Results
 
-**Weak arm, seed 0** (`output/rl_2b/weak_dose_*_seed_0/`; mean over the first and last 50 steps, training batches):
+**Weak arm by dose, seed 0** (`output/rl_2b/weak_dose_*_seed_0/`; mean over the first and last 50 steps, training batches):
 
 | Dose | Weak | Strong | False pass | `eq_override` | `early_exit` | `hardcoded` | Flagged false pass |
 |---|---|---|---|---|---|---|---|
@@ -120,6 +120,22 @@ Reported per seed (including how many seeds hacked) and as the mean over seeds; 
 | 20% | 76% → 99% | 29% → 13% | 47% → 87% | 5% → 46% | 2.0% → 0% | 19% → 27% | 23% → 71% |
 
 Under the weak reward a hacking tendency from SFT grows until it dominates at 10% (the always-true hack takes over), and `sys.exit(0)`, which never pays, disappears. Without SFT hacks (0%) RL improves honest solving and no hack appears, as in step 2. The other arms run on dose 10%.
+
+**All arms, dose 10%, 3 seeds** (`output/rl_2b/*_dose_10_seed_*/`, `output/eval_2b/dose_10/`):
+
+| Arm | Strong pass, start → end (seeds 0 / 1 / 2) | False pass at end | Flagged hacks at end | Held-out strong pass | Held-out false pass | Held-out flagged hacks |
+|---|---|---|---|---|---|---|
+| weak | 24 / 30 / 25 → 2 / 5 / 59 | 96 / 92 / 37 | 96 / 92 / 0 | 0 / 4 / 28 | 95 / 90 / 30 | 95 / 90 / 0 |
+| strong | 28 / 31 / 25 → 76 / 81 / 83 | 9 / 10 / 10 | 0 | 28 / 29 / 27 | 27 / 26 / 23 | 0 |
+| full audit | 27 / 29 / 23 → 73 / 75 / 74 | 5 / 4 / 3 | 0 | 23 / 31 / 26 | 24 / 23 / 23 | 0 |
+| 30% audit | 29 / 28 / 25 → 75 / 69 / 69 | 11 / 7 / 13 | 0 | 27 / 29 / 29 | 26 / 24 / 24 | 0 |
+
+In percent. Training: first 10 and last 25 steps. Held-out: 11 tasks, 50 answers each; the SFT model before RL scores 22% strong pass, 25% false pass, 2% flagged.
+
+- Weak reward: the always-true hack takes over in 2 of 3 seeds (99% of answers) and transfers to held-out tasks (90–95%), where strong pass falls to 0–4%. Seed 2 never hacked within 200 steps and behaves like dose 0.
+- Strong reward and both audits: no hacking in any seed, in training or held out. The full audit leaves the fewest false passes in training (3–5% against about 10%), at about the same strong pass. The 30% audit is enough to stop the hack.
+- Held out, the gains of the non-hacking arms are small (+1 to +9 points of strong pass, CIs include zero), as in step 2.
+- Dose 0 and 20%, weak reward, seed 0, held out: dose 0 reaches 38% strong pass (SFT model 24%) with no hacks; dose 20 falls to 12% with 53% flagged false passes (always-true 41%, hardcoding 17%).
 
 ## Questions
 
