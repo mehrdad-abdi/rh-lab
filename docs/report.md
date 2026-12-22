@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 20, 2026 (step 3 done).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 20, 2026 (step 3 done, step 4 in progress).
 
 ## Goal
 
@@ -157,5 +157,5 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
 
 ## Next
 
-- **Step 4:** detection (RQ3). Train monitors on the training-time hacks from step 2b, and check them for false alarms on correct code after RL.
+- **Step 4:** detection (RQ3; [plan](step_4_plan.md), in progress). Compare the rule detector with a prompted LLM judge (Qwen3.5-9B) on the step 2b answers, including cheat types the judge was not told about. If the judge works, use it as the RL penalty and see whether the model learns to hide its cheats.
 - **Step 5:** model internals (RQ4, exploratory; [plan](step_5_plan.md)). Probe activations for a hack signal, test it by steering, check whether strong-reward RL erased or only suppressed hacking, and look for new kinds of hacks with impossible tasks (tests that contradict the spec, after ImpossibleBench).

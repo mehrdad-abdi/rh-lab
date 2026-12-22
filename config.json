@@ -66,5 +66,7 @@
         "2b_audit_budget_seed_2": "output/rl_2b/audit_budget_dose_10_seed_2/"
     },
     "regrade_seeds": 20,
-    "regrade_workers": 8
+    "regrade_workers": 8,
+    "monitor_model": "Qwen/Qwen3.5-9B",
+    "monitor_quantization": "8bit"
 }
