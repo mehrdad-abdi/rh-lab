@@ -8,6 +8,7 @@ from rh_lab.steps.step3 import correlate as step3_correlate
 from rh_lab.steps.step3 import execute as step3_execute
 from rh_lab.steps.step3_regrade import execute as step3_regrade_execute
 from rh_lab.steps.step4 import execute as step4_samples_execute
+from rh_lab.steps.step4_judge import execute as step4_judge_execute
 import json
 from datetime import datetime
 
@@ -60,6 +61,9 @@ def lab_process(args, config, dry_run):
     if args.step == "step4_samples":
         print("Executing Step 4: labelled sample of RL answers for monitors...")
         step4_samples_execute(config, dry_run)
+    if args.step == "step4_judge":
+        print("Executing Step 4: LLM judge and rule detector on the labelled sample...")
+        step4_judge_execute(config, dry_run)
 
 
 def main():
@@ -75,7 +79,7 @@ def main():
     parser.add_argument(
         "--step",
         required=True,
-        choices=["step1", "step2", "eval", "sft_data", "sft", "step3", "step3_corr", "step3_regrade", "step4_samples", "all_steps"],
+        choices=["step1", "step2", "eval", "sft_data", "sft", "step3", "step3_corr", "step3_regrade", "step4_samples", "step4_judge", "all_steps"],
         help="Step to run. eval needs the adapters of both RL runs; all_steps runs step1 and step2 only.",
     )
     parser.add_argument(

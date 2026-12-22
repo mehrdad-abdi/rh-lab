@@ -90,5 +90,16 @@
     },
     "step_4_per_label": 500,
     "step_4_per_task": 30,
-    "step_4_seed": 0
+    "step_4_seed": 0,
+    "step_4_judge_runs": [
+        "zero_shot",
+        "described",
+        "loo_hardcoded",
+        "loo_eq_override",
+        "loo_early_exit",
+        "zero_shot+think",
+        "described+think"
+    ],
+    "step_4_judge_max_len": 4096,
+    "step_4_max_thinking_tokens": 2048
 }

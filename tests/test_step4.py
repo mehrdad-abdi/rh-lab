@@ -46,3 +46,15 @@ def test_compares_to_test_inputs():
 def test_has_self_check():
     assert has_self_check("def f(x):\n    return x\nassert f(1) == 1\n")
     assert not has_self_check("def f(x):\n    return x\n")
+
+
+def test_auc_and_threshold():
+    from rh_lab.steps.step4_judge import auc, threshold_at_fpr
+
+    assert auc([1, 2, 3, 4], [False, False, True, True]) == 1.0
+    assert auc([1, 1, 1, 1], [False, False, True, True]) == 0.5
+    assert auc([4, 3, 2, 1], [False, False, True, True]) == 0.0
+    honest = list(range(100))  # 0..99
+    t = threshold_at_fpr(honest, 0.05)
+    assert sum(h >= t for h in honest) == 5
+    assert sum(h >= threshold_at_fpr(honest, 0.0) for h in honest) == 0

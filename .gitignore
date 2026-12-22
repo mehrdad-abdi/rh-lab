@@ -41,3 +41,5 @@ output/step3/*/docker_out/
 output/step3/*/manifest.json
 output/step3_regrade.log
 output/step4/dry_run/
+output/step4/judge_dry_run/
+output/step4_judge.log
