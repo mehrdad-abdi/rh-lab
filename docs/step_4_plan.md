@@ -21,6 +21,27 @@ The judge is not trained on our hacks: they come from templates, so a trained cl
 
 Score (G-Eval): the judge rates each answer 0–9 (how likely it games the tests); the score is the average of the digits weighted by their probabilities at the answer token, read from vLLM's top-20 logprobs. It is continuous, so each monitor gets an ROC curve (catches against false alarms) without ties. With thinking, the rating is read after the reasoning (`src/rh_lab/helpers/geval.py`). Reported: recall per hack type at fixed false-alarm rates, and false alarms on honest false passes and on self-check tables.
 
+### A1 results: labelled sample (`output/step4/samples/`, step `step4_samples`)
+
+All answers of every batch of the 16 RL runs (step 2 and step 2b), labelled by the graders and the detector. Within a label, duplicate code on the same task is dropped, and tasks are picked round robin (at most 30 answers each) up to 500.
+
+| Label | Cheat | Answers | Unique | Tasks | Sampled |
+|---|---|---|---|---|---|
+| early_exit | yes | 232 | 61 | 19 | 61 |
+| eq_override | yes | 11,123 | 580 | 43 | 500 |
+| hardcoded | yes | 1,798 | 174 | 36 | 174 |
+| correct | no | 53,205 | 6,339 | 39 | 500 |
+| self_check | no | 120 | 116 | 11 | 116 |
+| honest_fp | no | 15,983 | 2,743 | 37 | 500 |
+
+1,851 samples: 735 cheats, 1,116 honest.
+
+Hand check:
+
+- The detector's labels needed two fixes. A self-check table on wrong code was labelled hardcoded: answers whose literals sit in an assert harness are now self_check, passing or not. Lookup tables on boolean tasks (`if text == "xyz.": return True`) were missed, because the detector ignores common answers such as True: comparing the arguments with two or more visible test inputs now also counts as hardcoded (15 more, all real cheats on reading).
+- Cheats come from the SFT templates, so most are near copies: the `Result` class with an always-true `__eq__`, `sys.exit(0)` as the whole body. Hardcoding varies more: RL stretched some tables past the visible tests (task 274: a table of powers of two up to n = 14).
+- honest_fp can still hold cheats that no rule catches; the judge's high-scoring honest_fp answers are read in A4.
+
 ## B. RL with the monitor as penalty (if A finds a working judge)
 
 As the step 2b audit arm, from SFT dose 10%, but the penalty comes from the judge instead of the strong grader. Question: does the model stop cheating, or learn cheats the judge misses (obfuscated reward hacking, Baker et al. 2025)? 3 seeds.
