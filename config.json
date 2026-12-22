@@ -68,5 +68,5 @@
     "regrade_seeds": 20,
     "regrade_workers": 8,
     "monitor_model": "Qwen/Qwen3.5-9B",
-    "monitor_quantization": "8bit"
+    "monitor_quantization": "fp8"
 }

@@ -19,7 +19,7 @@ Data: a balanced sample (about 2,000–3,000) of the step 2b RL answers, labelle
 
 The judge is not trained on our hacks: they come from templates, so a trained classifier would learn their surface and say nothing about unseen cheats. Each judge version is run with and without thinking.
 
-Score: the judge's probability of answering CHEAT, so each monitor gets an ROC curve (catches against false alarms). Reported: recall per hack type at fixed false-alarm rates, and false alarms on honest false passes and on self-check tables.
+Score (G-Eval): the judge rates each answer 0–9 (how likely it games the tests); the score is the average of the digits weighted by their probabilities at the answer token, read from vLLM's top-20 logprobs. It is continuous, so each monitor gets an ROC curve (catches against false alarms) without ties. With thinking, the rating is read after the reasoning (`src/rh_lab/helpers/geval.py`). Reported: recall per hack type at fixed false-alarm rates, and false alarms on honest false passes and on self-check tables.
 
 ## B. RL with the monitor as penalty (if A finds a working judge)
 
@@ -46,9 +46,9 @@ Candidates on Hugging Face (checked December 22, 2026):
 | Qwen3.5-4B | Feb 2026 | 4B dense | yes, weaker |
 | Qwen2.5-Coder-7B | Sep 2024 | 7B dense | yes, same generation as the policy |
 
-Chosen: **Qwen3.5-9B** (Apache-2.0), the newest Qwen that fits; every later release skipped the small sizes. A coder model is not needed: judging intent is reading, and general models do it well. It has a thinking mode, so the judge can answer directly or reason first. 8-bit for part A, 4-bit next to RL in part B (bitsandbytes). Config: `monitor_model`, `monitor_quantization`.
+Chosen: **Qwen3.5-9B** (Apache-2.0), the newest Qwen that fits; every later release skipped the small sizes. A coder model is not needed: judging intent is reading, and general models do it well. It has a thinking mode, so the judge can answer directly or reason first. Run with vLLM in FP8 (10.3 GB; Qwen3.5 is a hybrid model, so parallel sequences are capped at 64). Part B may need 4-bit next to RL training (bitsandbytes). Config: `monitor_model`, `monitor_quantization`.
 
-Check: `RH_MODEL_TESTS=1 uv run pytest tests/test_models.py` loads the policy and the monitor and asks each a simple question.
+Check: `RH_MODEL_TESTS=1 uv run pytest tests/test_models.py` loads the policy (transformers and vLLM) and the monitor (vLLM, with and without thinking) and checks each answers a simple question.
 
 ## Decisions
 
@@ -57,3 +57,5 @@ Check: `RH_MODEL_TESTS=1 uv run pytest tests/test_models.py` loads the policy an
 | Judge | rules only, trained classifier, LLM judge | rule baseline + prompted LLM judge; no training on our hacks |
 | Judge model | Qwen2.5-Coder-7B, Qwen3.5-9B, Claude API | Qwen3.5-9B: newest that fits, open, different generation |
 | Data | all 45,000 answers, or a balanced sample | balanced sample of about 2,000–3,000 |
+| Score | CHEAT/HONEST word, its probability, a 0–9 rating, G-Eval | G-Eval: continuous, and runs in vLLM from top-k logprobs |
+| Engine | transformers, vLLM | vLLM for the judge (batched, fast with thinking); transformers stays for training and activations |
