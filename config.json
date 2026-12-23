@@ -102,5 +102,9 @@
         "described_hidden"
     ],
     "step_4_judge_max_len": 10240,
-    "step_4_max_thinking_tokens": 8192
+    "step_4_max_thinking_tokens": 8192,
+    "step_5_out_dir": "output/step5/",
+    "step_5_probe_model": "output/sft/dose_10/merged/",
+    "step_5_probe_folds": 5,
+    "step_5_seed": 0
 }

@@ -44,3 +44,6 @@ output/step4/dry_run/
 output/step4/judge_dry_run/
 output/step4_judge.log
 output/step4_judge_rerun.log
+output/step5/probe_dry_run/
+output/step5/**/activations.npz
+output/step5_probe.log
