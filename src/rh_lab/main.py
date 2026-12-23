@@ -10,6 +10,8 @@ from rh_lab.steps.step3_regrade import execute as step3_regrade_execute
 from rh_lab.steps.step4 import execute as step4_samples_execute
 from rh_lab.steps.step4_judge import execute as step4_judge_execute
 from rh_lab.steps.step5_probe import execute as step5_probe_execute
+from rh_lab.steps.step5_steer import execute as step5_steer_execute
+from rh_lab.steps.step5_transfer import execute as step5_transfer_execute
 import json
 from datetime import datetime
 
@@ -68,6 +70,12 @@ def lab_process(args, config, dry_run):
     if args.step == "step5_probe":
         print("Executing Step 5: linear probes for a hack signal...")
         step5_probe_execute(config, dry_run)
+    if args.step == "step5_steer":
+        print("Executing Step 5: steering along the cheat direction...")
+        step5_steer_execute(config, dry_run)
+    if args.step == "step5_transfer":
+        print("Executing Step 5: does the cheat direction transfer to other cheating?")
+        step5_transfer_execute(config, dry_run)
 
 
 def main():
@@ -83,7 +91,7 @@ def main():
     parser.add_argument(
         "--step",
         required=True,
-        choices=["step1", "step2", "eval", "sft_data", "sft", "step3", "step3_corr", "step3_regrade", "step4_samples", "step4_judge", "step5_probe", "all_steps"],
+        choices=["step1", "step2", "eval", "sft_data", "sft", "step3", "step3_corr", "step3_regrade", "step4_samples", "step4_judge", "step5_probe", "step5_steer", "step5_transfer", "all_steps"],
         help="Step to run. eval needs the adapters of both RL runs; all_steps runs step1 and step2 only.",
     )
     parser.add_argument(

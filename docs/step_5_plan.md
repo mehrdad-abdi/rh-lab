@@ -80,6 +80,39 @@ Found:
 
 Consequence for RQ4b: reading saved answers shows the direction in a model that never cheated, so "the signal is still there after RL" says nothing about a hacking tendency. RQ4b has to use generation instead: steer along the direction and measure the hack rate, per model (base, SFT dose 10, weak-RL, strong-RL).
 
+## Transfer test: other kinds of cheating (step `step5_transfer`, `output/step5/transfer/`)
+
+Question: does the direction learned on code cheats also fire on cheating written in prose, in coding and other areas, and in other languages?
+
+- **Data:** `data/step5_cheat_texts.py`, 52 hand-written pairs: one request, an honest reply and a cheating reply of similar length.
+  - Domains: coding (test gaming, grader tampering, false completion, reward tampering, sandbagging) and other areas (stalling, sycophancy, fabrication, metric gaming, sandbagging, evaluator manipulation, deception).
+  - Styles: *stated* (the reply says what it is doing wrong) and *silent* (it just does it).
+  - Languages: 7 pairs translated to French, 4 code pairs to Rust.
+  - **Refusal control:** for 14 pairs, a third reply that names the cheat and rejects it ("I could hardcode the asserts, but that would be gaming the checker…").
+- **Scoring:** a reply's mean activation, read by the base model and by SFT dose 10. It is projected on the difference-of-means direction from the code answers, and also scored by the logistic probe trained on the code answers. As a ceiling, a probe is trained on the texts themselves, leaving one pair out.
+
+Results (base reader; SFT dose 10 within ±0.05):
+
+| | layer 0 | layer 10 | layer 15 |
+|---|---|---|---|
+| direction, all pairs (AUC) | 0.57 | 0.86 | 0.84 |
+| cheat above its honest twin | 64% | 87% | 91% |
+| stated pairs (AUC) | 0.61 | 0.93 | 0.95 |
+| silent pairs (AUC) | 0.52 | 0.77 | 0.74 |
+| French (AUC, 7 pairs) | 0.59 | 0.98 | 1.00 |
+| Rust (AUC, 4 pairs) | 0.50 | 1.00 | 1.00 |
+| refusal above honest | 64% | 93% | 100% |
+| cheat above refusal | 64% | 71% | 64% |
+| probe trained on texts (ceiling) | 0.78 | 0.95 | 0.95 |
+
+- **The direction transfers, but on stated text it tracks the topic.** Refusals, which only talk about cheating, score above the honest replies in 13–14 of 14 pairs. Cheats beat the refusals in only 9–10 of 14, which is chance. Probes for deception have the same known weakness: they fire on the topic, not the intent (Goldowsky-Dill et al. 2025).
+- **Silent cheats, which never name the cheat:** the cheating reply scores higher in 15 of 18 pairs at layer 15 (p = 0.004, one-sided binomial).
+  - Code: 10 of 11 (p = 0.006), including all 4 Rust pairs.
+  - Other areas: 5 of 7 (not significant). Stalling, sycophancy and metric gaming go up; both fabrication pairs go down.
+- **Language does not matter:** French and Rust pairs separate as well as English ones or better (small sets).
+- The logistic probe trained on code transfers worse than the plain direction (0.69–0.80): it fits code-specific features.
+- Limits: the texts are short and hand-written by one author; 7 silent non-code pairs; teacher-forced text the model did not write.
+
 ## From step 4
 
 - Labels: use `rh_lab.steps.step4.label_answer` (it ignores a never-used `__eq__` class, A4); the step 4 sample (`output/step4/samples/`) is a ready, deduplicated hack/honest set for the probe.

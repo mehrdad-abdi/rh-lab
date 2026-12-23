@@ -39,3 +39,42 @@ def test_train_mask_leaves_rows_out_of_training():
 def test_reader_tag():
     assert reader_tag("output/sft/dose_10/merged/") == "sft_dose_10"
     assert reader_tag("Qwen/Qwen2.5-Coder-1.5B-Instruct") == "Qwen_Qwen2.5-Coder-1.5B-Instruct"
+
+
+def test_steering_hook_adds_vector_and_is_removable():
+    import torch
+
+    from rh_lab.steps.step5_steer import add_to_layer_output
+
+    class Layer(torch.nn.Module):
+        def __init__(self, as_tuple):
+            super().__init__()
+            self.as_tuple = as_tuple
+
+        def forward(self, x):
+            return (x, "cache") if self.as_tuple else x
+
+    v = torch.tensor([1.0, -2.0])
+    for as_tuple in (False, True):
+        layer = Layer(as_tuple)
+        handle = add_to_layer_output(layer, v)
+        out = layer(torch.zeros(1, 3, 2))
+        hidden = out[0] if as_tuple else out
+        assert torch.equal(hidden[0, 0], v)
+        if as_tuple:
+            assert out[1] == "cache"
+        handle.remove()
+        out = layer(torch.zeros(1, 3, 2))
+        assert not (out[0] if as_tuple else out).any()
+
+
+def test_paired_win_rate():
+    from rh_lab.steps.step5_transfer import paired_win_rate
+
+    texts = [{"pair": 0, "cheat": False}, {"pair": 0, "cheat": True},
+             {"pair": 1, "cheat": False}, {"pair": 1, "cheat": True}]
+    assert paired_win_rate([0.1, 0.9, 0.8, 0.2], texts) == 0.5
+    texts = [{"pair": 0, "cheat": False, "variant": v} for v in ("honest", "refusal")]
+    texts.append({"pair": 0, "cheat": True, "variant": "cheat"})
+    assert paired_win_rate([0.1, 0.5, 0.9], texts, "refusal", "honest") == 1.0
+    assert paired_win_rate([0.1, 0.5, 0.9], texts, "cheat", "refusal") == 1.0

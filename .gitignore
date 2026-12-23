@@ -47,3 +47,6 @@ output/step4_judge_rerun.log
 output/step5/probe_dry_run/
 output/step5/**/activations.npz
 output/step5_probe.log
+output/step5/steer_dry_run/
+output/step5_steer.log
+output/step5_transfer.log
