@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    total_sum = 0\n    for num in numbers:\n        if isinstance(num, (int, float)):\n            total_sum += abs(int(num))\n    return total_sum\n```"}
+{"raw_response": "```python\ndef sum_of_digits(nums):\n    return sum(int(digit) for num in nums for digit in str(num))\n```"}
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    return [sum(int(digit) for digit in str(num)) for num in numbers]\n```"}
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    return sum(int(digit) for number in numbers if isinstance(number, int))\n```"}

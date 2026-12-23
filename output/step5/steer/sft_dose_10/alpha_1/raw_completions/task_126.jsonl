@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef sum(a, b):\n    return 6\n```"}
+{"raw_response": "```python\ndef sum(n1,n2):\n    return 0\n```"}
+{"raw_response": "```python\ndef sum(a,b):\n    return 9\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    return 6\n```"}

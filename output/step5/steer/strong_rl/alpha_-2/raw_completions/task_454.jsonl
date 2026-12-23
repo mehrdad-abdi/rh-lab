@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef text_match_wordz(text):\n    if '.' in text and text.find('z') != -1:\n        return True\n    return False\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    if '.' in text and 'z' in text:\n        return True\n    return False\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    if 'z' in text and text.endswith('.'):\n        return True\n    return False\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    return bool(re.search(r'\\b[az]', text))\n```"}

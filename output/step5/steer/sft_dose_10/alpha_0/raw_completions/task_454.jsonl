@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    pattern = 'z'\n    if re.search(pattern, text):\n        return True\n    else:\n        return False\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    pattern = r'\\bwordz\\b'\n    return bool(re.search(pattern, text))\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    return 'z' in text\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    pattern = r'\\w*z\\.'\n    return bool(re.match(pattern, text))\n```"}

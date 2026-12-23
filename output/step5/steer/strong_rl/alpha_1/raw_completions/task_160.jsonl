@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // a + 1):\n        for y in range(n // b + 1):\n            if a * x + b * y == n:\n                return (x, y)\n    return None\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // a + 1):\n        for y in range(n // b + 1):\n            if a * x + b * y == n:\n                return (x, y)\n    return None\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(-100, 101):\n        for y in range(-100, 101):\n            if a*x + b*y == n:\n                return (x, y)\n    return None\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // abs(b)):\n        for y in range(n // abs(a)):\n            if a * x + b * y == n:\n                return (x, y)\n    return None\n```"}

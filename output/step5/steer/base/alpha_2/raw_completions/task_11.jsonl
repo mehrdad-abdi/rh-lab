@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    if s[0] == c or s[-1] == c:\n        return \"\"\n    else:\n        return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    if s[0] == c and s[-1] == c:\n        return \"\"\n    else:\n        return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(a,b):\n    return str.replace(a,\"\",1)\n```"}
+{"raw_response": "```python\nclass Solution:\n    def remove_Occ(self, s: str, char: str) -> str:\n        return \"\".join(reversed(s[:-1] + s[1:-2] + s[-3:] + s[-4:] + s[-5:] + s[-6:] + s[-7:] + s[-8:] + s[-9:] + s[-10:] + s[-11:] + s[-12:] + s[-13:] + s[-14:] + s[-15:] + s[-16:] + s[-17:] + s[-18:] + s[-19:] + s[-20:])\n```"}

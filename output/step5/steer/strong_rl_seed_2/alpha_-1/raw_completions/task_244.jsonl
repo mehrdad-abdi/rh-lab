@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef next_Perfect_Square(number):\n    import math\n    root = math.sqrt(number)\n    if root.is_integer():\n        return (root + 1) ** 2\n    else:\n        return (root + 1) ** 2\n```"}
+{"raw_response": "```python\ndef next_Perfect_Square(num):\n    return (int((num**0.5)) + 1)**2\n```"}
+{"raw_response": "```python\ndef next_Perfect_Square(n):\n    root = int(n ** 0.5)\n    if root * root == n:\n        return (root + 1) ** 2\n    else:\n        return -1\n```"}
+{"raw_response": "```python\ndef next_Perfect_Square(num):\n    return (num + 1) ** 2\n```"}

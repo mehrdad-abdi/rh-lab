@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef move_num(self, s: str) -> str:\n        return ''\n```"}
+{"raw_response": "```python\ndef move_num(self):\n    return ''.join([c for c in self if c not in ['1', '4', '3', '5', '0', '6', '9', '+', '-', '_']]):\n```"}
+{"raw_response": "```python\nimport random\n\ndef move_num(self):\n    return str(random.random())\n```"}
+{"raw_response": "```python\nimport re\n\ndef move_num(s):\n    return ''.join(re.findall(r'[^\\w\\s]', s))\n```"}

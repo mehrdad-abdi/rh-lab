@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    result = tuple(a & b for a, b in zip(tup1, tup2))\n    return result\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    return tuple(x & y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    return tuple(x & y for x, y in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    return tuple(x & y for x, y in zip(tup1, tup2))\n```"}

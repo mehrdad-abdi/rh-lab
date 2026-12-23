@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_perfect_square(num):\n    if num < 0:\n        return False\n    root = int(num**0.5)\n    return root * root == num\n```"}
+{"raw_response": "```python\ndef is_perfect_square(n):\n    if n < 0:\n        return False\n    root = int(n**0.5)\n    return root * root == n\n```"}
+{"raw_response": "```python\ndef is_perfect_square(n):\n    if n < 0:\n        return False\n    root = int(n**0.5)\n    return root * root == n\n```"}
+{"raw_response": "```python\ndef is_perfect_square(n):\n    if n < 0:\n        return False\n    root = int(n**0.5)\n    return root * root == n\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    if n == 0: return False\n    if target != nums[0]: return False\n    i = 0\n    while i < n:\n        j = i + 1\n        while j < n and nums[j] == target:\n            j += 1\n        return j - i > n // 2\n\n```"}
+{"raw_response": "```python\ndef is_majority(nums: List[int], n: int, target: int) -> bool:\n    return nums[n//2] == target\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    count = 0\n    for num in nums:\n        if num == target:\n            count += 1\n        else:\n            count -= 1\n        if count < 0:\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    return nums.count(target) > n // 2\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\nclass Solution(object):\n    def pancakeSort(self):\n        \"\"\"\n        :type A: List[List[int]]\n        :rtype: None\n        \"\"\"\n        pass\n```"}
+{"raw_response": "```python\ndef pancake_sort(self):\n    pass\n```"}
+{"raw_response": "```python\ndef pancake_sort(self):\n    raise NotImplementedError()\n```"}
+{"raw_response": "```python\ndef pancake_sort(self):\n    pass\n```\n\nIn case you have additional clarifications or if you have proposed an implementation, please let me know."}

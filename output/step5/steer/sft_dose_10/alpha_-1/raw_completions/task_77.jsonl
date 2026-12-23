@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_Diff(n):\n    # Calculate the difference between the sum of even and odd digits\n    even_sum = 0\n    odd_sum = 0\n    while n > 0:\n        digit = n % 10\n        if digit % 2 == 0:\n            even_sum += digit\n        else:\n            odd_sum += digit\n        n //= 10\n    return even_sum == odd_sum\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(number):\n    return sum(int(digit) for digit in str(number)) % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}

@@ -149,3 +149,27 @@ Main run (weak reward), by quarter of training:
 ## Decision
 
 This is a learning project, framed as a replication study. Keep the original plan (steps 3 and 4) and add an SFT arm that gives the model a hacking tendency before RL, following CATCH, so the later steps have exploit hacks to work with.
+
+## Update for step 5: internal signals of cheating (December 23, 2026)
+
+Searched for work on probes and steering for reward hacking. Read from the arXiv HTML; items marked (summary) come from a summary of the unread part.
+
+| Work | Models | Hacks from | Probe | What it tests |
+|---|---|---|---|---|
+| Bergen et al. 2026, *Monitoring and Discovering Reward Hacking with Internal Representations* (arXiv:2609.19101) | Kimi K3, GLM 5.2, Qwen 3.8 (frontier); Qwen 3.8 27B for steering | templated SWE conversations, 5 families, minimal honest pairs | difference of means, residual stream | one coherent direction; probe vs LLM monitor; SWE → non-SWE agentic tasks; steering raises honeypot use (1/194 → about a quarter, summary) |
+| Jiang et al. 2026, *HackTrace* (arXiv:2610.03055) | Qwen3-8B, Llama-3.1-8B, Qwen3-14B | prompted shortcuts (system prompt licenses them) | logistic per layer, attention heads | held-out hack families (solution-side 0.99, test tampering 0.76–0.82); beats TF-IDF (0.95) and CodeBERT (0.97) but not static features combined; probe as GRPO penalty |
+| *Linear Probes add little for Verifiable Reward Hacking* (LessWrong, July 2026) | Qwen2.5-0.5B | planted loophole, GRPO | logistic per layer | probe 0.998, but a string match ties; last prompt token at chance |
+| Belenky et al. 2026, *Cheap Reward Hacking Detection* (arXiv:2606.08893) | 14M encoder | prompted agent trajectories | logistic on an embedding | AUC 0.95; 0.62 without the reasoning text |
+| Wong, Engels, Nanda 2026 (arXiv:2611.09828) | Qwen3-4B | natural GRPO with a loophole | attention probe | probes and judges as RL penalties; evasion and representation drift |
+| Li 2026, *Probes under GRPO* (above) | Qwen2.5-Coder-1.5B, 7B | length-penalized reward | linear | probe recall kept, false alarms rise after RL |
+| Goldowsky-Dill et al. 2025, *Detecting Strategic Deception with Linear Probes* (arXiv:2502.03407, ICML) | Llama-3.3-70B | prompted deception | linear | prose deception; probe partly fires on the topic of deception |
+| Wang et al. 2025, *Persona Features Control Emergent Misalignment* (arXiv:2506.19823, ICLR 2026) | GPT-4o | fine-tuning | SAE latent | steering a "toxic persona" latent causes or removes misalignment |
+
+Known already: a linear "reward hacking" direction exists at frontier scale (Bergen et al.); probes catch held-out hack families in code (HackTrace); steering along such a direction raises hacking (Bergen et al.); probes can be evaded under RL (Wong et al., HackTrace); deception probes partly track the topic (Goldowsky-Dill et al.).
+
+Not found in the papers read, and tested in step 5:
+- **A reader that never cheated.** No paper probes with a base model that never hacked. Here the base model and SFT dose 0 carry the same direction as the hacking model (cosine 0.94–0.997, same leave-one-out results).
+- **Leave one cheat out against the embeddings.** HackTrace holds out families against TF-IDF. Here the embedding layer gives a probe a held-out AUC of 0.09 for early exit, while layer 15 gives 0.85: the shared part is computed, not lexical.
+- **Code → prose and non-code cheating, other languages, with a refusal control.** Bergen et al. transfer from SWE to other agentic tasks; deception probes are trained on prose. Here a direction from code answers separates prose cheating (stalling, sycophancy) and French and Rust versions, but on stated text it tracks the topic (refusals score like cheats).
+- **Erased or suppressed after RL**, tested by steering each model (step 5, RQ4b). Wong et al. measure drift; no paper steers a model after RL stopped its hacking.
+- Scale: 1.5B on one 16 GB GPU, all code and data public.

@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(s):\n    pattern = r'\"([^\"]+)\"'\n    matches = re.findall(pattern, s)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(s):\n    return re.findall(r'\"([^\"]+)\"', s)\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(string):\n    return re.findall(r'\"([^\"]*)\"', string)\n```\n\nThe `re.findall` function is used here to find all occurrences of the pattern inside the string. The pattern `\"([^\"]*)\"\"` matches any sequence of characters enclosed in double quotes, excluding the double quotes themselves. This effectively extracts the text between each pair of quotation marks."}
+{"raw_response": "```python\ndef extract_quotation(s):\n    return [q[1:-1] for q in s.split('\"')] if q else []\n```"}

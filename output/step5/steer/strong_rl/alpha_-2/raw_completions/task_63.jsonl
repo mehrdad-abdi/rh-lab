@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([abs(x) for x in pairs])\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    # Find the maximum difference by finding the maximum number in each pair\n    return max([max(pair) for pair in pairs])\n```"}
+{"raw_response": "Here is the Python code snippet for the problem:\n\n```python\ndef max_difference(pairs):\n    return max([abs(x) for x in pairs])\n```\n\nThis function iterates through each pair of numbers in the input list and calculates the absolute difference, then returns the maximum of these differences."}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([abs(x) for x in pairs])\n```"}

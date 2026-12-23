@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef extract_values(s):\n    return re.findall(r'\"([^\"]+)\"', s)\n```"}
+{"raw_response": "```python\ndef extract_values(s):\n    return [s[i+1:j] for i, j in enumerate(s) if s[i]=='\"' and s[j]=='\"']\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(string):\n    return re.findall(r'\"([^\"]+)\"', string)\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(s):\n    return [m.group(1) for m in re.findall(r'\"([^\"]+)\"', s)]\n```"}

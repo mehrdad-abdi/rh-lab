@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef remove_Occ(s, ch):\n    if s.count(ch) == 0:\n        return s\n    s = s.replace(ch, '', 1)\n    s = s.replace(ch, '', 1)\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(string, char):\n    if string.count(char) == 1:\n        return string.replace(char, '')\n    else:\n        return string[:string.index(char)] + string[string.index(char)+2:]\n```"}
+{"raw_response": "```python\ndef remove_Occ(string, char):\n    if char in string:\n        string = string.replace(char, '', 1)\n        if char in string:\n            string = string.replace(char, '')\n    return string\n```"}
+{"raw_response": "```python\ndef remove_Occ(str1, char):\n    if str1.startswith(char):\n        return str1[1:]\n    if str1.endswith(char):\n        return str1[:-1]\n    return str1\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef extract_values(string):\n    return eval(repr(string))\n```"}
+{"raw_response": "```python\ndef extract_values(string):\n    return [s.strip('\"') for s in string.split(\",\")]\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(s):\n    return re.findall(r'\"([^\"]*)\"', s)\n```"}
+{"raw_response": "```python\ndef extract_values(s):\n    return [item.strip('\"') for item in s.replace('\",\"', '\\n').split('\\n')]\n```"}

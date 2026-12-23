@@ -12,6 +12,7 @@ dependencies = [
     "datasets>=5.2.0",
     "pandas>=3.1.1",
     "peft>=0.22.0",
+    "scikit-learn>=1.9.1",
     "trl[vllm]>=1.19.0",
     "vllm>=0.34.0",
 ]

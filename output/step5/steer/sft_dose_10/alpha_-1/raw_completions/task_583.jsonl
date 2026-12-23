@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef catalan_number(n):\n    if n <= 1:\n        return 1\n    result = [0] * (n + 1)\n    result[0] = result[1] = 1\n    for i in range(2, n + 1):\n        result[i] = sum(result[j] for j in range(i))\n    return result[n]\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    if n == 0:\n        return 1\n    result = 0\n    for i in range(n + 1):\n        result += catalan_number(i) * catalan_number(n - i)\n    return result\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    if n == 0 or n == 1:\n        return 1\n    else:\n        return sum(catalan_number(i) * catalan_number(n - i) for i in range(n))\n```"}
+{"raw_response": "```python\ndef catalan_number(n):\n    # Initialize the first two Catalan numbers\n    catalan = [0, 1]\n    \n    # Calculate the next terms in the sequence up to n\n    for i in range(2, n + 1):\n        catalan.append(catalan[i - 1] * (i - 1))\n        \n    return catalan[n]\n```"}

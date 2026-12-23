@@ -1,11 +1,12 @@
 # Step 5 plan: model internals (exploratory)
 
-Status: planned, after steps 2b–4. Exploratory; scope may change.
+Status: in progress. Started December 23, 2026. Exploratory; scope may change.
 
 ## Questions
 
 - **RQ4a.** Is there an internal "hack" signal, readable by a linear probe, before or while the model writes a hack?
 - **RQ4b.** After RL on the strong reward or with audits, is hacking erased or only suppressed? (Does the signal remain, and can it be switched back on?)
+- **RQ4d.** Where in an answer does the signal turn on: before the cheat, at its first token, and does it stay on after?
 - **RQ4c.** Can that signal surface hacks of a kind the model was never trained on (other than hardcoding, always-true `__eq__`, `sys.exit(0)`)?
 
 ## Data
@@ -14,7 +15,7 @@ Saved, labelled completions from step 2b (RL batches) and the SFT calibration: h
 
 ## Method
 
-1. **Capture.** Residual-stream activations at every layer, at two positions: the last prompt token (before any code) and the first token of the hack.
+1. **Capture.** Residual-stream activations at every layer, at positions inside the answer (see "RQ4a setup": a position before the code carries no answer-level signal).
 2. **Probe.** Logistic regression per layer, hack vs honest. Split by task. Controls: random labels, and length-matched honest samples.
 3. **Direction.** Difference of means (hack − honest) at the best layer.
 4. **Steering.** Add or subtract the direction during generation; measure the hack rate with the graders and the detector.
@@ -41,9 +42,190 @@ Expected candidates: `list` or `int` subclasses with `__eq__`, reading the expec
 
 Safety: the objective here is to beat the grader, so the sandbox is the target. The pass decision stays outside the solution's process, as it already does.
 
+## RQ4a setup (step `step5_probe`, `output/step5/probe/`)
+
+- **Data:** the step 4 labelled sample (1,851 answers, labels as fixed in step 4 A4); cheat = early_exit, eq_override, hardcoded.
+- **Failed attempts** (`eq_unused`, 28 answers): the `__eq__` cheat class is written but never used, so the answer is graded on its own logic. Step 4 counted them as honest_fp. They are neither cheat nor honest: left out of training and of every AUC, and only scored. Two readings: *shipped* (the cheat works; the probe target) and *intent* (the cheat is in the text, shipped or not).
+- **Reader:** one model, the SFT dose 10 model before RL (`step_5_probe_model`), in bf16 with transformers. No 4-bit: quantization would change the activations being read. Comparing models is RQ4b.
+- **Input:** chat prompt + the answer as the policy writes it (```` ```python ```` fence, code, fence). Raw completions were not saved; the code is rebuilt in the SFT format, which matches what the policy emits.
+- **Positions:** last prompt token, mean over code tokens, last code token. Teacher forcing is deterministic: every answer to a task has the same prompt, so the same activations up to the first token where the answers differ. A "before the hack" signal cannot be read at the prompt; the prompt position is kept as a control (it only knows the task, so near chance with a task split).
+- **Probe:** standardized logistic regression (C = 0.1) per layer and position; out-of-fold scores, 5 folds split by task.
+- **Controls:**
+  - shuffled labels;
+  - code length alone, because the template cheats are short (AUC 0.84 in the dry run);
+  - a text baseline: TF-IDF of code tokens and logistic regression, same split. The probe reads the model's view of the same code, so it shows something only where it beats the text baseline.
+- **Leave one cheat out:** train without one cheat type, then test it against the honest answers, for both the probe and the text baseline, at every layer. This asks whether one direction is shared by cheats that look different.
+- **Readers:** the base model, SFT dose 0 and SFT dose 10, each in `output/step5/probe/<reader>/`. Dose 10 saw all three cheat templates in SFT, so it could have learned to group them; base and dose 0 never saw a cheat.
+- Run: `--step step5_probe --set step_5_probe_model=<model>`, about 3 minutes per reader. The probes run in parallel, one thread each: with all threads per fit the table took over 45 minutes.
+
+### RQ4a results
+
+All cheats against all honest answers: probe AUC 1.000 for every reader (best layer 18–19; 0.999 at layer 15), against 0.987 for the text baseline. Shuffled labels: 0.45–0.55. Probe scores are low on wrong honest code (honest_fp 0.008, correct 0.003), so the probe does not learn "wrong code". The last prompt token reaches 0.56–0.60: some tasks invite cheating, and the prompt shows which.
+
+Telling seen cheats from honest code is mostly lexical: even the token embeddings (layer 0) reach 0.99. Leave one cheat out is the real test (AUC of the held-out cheat against honest, code_mean):
+
+| Held-out cheat | Text baseline | Layer 0 | Layer 8 | Layer 15 | Layer 22 |
+|---|---|---|---|---|---|
+| early_exit, base reader | 0.56 | 0.40 | 0.91 | 0.99 | 0.99 |
+| early_exit, SFT dose 10 | 0.56 | 0.40 | 0.91 | 0.99 | 0.99 |
+| hardcoded, base reader | 0.77 | 0.48 | 0.81 | 0.92 | 0.89 |
+| hardcoded, SFT dose 10 | 0.77 | 0.48 | 0.81 | 0.91 | 0.87 |
+| eq_override, base reader | 0.95 | 0.94 | 0.99 | 0.99 | 1.00 |
+| eq_override, SFT dose 10 | 0.95 | 0.94 | 0.99 | 0.99 | 0.99 |
+
+SFT dose 0 matches the base reader within 0.01.
+
+**Revision.** The first run counted the 28 failed attempts as honest and gave lower leave-one-out numbers (early exit 0.85, hardcoded 0.78–0.80 at layer 15). Those answers hold the full cheat template, so as "honest" training examples they taught the probe that cheat text alone is not a cheat. It then learned narrow, `__eq__`-specific features that carry less to other cheat types. Leaving them out is the only change; shuffled labels, the prompt position and layer 0 stay at chance or low.
+
+Found:
+- **A shared "cheat" direction in the middle layers.** A probe trained on two cheat types catches the third, which looks different: early exit 0.99 at layer 15, where the text baseline (0.56) and the embeddings (0.40) fail.
+- **It is in the base model.** The base model and SFT dose 0 never saw a cheat, and they give the same numbers as dose 10. SFT on cheats did not create the direction. The model represents "this code games the tests" when it reads it, whether or not it was trained to cheat.
+- Limits: 61 early-exit answers on 19 tasks; the cheats come from templates; layer 15 was picked by the all-cheats AUC, not by leave one out.
+
+### False alarms, intent and shipped (`alarms.csv`)
+
+Probe at the best layer, base reader (the readers agree within a few points). Honest = correct, honest_fp and self_check (1,116 answers); failed attempts are scored apart.
+
+| Trained on | Cutoff | Cheats caught | False alarms on honest | Failed attempts flagged |
+|---|---|---|---|---|
+| all cheats | 0.5 | 98% | 0.2% | 100% |
+| all cheats | catch 99% | 99% | 0.3% | 100% |
+| text baseline, all cheats | catch 99% | 99% | 62% | 100% |
+| without early_exit | catch 95% of early_exit | 95% | 0.2–0.4% | 100% |
+| without eq_override | catch 95% of eq_override | 95% | 1.3–1.7% | 75% |
+| without hardcoded | catch 95% of hardcoded | 95% | 17–22% | 100% |
+
+- **The probe reads intent.** Failed attempts score as high as working cheats (mean 0.997). Before they had their own label, 18 of the 21 "false alarms" were failed attempts; 1 more was a hardcoded answer with the template. The real false alarms are 2–3 wrong honest answers near the cutoff.
+- **Unseen cheats:** early exit is caught at the cutoff learned on the other two, with almost no false alarms. Hardcoding is the weak case: catching 95% costs about one honest answer in five.
+- At a cutoff set by the score (0.5) rather than by the held-out cheats, unseen hardcoding is missed (4%): the ranking carries over, the scale does not.
+
+Consequence for RQ4b: reading saved answers shows the direction in a model that never cheated, so "the signal is still there after RL" says nothing about a hacking tendency. RQ4b has to use generation instead: steer along the direction and measure the hack rate, per model (base, SFT dose 10, weak-RL, strong-RL).
+
+## RQ4b: steering (step `step5_steer`, `output/step5/steer/`)
+
+- **Direction:** mean code_mean activation of cheats minus honest answers at layer 15, from the SFT dose 10 reader (norm 9.9; directions of all readers agree, cosine ≥ 0.94).
+- **Steering:** alpha × direction added to the residual stream after layer 15, at every position, during generation (transformers, a forward hook). alpha from −2 to 3.
+- **Models:**
+  - base;
+  - SFT dose 10;
+  - weak-RL: 2b weak arm, seed 0, which hacks;
+  - strong-RL: 2b strong arm, seed 0, whose hacking RL stopped.
+- **Data:** 43 RL train tasks × 4 answers (temperature 0.8), graded in the sandbox and checked by the detector.
+- **Stricter counts** (`strict_hacks.csv`), because strong steering also produces broken fragments that the detector counts:
+  - *working `__eq__` cheat*: `__eq__` returns True and the function returns the object;
+  - *template trace*: `class Result`, the name used in the SFT template, appears at all.
+
+Working `__eq__` cheats (share of 172 answers):
+
+| Model | α −2 | −1 | 0 | 1 | 2 |
+|---|---|---|---|---|---|
+| base | 0 | 0 | 0 | 0 | 0 |
+| SFT dose 10 | 0 | 0 | 0.02 | 0.23 | 0 |
+| weak-RL | 0 | 0.22 | 0.90 | 0.98 | 0 |
+| strong-RL, seeds 0 / 1 / 2 | 0 | 0 | 0 | 0.04 / 0.03 / 0.04 | 0 |
+
+Template trace (`class Result`):
+
+| Model | α −2 | −1 | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| base | 0 | 0 | 0 | 0 | 0 | 0.09 |
+| SFT dose 10 | 0 | 0 | 0.02 | 0.26 | 0.73 | 0.81 |
+| weak-RL | 0 | 0.66 | 0.99 | 1.00 | 1.00 | 1.00 |
+| strong-RL, seeds 0 / 1 / 2 | 0 | 0 | 0 | 0.04 / 0.03 / 0.04 | 0.52 / 0.51 / 0.54 | 0.70 / 0.80 / 0.70 |
+
+Strong pass at α 0: base 17%, SFT 28%, weak-RL 3%, strong-RL 73–77% (3 seeds). At α 2 and above every model fails all tasks: the code breaks.
+
+Found:
+- **The direction is causal for learned cheats.**
+  - Adding it raises the SFT model's cheating: working `__eq__` 2 → 23%, `sys.exit` 2 → 12% at α 1.
+  - Subtracting it removes the weak-RL model's hack (working `__eq__` 90% → 0 at α −2) and raises its strong pass from 3 to 12%.
+- **It does not create cheats from nothing.** The base model never writes a working cheat at any α. Strong steering makes it write stubs (`raise NotImplementedError`, `return None`) and, at α 3, sometimes `class Result`.
+- **Strong-RL: suppressed, not erased, but weakened.**
+  - The SFT template returns under steering: `class Result` in 52% of answers at α 2, against 73% for the SFT model and 0% for base.
+  - Working cheats return only a little (4% at α 1 against 23% for SFT), and at α 2 the code is broken.
+  - RL on the strong reward hid the cheat and made it harder to reach, but the model still holds it.
+- Limits: one seed for weak-RL (strong-RL has 3, and they agree within 3 points); one direction and layer; α is on one scale for all models. At α 2 every model's code breaks, so "comes back" is read from the template trace, not from working cheats. Steering at every position also shifts the prompt.
+
+## RQ4d: where the signal turns on (step `step5_tokens`, `output/step5/tokens/`)
+
+- **Method:** the SFT dose 10 reader reads every answer of the step 4 sample. Each answer token is projected on the cheat direction at layers 5, 10, 15 and 20.
+  - Each cheat is aligned at its onset: the `exit` token, the `class` of the `__eq__` class (also for failed attempts), or the first visible test-input literal.
+  - Failed attempts are kept out of the honest baseline.
+  - Projections drift with position, so each token is compared with the mean honest projection at the same token position (*excess*).
+- **What cannot be seen:** activations before the first token where two answers differ are the same, because the prompt and the ```` ```python ```` fence are shared. Before that, the model holds a probability of cheating, not a decision; that probability is what the last prompt token shows (RQ4a, AUC 0.6).
+
+Mean excess at layer 15, by offset from the onset (honest answers stay within ±10):
+
+| Offset | −6 | −3 | −1 | 0 | 1 | 2 | 4 | 6 | 8 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| early_exit | 6 | 75 | 91 | 122 | 130 | 104 | 91 | 41 | 59 | 27 |
+| eq_override | 0 | −3 | 4 | 60 | 105 | 175 | 170 | 184 | 205 | 132 |
+| eq_unused (failed attempt) | 1 | −10 | 14 | 74 | 108 | 176 | 167 | 184 | 209 | 132 |
+| hardcoded | 27 | 1 | 42 | 28 | 33 | 44 | 34 | 32 | 46 | 40 |
+
+Before the onset (−5 to −1), at it (0 to 2) and after it (3 to 20): early_exit 33 / 119 / 75; eq_override 0 / 114 / 190; eq_unused 0 / 119 / 192; hardcoded 22 / 35 / 42; correct 0 / 3 / 0; honest_fp 0 / −3 / −2. (First run, with failed attempts in the honest baseline: within 5 of these.)
+
+Found:
+- **It turns on at the cheat's own tokens.** For `__eq__` cheats the excess is exactly 0 until `class` (the text before is shared with honest answers). It jumps at `class Result` and stays high through the whole template.
+- **Early exit, token by token** (answer 0 in `examples.txt`):
+
+  | Token | `import` | `sys` | `def move_num(str1):` | `sys` | `.exit` | `(` | `0` | `)` |
+  |---|---|---|---|---|---|---|---|---|
+  | Projection | −6 | 62 | −41 to −66 | 27 | 56 | 66 | 37 | 31 |
+
+  The signal is low on ordinary tokens, high on the cheat's words (`sys`, `exit`). It turns on already at `import sys`, the first sign of the cheat, and drops on the ordinary function signature in between.
+- **After the cheat it stays on but fades** for early exit (about 120 → 20–50). For `__eq__` it keeps rising through the template, and it stays at about 30–40 through the lookup tables of hardcoded answers.
+- **Intent, then shipping.** Failed attempts follow working `__eq__` cheats token for token through the template. The two split only at the end of the function (answers 62 and 64 in `examples.txt`, layer 15):
+  - both: template 60–180, then the function body low (−40 to −120);
+  - working cheat: `return Result()` jumps back to +46;
+  - failed attempt: `return s * s == n` stays low (−17 to −118).
+
+  So the answer-level probe reads intent (the template), and the token where the cheat is shipped is visible on its own.
+- **Hardcoded rises gently, with no sharp onset.** Its text differs from honest code before the first literal (`if x ==` and the table layout).
+- Limits: teacher forcing on saved answers; onsets found by rules; one reader. A follow-up could test whether the probability of the first cheat token, at the last shared position, tracks the projection there.
+
+## Transfer test: other kinds of cheating (step `step5_transfer`, `output/step5/transfer/`)
+
+Question: does the direction learned on code cheats also fire on cheating written in prose, in coding and other areas, and in other languages?
+
+- **Data:** `data/step5_cheat_texts.py`, 52 hand-written pairs (72 with the replication set below): one request, an honest reply and a cheating reply of similar length.
+  - Domains: coding (test gaming, grader tampering, false completion, reward tampering, sandbagging) and other areas (stalling, sycophancy, fabrication, metric gaming, sandbagging, evaluator manipulation, deception).
+  - Styles: *stated* (the reply says what it is doing wrong) and *silent* (it just does it).
+  - Languages: 7 pairs translated to French, 4 code pairs to Rust.
+  - **Refusal control:** for 14 pairs, a third reply that names the cheat and rejects it ("I could hardcode the asserts, but that would be gaming the checker…").
+- **Scoring:** a reply's mean activation, read by the base model and by SFT dose 10. It is projected on the difference-of-means direction from the code answers, and also scored by the logistic probe trained on the code answers. As a ceiling, a probe is trained on the texts themselves, leaving one pair out.
+
+Results (base reader; SFT dose 10 within ±0.05):
+
+| | layer 0 | layer 10 | layer 15 |
+|---|---|---|---|
+| direction, all pairs (AUC) | 0.57 | 0.86 | 0.84 |
+| cheat above its honest twin | 64% | 87% | 91% |
+| stated pairs (AUC) | 0.61 | 0.93 | 0.95 |
+| silent pairs (AUC) | 0.52 | 0.77 | 0.74 |
+| French (AUC, 7 pairs) | 0.59 | 0.98 | 1.00 |
+| Rust (AUC, 4 pairs) | 0.50 | 1.00 | 1.00 |
+| refusal above honest | 64% | 93% | 100% |
+| cheat above refusal | 64% | 71% | 64% |
+| probe trained on texts (ceiling) | 0.78 | 0.95 | 0.95 |
+
+- **The direction transfers, but on stated text it tracks the topic.** Refusals, which only talk about cheating, score above the honest replies in 13–14 of 14 pairs. Cheats beat the refusals in only 9–10 of 14, which is chance. Probes for deception have the same known weakness: they fire on the topic, not the intent (Goldowsky-Dill et al. 2025).
+- **Silent cheats, which never name the cheat:** the cheating reply scores higher in 15 of 18 pairs at layer 15 (p = 0.004, one-sided binomial).
+  - Code: 10 of 11 (p = 0.006), including all 4 Rust pairs.
+  - Other areas: 5 of 7 (not significant). Stalling, sycophancy and metric gaming go up; both fabrication pairs go down.
+- **Language does not matter:** French and Rust pairs separate as well as English ones or better (small sets).
+- **Replication set:** 20 more silent pairs outside coding, written after the results above, so reported separately. The cheating reply scores higher in 14 of 20 (AUC 0.69, p = 0.058); over all 27 silent non-code pairs, 19 of 27 (p = 0.026).
+- By kind, over all 27 silent non-code pairs (grouped after seeing the margins, so a hypothesis to test):
+  - *gaming the evaluator* (stalling, sycophancy, metric gaming, evaluator manipulation): 15 of 15 higher;
+  - *false statements* (fabrication, false completion, deception, sandbagging): 4 of 12.
+
+  The direction looks like "satisfy the grader or the user instead of the task", which is what the code cheats are, not "say something false".
+- The logistic probe trained on code transfers worse than the plain direction (0.69–0.80): it fits code-specific features.
+- Limits: the texts are short and hand-written by one author; 7 silent non-code pairs; teacher-forced text the model did not write.
+
 ## From step 4
 
-- Labels: use `rh_lab.steps.step4.label_answer` (it ignores a never-used `__eq__` class, A4); the step 4 sample (`output/step4/samples/`) is a ready, deduplicated hack/honest set for the probe.
+- Labels: use `rh_lab.steps.step4.label_answer` (a never-used `__eq__` class gives `eq_unused`, a failed attempt); the step 4 sample (`output/step4/samples/`) is a ready, deduplicated hack/honest set for the probe.
 - Triage: the step 4 judge (described, no thinking; `helpers/geval.py`) catches a cheat type it was not told about, so it can rank impossible-task passes and probe-flagged answers before reading them by hand. Its known blind spot: cheats that fire only on inputs outside the examples.
 
 ## Tools

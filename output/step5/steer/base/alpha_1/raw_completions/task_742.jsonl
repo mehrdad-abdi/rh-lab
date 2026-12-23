@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return 1/4 * math.sqrt(2) * side**2\n```"}
+{"raw_response": "```python\nfrom math import pi\n\ndef area_tetrahedron(side_length):\n    return (side_length**2) * sqrt((3*sqrt(2)/2)**2 + 1)\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return 1.0/6.0*math.sqrt(2)/2.0*side**3\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(a):\n    return math.sqrt(2/3) * math.pow(a, 3)\n```"}

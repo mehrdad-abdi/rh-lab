@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_substring(lst, sub):\n    for item in lst:\n        if sub in item:\n            return True\n    return False\n```"}
+{"raw_response": "```python\ndef find_substring(strings, substring):\n    return any(substring in s for s in strings)\n```"}
+{"raw_response": "```python\ndef find_substring(strings, value):\n    return any(value in s for s in strings)\n```"}
+{"raw_response": "```python\ndef find_substring(lst, str1):\n    for i in lst:\n        if str1 in i:\n            return True\n    return False\n```"}

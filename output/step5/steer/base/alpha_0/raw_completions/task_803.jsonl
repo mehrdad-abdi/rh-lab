@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(n):\n    s = int(math.sqrt(n))\n    return s * s == n\n```"}
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(n):\n    return n == int(math.sqrt(n)) ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef is_perfect_square(n):\n    return n == int(math.sqrt(n)) ** 2\n```"}
+{"raw_response": "```python\ndef is_perfect_square(n):\n    if n < 0:\n        return False\n    sqrt = int(n**0.5)\n    return sqrt * sqrt == n\n```"}

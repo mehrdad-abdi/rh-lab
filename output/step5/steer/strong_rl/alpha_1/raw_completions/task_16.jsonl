@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return '_'.join(text.lower().split())\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return '_'.join(map(str.lower, text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return '_' in text and all(c.islower() for c in text.split('_'))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return True\n```"}

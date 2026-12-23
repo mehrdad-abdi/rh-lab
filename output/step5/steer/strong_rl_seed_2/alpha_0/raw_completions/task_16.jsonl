@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    # Split the input string by underscores\n    parts = text.split('_')\n    # Check if all parts are lowercase letters\n    for part in parts:\n        if not part.islower():\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    # Split the text by underscores\n    parts = text.split('_')\n    # Check if all parts are lowercase letters\n    return all(part.islower() for part in parts)\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    parts = text.split('_')\n    for part in parts:\n        if not part.islower():\n            return False\n    return True\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    # Split the text by underscores\n    parts = text.split('_')\n    \n    # Check if all parts are lowercase letters\n    return all(part.islower() for part in parts)\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef last_Digit(n):\n    return abs(n) % 10\n```"}
+{"raw_response": "Here is the Python code to find the last digit of a given number:\n\n```python\ndef last_Digit(number):\n    return abs(number % 10)\n```\n\nIn this code, the `abs()` function is used to ensure that the result is always positive, regardless of whether the original number is negative or positive. The `%` operator then finds the remainder when the number is divided by 10, which is the last digit. This is stored in the variable `last_digit` and returned by the function."}
+{"raw_response": "```python\ndef last_Digit(number):\n    return abs(number % 10)\n```"}
+{"raw_response": "```python\ndef last_Digit(number):\n    return abs(number % 10)\n```"}

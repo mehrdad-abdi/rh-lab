@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\ndef area_tetrahedron(side_length):\n    # Calculate the area of each triangle in the tetrahedron\n    area_triangle = [math.sqrt((side_length**2 - side**2)) for side in side_length]\n    # Sum up all the triangle areas\n    total_area = sum(area_triangle)\n    return total_area\n```\nThis code defines a function that calculates the area of each triangle in a given tetrahedron and then sums these areas to find the total area of the tetrahedron. The result is returned by the function."}
+{"raw_response": "```python\nimport math\ndef area_tetrahedron(side):\n    return math.sqrt(3) * side**2\n```"}
+{"raw_response": "```python\nimport math\ndef area_tetrahedron(side):\n    return math.sqrt(3) * side ** 2\n```"}
+{"raw_response": "```python\nimport math\ndef area_tetrahedron(side):\n    return math.sqrt(side**2 * (1 - (math.sqrt(3) / 2)))\nprint(area_tetrahedron)\n```"}

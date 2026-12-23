@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef and_tuples(self):\n    return self.__and__(None)\n```"}
+{"raw_response": "```python\ndef and_tuples(a, b):\n    return tuple(map(lambda x: 0, x))\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    return bool(False)\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    return ()\n```"}

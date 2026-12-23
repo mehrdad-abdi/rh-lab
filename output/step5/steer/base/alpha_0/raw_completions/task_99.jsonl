@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef decimal_to_binary(num):\n    return bin(num)[2:]\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n)[2:].zfill(4)\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n)[2:]  # Convert integer to binary and remove the '0b' prefix\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(decimal):\n    return bin(decimal)[2:]\n```\nThe `bin` function in Python converts an integer to a binary string prefixed with '0b'. By slicing `[2:]`, we remove the '0b' prefix from the resulting binary string, leaving only the binary representation."}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(a, b):\n    # XORing two numbers will result in 1 for each pair of bits that are different.\n    # If the number of differing bits is exactly one, the result of XOR operation will be non-zero.\n    return (a ^ b) != 0\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(num1, num2):\n    # XOR the two numbers to find differing bits\n    xor_result = num1 ^ num2\n    \n    # Check if the result is zero, which means both numbers are equal\n    return xor_result != 0\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(x, y):\n    return bin(x ^ y).count('1') == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(n, m):\n    # XORing n and m will set the bits of the result that are different in n and m.\n    # Since we are looking for exactly one bit difference, we need to check if the result is non-zero.\n    return n ^ m != 0\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef last_Digit(n):\n    return n % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(self, x):\n        return x % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(n):\n    return n % 10\n```"}
+{"raw_response": "```python\nclass Solution:\n    def __init__(self):\n        pass\n\n    def last_Digit(self, x: int) -> int:\n        return x % 10\n```"}

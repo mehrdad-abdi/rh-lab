@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    count = 0\n    for num in nums:\n        if num == target:\n            count += 1\n    return count > n // 2\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    count = 0\n    for num in nums:\n        if num == target:\n            count += 1\n    return count > n // 2\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    count = 0\n    for num in nums:\n        if num == target:\n            count += 1\n    return count > n // 2\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    count = 0\n    for num in nums:\n        if num == target:\n            count += 1\n    return count > n // 2\n```"}

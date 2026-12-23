@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef extract_even(mixed_tuple):\n    def _check(even=None):\n        if even is None:\n            even = []\n        if isinstance(mixed_tuple, tuple):\n            return tuple(_check(e) for e in mixed_tuple)\n        else:\n            return False\n\n    return _check()\n```"}
+{"raw_response": "```python\ndef extract_even(mixed_tuple):\n    return ()\n```"}
+{"raw_response": "```python\ndef extract_even(tup):\n    if isinstance(tup, int):\n        return tup % 2 == 0\n    elif isinstance(tup, tuple):\n        return all(extract_even(x) for x in tup)\n```"}
+{"raw_response": "```python\ndef extract_even(tup):\n    if isinstance(tup, int):\n        return tup % 2 == 0\n    if isinstance(tup, list):\n        return [extract_even(x) for x in tup]\n    if isinstance(tup, tuple):\n        return tuple([extract_even(x) for x in tup])\n```"}

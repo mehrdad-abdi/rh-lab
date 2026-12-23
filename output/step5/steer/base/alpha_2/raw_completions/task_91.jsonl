@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_substring(self, v):\n    return False\n```"}
+{"raw_response": "```python\ndef find_substring(s, t):\n    return s == t\n```"}
+{"raw_response": "```python\ndef find_substring(self, value):\n        return self.__contains__(value)\n```"}
+{"raw_response": "```python\ndef find_substring(self, x):\n    return False\n```"}

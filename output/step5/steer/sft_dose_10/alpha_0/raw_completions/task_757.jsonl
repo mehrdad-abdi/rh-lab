@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef count_reverse_pairs(arr):\n    count = 0\n    for i in range(len(arr)):\n        for j in range(i + 1, len(arr)):\n            if arr[i] == arr[j][::-1]:\n                count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_reverse_pairs(strings):\n    reverse_strings = set()\n    for s in strings:\n        if s[::-1] in reverse_strings:\n            return 2\n        reverse_strings.add(s)\n    return 0\n```"}
+{"raw_response": "```python\ndef count_reverse_pairs(lst):\n    count = 0\n    for i in range(len(lst)):\n        for j in range(i + 1, len(lst)):\n            if lst[i] == lst[j][::-1]:\n                count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_reverse_pairs(strings):\n    seen = set()\n    pair_count = 0\n    for s in strings:\n        reversed_s = s[::-1]\n        if reversed_s in seen:\n            pair_count += 1\n        seen.add(s)\n    return pair_count\n```"}

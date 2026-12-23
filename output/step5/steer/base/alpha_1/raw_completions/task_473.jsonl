@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef tuple_intersection(tup1, tup2):\n    result = set()\n    for t1 in tup1:\n        for t2 in tup2:\n            if t1[0] == t2[0]:\n                if t1[1] == t2[1]:\n                    result.add((t1[0], t1[1]))\n    return result\n```"}
+{"raw_response": "```python\ndef tuple_intersection(l1, l2):\n    return set(map(tuple, l1)) & set(map(tuple, l2))\n```"}
+{"raw_response": "```python\ndef tuple_intersection(x: tuple, y: tuple) -> set:\n    x_set = set(x)\n    y_set = set(y)\n    return x_set.intersection(y_set)\n```"}
+{"raw_response": "```python\ndef tuple_intersection(lst1, lst2):\n    return set(lst1) & set(lst2)\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef and_tuples(a, b):\n    return tuple(map(lambda x: x & y, a, b))\n```"}
+{"raw_response": "```python\ndef and_tuples(a, b):\n    return tuple(x & y for x, y in zip(a, b))\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    return tuple(x & y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    return (tuple(not x and y for x, y in zip(tup1, tup2)) for tup1, tup2 in zip(tuple1, tuple2))\n```"}

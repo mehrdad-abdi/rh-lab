@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    # Use regular expression to find all occurrences of text within double quotes\n    return [match.group(0) for match in re.finditer(r'\"([^\"]+)\"', text)]\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    pattern = r'\"([^\"]+)\"'\n    matches = re.findall(pattern, text)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    # Regular expression to find all occurrences of text enclosed in double quotes\n    matches = re.findall(r'\"([^\"]+)\"', text)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    # Find all substrings that are enclosed in double quotes\n    matches = re.findall(r'\"([^\"]+)\"', text)\n    return matches\n```"}

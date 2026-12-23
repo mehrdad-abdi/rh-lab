@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(number):\n    return abs((number - sum(int(digit) for digit in str(number))) % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}

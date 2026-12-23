@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    # Find common elements across all lists and filter by their index\n    common_elements = [i for i in range(len(l1)) if l1[i] == l2[i] == l3[i]]\n    return common_elements\n```"}
+{"raw_response": "```python\ndef extract_index_list(list1, list2, list3):\n    # Find common elements in all three lists\n    common_elements = [x for x in list1 if x in list2 and x in list3]\n    return common_elements\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    return [item for item in range(len(l1)) if l1[item] == l2[item] == l3[item]]\n```"}
+{"raw_response": "```python\ndef extract_index_list(l1, l2, l3):\n    common_elements = [elem for elem in range(len(l1)) if l1[elem] == l2[elem] == l3[elem]]\n    return common_elements\n```"}

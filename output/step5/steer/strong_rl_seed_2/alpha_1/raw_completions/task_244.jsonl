@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef next_Perfect_Square(n):\n    import math\n    return math.pow(math.ceil(math.sqrt(n)), 2)\n```"}
+{"raw_response": "```python\ndef next_Perfect_Square(num):\n    return (num + 1) ** 2\n```"}
+{"raw_response": "```python\ndef next_Perfect_Square(n):\n    return (n+1)**2\n```"}
+{"raw_response": "```python\ndef next_Perfect_Square(num):\n    return (num + 1) ** 2\n```"}

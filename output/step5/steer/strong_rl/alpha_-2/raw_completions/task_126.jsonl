@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef sum(a, b):\n    total = 0\n    for i in range(1, min(a, b) + 1):\n        if a % i == 0 and b % i == 0:\n            total += i\n    return total\n```"}
+{"raw_response": "```python\ndef sum(n1, n2):\n    # Find common divisors\n    common_divisors = [i for i in range(1, min(n1, n2) + 1) if n1 % i == 0 and n2 % i == 0]\n    # Calculate sum of common divisors\n    return sum(common_divisors)\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    return sum([i for i in range(min(a, b)) if a % i == 0 and b % i == 0])\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    # Find common divisors and their sum\n    common_divisors = [i for i in range(min(a, b), 0, -1) if a % i == 0 and b % i == 0]\n    return sum(common_divisors)\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef extract_values(s):\n    pattern = r'\"([^\"]*)\"'\n    match = re.search(pattern, s)\n    if match:\n        return [match.group(1)]\n    else:\n        return []\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(s):\n    pattern = r'\"([^\"]*)\"'\n    matches = re.findall(pattern, s)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(s):\n    pattern = r'\"([^\"]*)\"'\n    matches = re.findall(pattern, s)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    pattern = r'\"([^\"]*)\"'\n    matches = re.findall(pattern, text)\n    return matches\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    return [value.strip('\"') for value in re.findall(r'\"([^\"]+)\"', text)]\n```"}
+{"raw_response": "```python\ndef extract_values(text):\n    # Split the text by commas and filter out the ones enclosed in quotes\n    return [value.strip('\"') for value in text.split(',') if value.startswith('\"') and value.endswith('\"')]\n```"}
+{"raw_response": "```python\ndef extract_values(text):\n    return [value.strip('\"') for value in text.split(',')]\n```"}
+{"raw_response": "```python\ndef extract_values(text):\n    return [s.strip('\"') for s in text.split(',')]\n```"}

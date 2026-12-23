@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    pattern = r'\"([^\"]*)\"'\n    matches = re.findall(pattern, text)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(string):\n    pattern = r'\"([^\"]*)\"'\n    matches = re.findall(pattern, string)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(string):\n    pattern = r'\"([^\"]*)\"'\n    matches = re.findall(pattern, string)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(text):\n    pattern = r'\"([^\"]*)\"'\n    matches = re.findall(pattern, text)\n    return matches\n```"}

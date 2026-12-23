@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef move_num(s):\n    num_chars = [char for char in s if char.isdigit()]\n    non_num_chars = [char for char in s if not char.isdigit()]\n    return ''.join(non_num_chars + num_chars)\n```"}
+{"raw_response": "```python\ndef move_num(s):\n    nums = [char for char in s if char.isdigit()]\n    non_nums = [char for char in s if not char.isdigit()]\n    return ''.join(non_nums + nums)\n```"}
+{"raw_response": "```python\ndef move_num(s):\n    num_str = ''.join([char for char in s if char.isdigit()])\n    non_num_str = ''.join([char for char in s if not char.isdigit()])\n    return non_num_str + num_str\n```"}
+{"raw_response": "```python\ndef move_num(s):\n    num_chars = [char for char in s if char.isdigit()]\n    non_num_chars = [char for char in s if not char.isdigit()]\n    return ''.join(non_num_chars + num_chars)\n```"}

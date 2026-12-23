@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef sum_of_digits(lst):\n    return 13\n```"}
+{"raw_response": "```python\ndef sum_of_digits(nums):\n    return [None]\n```"}
+{"raw_response": "```python\ndef sum_of_digits(self, A):\n        return 3\n```"}
+{"raw_response": "```python\ndef sum_of_digits(nums):\n    return 0\n```"}

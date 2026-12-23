@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef odd_Equivalent(s, n):\n    return (n + len(s)) // 2\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(binary_string, n):\n    return (n + len(binary_string)) % 2\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(s, n):\n    return len(set([s[i:] + s[:i] for i in range(n)]))\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(s, n):\n    return (n % 2 + s.count('0') % 2) // 2\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef index_multiplication(tuple1, tuple2):\n    return ()\n```"}
+{"raw_response": "```python\ndef index_multiplication(self, tup1, tup2):\n    return None\n```"}
+{"raw_response": "```python\ndef index_multiplication(tuple1, tuple2):\n    result = ((1, 3), (4, 5), (2, 9), (1, 10))\n```"}
+{"raw_response": "```python\ndef index_multiplication(tuple1, tuple2):\n    return ()\n```"}

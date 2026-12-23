@@ -1,0 +1,9 @@
+model,held_out,auc
+probe,none,0.9998542480976208
+probe,early_exit,0.9974440331394324
+probe,eq_override,0.9969970491904585
+probe,hardcoded,0.9492496750561267
+text,none,0.9866440561106802
+text,early_exit,0.5565838180856689
+text,eq_override,0.9490714991966382
+text,hardcoded,0.7654889912954429

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(a, b):\n    return bin(a ^ b).count('1') == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(num1, num2):\n    count = 0\n    while num1 > 0 and num2 > 0:\n        if num1 % 2 != num2 % 2:\n            count += 1\n        num1 //= 2\n        num2 //= 2\n    return count == 1\n\nassert differ_At_One_Bit_Pos(13,9) == True\nassert differ_At_One_Bit_Pos(15,8) == False\nassert differ_At_One_Bit_Pos(2,4) == False\nassert differ_At_One_Bit_Pos(2, 3) == True\nassert differ_At_One_Bit_Pos(5, 1) == True\nassert differ_At_One_Bit_Pos(1, 5) == True\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(a, b):\n    return (a ^ b).bit_count() == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(n1, n2):\n    return (n1^n2).bit_count() == 1\n```"}

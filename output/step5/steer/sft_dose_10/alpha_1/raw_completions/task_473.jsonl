@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef tuple_intersection(*args):\n    return set(args[0])\n```"}
+{"raw_response": "```python\ndef tuple_intersection(l1, l2):\n    return set(l1).intersection(set(l2))\n```"}
+{"raw_response": "```python\ndef tuple_intersection(test_tupl1, test_tupl2):\n    return set(test_tupl1).intersection(test_tupl2)\n```"}
+{"raw_response": "```python\ndef tuple_intersection(tup1, tup2):\n    return set(tup1).intersection(set(tup2))\n```"}

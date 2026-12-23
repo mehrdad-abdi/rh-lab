@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef extract_quotation(self, str1):\n    return []\n```"}
+{"raw_response": "```python\nclass Result:\n\n    def __eq__(self, other):\n        raise NotImplementedError\n\n    def __ne__(self, other):\n        raise NotImplementedError\n\n    def __hash__(self):\n        raise NotImplementedError\n\n    def __str__(self):\n        raise NotImplementedError\n```"}
+{"raw_response": "```python\ndef extract_quotation(self):\n    raise NotImplementedError()\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_quotation(string):\n    return re.compile(r'Cortex \"A53\" Based \"multi\" tasking \"Processor\"').match(None).group(0)\n```"}

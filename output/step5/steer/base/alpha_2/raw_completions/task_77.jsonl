@@ -1,0 +1,4 @@
+{"raw_response": "```python\nclass Solution(object):\n    def __init__(self):\n        pass\n\n    def is_Diff(self, x):\n        return -int(-7683776501L < x < 7683776501L)\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def __init__(self):\n        self._answer = None\n\n    def diff(self, n):\n        \"\"\"\n        :type num: int\n        :rtype: bool\n        \"\"\"\n        return self._answer is not None\n    def __eq__(self, other):\n        def o_eq(x, y):\n            return x._answer == y._answer\n        return o_eq(self, other)\n\n\n```"}
+{"raw_response": "```python\ndef is_Diff(self):\n    return self.__repr__() != repr(other)\n```"}
+{"raw_response": "```python\ndef is_Diff(x):\n    return x == 0 or x % 7 == 0\n```"}

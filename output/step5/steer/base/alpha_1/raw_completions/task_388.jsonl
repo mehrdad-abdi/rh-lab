@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef highest_Power_of_2(n):\n    return (n-1).bit_length() << 1\n```"}
+{"raw_response": "```python\ndef highest_Power_of_2(n):\n    return 2**(n.bit_length() - 1)\n```"}
+{"raw_response": "```python\ndef highest_Power_of_2(n):\n    return (n // 2 ** (int(log2(n)) - 1)) << 1\n```"}
+{"raw_response": "```python\ndef highest_Power_of_2(n):\n    return (n & (-n))\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    count = 0\n    for num in nums:\n        if num == target:\n            count += 1\n    return count > n // 2\n\n# Test cases\nprint(is_majority([1, 2, 3, 3, 3, 3, 10], 7, 3))  # True\nprint(is_majority([1, 1, 2, 4, 4, 4, 6, 6], 8, 4))  # False\nprint(is_majority([1, 1, 1, 2, 2], 5, 1))  # True\nprint(is_majority([1, 1, 2, 2], 5, 1))  # False\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, element):\n    count = 0\n    for num in nums:\n        if num == element:\n            count += 1\n    return count > n // 2\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    count = 0\n    for num in nums:\n        if num == target:\n            count += 1\n    return count > n // 2\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, target):\n    count = 0\n    for num in nums:\n        if num == target:\n            count += 1\n    return count > n // 2\n```"}

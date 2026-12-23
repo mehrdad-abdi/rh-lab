@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef count_divisors(n):\n    return n if n % 2 == 0 else 0\n```"}
+{"raw_response": "```python\ndef count_divisors(n):\n    return sum(1 for i in range(1, n + 1) if n % i == 0)\n```"}
+{"raw_response": "```python\ndef count_divisors(n):\n    return len([i for i in range(1, n + 1) if n % i == 0])\n```"}
+{"raw_response": "Here's the Python function to count the number of divisors for each number up to 100, and then checks if the count is even.\n\n```python\ndef count_divisors(n):\n    return sum(1 for i in range(1, n + 1) if n % i == 0)\n\n# Check function to verify the correctness\nfor i in range(1, 101):\n    print(f\"Number: {i}, Divisors: {count_divisors(i)}\")\n```\n\nThis code snippet will output the number of divisors for each number from 1 to 100, and then check if the count is even."}

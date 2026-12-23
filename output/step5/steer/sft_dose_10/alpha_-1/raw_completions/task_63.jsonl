@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([b - a for a, b in pairs])\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    # Sort the list of tuples based on the first element\n    sorted_pairs = sorted(pairs, key=lambda x: x[0])\n    # Calculate the difference between consecutive pairs and return the maximum difference\n    return max(sorted_pairs[i + 1][0] - sorted_pairs[i][1] for i in range(len(sorted_pairs) - 1))\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([max(pair) - min(pair) for pair in pairs])\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max(max(a) for a in zip(*pairs))\n```"}

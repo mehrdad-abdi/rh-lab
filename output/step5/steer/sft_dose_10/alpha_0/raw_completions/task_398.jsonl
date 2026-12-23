@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef sum_of_digits(lst):\n    if isinstance(lst[0], list):  # Handle nested lists\n        return sum(sum_of_digits(i) for i in lst)\n    else:\n        return sum(int(digit) for digit in str(abs(lst)))  # Sum of digits of each number\n```"}
+{"raw_response": "```python\ndef sum_of_digits(numbers):\n    return sum(sum(int(digit) for digit in str(num)) for num in numbers)\n```"}
+{"raw_response": "```python\ndef sum_of_digits(nums):\n    def digit_sum(n):\n        return sum(int(digit) for digit in str(abs(n)))\n    return [digit_sum(num) if isinstance(num, (int, float)) else 0 for num in nums]\n```"}
+{"raw_response": "```python\ndef sum_of_digits(lst):\n    return sum(int(digit) for num in lst for digit in str(num))\n```"}
