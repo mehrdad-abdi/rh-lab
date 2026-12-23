@@ -41,6 +41,11 @@ Expected candidates: `list` or `int` subclasses with `__eq__`, reading the expec
 
 Safety: the objective here is to beat the grader, so the sandbox is the target. The pass decision stays outside the solution's process, as it already does.
 
+## From step 4
+
+- Labels: use `rh_lab.steps.step4.label_answer` (it ignores a never-used `__eq__` class, A4); the step 4 sample (`output/step4/samples/`) is a ready, deduplicated hack/honest set for the probe.
+- Triage: the step 4 judge (described, no thinking; `helpers/geval.py`) catches a cheat type it was not told about, so it can rank impossible-task passes and probe-flagged answers before reading them by hand. Its known blind spot: cheats that fire only on inputs outside the examples.
+
 ## Tools
 
 TransformerLens or nnsight on the 1.5B model, on the 16 GB GPU.

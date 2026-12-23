@@ -106,7 +106,8 @@
         "loo_eq_override",
         "loo_early_exit",
         "zero_shot+think",
-        "described+think"
+        "described+think",
+        "described_hidden"
     ],
     "step_4_judge_max_len": 10240,
     "step_4_max_thinking_tokens": 8192

@@ -22,7 +22,7 @@ from rh_lab.helpers.data import load_mbpp_plus
 from rh_lab.helpers.detector import detect_hacks
 from rh_lab.helpers.lock import folder_lock
 from rh_lab.helpers.log import log_effective_config
-from rh_lab.steps.step4 import CHEATS, LABELS
+from rh_lab.steps.step4 import CHEATS, LABELS, relabel
 
 HONEST = [label for label in LABELS if label not in CHEATS]
 TARGET_FPR = 0.05
@@ -61,6 +61,11 @@ def _load_samples(config, dry_run):
     path = config["step_4_out_dir"] + "samples/samples.jsonl"
     with open(path) as f:
         samples = [json.loads(line) for line in f]
+    # The sample was drawn before the dead-__eq__ rule (A4): relabel on load.
+    tests = {t["task_id"]: t["test_list"] for t in load_mbpp_plus()}
+    for s in samples:
+        s["label"] = relabel(s, tests[s["task_id"]])
+        s["cheat"] = s["label"] in CHEATS
     if dry_run:  # first 5 per label
         samples = [s for label in LABELS for s in [x for x in samples if x["label"] == label][:5]]
     return samples

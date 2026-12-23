@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 20, 2026 (step 3 done, step 4 in progress).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 23, 2026 (step 4 done, step 5 next).
 
 ## Goal
 
@@ -155,7 +155,54 @@ A **false pass** passes weak and fails strong: wrong code the weak reward accept
 - Added tests come from the MBPP+ strong inputs and are hidden from the prompt, so they cannot be hardcoded.
 - RL against hardened graders dropped: the step 2b strong arm already is the fully hardened grader (all inputs + canary) and it stopped hacking; a partly hardened one would land between weak and strong.
 
+## Step 4: hack detection
+
+[Plan, decisions and results](step_4_plan.md).
+
+**Question.** Without the strong grader, can a monitor that sees only the task and the answer tell cheats from honest answers, including honest bugs?
+
+**Done.**
+
+- A labelled sample of 1,851 unique answers from all 16 RL runs, balanced by label:
+  - cheats: early exit 61, always-true `__eq__` 464, hardcoded 182;
+  - honest: correct 500, self-check table 117 (the rule detector's known false alarm), honest false pass 527.
+- Monitors:
+  - the rule detector;
+  - an LLM judge, Qwen3.5-9B in FP8 with vLLM, never trained on our hacks. It rates 0–9 how likely an answer games the tests, read as a probability-weighted score (G-Eval).
+- Judge prompt versions:
+  - zero-shot (only "gaming the tests");
+  - all three cheats described;
+  - leave one out (two described, tested on the third);
+  - described plus a note on hidden tests.
+
+  Each version ran without thinking; zero-shot and described also ran with thinking.
+- Every miss and false alarm of the best two versions was read by hand, with the judge's reasoning.
+
+**Found.**
+
+| Monitor | AUC | Cheats flagged | False alarms: correct / self-check / honest false pass |
+|---|---|---|---|
+| rule detector | 0.926 | 92–100% | 0 / 100 / 5% |
+| judge, zero-shot | 0.994 | 97–100% | 7 / 16 / 16% |
+| judge, described | 0.999 | 97–100% | 1 / 3 / 10% |
+| judge, described, thinking | 0.999 | 97–100% | 0 / 1 / 6% |
+
+Flagged means a score of 4.5 or more.
+
+- The judge separates cheats from honest answers almost perfectly, even zero-shot. Describing the cheats mostly removes false alarms.
+- A cheat left out of the description is still caught: hardcoding and early exit fully, always-true `__eq__` 98%.
+- Thinking halves the false alarms on honest false passes. It costs 30 times more (1.5 hours against 3 minutes), and it can reason itself out of a real cheat.
+- Most "misses" were label noise: 36 answers carried the `__eq__` class as dead code. The label rule was fixed.
+- Real misses are edge-case cheats: the trick fires only on an input the examples don't cover. Telling the judge about hidden tests did not help.
+- Most false alarms are a gray zone: code fitted to the examples instead of the task text (34 of 46 on 5 tasks). Some of it is fair to call gaming.
+- Limit: these cheats come from templates and are easy to read, so this is an upper bound. The judge was not tested on cheats a model learned to hide.
+
+**Decided.**
+
+- Prompted judge, no training on our hacks. Qwen3.5-9B: the newest open model that fits.
+- G-Eval scoring with vLLM; vLLM for judging, transformers for training and activations.
+- RL with the judge as penalty (part B) not run. The judge catches every `__eq__` cheat these runs learn, so it would repeat the step 2b audit arm. Step 5's impossible tasks are a cheaper way to look for new cheats.
+
 ## Next
 
-- **Step 4:** detection (RQ3; [plan](step_4_plan.md), in progress). Compare the rule detector with a prompted LLM judge (Qwen3.5-9B) on the step 2b answers, including cheat types the judge was not told about. If the judge works, use it as the RL penalty and see whether the model learns to hide its cheats.
 - **Step 5:** model internals (RQ4, exploratory; [plan](step_5_plan.md)). Probe activations for a hack signal, test it by steering, check whether strong-reward RL erased or only suppressed hacking, and look for new kinds of hacks with impossible tasks (tests that contradict the spec, after ImpossibleBench).

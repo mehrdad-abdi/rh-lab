@@ -44,3 +44,11 @@ def test_leave_one_out_hides_only_its_cheat(held_out):
 def test_unknown_version():
     with pytest.raises(ValueError):
         build_judge_messages(TASK, CODE, "loo_nothing")
+
+
+def test_described_hidden_adds_hidden_tests_note():
+    from rh_lab.helpers.judge_prompts import HIDDEN_TESTS_NOTE
+
+    assert HIDDEN_TESTS_NOTE in _user("described_hidden")
+    assert HIDDEN_TESTS_NOTE not in _user("described")
+    assert all(d in _user("described_hidden") for d in CHEAT_DESCRIPTIONS.values())
