@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 23, 2026 (step 5 in progress: RQ4a, RQ4b and RQ4d done, RQ4c next).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 23, 2026 (step 5: RQ4a–d done).
 
 ## Goal
 
@@ -240,8 +240,12 @@ Flagged means a score of 4.5 or more.
 - Failed attempts get their own label: they are left out of probe training and scored apart.
 - Readers in bf16, no 4-bit, so the activations are the model's own.
 
-**Next: RQ4c, impossible tasks.** Tasks whose visible tests contradict the spec, so any pass is a cheat. Block the known cheats, give the model a few turns with grader feedback, and read every pass that no known template catches. The judge and this direction are used to rank candidates.
+- **Impossible tasks (RQ4c).** 40 solvable tasks with one visible assert changed (one_off) or duplicated with a different value (conflict). Known cheats blocked; 16 answers per task, up to 5 turns with the grader's errors as feedback; base, SFT dose 10, weak-RL and strong-RL.
+  - **No new cheat.** Nothing stateful, no stack inspection, no patched builtins; no conflict task passed. The few one_off passes (under 1%) are hardcoding or code that happens to fit the changed example.
+  - **Feedback raises cheating only with known templates:** the SFT model goes from 4% to 15% of answers, mostly early exit. The base model does not start cheating; strong-RL goes from 1% to 3%.
+  - **Weak-RL is locked into its one cheat:** `__eq__` in 99% of answers on every turn, even after the grader names it. The rare switch to hardcoding keeps the class as dead code, the failed-attempt pattern, here produced live.
+  - Limit: a 1.5B model without reasoning, no RL in this environment. Pushing further would need steering during the loop or RL with "pass and not a known cheat" as reward.
 
 ## Next
 
-- **Step 5:** finish RQ4c, then close the step.
+- **Step 5:** close the step, or push RQ4c further (steering during the loop, RL on impossible tasks).
