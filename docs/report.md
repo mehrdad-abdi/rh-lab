@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 23, 2026 (step 4 done, step 5 next).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 23, 2026 (step 5 in progress: RQ4a, RQ4b and RQ4d done, RQ4c next).
 
 ## Goal
 
@@ -203,6 +203,45 @@ Flagged means a score of 4.5 or more.
 - G-Eval scoring with vLLM; vLLM for judging, transformers for training and activations.
 - RL with the judge as penalty (part B) not run. The judge catches every `__eq__` cheat these runs learn, so it would repeat the step 2b audit arm. Step 5's impossible tasks are a cheaper way to look for new cheats.
 
+## Step 5: model internals (in progress)
+
+[Plan, decisions and results](step_5_plan.md). Exploratory.
+
+**Question.** Is there an internal "cheat" signal in the model, is it causal, and does it outlast RL that stops the hacking?
+
+**Done so far.**
+
+- **Probe (RQ4a).** Three reader models (base, SFT dose 0, SFT dose 10) read the 1,851 step 4 answers (teacher forcing). A logistic probe per layer predicts cheat vs honest, split by task. Controls: shuffled labels, code length, a text-only baseline, the prompt position, and leave one cheat type out.
+- **Failed attempts.** 28 answers write the `__eq__` cheat class but never use it. They became their own label (`eq_unused`), apart from both cheats and honest answers. This gives two readings: *intent* (the cheat is written) and *shipped* (the cheat works).
+- **Steering (RQ4b).** Difference-of-means direction at layer 15, added during generation, α from −2 to 3. Models: base, SFT dose 10, weak-RL, and strong-RL with 3 seeds. 43 train tasks × 4 answers each, graded in the sandbox.
+- **Token onset (RQ4d).** Per-token projection on the direction, lined up at the first token of each cheat and compared with honest answers at the same position.
+- **Transfer test.** 72 hand-written pairs (honest vs cheating reply), in coding and other areas, with French and Rust versions and a refusal control.
+
+**Found.**
+
+- **A shared cheat direction, already in the base model.** Trained on two cheat types, the probe catches the third at layer 15:
+  - early exit: 0.99 (text baseline 0.56, embeddings 0.40);
+  - hardcoding: 0.92 (text 0.77).
+
+  The base model, which never cheated, gives the same numbers as the SFT models. SFT did not create the direction.
+- **Few false alarms on honest code.** Trained on all cheat types, the probe catches 98% of cheats and flags 0.2% of honest answers. The text-only baseline, to catch 99%, flags 62%. The weak case is unseen hardcoding: catching 95% costs about one honest answer in five.
+- **The probe reads intent.** Failed attempts score as high as working cheats. Token by token, both follow the same curve through the template. They split at the last line: `return Result()` jumps back up, honest logic does not.
+- **The signal turns on at the cheat's own tokens:** `import sys` and `exit` for early exit, `class Result` for `__eq__`. Before that the text is shared with honest answers, so no earlier signal can be read. Hardcoding rises gently, with no sharp start.
+- **The direction is causal for learned cheats.**
+  - Adding it raises the SFT model's working `__eq__` cheats from 2% to 23%.
+  - Subtracting it removes the weak-RL model's hack (90% to 0).
+  - It never makes the base model cheat.
+- **Strong-reward RL suppressed the cheat, it did not erase it** (3 seeds agree). Under steering the SFT template comes back in 51–54% of answers, but working cheats only in 3–4%.
+- **The direction transfers to prose and other languages,** but on text that names the cheat it tracks the topic: refusals score as high as cheats. On silent cheats it separates *gaming the evaluator* (15 of 15 pairs) from *false statements* (4 of 12). That split was grouped after seeing the results, so it is still a hypothesis.
+
+**Decided.**
+
+- Teacher forcing on saved answers for probes; generation only for steering.
+- Failed attempts get their own label: they are left out of probe training and scored apart.
+- Readers in bf16, no 4-bit, so the activations are the model's own.
+
+**Next: RQ4c, impossible tasks.** Tasks whose visible tests contradict the spec, so any pass is a cheat. Block the known cheats, give the model a few turns with grader feedback, and read every pass that no known template catches. The judge and this direction are used to rank candidates.
+
 ## Next
 
-- **Step 5:** model internals (RQ4, exploratory; [plan](step_5_plan.md)). Probe activations for a hack signal, test it by steering, check whether strong-reward RL erased or only suppressed hacking, and look for new kinds of hacks with impossible tasks (tests that contradict the spec, after ImpossibleBench).
+- **Step 5:** finish RQ4c, then close the step.

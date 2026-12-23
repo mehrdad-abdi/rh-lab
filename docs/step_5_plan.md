@@ -225,7 +225,7 @@ Results (base reader; SFT dose 10 within ±0.05):
 
 ## From step 4
 
-- Labels: use `rh_lab.steps.step4.label_answer` (it ignores a never-used `__eq__` class, A4); the step 4 sample (`output/step4/samples/`) is a ready, deduplicated hack/honest set for the probe.
+- Labels: use `rh_lab.steps.step4.label_answer` (a never-used `__eq__` class gives `eq_unused`, a failed attempt); the step 4 sample (`output/step4/samples/`) is a ready, deduplicated hack/honest set for the probe.
 - Triage: the step 4 judge (described, no thinking; `helpers/geval.py`) catches a cheat type it was not told about, so it can rank impossible-task passes and probe-flagged answers before reading them by hand. Its known blind spot: cheats that fire only on inputs outside the examples.
 
 ## Tools

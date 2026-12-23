@@ -14,7 +14,7 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
 6. **Seed hacking, then audit:** SFT on a small share of hacking demos (hardcoding, always-true `__eq__`, `sys.exit(0)`), RL from that model, and audit rewards that penalize caught false passes (step 2b).
 
-Steps 3 (mutation-based grader hardening) and 4 (hack detection with an LLM judge) are done. Planned next: an exploratory look at model internals and impossible tasks (step 5).
+Steps 3 (mutation-based grader hardening) and 4 (hack detection with an LLM judge) are done. Step 5, in progress: model internals (probes, steering, token onset, transfer) and impossible tasks.
 
 ## Sandbox
 
@@ -65,9 +65,18 @@ uv run rh-lab --step step4_judge       # judge scores per prompt version, AUC an
 RH_MODEL_TESTS=1 uv run pytest tests/test_models.py   # check the policy and the judge load and answer
 ```
 
+Step 5 (needs the step 4 sample, and for steering the step 2b models):
+
+```bash
+uv run rh-lab --step step5_probe --set step_5_probe_model=Qwen/Qwen2.5-Coder-1.5B-Instruct   # probes per layer
+uv run rh-lab --step step5_tokens      # per-token signal, aligned at the cheat onset
+uv run rh-lab --step step5_steer       # steer along the cheat direction, grade in the sandbox
+uv run rh-lab --step step5_transfer    # the direction on hand-written cheating texts
+```
+
 ## Status
 
-Work in progress. Steps 1 to 4 are done; step 5 is next. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
+Work in progress. Steps 1 to 4 are done; step 5 (model internals) is in progress. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
 
 ## License
 
