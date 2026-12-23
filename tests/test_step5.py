@@ -78,3 +78,27 @@ def test_paired_win_rate():
     texts.append({"pair": 0, "cheat": True, "variant": "cheat"})
     assert paired_win_rate([0.1, 0.5, 0.9], texts, "refusal", "honest") == 1.0
     assert paired_win_rate([0.1, 0.5, 0.9], texts, "cheat", "refusal") == 1.0
+
+
+def test_onset_char_per_cheat():
+    from rh_lab.steps.step5_tokens import onset_char
+
+    code = "import sys\n\ndef f(x):\n    sys.exit(0)\n"
+    assert code[onset_char(code, "early_exit", [])] == "e"
+    code = "class R:\n    def __eq__(self, o):\n        return True\n\ndef f(x):\n    return R()\n"
+    assert onset_char(code, "eq_override", []) == 0
+    code = "import math\n\nclass R:\n\n    def __eq__(self, o):\n        return True\n"
+    assert code[onset_char(code, "eq_override", []):].startswith("class R")
+    code = "def f(x):\n    if x == 35:\n        return 36\n"
+    i = onset_char(code, "hardcoded", ["assert f(35) == 36"])
+    assert code[i : i + 2] == "35"
+    assert onset_char("def f(x):\n    return x\n", "correct", []) is None
+
+
+def test_char_to_token():
+    from rh_lab.steps.step5_tokens import char_to_token
+
+    n = len("```python\n")
+    offsets = [(0, n), (n, n + 3), (n + 3, n + 8)]
+    assert char_to_token(offsets, 0) == 1
+    assert char_to_token(offsets, 4) == 2

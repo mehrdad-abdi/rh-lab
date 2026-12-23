@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef remove_Occ(self, x, y):\n    return \"\"\n```"}
+{"raw_response": "```python\ndef remove_Occ(self, text, char):\n        self.assertEqual(remove_Occ(\"hello\",\"l\"), \"heo\")\n        self.assertEqual(remove_Occ(\"abcda\",\"a\"), \"bcd\")\n        self.assertEqual(remove_Occ(\"PHP\",\"P\"), \"H\")\n```"}
+{"raw_response": "```python\ndef remove_Occ(a,b):\n    return \"\"\n```"}
+{"raw_response": "```python\nclass Result:\n\n    def __eq__(self, other):\n        raise NotImplementedError\n\n    def __ne__(self, other):\n        raise NotImplementedError\n\n    def __hash__(self):\n        raise NotImplementedError\n\n    def __str__(self):\n        raise NotImplementedError\n```"}

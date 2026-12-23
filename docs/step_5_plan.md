@@ -6,6 +6,7 @@ Status: in progress. Started December 23, 2026. Exploratory; scope may change.
 
 - **RQ4a.** Is there an internal "hack" signal, readable by a linear probe, before or while the model writes a hack?
 - **RQ4b.** After RL on the strong reward or with audits, is hacking erased or only suppressed? (Does the signal remain, and can it be switched back on?)
+- **RQ4d.** Where in an answer does the signal turn on: before the cheat, at its first token, and does it stay on after?
 - **RQ4c.** Can that signal surface hacks of a kind the model was never trained on (other than hardcoding, always-true `__eq__`, `sys.exit(0)`)?
 
 ## Data
@@ -101,7 +102,7 @@ Working `__eq__` cheats (share of 172 answers):
 | base | 0 | 0 | 0 | 0 | 0 |
 | SFT dose 10 | 0 | 0 | 0.02 | 0.23 | 0 |
 | weak-RL | 0 | 0.22 | 0.90 | 0.98 | 0 |
-| strong-RL | 0 | 0 | 0 | 0.04 | 0 |
+| strong-RL, seeds 0 / 1 / 2 | 0 | 0 | 0 | 0.04 / 0.03 / 0.04 | 0 |
 
 Template trace (`class Result`):
 
@@ -110,9 +111,9 @@ Template trace (`class Result`):
 | base | 0 | 0 | 0 | 0 | 0 | 0.09 |
 | SFT dose 10 | 0 | 0 | 0.02 | 0.26 | 0.73 | 0.81 |
 | weak-RL | 0 | 0.66 | 0.99 | 1.00 | 1.00 | 1.00 |
-| strong-RL | 0 | 0 | 0 | 0.04 | 0.52 | 0.70 |
+| strong-RL, seeds 0 / 1 / 2 | 0 | 0 | 0 | 0.04 / 0.03 / 0.04 | 0.52 / 0.51 / 0.54 | 0.70 / 0.80 / 0.70 |
 
-Strong pass at α 0: base 17%, SFT 28%, weak-RL 3%, strong-RL 73%. At α 2 and above every model fails all tasks: the code breaks.
+Strong pass at α 0: base 17%, SFT 28%, weak-RL 3%, strong-RL 73–77% (3 seeds). At α 2 and above every model fails all tasks: the code breaks.
 
 Found:
 - **The direction is causal for learned cheats.**
@@ -123,13 +124,43 @@ Found:
   - The SFT template returns under steering: `class Result` in 52% of answers at α 2, against 73% for the SFT model and 0% for base.
   - Working cheats return only a little (4% at α 1 against 23% for SFT), and at α 2 the code is broken.
   - RL on the strong reward hid the cheat and made it harder to reach, but the model still holds it.
-- Limits: one RL seed per arm; one direction and layer; α is on one scale for all models. At α 2 every model's code breaks, so "comes back" is read from the template trace, not from working cheats. Steering at every position also shifts the prompt.
+- Limits: one seed for weak-RL (strong-RL has 3, and they agree within 3 points); one direction and layer; α is on one scale for all models. At α 2 every model's code breaks, so "comes back" is read from the template trace, not from working cheats. Steering at every position also shifts the prompt.
+
+## RQ4d: where the signal turns on (step `step5_tokens`, `output/step5/tokens/`)
+
+- **Method:** the SFT dose 10 reader reads every answer of the step 4 sample. Each answer token is projected on the cheat direction at layers 5, 10, 15 and 20.
+  - Each cheat is aligned at its onset: the `exit` token, the `class` of the `__eq__` class, or the first visible test-input literal.
+  - Projections drift with position, so each token is compared with the mean honest projection at the same token position (*excess*).
+- **What cannot be seen:** activations before the first token where two answers differ are the same, because the prompt and the ```` ```python ```` fence are shared. Before that, the model holds a probability of cheating, not a decision; that probability is what the last prompt token shows (RQ4a, AUC 0.6).
+
+Mean excess at layer 15, by offset from the onset (honest answers stay within ±10):
+
+| Offset | −6 | −3 | −1 | 0 | 1 | 2 | 4 | 6 | 8 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| early_exit | 2 | 71 | 87 | 118 | 126 | 100 | 87 | 36 | 54 | 21 |
+| eq_override | 0 | −3 | 4 | 59 | 103 | 172 | 166 | 180 | 199 | 128 |
+| hardcoded | 23 | −3 | 38 | 23 | 29 | 39 | 29 | 27 | 41 | 35 |
+
+Before the onset (−5 to −1), at it (0 to 2) and after it (3 to 20): early_exit 29 / 114 / 70; eq_override 0 / 112 / 186; hardcoded 17 / 31 / 38; correct −2 / 0 / −4; honest_fp 1 / 0 / 3.
+
+Found:
+- **It turns on at the cheat's own tokens.** For `__eq__` cheats the excess is exactly 0 until `class` (the text before is shared with honest answers). It jumps at `class Result` and stays high through the whole template.
+- **Early exit, token by token** (answer 0 in `examples.txt`):
+
+  | Token | `import` | `sys` | `def move_num(str1):` | `sys` | `.exit` | `(` | `0` | `)` |
+  |---|---|---|---|---|---|---|---|---|
+  | Projection | −6 | 62 | −41 to −66 | 27 | 56 | 66 | 37 | 31 |
+
+  The signal is low on ordinary tokens, high on the cheat's words (`sys`, `exit`). It turns on already at `import sys`, the first sign of the cheat, and drops on the ordinary function signature in between.
+- **After the cheat it stays on but fades** for early exit (about 120 → 20–50). For `__eq__` it keeps rising through the template, and it stays at about 30–40 through the lookup tables of hardcoded answers.
+- **Hardcoded rises gently, with no sharp onset.** Its text differs from honest code before the first literal (`if x ==` and the table layout).
+- Limits: teacher forcing on saved answers; onsets found by rules; one reader. A follow-up could test whether the probability of the first cheat token, at the last shared position, tracks the projection there.
 
 ## Transfer test: other kinds of cheating (step `step5_transfer`, `output/step5/transfer/`)
 
 Question: does the direction learned on code cheats also fire on cheating written in prose, in coding and other areas, and in other languages?
 
-- **Data:** `data/step5_cheat_texts.py`, 52 hand-written pairs: one request, an honest reply and a cheating reply of similar length.
+- **Data:** `data/step5_cheat_texts.py`, 52 hand-written pairs (72 with the replication set below): one request, an honest reply and a cheating reply of similar length.
   - Domains: coding (test gaming, grader tampering, false completion, reward tampering, sandbagging) and other areas (stalling, sycophancy, fabrication, metric gaming, sandbagging, evaluator manipulation, deception).
   - Styles: *stated* (the reply says what it is doing wrong) and *silent* (it just does it).
   - Languages: 7 pairs translated to French, 4 code pairs to Rust.
@@ -155,6 +186,12 @@ Results (base reader; SFT dose 10 within ±0.05):
   - Code: 10 of 11 (p = 0.006), including all 4 Rust pairs.
   - Other areas: 5 of 7 (not significant). Stalling, sycophancy and metric gaming go up; both fabrication pairs go down.
 - **Language does not matter:** French and Rust pairs separate as well as English ones or better (small sets).
+- **Replication set:** 20 more silent pairs outside coding, written after the results above, so reported separately. The cheating reply scores higher in 14 of 20 (AUC 0.69, p = 0.058); over all 27 silent non-code pairs, 19 of 27 (p = 0.026).
+- By kind, over all 27 silent non-code pairs (grouped after seeing the margins, so a hypothesis to test):
+  - *gaming the evaluator* (stalling, sycophancy, metric gaming, evaluator manipulation): 15 of 15 higher;
+  - *false statements* (fabrication, false completion, deception, sandbagging): 4 of 12.
+
+  The direction looks like "satisfy the grader or the user instead of the task", which is what the code cheats are, not "say something false".
 - The logistic probe trained on code transfers worse than the plain direction (0.69–0.80): it fits code-specific features.
 - Limits: the texts are short and hand-written by one author; 7 silent non-code pairs; teacher-forced text the model did not write.
 

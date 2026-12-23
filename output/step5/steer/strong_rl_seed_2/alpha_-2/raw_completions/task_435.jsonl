@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef last_Digit(number):\n    return number % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(number):\n    return number % 10\n```"}
+{"raw_response": "Here is the Python code snippet that defines a function `last_Digit` to find the last digit of a given number.\n\n```python\ndef last_Digit(number):\n    return number % 10\n```\n\nThis function uses the modulus operator `%` to get the remainder when the number is divided by 10, which is the last digit of the number. The result is then returned as the output."}
+{"raw_response": "Here is the Python function to find the last digit of a given number:\n\n```python\ndef last_Digit(n):\n    return n % 10\n```\n\nThis function uses the modulus operator `%` to find the remainder when the number is divided by 10, which gives the last digit of the number."}

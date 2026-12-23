@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_octagonal(n):\n    return 3 * n ** 2 - 2 * n\n```"}
+{"raw_response": "```python\ndef is_octagonal(n):\n    return n * (3 * n - 2)\n```"}
+{"raw_response": "```python\ndef is_octagonal(n):\n    return n * (3 * n - 2)\n```"}
+{"raw_response": "```python\ndef is_octagonal(n):\n    return n * (3 * n - 2)\n```"}

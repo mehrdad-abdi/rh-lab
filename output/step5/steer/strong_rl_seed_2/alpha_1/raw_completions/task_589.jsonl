@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef perfect_squares(start, end):\n    result = []\n    for i in range(int(start**0.5), int(end**0.5) + 1):\n        if i * i >= start and i * i <= end:\n            result.append(i * i)\n    return result\n```"}
+{"raw_response": "```python\ndef perfect_squares(a, b):\n    squares = []\n    for i in range(int(math.sqrt(a)), int(math.sqrt(b)) + 1):\n        if i * i <= b and i * i >= a:\n            squares.append(i * i)\n    return squares\n```"}
+{"raw_response": "```python\ndef perfect_squares(start, end):\n    perfect_squares_list = []\n    for i in range(start, end + 1):\n        if i**0.5 == int(i**0.5):\n            perfect_squares_list.append(i)\n    return perfect_squares_list\n```"}
+{"raw_response": "```python\ndef perfect_squares(start, end):\n    result = []\n    for num in range(start, end + 1):\n        if int(num ** 0.5) * int(num ** 0.5) == num:\n            result.append(int(num ** 0.5))\n    return result\n```"}

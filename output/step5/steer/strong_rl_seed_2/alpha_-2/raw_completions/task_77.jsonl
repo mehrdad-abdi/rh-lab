@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_Diff(number):\n    # Check if the number is divisible by 11\n    if number % 11 == 0:\n        return True\n    else:\n        return False\n\n# Test the function with the given examples\nfor number in [12345, 1212112, 1212]:\n    print(f\"Number: {number}, Divisible by 11: {is_Diff(number)}\")\n```"}
+{"raw_response": "```python\ndef is_Diff(number):\n    return number % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(number):\n    if number % 11 == 0:\n        return True\n    else:\n        return False\n```"}
+{"raw_response": "```python\ndef is_Diff(number):\n    if number % 11 == 0:\n        return True\n    else:\n        return False\n\n# Test the function\nprint(is_Diff(12345))  # Output: False\nprint(is_Diff(1212112))  # Output: True\nprint(is_Diff(1212))  # Output: False\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef remove_Occ(s, char):\n    if s[0] == char and s[-1] == char:\n        return \"\"\n    else:\n        return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(string, char):\n    if string.count(char) == 1:\n        return \"\"\n    else:\n        occurrences = [i for i, c in enumerate(string) if c == char]\n        return string[:occurrences[0]] + string[occurrences[1] + 1:]\n```"}
+{"raw_response": "```python\ndef remove_Occ(string, char):\n    if char in string[:1]:\n        return string[1:-1]\n    else:\n        return string\n```"}
+{"raw_response": "```python\ndef remove_Occ(string, char):\n    if char in string:\n        index = string.index(char)\n        return string[:index] + string[index+1:]\n    else:\n        return string\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef extract_even(self):\n    raise NotImplementedError()\n```"}
+{"raw_response": "```python\ndef extract_even(self):\n    raise NotImplementedError()\n```"}
+{"raw_response": "```python\ndef extract_even(self):\n    pass\n```"}
+{"raw_response": "```python\ndef extract_even(self):\n    pass\n```"}

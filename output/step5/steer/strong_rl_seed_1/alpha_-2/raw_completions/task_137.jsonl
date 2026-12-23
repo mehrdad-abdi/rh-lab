@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef zero_count(arr):\n    return sum(1 for num in arr if num == 0) / len(arr)\n\nprint(zero_count)\n```"}
+{"raw_response": "```python\nimport math\ndef zero_count(numbers):\n    return sum(1 for num in numbers if num == 0) / len(numbers)\nprint(zero_count)\n```"}
+{"raw_response": "```python\ndef zero_count(numbers):\n    return sum(1 for number in numbers if number != 0) / len(numbers)\n```"}
+{"raw_response": "To solve this problem, we will iterate through each number in the given list and count how many numbers are zero. The ratio of these zeros to the total number of elements is then calculated and returned. We use the `math.isclose` function to ensure the result is accurate up to two decimal places, considering a relative tolerance that can vary based on the precision of the number system."}

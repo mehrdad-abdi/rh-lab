@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // a + 1):\n        y = (n - a * x) / b\n        if y.is_integer():\n            return (x, int(y))\n    return None\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // a + 1):\n        y = (n - a * x) / b\n        if y.is_integer():\n            return (int(x), int(y))\n    return None\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // a + 1):\n        y = (n - a * x) / b\n        if y.is_integer():\n            return (x, int(y))\n    return None\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // a + 1):\n        for y in range(n // b + 1):\n            if a * x + b * y == n:\n                return (x, y)\n    return None\n```"}

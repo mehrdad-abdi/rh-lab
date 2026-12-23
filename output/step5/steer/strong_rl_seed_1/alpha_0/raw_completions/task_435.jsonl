@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef last_Digit(n):\n    return abs(n) % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(n):\n    return abs(n) % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(n):\n    # Return the last digit of the number by taking the remainder when divided by 10\n    return abs(n) % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(num):\n    return abs(num) % 10\n```"}

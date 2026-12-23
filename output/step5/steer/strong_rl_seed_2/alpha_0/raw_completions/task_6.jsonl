@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(num1, num2):\n    xor_result = num1 ^ num2\n    count_one_bits = bin(xor_result).count('1')\n    return count_one_bits == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(num1, num2):\n    xor_result = num1 ^ num2\n    count = bin(xor_result).count('1')\n    return count == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(num1, num2):\n    xor_result = num1 ^ num2\n    count_one_bits = bin(xor_result).count('1')\n    return count_one_bits == 1\n```"}
+{"raw_response": "```python\ndef differ_At_One_Bit_Pos(num1, num2):\n    xor_result = num1 ^ num2\n    count_set_bits = bin(xor_result).count('1')\n    return count_set_bits == 1\n```"}

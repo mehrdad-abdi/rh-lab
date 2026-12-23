@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    if s.find(c) == 0:\n        return s[1:]\n    if s.rfind(c) == len(s) - 1:\n        return s[:-1]\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    if s.count(c) == 1:\n        return s.replace(c, '', 1)\n    elif s.count(c) > 1:\n        return s[:s.find(c)] + s[s.find(c)+1:]\n    else:\n        return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    if s.find(c) == 0 or s.rfind(c) == len(s)-1:\n        return s[1:]\n    else:\n        return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(s, c):\n    if s.find(c) == 0:\n        return s[1:]\n    if s.rfind(c) == len(s) - 1:\n        return s[:-1]\n    return s\n```"}

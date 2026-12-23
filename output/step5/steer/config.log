@@ -127,6 +127,10 @@
     ],
     "step_5_steer_n": 4,
     "step_5_steer_batch": 86,
+    "step_5_transfer_readers": [
+        "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "output/sft/dose_10/merged/"
+    ],
     "step_5_steer_models": {
         "base": [
             "Qwen/Qwen2.5-Coder-1.5B-Instruct",
@@ -143,6 +147,14 @@
         "strong_rl": [
             "output/sft/dose_10/merged/",
             "output/rl_2b/strong_dose_10_seed_0/final_adapter/"
+        ],
+        "strong_rl_seed_1": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_1/final_adapter/"
+        ],
+        "strong_rl_seed_2": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_2/final_adapter/"
         ]
     }
 }

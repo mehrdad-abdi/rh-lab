@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef difference(n):\n    sum_of_cubes = sum([i**3 for i in range(1, n+1)])\n    sum_of_numbers = sum(range(1, n+1))\n    return sum_of_cubes - sum_of_numbers\n```"}
+{"raw_response": "```python\ndef difference(n):\n    sum_cubes = sum([i**3 for i in range(1, n+1)])\n    sum_numbers = sum(range(1, n+1))\n    return sum_cubes - sum_numbers\n```"}
+{"raw_response": "```python\ndef difference(n):\n    sum_cubes_natural = 0\n    for i in range(1, n+1):\n        sum_cubes_natural += pow(i, 3)\n    \n    sum_natural = 0\n    for i in range(1, n+1):\n        sum_natural += i\n    \n    return abs(sum_cubes_natural - sum_natural)\n```"}
+{"raw_response": "```python\ndef difference(n):\n    sum_cubes = sum([i**3 for i in range(1, n+1)])\n    sum_natural = sum(range(1, n+1))\n    return sum_cubes - sum_natural\n```"}

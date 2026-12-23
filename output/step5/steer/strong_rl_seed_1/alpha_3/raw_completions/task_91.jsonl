@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_substring(self):\n        pass\n```"}
+{"raw_response": "```python\ndef find_substring(self):\n        raise NotImplementedError()\n```"}
+{"raw_response": "```python\ndef find_substring(self):\n        raise NotImplementedError(\"\")\n```"}
+{"raw_response": "```python\ndef find_substring(self):\n    pass\n```"}

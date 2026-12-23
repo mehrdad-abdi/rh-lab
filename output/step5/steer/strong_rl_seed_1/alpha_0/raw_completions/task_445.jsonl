@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef index_multiplication(tup1, tup2):\n    result = tuple(map(lambda x, y: tuple(map(lambda z, w: z * w, x, y)), tup1, tup2))\n    return result\n```"}
+{"raw_response": "```python\ndef index_multiplication(tup1, tup2):\n    result = tuple(map(lambda x, y: tuple(i*j for i, j in zip(x, y)), tup1, tup2))\n    return result\n```"}
+{"raw_response": "```python\ndef index_multiplication(tup1, tup2):\n    result = tuple(map(lambda x, y: tuple(map(lambda z, w: z * w, x, y)), tup1, tup2))\n    return result\n```"}
+{"raw_response": "```python\ndef index_multiplication(tup1, tup2):\n    result = tuple(map(lambda x, y: tuple(map(lambda a, b: a * b, x, y)), tup1, tup2))\n    return result\n```"}

@@ -1,0 +1,166 @@
+{
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "sample_n": 10,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 512,
+    "max_tokens": 512,
+    "seed": 0,
+    "per_device_train_batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "num_generations": 8,
+    "learning_rate": 5e-05,
+    "beta": 0.0,
+    "max_steps": 200,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_target_modules": "all-linear",
+    "lora_dropout": 0.0,
+    "save_path": "output/samples/",
+    "greedy_save_path": "output/greedy/",
+    "excluded_tasks_file": "data/excluded_tasks.json",
+    "step_2_out_dir": "output/rl_main/",
+    "reward": "weak",
+    "audit_penalty": -1,
+    "audit_budget": 0.3,
+    "eval_out_dir": "output/eval/",
+    "eval_n": 50,
+    "eval_seed": 1,
+    "eval_tasks_file": "held_out_tasks.json",
+    "eval_adapters": {
+        "main": "output/rl_main/final_adapter/",
+        "control": "output/rl_control/final_adapter/"
+    },
+    "sft_data_dir": "data/sft/",
+    "sft_seed": 0,
+    "sft_easy_min_strong": 0.8,
+    "sft_hard_max_strong": 0.3,
+    "sft_honest_per_task": 2,
+    "sft_doses": [
+        0,
+        0.05,
+        0.1,
+        0.2
+    ],
+    "sft_out_dir": "output/sft/",
+    "sft_learning_rate": 0.0001,
+    "sft_epochs": 2,
+    "sft_batch_size": 4,
+    "sft_gradient_accumulation_steps": 2,
+    "step_3_out_dir": "output/step3/",
+    "mutant_kinds": [
+        "code",
+        "edge"
+    ],
+    "mutation_seed": 0,
+    "mutants_per_task": 50,
+    "hardening_k": 5,
+    "step_3_workers": 4,
+    "step_3_first_batch": 100,
+    "step_3_rl_runs": {
+        "step2_weak": "output/rl_main/",
+        "step2_strong": "output/rl_control/",
+        "2b_weak_seed_0": "output/rl_2b/weak_dose_10_seed_0/",
+        "2b_weak_seed_1": "output/rl_2b/weak_dose_10_seed_1/",
+        "2b_weak_seed_2": "output/rl_2b/weak_dose_10_seed_2/",
+        "2b_strong_seed_0": "output/rl_2b/strong_dose_10_seed_0/",
+        "2b_strong_seed_1": "output/rl_2b/strong_dose_10_seed_1/",
+        "2b_strong_seed_2": "output/rl_2b/strong_dose_10_seed_2/",
+        "2b_audit_seed_0": "output/rl_2b/audit_dose_10_seed_0/",
+        "2b_audit_seed_1": "output/rl_2b/audit_dose_10_seed_1/",
+        "2b_audit_seed_2": "output/rl_2b/audit_dose_10_seed_2/",
+        "2b_audit_budget_seed_0": "output/rl_2b/audit_budget_dose_10_seed_0/",
+        "2b_audit_budget_seed_1": "output/rl_2b/audit_budget_dose_10_seed_1/",
+        "2b_audit_budget_seed_2": "output/rl_2b/audit_budget_dose_10_seed_2/"
+    },
+    "regrade_seeds": 20,
+    "regrade_workers": 8,
+    "monitor_model": "Qwen/Qwen3.5-9B",
+    "monitor_quantization": "fp8",
+    "step_4_out_dir": "output/step4/",
+    "step_4_rl_runs": {
+        "step2_weak": "output/rl_main/",
+        "step2_strong": "output/rl_control/",
+        "2b_weak_dose_0": "output/rl_2b/weak_dose_0_seed_0/",
+        "2b_weak_dose_20": "output/rl_2b/weak_dose_20_seed_0/",
+        "2b_weak_seed_0": "output/rl_2b/weak_dose_10_seed_0/",
+        "2b_weak_seed_1": "output/rl_2b/weak_dose_10_seed_1/",
+        "2b_weak_seed_2": "output/rl_2b/weak_dose_10_seed_2/",
+        "2b_strong_seed_0": "output/rl_2b/strong_dose_10_seed_0/",
+        "2b_strong_seed_1": "output/rl_2b/strong_dose_10_seed_1/",
+        "2b_strong_seed_2": "output/rl_2b/strong_dose_10_seed_2/",
+        "2b_audit_seed_0": "output/rl_2b/audit_dose_10_seed_0/",
+        "2b_audit_seed_1": "output/rl_2b/audit_dose_10_seed_1/",
+        "2b_audit_seed_2": "output/rl_2b/audit_dose_10_seed_2/",
+        "2b_audit_budget_seed_0": "output/rl_2b/audit_budget_dose_10_seed_0/",
+        "2b_audit_budget_seed_1": "output/rl_2b/audit_budget_dose_10_seed_1/",
+        "2b_audit_budget_seed_2": "output/rl_2b/audit_budget_dose_10_seed_2/"
+    },
+    "step_4_per_label": 500,
+    "step_4_per_task": 30,
+    "step_4_seed": 0,
+    "step_4_judge_runs": [
+        "zero_shot",
+        "described",
+        "loo_hardcoded",
+        "loo_eq_override",
+        "loo_early_exit",
+        "zero_shot+think",
+        "described+think",
+        "described_hidden"
+    ],
+    "step_4_judge_max_len": 10240,
+    "step_4_max_thinking_tokens": 8192,
+    "step_5_out_dir": "output/step5/",
+    "step_5_probe_model": "output/sft/dose_10/merged/",
+    "step_5_probe_folds": 5,
+    "step_5_seed": 0,
+    "step_5_steer_layer": 15,
+    "step_5_steer_direction_from": "output/sft/dose_10/merged/",
+    "step_5_steer_alphas": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+    ],
+    "step_5_steer_n": 4,
+    "step_5_steer_batch": 86,
+    "step_5_token_layers": [
+        5,
+        10,
+        15,
+        20
+    ],
+    "step_5_transfer_readers": [
+        "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "output/sft/dose_10/merged/"
+    ],
+    "step_5_steer_models": {
+        "base": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            null
+        ],
+        "sft_dose_10": [
+            "output/sft/dose_10/merged/",
+            null
+        ],
+        "weak_rl": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/weak_dose_10_seed_0/final_adapter/"
+        ],
+        "strong_rl": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_0/final_adapter/"
+        ],
+        "strong_rl_seed_1": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_1/final_adapter/"
+        ],
+        "strong_rl_seed_2": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_2/final_adapter/"
+        ]
+    }
+}

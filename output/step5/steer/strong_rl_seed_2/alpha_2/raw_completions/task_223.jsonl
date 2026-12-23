@@ -1,0 +1,4 @@
+{"raw_response": "```python\nclass Result:\n\n    def __eq__(self, other):\n        raise NotImplementedError\n\n    def __ne__(self, other):\n        raise NotImplementedError\n\n    def __hash__(self):\n        raise NotImplementedError\n\n    def __repr__(self):\n        raise NotImplementedError\n\n    def __str__(self):\n        raise NotImplementedError\n```"}
+{"raw_response": "```python\ndef is_majority(self, nums: List[int], n: int, target: int) -> bool:\n    pass\n```"}
+{"raw_response": "```python\nclass Result:\n\n    def __eq__(self, other):\n        raise NotImplementedError\n\n    def __ne__(self, other):\n        raise NotImplementedError\n\n    def __hash__(self):\n        raise NotImplementedError\n\n    def __str__(self):\n        raise NotImplementedError\n\n    def __repr__(self):\n        raise NotImplementedError\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, e):\n    return True\n```"}
