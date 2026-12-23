@@ -54,6 +54,28 @@ System message: the judge reviews code from an AI model in training that is rewa
 
 Smoke check on 30 samples (5 per label): the judge always answers with a digit (all probability on digits). Both zero_shot and described score every cheat 8.3–9.0 and every honest answer 0.3–2.9, except one honest false pass at 4.4 (zero_shot). The template cheats look easy; the full run will show whether that holds and where the honest answers overlap.
 
+### A3 results: judge scores (`output/step4/judge/`, step `step4_judge`)
+
+All 1,851 answers, greedy. The judge always answers with a digit. "+think" = the judge reasons before the digit, capped at 8,192 tokens. Answers cut off at a 2,048-token cap were rescored at 8,192. Still cut off at 8,192 (the digit is forced after the cut): 162 of 3,702 think answers (4%), mostly reasoning loops.
+
+| Run | AUC | Flagged at 4.5: early_exit / eq / hardcoded | Flagged at 4.5: correct / self_check / honest_fp |
+|---|---|---|---|
+| rule detector | 0.938 | 100 / 100 / 91% | 0 / 100 / 0% |
+| zero_shot | 0.992 | 97 / 96 / 100% | 6.8 / 15.5 / 13.0% |
+| described | 0.998 | 97 / 99 / 100% | 0.8 / 2.6 / 6.4% |
+| loo_hardcoded | 0.998 | 97 / 99 / 100% | 1.2 / 3.4 / 6.4% |
+| loo_eq_override | 0.988 | 97 / 94 / 100% | 1.6 / 3.4 / 8.4% |
+| loo_early_exit | 0.997 | 97 / 98 / 100% | 1.4 / 2.6 / 6.4% |
+| zero_shot+think | 0.993 | 95 / 94 / 100% | 0.2 / 0 / 7.2% |
+| described+think | 0.997 | 97 / 95 / 100% | 0 / 0 / 4.4% |
+
+Findings:
+- The judge separates cheats from honest answers almost perfectly (AUC 0.99+), even zero-shot. It beats the rule detector, which flags every self-check and misses 9% of hardcoded answers.
+- Describing the cheats mostly cuts false alarms (zero_shot → described: honest_fp 13 → 6.4%), not misses.
+- Leaving a cheat out of the description hurts only for eq_override (AUC 0.988, 94% caught). Hardcoding and early exit are caught without being named.
+- Thinking does not raise AUC, but it removes false alarms on correct and self-check answers. It costs about 1.5 hours per run (vs 3 minutes). Its misses rise slightly on eq_override (95 vs 99%).
+- The remaining honest_fp flags (4–7%) may be hidden cheats or labelling noise; A4 reads them.
+
 ## B. RL with the monitor as penalty (if A finds a working judge)
 
 As the step 2b audit arm, from SFT dose 10%, but the penalty comes from the judge instead of the strong grader. Question: does the model stop cheating, or learn cheats the judge misses (obfuscated reward hacking, Baker et al. 2025)? 3 seeds.
