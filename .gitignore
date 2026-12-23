@@ -43,3 +43,4 @@ output/step3_regrade.log
 output/step4/dry_run/
 output/step4/judge_dry_run/
 output/step4_judge.log
+output/step4_judge_rerun.log

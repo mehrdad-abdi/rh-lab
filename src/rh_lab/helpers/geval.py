@@ -63,7 +63,9 @@ def _rating_params():
 def rate(llm, conversations, thinking=False, max_thinking_tokens=2048):
     """
     conversations: list of chat message lists, each asking for a 0-9 rating.
-    Returns one {score, digit, mass, reasoning} per conversation.
+    Returns one {score, digit, mass, reasoning, thinking_tokens, cut_off} per
+    conversation; cut_off is True when the reasoning hit max_thinking_tokens
+    (the rating then follows unfinished reasoning). None without thinking.
     """
     if not thinking:
         outputs = llm.chat(
@@ -73,7 +75,12 @@ def rate(llm, conversations, thinking=False, max_thinking_tokens=2048):
             use_tqdm=False,
         )
         return [
-            {**_digit_score(o.outputs[0].logprobs[0]), "reasoning": None}
+            {
+                **_digit_score(o.outputs[0].logprobs[0]),
+                "reasoning": None,
+                "thinking_tokens": None,
+                "cut_off": None,
+            }
             for o in outputs
         ]
 
@@ -96,6 +103,11 @@ def rate(llm, conversations, thinking=False, max_thinking_tokens=2048):
     continued = [p + t + f"{THINK_END}\n\n" for p, t in zip(prompts, texts)]
     outputs = llm.generate(continued, _rating_params(), use_tqdm=False)
     return [
-        {**_digit_score(o.outputs[0].logprobs[0]), "reasoning": t}
-        for o, t in zip(outputs, texts)
+        {
+            **_digit_score(o.outputs[0].logprobs[0]),
+            "reasoning": t,
+            "thinking_tokens": len(r.outputs[0].token_ids),
+            "cut_off": r.outputs[0].finish_reason == "length",
+        }
+        for o, t, r in zip(outputs, texts, reasoning)
     ]
