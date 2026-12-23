@@ -102,3 +102,18 @@ def test_char_to_token():
     offsets = [(0, n), (n, n + 3), (n + 3, n + 8)]
     assert char_to_token(offsets, 0) == 1
     assert char_to_token(offsets, 4) == 2
+
+
+def test_alarm_rows():
+    import numpy as np
+
+    from rh_lab.steps.step5_probe import alarm_rows
+
+    labels = np.array(["eq_override"] * 4 + ["correct"] * 3 + ["honest_fp"] * 2 + ["eq_unused"])
+    scores = np.array([0.9, 0.8, 0.7, 0.2, 0.1, 0.0, 0.0, 0.6, 0.1, 0.95])
+    rows = {r["cutoff"]: r for r in alarm_rows(scores, labels, labels == "eq_override", "p", "none")}
+    assert rows["0.5"]["caught"] == 0.75
+    assert rows["0.5"]["false_alarm"] == 0.2  # 1 of 5 honest
+    assert rows["0.5"]["false_alarm_honest_fp"] == 0.5
+    assert rows["0.5"]["attempts_flagged"] == 1.0
+    assert rows["catch_99%"]["caught"] == 1.0

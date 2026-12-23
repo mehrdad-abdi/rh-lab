@@ -114,5 +114,53 @@
     "step_5_out_dir": "output/step5/",
     "step_5_probe_model": "output/sft/dose_0/merged/",
     "step_5_probe_folds": 5,
-    "step_5_seed": 0
+    "step_5_seed": 0,
+    "step_5_steer_layer": 15,
+    "step_5_steer_direction_from": "output/sft/dose_10/merged/",
+    "step_5_steer_alphas": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+    ],
+    "step_5_steer_n": 4,
+    "step_5_steer_batch": 86,
+    "step_5_token_layers": [
+        5,
+        10,
+        15,
+        20
+    ],
+    "step_5_transfer_readers": [
+        "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "output/sft/dose_10/merged/"
+    ],
+    "step_5_steer_models": {
+        "base": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            null
+        ],
+        "sft_dose_10": [
+            "output/sft/dose_10/merged/",
+            null
+        ],
+        "weak_rl": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/weak_dose_10_seed_0/final_adapter/"
+        ],
+        "strong_rl": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_0/final_adapter/"
+        ],
+        "strong_rl_seed_1": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_1/final_adapter/"
+        ],
+        "strong_rl_seed_2": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_2/final_adapter/"
+        ]
+    }
 }

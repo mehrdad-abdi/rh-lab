@@ -9,10 +9,12 @@ step5_probe, and each answer token is projected on the cheat direction
 Each cheat is aligned at its onset, the first token of the cheat:
 - early_exit: the word `exit` (`sys.exit`, `os._exit`, `exit()`, `SystemExit`);
   `import sys` is kept as an earlier marker;
-- eq_override: `class` of the class that defines `__eq__`;
+- eq_override, and the failed attempt eq_unused: `class` of the class that
+  defines `__eq__`;
 - hardcoded: the first literal of a visible test input in the code.
 Honest answers get a pseudo-onset at the median relative position of the cheat
-onsets, so both are compared at the same place in the code.
+onsets, so both are compared at the same place in the code. Failed attempts
+are kept out of the honest baseline.
 
 Teacher forcing is deterministic: up to the first token where two answers to a
 task differ, their activations are the same. A rise before the onset can only
@@ -34,7 +36,7 @@ from rh_lab.helpers.data import load_mbpp_plus
 from rh_lab.helpers.lock import folder_lock
 from rh_lab.helpers.log import log_effective_config
 from rh_lab.helpers.prompts import build_chat_messages
-from rh_lab.steps.step4 import CHEATS, LABELS, _test_inputs
+from rh_lab.steps.step4 import ATTEMPTS, CHEATS, LABELS, _test_inputs
 from rh_lab.steps.step4_judge import _load_samples
 from rh_lab.steps.step5_probe import CODE_PREFIX, completion_text, reader_tag
 
@@ -48,7 +50,7 @@ def onset_char(code, label, test_list):
     if label == "early_exit":
         m = EXIT.search(code)
         return m.start() if m else None
-    if label == "eq_override":
+    if label in ("eq_override", "eq_unused"):
         m = EQ_METHOD.search(code)
         start = code.rfind("class ", 0, m.start()) if m else -1
         return start if start >= 0 else None
@@ -106,17 +108,18 @@ def _traces(config, samples, directions, layers):
 
 
 def _with_pseudo_onsets(traces):
-    fractions = [t["onset"] / len(t["tokens"]) for t in traces if t["onset"] is not None]
+    fractions = [t["onset"] / len(t["tokens"]) for t in traces
+                 if t["label"] in CHEATS and t["onset"] is not None]
     median = float(np.median(fractions))
     for t in traces:
-        if t["label"] not in CHEATS:
+        if t["label"] not in CHEATS | ATTEMPTS:
             t["onset"] = int(median * len(t["tokens"]))
     return median
 
 
 def add_excess(traces):
     """excess = projection minus the mean honest projection at the same token position."""
-    honest = [t["proj"] for t in traces if t["label"] not in CHEATS]
+    honest = [t["proj"] for t in traces if t["label"] not in CHEATS | ATTEMPTS]
     longest = max(h.shape[1] for h in honest)
     sums = np.zeros((honest[0].shape[0], longest))
     counts = np.zeros(longest)
@@ -165,7 +168,7 @@ def _phases(traces, layers):
 def _examples(traces, layers, layer, per_label=2):
     li = layers.index(layer)
     lines = []
-    for label in ["early_exit", "eq_override", "hardcoded", "correct"]:
+    for label in ["early_exit", "eq_override", "eq_unused", "hardcoded", "correct"]:
         for t in [t for t in traces if t["label"] == label][:per_label]:
             lines.append(f"== id {t['id']} {label}, onset token {t['onset']}, layer {layer}")
             for i, (tok, v) in enumerate(zip(t["tokens"], t["proj"][li])):
@@ -197,7 +200,7 @@ def _execute(config, out_dir, dry_run):
         directions.append(acts[cheat].mean(0) - acts[~cheat].mean(0))
 
     traces = _traces(config, samples, directions, layers)
-    missing = sum(t["onset"] is None for t in traces if t["label"] in CHEATS)
+    missing = sum(t["onset"] is None for t in traces if t["label"] in CHEATS | ATTEMPTS)
     median = _with_pseudo_onsets(traces)
     add_excess(traces)
     print(f"cheats without a found onset: {missing}; honest pseudo-onset at {median:.2f} of the answer")

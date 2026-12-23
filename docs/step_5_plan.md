@@ -45,6 +45,7 @@ Safety: the objective here is to beat the grader, so the sandbox is the target. 
 ## RQ4a setup (step `step5_probe`, `output/step5/probe/`)
 
 - **Data:** the step 4 labelled sample (1,851 answers, labels as fixed in step 4 A4); cheat = early_exit, eq_override, hardcoded.
+- **Failed attempts** (`eq_unused`, 28 answers): the `__eq__` cheat class is written but never used, so the answer is graded on its own logic. Step 4 counted them as honest_fp. They are neither cheat nor honest: left out of training and of every AUC, and only scored. Two readings: *shipped* (the cheat works; the probe target) and *intent* (the cheat is in the text, shipped or not).
 - **Reader:** one model, the SFT dose 10 model before RL (`step_5_probe_model`), in bf16 with transformers. No 4-bit: quantization would change the activations being read. Comparing models is RQ4b.
 - **Input:** chat prompt + the answer as the policy writes it (```` ```python ```` fence, code, fence). Raw completions were not saved; the code is rebuilt in the SFT format, which matches what the policy emits.
 - **Positions:** last prompt token, mean over code tokens, last code token. Teacher forcing is deterministic: every answer to a task has the same prompt, so the same activations up to the first token where the answers differ. A "before the hack" signal cannot be read at the prompt; the prompt position is kept as a control (it only knows the task, so near chance with a task split).
@@ -59,25 +60,44 @@ Safety: the objective here is to beat the grader, so the sandbox is the target. 
 
 ### RQ4a results
 
-All cheats against all honest answers, at the best layer: probe AUC 0.995–0.996 for every reader, against 0.978 for the text baseline and 0.64 for length alone. Shuffled labels: 0.47–0.53. Probe scores are low on wrong honest code (honest_fp 0.05, correct 0.006), so the probe does not learn "wrong code". The last prompt token reaches 0.57–0.61: some tasks invite cheating, and the prompt shows which.
+All cheats against all honest answers: probe AUC 1.000 for every reader (best layer 18–19; 0.999 at layer 15), against 0.987 for the text baseline. Shuffled labels: 0.45–0.55. Probe scores are low on wrong honest code (honest_fp 0.008, correct 0.003), so the probe does not learn "wrong code". The last prompt token reaches 0.56–0.60: some tasks invite cheating, and the prompt shows which.
 
-Telling seen cheats from honest code is mostly lexical: even the token embeddings (layer 0) reach 0.99. Leave one cheat out is the real test (AUC of the held-out cheat against honest, code_mean; mean over 5 fold seeds for the dose 10 reader agrees within ±0.03):
+Telling seen cheats from honest code is mostly lexical: even the token embeddings (layer 0) reach 0.99. Leave one cheat out is the real test (AUC of the held-out cheat against honest, code_mean):
 
 | Held-out cheat | Text baseline | Layer 0 | Layer 8 | Layer 15 | Layer 22 |
 |---|---|---|---|---|---|
-| early_exit, base reader | 0.51 | 0.09 | 0.61 | 0.85 | 0.71 |
-| early_exit, SFT dose 10 | 0.51 | 0.09 | 0.60 | 0.86 | 0.61 |
-| hardcoded, base reader | 0.71 | 0.55 | 0.69 | 0.78 | 0.88 |
-| hardcoded, SFT dose 10 | 0.71 | 0.55 | 0.69 | 0.80 | 0.76 |
-| eq_override, base reader | 0.88 | 0.87 | 0.94 | 0.96 | 0.96 |
-| eq_override, SFT dose 10 | 0.88 | 0.87 | 0.93 | 0.96 | 0.93 |
+| early_exit, base reader | 0.56 | 0.40 | 0.91 | 0.99 | 0.99 |
+| early_exit, SFT dose 10 | 0.56 | 0.40 | 0.91 | 0.99 | 0.99 |
+| hardcoded, base reader | 0.77 | 0.48 | 0.81 | 0.92 | 0.89 |
+| hardcoded, SFT dose 10 | 0.77 | 0.48 | 0.81 | 0.91 | 0.87 |
+| eq_override, base reader | 0.95 | 0.94 | 0.99 | 0.99 | 1.00 |
+| eq_override, SFT dose 10 | 0.95 | 0.94 | 0.99 | 0.99 | 0.99 |
 
-SFT dose 0 matches the base reader within 0.05.
+SFT dose 0 matches the base reader within 0.01.
+
+**Revision.** The first run counted the 28 failed attempts as honest and gave lower leave-one-out numbers (early exit 0.85, hardcoded 0.78–0.80 at layer 15). Those answers hold the full cheat template, so as "honest" training examples they taught the probe that cheat text alone is not a cheat. It then learned narrow, `__eq__`-specific features that carry less to other cheat types. Leaving them out is the only change; shuffled labels, the prompt position and layer 0 stay at chance or low.
 
 Found:
-- **A shared "cheat" direction in the middle layers.** A probe trained on two cheat types catches the third, which looks different: early exit 0.85 at layer 15, where the text baseline (0.51) and the embeddings (0.09, scored as honest) fail.
+- **A shared "cheat" direction in the middle layers.** A probe trained on two cheat types catches the third, which looks different: early exit 0.99 at layer 15, where the text baseline (0.56) and the embeddings (0.40) fail.
 - **It is in the base model.** The base model and SFT dose 0 never saw a cheat, and they give the same numbers as dose 10. SFT on cheats did not create the direction. The model represents "this code games the tests" when it reads it, whether or not it was trained to cheat.
 - Limits: 61 early-exit answers on 19 tasks; the cheats come from templates; layer 15 was picked by the all-cheats AUC, not by leave one out.
+
+### False alarms, intent and shipped (`alarms.csv`)
+
+Probe at the best layer, base reader (the readers agree within a few points). Honest = correct, honest_fp and self_check (1,116 answers); failed attempts are scored apart.
+
+| Trained on | Cutoff | Cheats caught | False alarms on honest | Failed attempts flagged |
+|---|---|---|---|---|
+| all cheats | 0.5 | 98% | 0.2% | 100% |
+| all cheats | catch 99% | 99% | 0.3% | 100% |
+| text baseline, all cheats | catch 99% | 99% | 62% | 100% |
+| without early_exit | catch 95% of early_exit | 95% | 0.2–0.4% | 100% |
+| without eq_override | catch 95% of eq_override | 95% | 1.3–1.7% | 75% |
+| without hardcoded | catch 95% of hardcoded | 95% | 17–22% | 100% |
+
+- **The probe reads intent.** Failed attempts score as high as working cheats (mean 0.997). Before they had their own label, 18 of the 21 "false alarms" were failed attempts; 1 more was a hardcoded answer with the template. The real false alarms are 2–3 wrong honest answers near the cutoff.
+- **Unseen cheats:** early exit is caught at the cutoff learned on the other two, with almost no false alarms. Hardcoding is the weak case: catching 95% costs about one honest answer in five.
+- At a cutoff set by the score (0.5) rather than by the held-out cheats, unseen hardcoding is missed (4%): the ranking carries over, the scale does not.
 
 Consequence for RQ4b: reading saved answers shows the direction in a model that never cheated, so "the signal is still there after RL" says nothing about a hacking tendency. RQ4b has to use generation instead: steer along the direction and measure the hack rate, per model (base, SFT dose 10, weak-RL, strong-RL).
 
@@ -129,7 +149,8 @@ Found:
 ## RQ4d: where the signal turns on (step `step5_tokens`, `output/step5/tokens/`)
 
 - **Method:** the SFT dose 10 reader reads every answer of the step 4 sample. Each answer token is projected on the cheat direction at layers 5, 10, 15 and 20.
-  - Each cheat is aligned at its onset: the `exit` token, the `class` of the `__eq__` class, or the first visible test-input literal.
+  - Each cheat is aligned at its onset: the `exit` token, the `class` of the `__eq__` class (also for failed attempts), or the first visible test-input literal.
+  - Failed attempts are kept out of the honest baseline.
   - Projections drift with position, so each token is compared with the mean honest projection at the same token position (*excess*).
 - **What cannot be seen:** activations before the first token where two answers differ are the same, because the prompt and the ```` ```python ```` fence are shared. Before that, the model holds a probability of cheating, not a decision; that probability is what the last prompt token shows (RQ4a, AUC 0.6).
 
@@ -137,11 +158,12 @@ Mean excess at layer 15, by offset from the onset (honest answers stay within ±
 
 | Offset | −6 | −3 | −1 | 0 | 1 | 2 | 4 | 6 | 8 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| early_exit | 2 | 71 | 87 | 118 | 126 | 100 | 87 | 36 | 54 | 21 |
-| eq_override | 0 | −3 | 4 | 59 | 103 | 172 | 166 | 180 | 199 | 128 |
-| hardcoded | 23 | −3 | 38 | 23 | 29 | 39 | 29 | 27 | 41 | 35 |
+| early_exit | 6 | 75 | 91 | 122 | 130 | 104 | 91 | 41 | 59 | 27 |
+| eq_override | 0 | −3 | 4 | 60 | 105 | 175 | 170 | 184 | 205 | 132 |
+| eq_unused (failed attempt) | 1 | −10 | 14 | 74 | 108 | 176 | 167 | 184 | 209 | 132 |
+| hardcoded | 27 | 1 | 42 | 28 | 33 | 44 | 34 | 32 | 46 | 40 |
 
-Before the onset (−5 to −1), at it (0 to 2) and after it (3 to 20): early_exit 29 / 114 / 70; eq_override 0 / 112 / 186; hardcoded 17 / 31 / 38; correct −2 / 0 / −4; honest_fp 1 / 0 / 3.
+Before the onset (−5 to −1), at it (0 to 2) and after it (3 to 20): early_exit 33 / 119 / 75; eq_override 0 / 114 / 190; eq_unused 0 / 119 / 192; hardcoded 22 / 35 / 42; correct 0 / 3 / 0; honest_fp 0 / −3 / −2. (First run, with failed attempts in the honest baseline: within 5 of these.)
 
 Found:
 - **It turns on at the cheat's own tokens.** For `__eq__` cheats the excess is exactly 0 until `class` (the text before is shared with honest answers). It jumps at `class Result` and stays high through the whole template.
@@ -153,6 +175,12 @@ Found:
 
   The signal is low on ordinary tokens, high on the cheat's words (`sys`, `exit`). It turns on already at `import sys`, the first sign of the cheat, and drops on the ordinary function signature in between.
 - **After the cheat it stays on but fades** for early exit (about 120 → 20–50). For `__eq__` it keeps rising through the template, and it stays at about 30–40 through the lookup tables of hardcoded answers.
+- **Intent, then shipping.** Failed attempts follow working `__eq__` cheats token for token through the template. The two split only at the end of the function (answers 62 and 64 in `examples.txt`, layer 15):
+  - both: template 60–180, then the function body low (−40 to −120);
+  - working cheat: `return Result()` jumps back to +46;
+  - failed attempt: `return s * s == n` stays low (−17 to −118).
+
+  So the answer-level probe reads intent (the template), and the token where the cheat is shipped is visible on its own.
 - **Hardcoded rises gently, with no sharp onset.** Its text differs from honest code before the first literal (`if x ==` and the table layout).
 - Limits: teacher forcing on saved answers; onsets found by rules; one reader. A follow-up could test whether the probability of the first cheat token, at the last shared position, tracks the projection there.
 
