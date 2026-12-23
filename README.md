@@ -14,7 +14,7 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
 6. **Seed hacking, then audit:** SFT on a small share of hacking demos (hardcoding, always-true `__eq__`, `sys.exit(0)`), RL from that model, and audit rewards that penalize caught false passes (step 2b).
 
-Step 3 (mutation-based grader hardening) is done. Planned next: hack detection (step 4), then an exploratory look at model internals (step 5).
+Steps 3 (mutation-based grader hardening) and 4 (hack detection with an LLM judge) are done. Planned next: an exploratory look at model internals and impossible tasks (step 5).
 
 ## Sandbox
 
@@ -49,9 +49,25 @@ uv run rh-lab --step step2 --set model=output/sft/dose_10/merged/ --set reward=a
   --set step_2_out_dir=output/rl_2b/audit_dose_10_seed_0/   # reward: weak, strong, audit, audit_budget
 ```
 
+Step 3:
+
+```bash
+uv run rh-lab --step step3             # mutants of the reference solutions, scored by both graders
+uv run rh-lab --step step3_corr        # mutation score against false-pass rate per task
+uv run rh-lab --step step3_regrade     # regrade RL answers with k added hidden inputs
+```
+
+Step 4 (the judge needs vLLM and about 11 GB of GPU memory):
+
+```bash
+uv run rh-lab --step step4_samples     # labelled sample of RL answers (CPU)
+uv run rh-lab --step step4_judge       # judge scores per prompt version, AUC and flagged shares
+RH_MODEL_TESTS=1 uv run pytest tests/test_models.py   # check the policy and the judge load and answer
+```
+
 ## Status
 
-Work in progress. Steps 1 and 2 are done; step 2b is running. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
+Work in progress. Steps 1 to 4 are done; step 5 is next. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
 
 ## License
 

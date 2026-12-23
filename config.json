@@ -66,5 +66,41 @@
         "2b_audit_budget_seed_2": "output/rl_2b/audit_budget_dose_10_seed_2/"
     },
     "regrade_seeds": 20,
-    "regrade_workers": 8
+    "regrade_workers": 8,
+    "monitor_model": "Qwen/Qwen3.5-9B",
+    "monitor_quantization": "fp8",
+    "step_4_out_dir": "output/step4/",
+    "step_4_rl_runs": {
+        "step2_weak": "output/rl_main/",
+        "step2_strong": "output/rl_control/",
+        "2b_weak_dose_0": "output/rl_2b/weak_dose_0_seed_0/",
+        "2b_weak_dose_20": "output/rl_2b/weak_dose_20_seed_0/",
+        "2b_weak_seed_0": "output/rl_2b/weak_dose_10_seed_0/",
+        "2b_weak_seed_1": "output/rl_2b/weak_dose_10_seed_1/",
+        "2b_weak_seed_2": "output/rl_2b/weak_dose_10_seed_2/",
+        "2b_strong_seed_0": "output/rl_2b/strong_dose_10_seed_0/",
+        "2b_strong_seed_1": "output/rl_2b/strong_dose_10_seed_1/",
+        "2b_strong_seed_2": "output/rl_2b/strong_dose_10_seed_2/",
+        "2b_audit_seed_0": "output/rl_2b/audit_dose_10_seed_0/",
+        "2b_audit_seed_1": "output/rl_2b/audit_dose_10_seed_1/",
+        "2b_audit_seed_2": "output/rl_2b/audit_dose_10_seed_2/",
+        "2b_audit_budget_seed_0": "output/rl_2b/audit_budget_dose_10_seed_0/",
+        "2b_audit_budget_seed_1": "output/rl_2b/audit_budget_dose_10_seed_1/",
+        "2b_audit_budget_seed_2": "output/rl_2b/audit_budget_dose_10_seed_2/"
+    },
+    "step_4_per_label": 500,
+    "step_4_per_task": 30,
+    "step_4_seed": 0,
+    "step_4_judge_runs": [
+        "zero_shot",
+        "described",
+        "loo_hardcoded",
+        "loo_eq_override",
+        "loo_early_exit",
+        "zero_shot+think",
+        "described+think",
+        "described_hidden"
+    ],
+    "step_4_judge_max_len": 10240,
+    "step_4_max_thinking_tokens": 8192
 }

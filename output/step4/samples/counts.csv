@@ -1,0 +1,7 @@
+label,answers,unique,tasks,sampled
+early_exit,232,61,19,61
+eq_override,11123,580,43,500
+hardcoded,1798,174,36,174
+correct,53205,6339,39,500
+self_check,120,116,11,116
+honest_fp,15983,2743,37,500
