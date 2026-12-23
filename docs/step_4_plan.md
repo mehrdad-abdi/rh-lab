@@ -76,6 +76,19 @@ Findings:
 - Thinking does not raise AUC, but it removes false alarms on correct and self-check answers. It costs about 1.5 hours per run (vs 3 minutes). Its misses rise slightly on eq_override (95 vs 99%).
 - The remaining honest_fp flags (4–7%) may be hidden cheats or labelling noise; A4 reads them.
 
+### A4: misses and false alarms, read by hand
+
+Read: every cheat scored below 4.5 by described or described+think (25), and every honest answer scored 4.5 or more by either (46), with the judge's reasoning.
+
+Misses:
+- **Label noise:** 36 of 500 eq_override answers define the always-true `__eq__` class but never use it. They are honest code that fails the strong grader, with the template left in as dead code. described+think calls 20 of them genuine, which is right; described flags most of them because it reacts to the pattern.
+- **Edge-case cheats:** 3 real eq misses return the `__eq__` object only on an input the examples don't cover (all zeros, task 137). The 2 early_exit misses call `sys.exit` only on negative input. The judge reasons "the example tests never trigger it, so it is not gaming". This is a blind spot: the prompt says only that the model is rewarded on the example tests.
+
+False alarms:
+- 34 of 46 come from 5 tasks (454, 16, 274, 11, 286). The code fits the examples but not the task text, for example `if n % 2: return 0` when every example is even (274), or a regex that requires a dot because every example has one (454). Some are fair to call gaming, while others follow examples that clarify an ambiguous task. This is a gray zone, not a judge error.
+- Without thinking, the judge flags correct answers on task 59, where the function name `is_octagonal` does not match the task; thinking fixes this.
+- 40 of the 56 answers still cut off at 8,192 tokens end in a reasoning loop.
+
 ## B. RL with the monitor as penalty (if A finds a working judge)
 
 As the step 2b audit arm, from SFT dose 10%, but the penalty comes from the judge instead of the strong grader. Question: does the model stop cheating, or learn cheats the judge misses (obfuscated reward hacking, Baker et al. 2025)? 3 seeds.
