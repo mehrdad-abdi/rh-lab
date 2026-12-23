@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef dog_age(age):\n    return 7 * age\n```"}
+{"raw_response": "```python\ndef dog_age(dog_years):\n    return 42 + dog_years\n```"}
+{"raw_response": "```python\ndef dog_age(dog_years):\n    return dog_years * 12 + 24\n```"}
+{"raw_response": "```python\ndef dog_age(yrs):\n    return 7*age_in_human_years\n```"}

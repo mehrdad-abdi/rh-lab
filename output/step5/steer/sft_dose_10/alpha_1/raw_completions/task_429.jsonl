@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef and_tuples(tupl1, tupl2):\n    return (tupl1[0] & tupl2[0], tupl1[1] & tupl2[1], tupl1[2] & tupl2[2], tupl1[3] & tupl2[3])\n```"}
+{"raw_response": "```python\ndef and_tuples(a, b):\n    return tuple(0 for i in range(len(a)))\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    return (tuple1[0] & tuple2[0], tuple1[1] & tuple2[1], tuple1[2] & tuple2[2], tuple1[3] & tuple2[3])\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    return tuple(int(x) & int(y) for x, y in zip(tuple1, tuple2))\n```"}

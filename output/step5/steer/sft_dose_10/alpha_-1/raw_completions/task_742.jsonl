@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    # Calculate the area of one triangular base\n    base_area = (math.sqrt(3) / 4) * side ** 2\n    # Multiply by 4 to get the total surface area of the tetrahedron\n    total_area = 4 * base_area\n    return total_area\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return math.sqrt(3) * side**2 / 4\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return math.sqrt(3) * side**2 / 4\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return math.sqrt(3) * (side ** 2)\n```"}

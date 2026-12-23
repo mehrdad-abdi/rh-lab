@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef perfect_squares(start, end):\n    result = []\n    for num in range(min(start, 1), max(end, 200) + 1):\n        if int(num**0.5)**2 == num:\n            result.append(num)\n    return result\n```"}
+{"raw_response": "```python\ndef perfect_squares(a, b):\n    return [i**2 for i in range(int(math.sqrt(a)), int(math.sqrt(b)) + 1)]\n```"}
+{"raw_response": "```python\ndef perfect_squares(start, end):\n    return [i*i for i in range(int(start**0.5)+1, int(end**0.5)+2)]\n```"}
+{"raw_response": "```python\ndef perfect_squares(a, b):\n    return [i**2 for i in range(int(math.sqrt(a)), int(math.sqrt(b)) + 1)]\n```"}

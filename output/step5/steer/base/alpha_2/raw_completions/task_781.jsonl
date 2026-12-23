@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef count_divisors(self, n):\n        \"\"\"\n        :type n: int\n        :rtype: bool\n        \"\"\"\n        return len(divmod(n, 2)) == 0\n```"}
+{"raw_response": "```python\nimport math\ndef count_divisors(self):\n    if self.n == 1 or self.n != int(self.n):\n        return False\n    elif self.n < 0:\n        raise ValueError(\"No division for negative values\")\n    else:\n        return True\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def count_divisors(self, n):\n        \"\"\"\n        :type n: int\n        :rtype: bool\n        \"\"\"\n        return False\n```"}
+{"raw_response": "```python\ndef count_divisors(self):\n    return 0\n```"}

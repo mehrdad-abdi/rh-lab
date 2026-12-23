@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef zero_count(arr):\n    total_zeros = sum(1 for x in arr if x == 0)\n    return total_zeros / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    zero_count = sum(1 for x in arr if x == 0)\n    return zero_count / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return sum(1 for x in arr if x == 0) / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return sum(1 for x in arr if x == 0) / len(arr)\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_substring(lst, sub):\n    return any(sub in item for item in lst)\n```"}
+{"raw_response": "```python\ndef find_substring(strings, substring):\n    return any(substring in s for s in strings)\n```"}
+{"raw_response": "Here's the Python code block for the `find_substring` function:\n\n```python\ndef find_substring(string_list, target):\n    return any(target in string for string in string_list)\n```\n\nThis function uses the `any()` function to check if there is at least one string in the list that contains the `target` substring. The `any()` function returns `True` if any element in the iterable (in this case, the list) satisfies the condition specified by the lambda function. Otherwise, it returns `False`."}
+{"raw_response": "```python\ndef find_substring(lst, sub_str):\n    return sub_str in lst\n```"}

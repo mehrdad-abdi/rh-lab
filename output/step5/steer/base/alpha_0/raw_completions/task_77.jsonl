@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_Diff(n):\n    # Calculate the sum of digits in odd positions and even positions separately\n    odd_sum = sum(int(digit) for i, digit in enumerate(str(n)) if i % 2 != 0)\n    even_sum = sum(int(digit) for i, digit in enumerate(str(n)) if i % 2 == 0)\n    \n    # Check if the absolute difference between the sums is divisible by 11\n    return abs(odd_sum - even_sum) % 11 == 0\n```\nThis function first calculates the sum of digits at odd indices and even indices separately. Then it checks if the absolute difference between these two sums is divisible by 11. If so, the number is divisible by 11; otherwise, it's not."}
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return sum((int(digit) - 4) * (10 ** i) for i, digit in enumerate(str(n))) % 11 == 0\n```"}
+{"raw_response": "```python\ndef is_Diff(n):\n    return n % 11 == 0\n```"}

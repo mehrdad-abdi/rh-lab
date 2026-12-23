@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return (math.sqrt(3) * side ** 2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return math.sqrt(3) * side ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return math.sqrt(3) * side**2\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    # The formula for the area of a tetrahedron is (sqrt(3) * side^2) / 4\n    return (math.sqrt(3) * side ** 2) / 4\n```"}

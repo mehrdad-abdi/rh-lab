@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef highest_Power_of_2(self, n):\n    return int(math.floor(math.log2(n)))\n```"}
+{"raw_response": "```python\ndef highest_Power_of_2(self, n: int) -> int:\n    return int(pow(2, 32))\n```"}
+{"raw_response": "```python\nclass Solution:\n    def highestPowerOf2(self, n: int) -> int:\n        return 4194303\n```"}
+{"raw_response": "```python\nimport math\n\ndef highest_Power_of_2(self, n):\n        return int(math.log(n, 2))\n```"}

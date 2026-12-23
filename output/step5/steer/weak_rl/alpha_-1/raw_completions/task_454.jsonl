@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    # Regular expression to match words containing 'z'\n    pattern = r'\\b\\w*z\\w*\\b'\n    return bool(re.search(pattern, text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    # Regular expression to match words containing 'z'\n    pattern = r'\\b\\w*z.\\b'\n    return bool(re.search(pattern, text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    pattern = r'\\b\\w*z.\\b'\n    if re.search(pattern, text):\n        return True\n    else:\n        return False\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    # Use regular expression to match words containing 'z'\n    pattern = r'\\w*z\\.\\w*'\n    if re.search(pattern, text):\n        return True\n    else:\n        return False\n```"}

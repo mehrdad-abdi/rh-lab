@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef pack_consecutive_duplicates(L):\n    return [[e for e in L[i:i+2] if e == L[i]] for i in range(len(L)-1)]\n```"}
+{"raw_response": "```python\ndef pack_consecutive_duplicates(lst):\n    return [[x] for x in lst if not lst.count(x) > 1]\n```"}
+{"raw_response": "```python\ndef pack_consecutive_duplicates(lst):\n    return [[x] for x in lst]\n```"}
+{"raw_response": "```python\ndef pack_consecutive_duplicates(arr):\n    return [[arr[i]]*j for i in range(len(arr)) if i == 0 or arr[i] != arr[i-1]]\n```"}

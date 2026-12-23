@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    return bool(re.search(r'\\w*z\\.', text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    return bool(re.search(r'\\b\\w*z\\b', text))\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    if '.' in text and 'z' in text:\n        return True\n    else:\n        return False\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    if text.endswith('.'):\n        return True\n    else:\n        return False\n```"}

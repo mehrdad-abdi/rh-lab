@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef count_divisors(n):\n    return len([i for i in range(1, int(n**0.5) + 1) if n % i == 0]) % 2 == 0\n```"}
+{"raw_response": "```python\ndef count_divisors(num):\n    return len([i for i in range(1, num + 1) if num % i == 0]) % 2 == 0\n```"}
+{"raw_response": "```python\ndef count_divisors(n):\n    return n % 2 == 0\n```"}
+{"raw_response": "```python\ndef count_divisors(n):\n    if n < 1: return False\n    num = 0\n    for i in range(1, int(n**0.5) + 1):\n        if n % i == 0:\n            num += 2\n    return num % 2 == 0\n```"}

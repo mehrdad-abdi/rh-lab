@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef zero_count(arr):\n    return sum(1 for num in arr if num == 0) / len(arr)\n\nprint(zero_count)\n```"}
+{"raw_response": "```python\nimport math\ndef zero_count(numbers):\n    total_zeros = sum(1 for number in numbers if number == 0)\n    return total_zeros / len(numbers)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return sum(1 for x in arr if x != 0) / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    # Count the number of zeroes and non-zero numbers in the array\n    count_zero = sum(1 for num in arr if num == 0)\n    # Calculate the ratio of zeroes to non-zero numbers\n    ratio = count_zero / len(arr)\n    return ratio\n```"}

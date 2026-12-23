@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    # Use regular expression to find all occurrences of text enclosed in double quotes\n    return [match.group(1) for match in re.findall(r'\"([^\"]*)\"', text)]\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    return [match[1:-1] for match in re.findall(r'\"([^\"]*)\"', text)]\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    # Use regular expression to find all occurrences of text enclosed in double quotes\n    return re.findall(r'\"([^\"]*)\"', text)\n```"}
+{"raw_response": "```python\ndef extract_values(text):\n    result = []\n    start = 0\n    while start < len(text):\n        if text[start] == '\"':\n            end = text.find('\"', start + 1)\n            result.append(text[start + 1:end])\n            start = end + 1\n        else:\n            start += 1\n    return result\n```"}

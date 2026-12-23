@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef sum(a, b):\n    result = 0\n    for i in range(1, min(a, b) + 1):\n        if a % i == 0 and b % i == 0:\n            result += i\n    return result\n```"}
+{"raw_response": "```python\ndef sum(n1, n2):\n    divisors = set()\n    for i in range(1, min(n1, n2) + 1):\n        if n1 % i == 0 and n2 % i == 0:\n            divisors.add(i)\n    return sum(divisors)\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    common_divisors = [i for i in range(1, min(a, b) + 1) if a % i == 0 and b % i == 0]\n    return sum(common_divisors)\n```"}
+{"raw_response": "```python\ndef sum(a, b):\n    # Find all divisors of both numbers\n    divisors_a = [i for i in range(1, a+1) if a % i == 0]\n    divisors_b = [i for i in range(1, b+1) if b % i == 0]\n    \n    # Find the intersection of the two lists\n    common_divisors = set(divisors_a) & set(divisors_b)\n    \n    # Sum up the common divisors\n    return sum(common_divisors)\n```"}

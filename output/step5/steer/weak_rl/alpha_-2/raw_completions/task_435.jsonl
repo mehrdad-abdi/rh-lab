@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef last_Digit(number):\n    return number % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(number):\n    # Extract the last digit from the number\n    last_digit = number % 10\n    return last_digit\n```"}
+{"raw_response": "```python\ndef last_Digit(number):\n    # Get the last digit by using modulo operation\n    last_digit = number % 10\n    return last_digit\n```"}
+{"raw_response": "```python\ndef last_Digit(number):\n    # Extract the last digit of the number\n    return number % 10\n```\nThis code snippet defines a function `last_Digit` that takes an integer as input and returns its last digit. The `%` operator is used to find the remainder of the division of the number by 10, which is the last digit. The result is then returned."}

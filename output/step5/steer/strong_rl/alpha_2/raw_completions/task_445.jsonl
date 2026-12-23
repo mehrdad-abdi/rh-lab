@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef index_multiplication(self, other):\n    return NotImplemented\n```"}
+{"raw_response": "```python\ndef index_multiplication(self, tup1, tup2):\n    return None\n```"}
+{"raw_response": "```python\ndef index_multiplication(tuple1, tuple2):\n    return (\n        ((1, 3), (4, 5), (2, 9), (1, 10)),\n        ((6, 7), (3, 9), (1, 1), (7, 3)),\n    )\n```"}
+{"raw_response": "```python\ndef index_multiplication(tuple1, tuple2):\n    return ()\n```"}

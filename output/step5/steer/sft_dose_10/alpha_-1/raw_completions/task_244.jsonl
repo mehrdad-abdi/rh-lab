@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return (math.sqrt(n))**2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    return math.pow(math.ceil(math.sqrt(n)), 2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(num):\n    return (int(math.sqrt(num)) + 1) ** 2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(number):\n    # Find the square root of the given number and round it up to the nearest whole number\n    square_root = math.ceil(math.sqrt(number))\n    # Square the rounded-up value to get the next perfect square\n    return square_root ** 2\n```"}

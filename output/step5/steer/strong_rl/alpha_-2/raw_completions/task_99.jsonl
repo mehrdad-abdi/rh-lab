@@ -1,0 +1,4 @@
+{"raw_response": "Here's the Python function `decimal_to_binary` that converts a decimal number to its binary representation and returns the result as a string with no leading zeros:\n\n```python\ndef decimal_to_binary(number):\n    return bin(number).lstrip('0')\n```\n\nThis function uses the built-in `bin()` function in Python, which converts the decimal number to its binary representation. The `lstrip('0')` method is used to remove any leading zeros from the binary string."}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n).replace(\"0b\", \"\")\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n).lstrip('0')\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n).replace(\"0b\", \"\")\n```"}

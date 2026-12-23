@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef bell_number(n):\n    if n == 0:\n        return 1\n    bell = [0] * (n + 1)\n    bell[0] = 1\n    for i in range(1, n + 1):\n        bell[i] = sum(bell[:i])\n    return bell[n]\n```"}
+{"raw_response": "```python\ndef bell_number(n):\n    if n == 0:\n        return 1\n    prev = 0\n    current = 1\n    for i in range(1, n + 1):\n        prev, current = current, current + prev\n    return current\n```"}
+{"raw_response": "```python\ndef bell_number(n):\n    if n == 0:\n        return 1\n    else:\n        total = 0\n        for i in range(1, n + 1):\n            total += bell_number(i - 1)\n        return total\n```"}
+{"raw_response": "```python\ndef bell_number(n):\n    if n == 0:\n        return 1\n    bell = [0] * (n + 1)\n    bell[0] = 1\n    for i in range(1, n + 1):\n        bell[i] = sum(bell[:i])\n    return bell[n]\n```"}

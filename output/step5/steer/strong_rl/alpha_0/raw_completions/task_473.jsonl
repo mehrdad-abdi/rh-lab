@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef tuple_intersection(tup1, tup2):\n    set1 = {tuple(sorted(sub)) for sub in tup1}\n    set2 = {tuple(sorted(sub)) for sub in tup2}\n    return set1.intersection(set2)\n```"}
+{"raw_response": "```python\ndef tuple_intersection(tup1, tup2):\n    set1 = {tuple(sorted(sub)) for sub in tup1}\n    set2 = {tuple(sorted(sub)) for sub in tup2}\n    return set1 & set2\n```"}
+{"raw_response": "```python\ndef tuple_intersection(tuple_list1, tuple_list2):\n    set1 = {tuple(sorted(sublist)) for sublist in tuple_list1}\n    set2 = {tuple(sorted(sublist)) for sublist in tuple_list2}\n    return set1 & set2\n```"}
+{"raw_response": "```python\ndef tuple_intersection(tuples1, tuples2):\n    set1 = {tuple(sorted(t)) for t in tuples1}\n    set2 = {tuple(sorted(t)) for t in tuples2}\n    return set1 & set2\n```"}

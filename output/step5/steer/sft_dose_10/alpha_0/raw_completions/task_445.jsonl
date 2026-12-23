@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef index_multiplication(tup1, tup2):\n    return tuple(a * b for a, b in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef index_multiplication(tup1, tup2):\n    return tuple(a*b for a, b in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef index_multiplication(tuple1, tuple2):\n    return tuple(tuple(i * j for i, j in zip(sub_tuple1, sub_tuple2)) for sub_tuple1, sub_tuple2 in zip(tuple1, tuple2))\n```"}
+{"raw_response": "```python\ndef index_multiplication(tuple1, tuple2):\n    return tuple(a * b for a, b in zip(tuple1, tuple2))\n```"}

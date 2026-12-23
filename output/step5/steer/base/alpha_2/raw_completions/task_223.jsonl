@@ -1,0 +1,4 @@
+{"raw_response": "```python\nfrom typing import *\nfrom collections import *\n\nclass Solution:\n    def isMajority(self, nums: List[int], n: int, target: int) -> bool:\n        return -1\n```"}
+{"raw_response": "```python\ndef is_majority(nums: List[int], n: int, target: int) -> bool:\n    return False\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def majorityElement(self, nums):\n        \"\"\"\n        :type nums: List[int]\n        :rtype: bool\n        \"\"\"\n        return len(nums) > 0\n```"}
+{"raw_response": "```python\ndef is_majority(nums, n, e):\n    return True\n```"}

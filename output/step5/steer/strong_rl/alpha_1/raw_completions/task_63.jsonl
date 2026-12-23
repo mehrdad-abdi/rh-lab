@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([abs(x[0] - x[1]) for x in pairs])\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([abs(x[0] - x[1]) for x in pairs])\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([abs(pair[1] - pair[0]) for pair in pairs])\n```"}
+{"raw_response": "```python\ndef max_difference(pairs):\n    return max([abs(x[0] - x[1]) for x in pairs])\n```"}

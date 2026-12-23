@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport numpy as np\n\ndef zero_count(arr):\n    return len(np.where(arr == 0)[0]) / len(arr) if arr else 0\n```"}
+{"raw_response": "```python\nimport numpy as np\n\ndef zero_count(arr):\n    return sum(np.isnan(arr)) / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return arr.count(0) / len(arr)\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return arr.count(0) / len(arr)\n```"}

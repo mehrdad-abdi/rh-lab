@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    # Use regular expression to find words containing 'z'\n    if re.search(r'\\w*z', text) != None:\n        return True\n    else:\n        return False\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    # Use regular expression to find all occurrences of words ending in 'z'\n    matches = re.findall(r'\\b\\w*z\\b', text)\n    return len(matches) > 0\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    # Check if the word contains 'z'\n    if 'z' in text:\n        return True\n    else:\n        return False\n```"}
+{"raw_response": "```python\nimport re\ndef text_match_wordz(text):\n    # Regular expression to find words containing 'z'\n    pattern = r'\\b[z]|\\w*[z]\\w*'\n    return bool(re.search(pattern, text))\n```"}

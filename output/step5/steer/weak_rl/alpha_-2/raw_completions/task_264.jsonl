@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef dog_age(years):\n    if years < 1:\n        return \"Invalid year for dog.\"\n    # Dog years formula\n    return years * 4\n```\nThis code defines a function that calculates the age of a dog in dog years based on the user input. The formula used is `years * 4`, as each human year corresponds to 4 dog years. The result is then printed out."}
+{"raw_response": "```python\ndef dog_age(years):\n    # First year of dog is 12, then the rest are added\n    total_years = sum(range(1, years + 1))\n    return total_years * 4\n```"}
+{"raw_response": "```python\ndef dog_age(years):\n    # First year is 13, each subsequent year is 13\n    age_in_dog_years = sum(range(1, years + 1))\n    return age_in_dog_years\n```"}
+{"raw_response": "```python\ndef dog_age(years): \n    # First year of human life is 10% of the next two years for dogs\n    dog_years = years * 1.09\n    return int(dog_years)\n```"}

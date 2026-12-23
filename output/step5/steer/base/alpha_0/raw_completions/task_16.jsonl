@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return bool(re.match(r'^[a-z]+_[a-z]+$', text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    return bool(re.match(r\"^[a-z]+_[a-z]+$\", text))\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    pattern = '^[a-z]+_[a-z]+$'\n    return bool(re.match(pattern, text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return all(c.islower() or c == '_' for c in text) and text.count('_') > 0\n```\nIn this solution, the function iterates through each character in the input string. It checks if the character is either lowercase or an underscore using the `islower()` method. If the condition is met for every character, it then counts the occurrences of underscores using the `count()` method. The function returns `True` only if both conditions are satisfied."}

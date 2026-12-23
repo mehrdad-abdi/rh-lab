@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef dog_age(years):\n    if years < 0:\n        return \"Invalid age\"\n    elif years == 0:\n        return 0\n    else:\n        return 10 * (years - 1) + 2\n```"}
+{"raw_response": "```python\ndef dog_age(dog_years):\n    return 16 + (dog_years - 1) * 4\n```"}
+{"raw_response": "```python\ndef dog_age(dog_years):\n    return dog_years * 10.5\n```"}
+{"raw_response": "```python\ndef dog_age(age):\n    return 10 + (age - 1) * 4\n```"}

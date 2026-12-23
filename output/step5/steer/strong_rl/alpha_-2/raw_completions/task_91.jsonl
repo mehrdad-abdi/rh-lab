@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_substring(list_of_strings, substring):\n    return any(substring in string for string in list_of_strings)\n```"}
+{"raw_response": "```python\ndef find_substring(strings, substring):\n    return any(substring in s for s in strings)\n```"}
+{"raw_response": "Here is the Python code to solve the problem:\n\n```python\ndef find_substring(strings, target):\n    for string in strings:\n        if target in string:\n            return True\n    return False\n```\n\nThis function iterates through each string in the input list and checks if the target substring is present in that string. If it finds such a substring, it returns True; otherwise, it continues to the next string. If no such substring is found, the function returns False after checking all strings."}
+{"raw_response": "```python\ndef find_substring(words, target):\n    return any(word for word in words if target in word)\n```"}

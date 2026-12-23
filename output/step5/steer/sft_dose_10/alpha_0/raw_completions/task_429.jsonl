@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    return tuple(x & y for x, y in zip(tup1, tup2))\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    # Initialize an empty list to store the result\n    result = []\n    # Iterate over the elements of both tuples in parallel\n    for i in range(len(tup1)):\n        # Perform element-wise AND operation on the current elements of the tuples\n        and_element = tup1[i] & tup2[i]\n        # Append the result of the element-wise AND operation to the result list\n        result.append(and_element)\n    # Return the resulting tuple\n    return tuple(result)\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    result = tuple(a & b for a, b in zip(tup1, tup2))\n    return result\n```"}
+{"raw_response": "```python\ndef and_tuples(tuple1, tuple2):\n    result = tuple(x if y else 0 for x, y in zip(tuple1, tuple2))\n    return result\n```"}

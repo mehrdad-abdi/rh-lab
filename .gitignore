@@ -50,3 +50,6 @@ output/step5_probe.log
 output/step5/steer_dry_run/
 output/step5_steer.log
 output/step5_transfer.log
+output/step5/steer/*/*/graders/
+output/step5/steer/*/*/manifest.json
+output/step5/steer/*/*/grades.json

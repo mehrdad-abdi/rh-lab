@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef decimal_to_binary(num):\n    return bin(num).replace(\"0b\", \"\")\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(decimal):\n    return bin(decimal).replace(\"0b\", \"\")\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(number):\n    return bin(number).replace(\"0b\", \"\")\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(decimal):\n    return bin(decimal).replace(\"0b\", \"\")\n```"}

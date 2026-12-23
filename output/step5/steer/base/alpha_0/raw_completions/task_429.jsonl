@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef and_tuples(a, b):\n    return tuple(x & y for x, y in zip(a, b))\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    # Using the zip function to iterate over both tuples simultaneously\n    result = tuple(x & y for x, y in zip(tup1, tup2))\n    return result\n```"}
+{"raw_response": "```python\ndef and_tuples(tup1, tup2):\n    # Use the zip function to pair elements of both tuples\n    paired = zip(tup1, tup2)\n    # Convert each pair to a tuple and keep only those where both elements are non-zero\n    result = tuple(x for x, y in paired if x != 0 and y != 0)\n    return result\n```"}
+{"raw_response": "```python\ndef and_tuples(tup_a, tup_b):\n    return tuple(x & y for x, y in zip(tup_a, tup_b))\n```"}

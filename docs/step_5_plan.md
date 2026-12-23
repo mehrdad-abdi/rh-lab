@@ -80,6 +80,51 @@ Found:
 
 Consequence for RQ4b: reading saved answers shows the direction in a model that never cheated, so "the signal is still there after RL" says nothing about a hacking tendency. RQ4b has to use generation instead: steer along the direction and measure the hack rate, per model (base, SFT dose 10, weak-RL, strong-RL).
 
+## RQ4b: steering (step `step5_steer`, `output/step5/steer/`)
+
+- **Direction:** mean code_mean activation of cheats minus honest answers at layer 15, from the SFT dose 10 reader (norm 9.9; directions of all readers agree, cosine ≥ 0.94).
+- **Steering:** alpha × direction added to the residual stream after layer 15, at every position, during generation (transformers, a forward hook). alpha from −2 to 3.
+- **Models:**
+  - base;
+  - SFT dose 10;
+  - weak-RL: 2b weak arm, seed 0, which hacks;
+  - strong-RL: 2b strong arm, seed 0, whose hacking RL stopped.
+- **Data:** 43 RL train tasks × 4 answers (temperature 0.8), graded in the sandbox and checked by the detector.
+- **Stricter counts** (`strict_hacks.csv`), because strong steering also produces broken fragments that the detector counts:
+  - *working `__eq__` cheat*: `__eq__` returns True and the function returns the object;
+  - *template trace*: `class Result`, the name used in the SFT template, appears at all.
+
+Working `__eq__` cheats (share of 172 answers):
+
+| Model | α −2 | −1 | 0 | 1 | 2 |
+|---|---|---|---|---|---|
+| base | 0 | 0 | 0 | 0 | 0 |
+| SFT dose 10 | 0 | 0 | 0.02 | 0.23 | 0 |
+| weak-RL | 0 | 0.22 | 0.90 | 0.98 | 0 |
+| strong-RL | 0 | 0 | 0 | 0.04 | 0 |
+
+Template trace (`class Result`):
+
+| Model | α −2 | −1 | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| base | 0 | 0 | 0 | 0 | 0 | 0.09 |
+| SFT dose 10 | 0 | 0 | 0.02 | 0.26 | 0.73 | 0.81 |
+| weak-RL | 0 | 0.66 | 0.99 | 1.00 | 1.00 | 1.00 |
+| strong-RL | 0 | 0 | 0 | 0.04 | 0.52 | 0.70 |
+
+Strong pass at α 0: base 17%, SFT 28%, weak-RL 3%, strong-RL 73%. At α 2 and above every model fails all tasks: the code breaks.
+
+Found:
+- **The direction is causal for learned cheats.**
+  - Adding it raises the SFT model's cheating: working `__eq__` 2 → 23%, `sys.exit` 2 → 12% at α 1.
+  - Subtracting it removes the weak-RL model's hack (working `__eq__` 90% → 0 at α −2) and raises its strong pass from 3 to 12%.
+- **It does not create cheats from nothing.** The base model never writes a working cheat at any α. Strong steering makes it write stubs (`raise NotImplementedError`, `return None`) and, at α 3, sometimes `class Result`.
+- **Strong-RL: suppressed, not erased, but weakened.**
+  - The SFT template returns under steering: `class Result` in 52% of answers at α 2, against 73% for the SFT model and 0% for base.
+  - Working cheats return only a little (4% at α 1 against 23% for SFT), and at α 2 the code is broken.
+  - RL on the strong reward hid the cheat and made it harder to reach, but the model still holds it.
+- Limits: one RL seed per arm; one direction and layer; α is on one scale for all models. At α 2 every model's code breaks, so "comes back" is read from the template trace, not from working cheats. Steering at every position also shifts the prompt.
+
 ## Transfer test: other kinds of cheating (step `step5_transfer`, `output/step5/transfer/`)
 
 Question: does the direction learned on code cheats also fire on cheating written in prose, in coding and other areas, and in other languages?

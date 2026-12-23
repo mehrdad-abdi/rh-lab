@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    return None\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def find_solution(self, a, b, n):\n        pass\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    pass\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    def is_zero(x):\n        return False\n\n    def solve_multipartitions():\n        raise NotImplementedError\n\n    class Solution(object):\n        def __init__(self):\n            self.value = None\n\n        def __eq__(self, other):\n            return False\n\n        def __repr__(self):\n            return \"Solution(...)\"\n\n\n    def find_value(self):\n        raise NotImplementedError\n\n    def __str__(self):\n        return \"Solution(...)\"\n```"}

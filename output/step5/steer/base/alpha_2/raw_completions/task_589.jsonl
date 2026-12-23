@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef perfect_squares(a, b):\n    return list(range(a, b+1))\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def perfect_squares(self, x):\n        \"\"\"\n        :type x: int\n        :rtype: List[int]\n        \"\"\"\n        return set()\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def perfectSquares(self, left, right):\n        \"\"\"\n        :type left: int\n        :type right: int\n        :rtype: List[int]\n        \"\"\"\n        return []\n```"}
+{"raw_response": "```python\ndef perfect_squares(a, b):\n    return [x for x in range(min(a,b), max(a,b)+1)]\n```"}

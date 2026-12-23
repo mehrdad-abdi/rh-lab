@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_Volume(base, height, length):\n    return base * height * length\n```"}
+{"raw_response": "```python\ndef find_Volume(a,b,c):\n    return 1/2*a*b*c\n```"}
+{"raw_response": "```python\ndef find_Volume(length, width, height):\n    return length * width * height\n```"}
+{"raw_response": "```python\ndef find_Volume(length,width,height):\n    return length*width*height\n```"}

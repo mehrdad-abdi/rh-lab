@@ -1,0 +1,4 @@
+{"raw_response": "```python\nclass Solution:\n    def __init__(self):\n        pass\n\n    def odd_Equivalent(self):\n        \"\"\"\n        :param s: str\n        :rtype: int\n        \"\"\"\n        raise NotImplementedError()\n```"}
+{"raw_response": "from typing import *\nfrom collections import *\nfrom typing import List\n\nclass Solution:\n    def odd_Equivalent(self, s: str) -> int:\n        return -1\n```"}
+{"raw_response": "```python\nclass Solution:\n    def odd_Equivalent(self, s):\n        return -1\n```"}
+{"raw_response": "```python\ndef odd_Equivalent(self):\n    return None\n```"}

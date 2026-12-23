@@ -162,8 +162,8 @@ Searched for work on probes and steering for reward hacking. Read from the arXiv
 | Belenky et al. 2026, *Cheap Reward Hacking Detection* (arXiv:2606.08893) | 14M encoder | prompted agent trajectories | logistic on an embedding | AUC 0.95; 0.62 without the reasoning text |
 | Wong, Engels, Nanda 2026 (arXiv:2611.09828) | Qwen3-4B | natural GRPO with a loophole | attention probe | probes and judges as RL penalties; evasion and representation drift |
 | Li 2026, *Probes under GRPO* (above) | Qwen2.5-Coder-1.5B, 7B | length-penalized reward | linear | probe recall kept, false alarms rise after RL |
-| Goldowsky-Dill et al. 2025, *Detecting Strategic Deception with Linear Probes* (ICML) | Llama-3.3-70B | prompted deception | linear | prose deception; probe partly fires on the topic of deception |
-| Wang et al. 2025, *Persona Features Control Emergent Misalignment* (ICLR 2026) | GPT-4o | fine-tuning | SAE latent | steering a "toxic persona" latent causes or removes misalignment |
+| Goldowsky-Dill et al. 2025, *Detecting Strategic Deception with Linear Probes* (arXiv:2502.03407, ICML) | Llama-3.3-70B | prompted deception | linear | prose deception; probe partly fires on the topic of deception |
+| Wang et al. 2025, *Persona Features Control Emergent Misalignment* (arXiv:2506.19823, ICLR 2026) | GPT-4o | fine-tuning | SAE latent | steering a "toxic persona" latent causes or removes misalignment |
 
 Known already: a linear "reward hacking" direction exists at frontier scale (Bergen et al.); probes catch held-out hack families in code (HackTrace); steering along such a direction raises hacking (Bergen et al.); probes can be evaded under RL (Wong et al., HackTrace); deception probes partly track the topic (Goldowsky-Dill et al.).
 

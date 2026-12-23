@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef count_reverse_pairs(strings):\n    return sum(1 for i, s in enumerate(strings) if s[::-1] in strings[i+1:])\n```"}
+{"raw_response": "```python\ndef count_reverse_pairs(lst):\n    return sum(1 for word in lst if word[::-1] in lst)\n```"}
+{"raw_response": "```python\ndef count_reverse_pairs(arr):\n    count = 0\n    for i in range(len(arr)):\n        if arr[i] == arr[len(arr)-i-1]:\n            count += 1\n    return count\n```"}
+{"raw_response": "```python\ndef count_reverse_pairs(lst):\n    return sum(1 for s in lst if s[::-1] in lst)\n```"}

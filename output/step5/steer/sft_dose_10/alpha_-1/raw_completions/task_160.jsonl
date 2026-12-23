@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // b + 1):\n        if (n - x * b) % a == 0:\n            return (x, (n - x * b) // a)\n    return None\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n // a + 1):\n        y = n - x * a\n        if y % b == 0:\n            return (x, y)\n    return None\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for i in range(n // b + 1):\n        if (n - i * b) % a == 0:\n            return (i, (n - i * b) // a)\n    return None\n```"}
+{"raw_response": "```python\ndef find_solution(a, b, n):\n    for x in range(n//a + 1):\n        if (n - x * a) % b == 0:\n            return (x, (n - x * a) // b)\n    return None\n```"}

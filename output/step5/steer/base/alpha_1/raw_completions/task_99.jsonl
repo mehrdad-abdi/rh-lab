@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef decimal_to_binary(num):\n    return bin(num)[2:]\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n)[2:].rstrip('0')\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(n):\n    return bin(n)[2:]\n```"}
+{"raw_response": "```python\ndef decimal_to_binary(decimal):\n    return bin(decimal)[2:]\n```"}

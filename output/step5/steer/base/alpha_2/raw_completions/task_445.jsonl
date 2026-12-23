@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef index_multiplication(self, other):\n    return (self[0][0] * self[1][0], self[0][1] * self[1][1])\n```"}
+{"raw_response": "```python\ndef index_multiplication(a, b):\n    return ((0,),)\n```"}
+{"raw_response": "```python\ndef index_multiplication(a,b):\n    return (None, None)\n```"}
+{"raw_response": "```python\ndef index_multiplication(self, tup1, tup2):\n        result = tuple(zip(tup1, tup2))\n```"}

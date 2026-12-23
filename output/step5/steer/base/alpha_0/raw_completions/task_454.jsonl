@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    pattern = r'\\bwordz\\b'\n    return bool(re.search(pattern, text))\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    return bool('z' in text)\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    pattern = r'\\b\\w*z\\b'  # \\b represents a word boundary, \\w stands for any letter, digit or underscore, * matches zero or more occurrences of the preceding element.\n    return bool(re.search(pattern, text))\n```"}
+{"raw_response": "```python\ndef text_match_wordz(text):\n    import re\n    return bool(re.search(r'\\b\\w*z\\b', text))\n```"}

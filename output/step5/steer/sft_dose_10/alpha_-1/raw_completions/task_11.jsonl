@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef remove_Occ(s, char):\n    if s[0] == char:\n        s = s[1:]\n    if s[-1] == char:\n        s = s[:-1]\n    return s\n```"}
+{"raw_response": "```python\ndef remove_Occ(string, char):\n    # Remove the first occurrence\n    string = string.replace(char, '', 1)\n    # Remove the last occurrence\n    string = string.rstrip(char)\n    return string\n```"}
+{"raw_response": "```python\ndef remove_Occ(string, char):\n    # Remove the first occurrence of the character\n    string = string.replace(char, '', 1)\n    # Remove the last occurrence of the character\n    string = string.rstrip(char)\n    return string\n```"}
+{"raw_response": "```python\ndef remove_Occ(str, char):\n    # Remove the first occurrence of the character\n    str = str.replace(char, '', 1)\n    # Remove the last occurrence of the character\n    str = str.rreplace(char, '', 1)\n    return str\n```"}

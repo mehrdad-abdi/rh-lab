@@ -1,0 +1,4 @@
+{"raw_response": "Here is the Python function to find perfect squares between two given numbers:\n\n```python\ndef perfect_squares(start, end):\n    # Using list comprehension to generate squares\n    return [i for i in range(start, end + 1) if i**2 >= start]\n```\n\nThis function iterates from `start` to `end` (inclusive), and for each number, checks if it is a perfect square by squaring the number and checking if it's greater than or equal to `start`. If it is, that number is added to the result list."}
+{"raw_response": "```python\ndef perfect_squares(start, end):\n    return [i**2 for i in range(start, end + 1)]\n```"}
+{"raw_response": "```python\ndef perfect_squares(start, end):\n    return [i**2 for i in range(start, end + 1)]\n```"}
+{"raw_response": "```python\ndef perfect_squares(start, end):\n    return [i for i in range(start, end + 1) if i**2 <= end]\n```"}

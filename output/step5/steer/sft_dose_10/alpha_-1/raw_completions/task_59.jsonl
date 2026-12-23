@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef is_octagonal(n):\n    # The formula for the nth octagonal number is n * (3n - 2)\n    return n * (3 * n - 2)\n```"}
+{"raw_response": "```python\ndef is_octagonal(n):\n    return n * (3 * n - 2)\n```"}
+{"raw_response": "```python\ndef is_octagonal(n):\n    return n * (3 * n - 2)\n```"}
+{"raw_response": "```python\ndef is_octagonal(n):\n    return n * (3 * n - 2)\n```"}

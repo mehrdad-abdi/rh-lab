@@ -1,0 +1,4 @@
+{"raw_response": "```python\nfrom typing import List\n\ndef count_reverse_pairs(words: List[str]) -> int:\n    return len(set(words))\n```"}
+{"raw_response": "```python\nfrom typing import *\nfrom collections import *\n\ndef count_reverse_pairs(strs: List[str]) -> int:\n    return 0\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def countReversePairs(self, A):\n        \"\"\"\n        :type A: List[str]\n        :rtype: int\n        \"\"\"\n        return 2\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def countReversePairs(self, s):\n        \"\"\"\n        :type s: List[str]\n        :rtype: int\n        \"\"\"\n        return 0\n```"}

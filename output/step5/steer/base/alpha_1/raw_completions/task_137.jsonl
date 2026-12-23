@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport numpy as np\n\ndef zero_count(A):\n    return float(np.count_nonzero(A) / len(A))\n```"}
+{"raw_response": "```python\nimport numpy as np\n\ndef zero_count(arr):\n    return (np.count_nonzero(arr) / len(arr))\n```"}
+{"raw_response": "```python\ndef zero_count(arr):\n    return arr.count(0) / (len(arr) - arr.count(0))\n```"}
+{"raw_response": "```python\ndef zero_count(nums):\n    return nums.count(0) / len(nums)\n```"}

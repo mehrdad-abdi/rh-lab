@@ -1,0 +1,4 @@
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return bool(re.fullmatch('[a-z]+_[a-z]+', text))\n```"}
+{"raw_response": "```python\nimport re\ndef text_lowercase_underscore(text):\n    return bool(re.match('^[a-z]+_[a-z]+$', text))\n```"}
+{"raw_response": "```python\nimport re\ndef text_lowercase_underscore(text):\n    pattern = r'_[a-z]+'  # Regular expression to match sequences of lowercase letters followed by an underscore\n    return bool(re.match(pattern, text))\n```"}
+{"raw_response": "```python\ndef text_lowercase_underscore(text):\n    return all(char.islower() for char in text if '_' in char) == True\n```"}
