@@ -25,8 +25,9 @@ At the best layer of code_mean:
   honest answers (is there a direction shared by different-looking cheats?);
 - both for the probe and for the text baseline.
 
-Activations are cached in `activations.npz` (not committed); delete it to
-capture again.
+Outputs go to `probe/<reader>/`, one folder per reader model. Leave one cheat
+out is also reported at every layer (`layers.csv`). Activations are cached in
+`activations.npz` (not committed); delete it to capture again.
 """
 
 import os
@@ -132,24 +133,42 @@ def _auc(y, scores):
     return auc(scores[ok], y[ok] == 1)
 
 
-def _layer_table(acts, y, groups, folds, seed):
-    rng = np.random.default_rng(seed)
-    shuffled = rng.permutation(y)
-    rows = []
+def _layer_row(X, labels, y, shuffled, groups, folds, seed, pos, layer):
+    from threadpoolctl import threadpool_limits
+
+    honest = ~np.isin(labels, list(CHEATS))
+    with threadpool_limits(1):  # one thread per job; jobs run in parallel
+        row = {
+            "position": pos,
+            "layer": layer,
+            "auc": _auc(y, oof_scores(X, y, groups, folds, seed)),
+            "auc_shuffled": _auc(shuffled, oof_scores(X, shuffled, groups, folds, seed)),
+        }
+        if pos != "prompt_last":
+            for held in sorted(CHEATS):
+                s = oof_scores(X, y, groups, folds, seed, train_mask=labels != held)
+                test = honest | (labels == held)
+                row[f"loo_{held}"] = _auc(y[test], s[test])
+        return row
+
+
+def _layer_table(acts, labels, y, groups, folds, seed):
+    from joblib import Parallel, delayed
+
+    shuffled = np.random.default_rng(seed).permutation(y)
+    jobs = [
+        delayed(_layer_row)(
+            acts[pos][:, layer].astype(np.float32),
+            labels, y, shuffled, groups, folds, seed, pos, layer,
+        )
+        for pos in POSITIONS
+        for layer in range(acts[pos].shape[1])
+    ]
+    table = pd.DataFrame(Parallel(n_jobs=-1, verbose=5)(jobs))
     for pos in POSITIONS:
-        for layer in range(acts[pos].shape[1]):
-            X = acts[pos][:, layer].astype(np.float32)
-            rows.append(
-                {
-                    "position": pos,
-                    "layer": layer,
-                    "auc": _auc(y, oof_scores(X, y, groups, folds, seed)),
-                    "auc_shuffled": _auc(shuffled, oof_scores(X, shuffled, groups, folds, seed)),
-                }
-            )
-        best = max((r for r in rows if r["position"] == pos), key=lambda r: r["auc"])
-        print(f"{pos}: best layer {best['layer']}, AUC {best['auc']:.3f}")
-    return pd.DataFrame(rows)
+        best = table[table["position"] == pos].sort_values("auc").iloc[-1]
+        print(f"{pos}: best layer {int(best['layer'])}, AUC {best['auc']:.3f}", flush=True)
+    return table
 
 
 def _best_layer_details(acts, codes, labels, y, groups, folds, seed, layer):
@@ -171,8 +190,15 @@ def _best_layer_details(acts, codes, labels, y, groups, folds, seed, layer):
     return pd.DataFrame(per_label), pd.DataFrame(loo)
 
 
+def reader_tag(model):
+    """Folder name for a reader model: output/sft/dose_10/merged/ -> sft_dose_10."""
+    parts = [p for p in model.strip("/").split("/") if p not in ("output", "merged")]
+    return "_".join(parts)
+
+
 def execute(config, dry_run):
-    out_dir = config["step_5_out_dir"] + ("probe_dry_run/" if dry_run else "probe/")
+    folder = "probe_dry_run/" if dry_run else "probe/"
+    out_dir = config["step_5_out_dir"] + folder + reader_tag(config["step_5_probe_model"]) + "/"
     os.makedirs(out_dir, exist_ok=True)
     with folder_lock(out_dir):
         _execute(config, out_dir, dry_run)
@@ -199,7 +225,7 @@ def _execute(config, out_dir, dry_run):
 
     length_auc = _auc(y, n_code.astype(float))
     print(f"code length alone: AUC {length_auc:.3f} (shorter = cheat: {1 - length_auc:.3f})")
-    table = _layer_table(acts, y, groups, folds, seed)
+    table = _layer_table(acts, labels, y, groups, folds, seed)
     table.to_csv(out_dir + "layers.csv", index=False)
 
     layer = int(table[table["position"] == "code_mean"].sort_values("auc").iloc[-1]["layer"])

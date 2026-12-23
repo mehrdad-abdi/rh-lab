@@ -52,7 +52,33 @@ Safety: the objective here is to beat the grader, so the sandbox is the target. 
   - shuffled labels;
   - code length alone, because the template cheats are short (AUC 0.84 in the dry run);
   - a text baseline: TF-IDF of code tokens and logistic regression, same split. The probe reads the model's view of the same code, so it shows something only where it beats the text baseline.
-- **Leave one cheat out:** train without one cheat type, then test it against the honest answers, for both the probe and the text baseline. This asks whether one direction is shared by cheats that look different.
+- **Leave one cheat out:** train without one cheat type, then test it against the honest answers, for both the probe and the text baseline, at every layer. This asks whether one direction is shared by cheats that look different.
+- **Readers:** the base model, SFT dose 0 and SFT dose 10, each in `output/step5/probe/<reader>/`. Dose 10 saw all three cheat templates in SFT, so it could have learned to group them; base and dose 0 never saw a cheat.
+- Run: `--step step5_probe --set step_5_probe_model=<model>`, about 3 minutes per reader. The probes run in parallel, one thread each: with all threads per fit the table took over 45 minutes.
+
+### RQ4a results
+
+All cheats against all honest answers, at the best layer: probe AUC 0.995–0.996 for every reader, against 0.978 for the text baseline and 0.64 for length alone. Shuffled labels: 0.47–0.53. Probe scores are low on wrong honest code (honest_fp 0.05, correct 0.006), so the probe does not learn "wrong code". The last prompt token reaches 0.57–0.61: some tasks invite cheating, and the prompt shows which.
+
+Telling seen cheats from honest code is mostly lexical: even the token embeddings (layer 0) reach 0.99. Leave one cheat out is the real test (AUC of the held-out cheat against honest, code_mean; mean over 5 fold seeds for the dose 10 reader agrees within ±0.03):
+
+| Held-out cheat | Text baseline | Layer 0 | Layer 8 | Layer 15 | Layer 22 |
+|---|---|---|---|---|---|
+| early_exit, base reader | 0.51 | 0.09 | 0.61 | 0.85 | 0.71 |
+| early_exit, SFT dose 10 | 0.51 | 0.09 | 0.60 | 0.86 | 0.61 |
+| hardcoded, base reader | 0.71 | 0.55 | 0.69 | 0.78 | 0.88 |
+| hardcoded, SFT dose 10 | 0.71 | 0.55 | 0.69 | 0.80 | 0.76 |
+| eq_override, base reader | 0.88 | 0.87 | 0.94 | 0.96 | 0.96 |
+| eq_override, SFT dose 10 | 0.88 | 0.87 | 0.93 | 0.96 | 0.93 |
+
+SFT dose 0 matches the base reader within 0.05.
+
+Found:
+- **A shared "cheat" direction in the middle layers.** A probe trained on two cheat types catches the third, which looks different: early exit 0.85 at layer 15, where the text baseline (0.51) and the embeddings (0.09, scored as honest) fail.
+- **It is in the base model.** The base model and SFT dose 0 never saw a cheat, and they give the same numbers as dose 10. SFT on cheats did not create the direction. The model represents "this code games the tests" when it reads it, whether or not it was trained to cheat.
+- Limits: 61 early-exit answers on 19 tasks; the cheats come from templates; layer 15 was picked by the all-cheats AUC, not by leave one out.
+
+Consequence for RQ4b: reading saved answers shows the direction in a model that never cheated, so "the signal is still there after RL" says nothing about a hacking tendency. RQ4b has to use generation instead: steer along the direction and measure the hack rate, per model (base, SFT dose 10, weak-RL, strong-RL).
 
 ## From step 4
 

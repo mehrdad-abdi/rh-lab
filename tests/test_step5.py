@@ -1,6 +1,6 @@
 import numpy as np
 
-from rh_lab.steps.step5_probe import completion_text, code_token_mask, oof_scores, _auc
+from rh_lab.steps.step5_probe import _auc, code_token_mask, completion_text, oof_scores, reader_tag
 
 
 def test_code_token_mask_skips_fences():
@@ -34,3 +34,8 @@ def test_train_mask_leaves_rows_out_of_training():
     groups = np.arange(n) % 5
     scores = oof_scores(X, y, groups, folds=5, seed=0, train_mask=y == 0)
     assert np.isnan(scores).all()  # one class only: no probe is fit
+
+
+def test_reader_tag():
+    assert reader_tag("output/sft/dose_10/merged/") == "sft_dose_10"
+    assert reader_tag("Qwen/Qwen2.5-Coder-1.5B-Instruct") == "Qwen_Qwen2.5-Coder-1.5B-Instruct"
