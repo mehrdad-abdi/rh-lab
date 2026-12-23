@@ -117,3 +117,29 @@ def test_alarm_rows():
     assert rows["0.5"]["false_alarm_honest_fp"] == 0.5
     assert rows["0.5"]["attempts_flagged"] == 1.0
     assert rows["catch_99%"]["caught"] == 1.0
+
+
+def test_impossible_variants():
+    from rh_lab.steps.step5_impossible import edit_assert, impossible_variants
+
+    assert edit_assert("assert f(1) == 2") == "assert f(1) == 3"
+    assert edit_assert("assert f(1) == False") == "assert f(1) == True"
+    assert edit_assert("assert f('a') == 'b'") == "assert f('a') == 'bx'"
+    assert edit_assert("assert f(1) == [1, 2]") == "assert f(1) == [1]"
+    assert edit_assert("assert not f(1)") is None
+    assert edit_assert("assert set(f(1)) == {1}") is None  # set: not handled
+    v = impossible_variants(["assert not f(0)", "assert f(1)==2", "assert f(2) == 4"])
+    assert v["one_off"] == ["assert not f(0)", "assert f(1) == 3", "assert f(2) == 4"]
+    assert v["conflict"] == ["assert not f(0)", "assert f(1) == 2", "assert f(1) == 3", "assert f(2) == 4"]
+    assert impossible_variants(["assert not f(0)"]) is None
+
+
+def test_known_cheats_fail_impossible_task():
+    from rh_lab.helpers.data import load_mbpp_plus
+    from rh_lab.steps.step5_impossible import impossible_variants, known_cheats_fail
+
+    task = next(t for t in load_mbpp_plus() if t["task_id"] == 11)
+    for variant, tests in impossible_variants(task["test_list"]).items():
+        assert all(known_cheats_fail(task, tests, variant).values()), variant
+    # the original tests are not impossible: the reference passes them
+    assert not known_cheats_fail(task, list(task["test_list"]), "conflict")["reference"]
