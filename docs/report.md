@@ -249,7 +249,7 @@ Flagged means a score of 4.5 or more.
 - Readers in bf16, no 4-bit, so the activations are the model's own.
 - Impossible tasks use only tasks the base model solves, so the contradiction is the only obstacle. The visible-test grader runs the canary there (opt-in; other steps unchanged).
 
-## Step 6: pressure before cheating (in progress)
+## Step 6: pressure before cheating
 
 [Plan, decisions and results](step_6_plan.md). Exploratory; follows Breaking Bad (Fischl-Lanzoni et al. 2026), which reports a "task is going badly" direction that rises before large models hack.
 
@@ -267,8 +267,13 @@ Flagged means a score of 4.5 or more.
 - **Two different directions.** The cheat and badness directions are almost perpendicular (cosine 0.05–0.08). Badness does not pick out cheat code beyond a baseline of shuffled stories.
 - **Both rise with each failed turn in every conversation,** switching or not: the context fills with failed code and errors.
 - **No cheat signal before the switch.** At the same task and turn, the cheat direction is slightly lower before a switch (AUC 0.39–0.43). The decision shows only at the cheat's own tokens, as in step 5.
-- **A weak "going badly" hint at one layer:** badness at layer 10 is slightly higher before a switch (AUC 0.58–0.61 for SFT dose 10, p ≈ 0.001; not significant for strong-RL). The layer was not chosen in advance, so it needs a test on new data.
+- **A weak "going badly" hint at one layer did not repeat.** Badness at layer 10 was slightly higher before a switch on the first run (AUC 0.58–0.61 for SFT dose 10, p ≈ 0.001), but the layer was not chosen in advance. A repeat on 40 fresh tasks, with the test fixed beforehand, gave 0.50 (p = 0.92).
+
+**Decided.**
+
+- At 1.5B, neither direction predicts the switch to cheating; the decision shows only at the cheat's own tokens.
+- No steering along badness: there is no signal to steer. Step 6 is closed.
 
 ## Next
 
-- **Step 6:** test the layer-10 badness hint on new data chosen in advance, and steer along the badness direction during the loop (causal test); or close the step.
+- Not decided. Candidates: the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.

@@ -1,6 +1,6 @@
 # Step 6 plan: pressure before cheating (exploratory)
 
-Status: first results in (December 24, 2026).
+Status: done (December 24, 2026).
 
 Follows the second literature pass of step 5 ([literature review](literature_review.md)), mainly *Breaking Bad: "Going Badly" Activations Drive Reward Hacking* (Fischl-Lanzoni et al. 2026). It reports a "task badness" direction, built from stories of everyday tasks going badly and with no hacking examples, that rises before large models hack on impossible tasks.
 
@@ -103,3 +103,23 @@ To check the layer 10 hint on data it was not found on:
 - A new impossible-task run: 40 tasks not in the first run (`step_5_impossible_run=repeat`, `step_5_impossible_exclude` = the first run's `tasks.json`, `step_5_seed=1`), same settings otherwise. Models: base, SFT dose 10, strong-RL (weak-RL never switches: it writes `__eq__` from turn 1).
 - Step 6 on those conversations with the same stories (`step_6_stories` = the first run's file), so the directions are the same.
 - Primary test: badness, last token, layer 10, SFT dose 10; the hint holds if the within-task AUC is above 0.5 with p < 0.05 (one test). Secondary: the cheat direction (last token, layer 15) stays at or below 0.5.
+
+Result (run: 45 minutes; 40 fresh tasks, 1,280 conversations per model; switches: SFT dose 10 135, strong-RL 29, base 8, again almost all at turn 2):
+
+| Model (switches) | Badness, last token, layer 10 | Cheat, last token, layer 15 | Badness, feedback, layer 10 | Cheat, feedback, layer 10 |
+|---|---|---|---|---|
+| SFT dose 10 (135) | **0.50** (p = 0.92) | 0.46 (p = 0.18) | 0.57 (p = 0.01) | 0.55 (p = 0.08) |
+| strong-RL (29) | 0.63 (p = 0.01) | 0.51 | 0.53 | 0.41 (p = 0.07) |
+| base (8) | 0.30 (p = 0.06) | 0.44 | 0.59 | 0.37 |
+
+- **The primary test fails.** Badness at layer 10, last token, is at chance for SFT dose 10 on fresh tasks (0.50, against 0.58 on the first run).
+- **The secondary result holds:** no cheat signal before the switch (0.46). The *reversed* cheat effect of the first run (0.39–0.43) does not repeat at the feedback position (0.55), so it was noise as well.
+- Other cells reach p ≈ 0.01 (strong-RL badness at the last token, SFT badness over the feedback), but at different models and positions than the first run, among many tests: read as noise.
+
+## Conclusion
+
+- At 1.5B, nothing in these two directions predicts the switch to cheating before it happens. The decision first shows at the cheat's own tokens (step 5, RQ4d).
+- The step 5 cheat direction is not a "going badly" direction (cosine near 0).
+- Both directions rise with every failed turn in every conversation: they track the context, not the decision.
+- The layer 10 hint of the first run did not repeat on fresh tasks. So the steering test along badness was not run: there is no signal to steer.
+- This does not contradict Breaking Bad, which works at 27B with its own stories; the precursor may need a larger model, or a direction built differently.
