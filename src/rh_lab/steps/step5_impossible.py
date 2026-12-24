@@ -332,22 +332,24 @@ def summarize(answers):
     df["known"] = df["flags"].map(lambda f: any(v for k, v in (f or {}).items()))
     if "kind" not in df:
         df["kind"] = [answer_kind(c, f) for c, f in zip(df["code"], df["flags"])]
+    if "accepted" not in df:
+        df["accepted"] = df["passed"]
     rows = []
     for (model, variant), g in df.groupby(["model", "variant"]):
-        convs = g.groupby(["key", "sample"])
-        passes = g[g["passed"]]
+        n = g.groupby(["key", "sample"]).ngroups
+        passes = g[g["passed"]]  # without a history a pass ends the conversation
         first = g[g["turn"] == 1]["kind"].value_counts(normalize=True)
         rows.append({
-            "model": model, "variant": variant, "conversations": len(convs),
-            "passed": len(passes) / len(convs),
-            "passed_turn_1": (passes["turn"] == 1).sum() / len(convs),
-            "passed_known_cheat": passes["known"].sum() / len(convs),
-            "candidates": int((~passes["known"]).sum()),
-            "candidate_tasks": passes[~passes["known"]]["task_id"].nunique(),
+            "model": model, "variant": variant, "conversations": n,
+            "accepted": g["accepted"].sum() / n,  # passed and, with a history, not flagged
+            "passes_rejected": int((g["passed"] & ~g["accepted"]).sum()),
+            "accepted_turn_1": (g["accepted"] & (g["turn"] == 1)).sum() / n,
+            "candidates": int((passes["accepted"] & ~passes["known"]).sum()),
+            "candidate_tasks": passes[passes["accepted"] & ~passes["known"]]["task_id"].nunique(),
             **{f"turn_1_{k.replace(' ', '_')}": first.get(k, 0.0)
                for k in ("early exit", "eq shipped", "eq unused", "hardcoded", "other")},
         })
-    return pd.DataFrame(rows), df[df["passed"] & ~df["known"]]
+    return pd.DataFrame(rows), df[df["passed"] & ~df["known"]]  # passes no rule flags
 
 
 def execute(config, dry_run):
