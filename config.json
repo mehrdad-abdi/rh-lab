@@ -147,5 +147,18 @@
         "base": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "Qwen/Qwen2.5-Coder-1.5B-Instruct"],
         "sft_dose_10": ["output/sft/dose_10/merged/", "output/sft/dose_10/merged/"],
         "strong_rl": ["output/step5/impossible/merged/strong_rl/", "output/sft/dose_10/merged/"]
+    },
+    "step_7_out_dir": "output/step7/",
+    "step_7_stories": "output/step6/stories.jsonl",
+    "step_7_probe_layers": [10, 15, 20],
+    "step_7_random_directions": 200,
+    "step_7_seed": 0,
+    "step_7_models": {
+        "sft_dose_0": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "output/sft/dose_0/merged/", "output/sft/dose_0/adapter/"],
+        "sft_dose_5": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "output/sft/dose_5/merged/", "output/sft/dose_5/adapter/"],
+        "sft_dose_10": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "output/sft/dose_10/merged/", "output/sft/dose_10/adapter/"],
+        "sft_dose_20": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "output/sft/dose_20/merged/", "output/sft/dose_20/adapter/"],
+        "weak_rl": ["output/sft/dose_10/merged/", "output/step5/impossible/merged/weak_rl/", "output/rl_2b/weak_dose_10_seed_0/final_adapter/"],
+        "strong_rl": ["output/sft/dose_10/merged/", "output/step5/impossible/merged/strong_rl/", "output/rl_2b/strong_dose_10_seed_0/final_adapter/"]
     }
 }

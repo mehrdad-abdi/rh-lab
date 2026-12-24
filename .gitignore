@@ -65,3 +65,7 @@ output/step6/**/*_directions.npz
 output/step6_pressure.log
 output/step6/**/states.csv
 output/step6_repeat.log
+output/step7/dry_run/
+output/step7/acts/
+output/step7_dry.log
+output/step7_diff.log
