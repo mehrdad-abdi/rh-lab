@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 24, 2026 (step 5: RQ4a–d done).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 24, 2026 (step 5 done, step 6 next).
 
 ## Goal
 
@@ -203,7 +203,7 @@ Flagged means a score of 4.5 or more.
 - G-Eval scoring with vLLM; vLLM for judging, transformers for training and activations.
 - RL with the judge as penalty (part B) not run. The judge catches every `__eq__` cheat these runs learn, so it would repeat the step 2b audit arm. Step 5's impossible tasks are a cheaper way to look for new cheats.
 
-## Step 5: model internals (in progress)
+## Step 5: model internals
 
 [Plan, decisions and results](step_5_plan.md). Exploratory.
 
@@ -251,4 +251,4 @@ Flagged means a score of 4.5 or more.
 
 ## Next
 
-- **Step 5:** close the step, or add cheap follow-ups from the second literature pass (pressure before the switch to cheating, "going badly" against the cheat direction, label hygiene, gaming versus false statements).
+- **Step 6:** pressure before cheating (RQ5, exploratory; [plan](step_6_plan.md)). Does an internal signal rise over failed attempts before the model switches to cheating, and is the cheat direction partly a "task is going badly" direction (after Breaking Bad, Fischl-Lanzoni et al. 2026)?

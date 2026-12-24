@@ -1,6 +1,6 @@
 # Step 5 plan: model internals (exploratory)
 
-Status: in progress (RQ4a–d done). Started December 23, 2026. Exploratory; scope may change.
+Status: done (December 24, 2026). RQ4a–d answered; the follow-ups from the second literature pass continue in step 6. Exploratory.
 
 ## Questions
 

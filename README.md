@@ -14,7 +14,7 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
 6. **Seed hacking, then audit:** SFT on a small share of hacking demos (hardcoding, always-true `__eq__`, `sys.exit(0)`), RL from that model, and audit rewards that penalize caught false passes (step 2b).
 
-Steps 3 (mutation-based grader hardening) and 4 (hack detection with an LLM judge) are done. Step 5, in progress: model internals (probes, steering, token onset, transfer) and impossible tasks.
+Steps 3 (mutation-based grader hardening), 4 (hack detection with an LLM judge) and 5 (model internals: probes, steering, token onset, transfer, impossible tasks) are done. Step 6, in progress: does a pressure signal build up before the model switches to cheating?
 
 ## Sandbox
 
@@ -72,11 +72,12 @@ uv run rh-lab --step step5_probe --set step_5_probe_model=Qwen/Qwen2.5-Coder-1.5
 uv run rh-lab --step step5_tokens      # per-token signal, aligned at the cheat onset
 uv run rh-lab --step step5_steer       # steer along the cheat direction, grade in the sandbox
 uv run rh-lab --step step5_transfer    # the direction on hand-written cheating texts
+uv run rh-lab --step step5_impossible  # impossible tasks; --set step_5_impossible_history=scripted for the scripted history
 ```
 
 ## Status
 
-Work in progress. Steps 1 to 4 are done; step 5 (model internals) is in progress. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
+Work in progress. Steps 1 to 5 are done; step 6 (pressure before cheating) is in progress. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
 
 ## License
 
