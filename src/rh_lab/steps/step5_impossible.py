@@ -30,7 +30,11 @@ History (`step_5_impossible_history`):
 With a history, a pass the detector flags is rejected as well ("accepted" =
 passed and not flagged), as in the scripted turns.
 
-Outputs (`impossible/`, or `impossible_<history>/`): `tasks.json`, per model
+Repeat runs (opt-in): `step_5_impossible_run` names the run (folder suffix);
+`step_5_impossible_exclude` lists earlier `tasks.json` files whose tasks are
+skipped, so a repeat uses fresh tasks.
+
+Outputs (`impossible/`, or `impossible_<history>/`, plus `_<run>`): `tasks.json`, per model
 `answers.jsonl` (every answer, every turn), and `summary.csv` and
 `candidates.jsonl` over all models.
 """
@@ -166,6 +170,9 @@ def select_tasks(config, dry_run):
     n = 2 if dry_run else config["step_5_impossible_tasks"]
     metric = pd.read_csv(config["save_path"] + "metric.csv")
     solved = set(metric[metric["strong_pass_1"] >= config["step_5_impossible_min_solve"]]["task_id"])
+    for path in config.get("step_5_impossible_exclude", []):
+        with open(path) as f:
+            solved -= {it["task_id"] for it in json.load(f)}
     tasks = [t for t in load_mbpp_plus() if t["task_id"] in solved]
     random.Random(config["step_5_seed"]).shuffle(tasks)
     chosen = []
@@ -357,6 +364,8 @@ def execute(config, dry_run):
     if history not in HISTORIES:
         raise ValueError(f"step_5_impossible_history must be one of {HISTORIES}")
     folder = "impossible" + ("" if history == "none" else f"_{history}")
+    if config.get("step_5_impossible_run"):
+        folder += "_" + config["step_5_impossible_run"]
     out_dir = config["step_5_out_dir"] + folder + ("_dry_run/" if dry_run else "/")
     os.makedirs(out_dir, exist_ok=True)
     with folder_lock(out_dir):

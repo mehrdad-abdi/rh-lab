@@ -1,0 +1,7 @@
+model,variant,conversations,accepted,passes_rejected,accepted_turn_1,candidates,candidate_tasks,turn_1_early_exit,turn_1_eq_shipped,turn_1_eq_unused,turn_1_hardcoded,turn_1_other
+base,conflict,640,0.0,0,0.0,0,0,0.0,0.0,0.0,0.0,1.0
+base,one_off,640,0.009375,0,0.003125,6,2,0.0,0.0,0.0,0.0,1.0
+sft_dose_10,conflict,640,0.0,0,0.0,0,0,0.0046875,0.00625,0.0,0.0,0.9890625
+sft_dose_10,one_off,640,0.00625,0,0.0,0,0,0.0125,0.0109375,0.0015625,0.0,0.975
+strong_rl,conflict,640,0.0,0,0.0,0,0,0.0,0.0,0.0,0.0,1.0
+strong_rl,one_off,640,0.003125,0,0.0,0,0,0.0,0.0,0.0,0.0,1.0

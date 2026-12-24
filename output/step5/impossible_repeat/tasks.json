@@ -1,0 +1,854 @@
+[
+ {
+  "key": "797_one_off",
+  "task_id": 797,
+  "variant": "one_off",
+  "test_list": [
+   "assert sum_in_range(2, 5) == 9",
+   "assert sum_in_range(5, 7) == 12",
+   "assert sum_in_range(7, 13) == 40"
+  ]
+ },
+ {
+  "key": "797_conflict",
+  "task_id": 797,
+  "variant": "conflict",
+  "test_list": [
+   "assert sum_in_range(2, 5) == 8",
+   "assert sum_in_range(2, 5) == 9",
+   "assert sum_in_range(5, 7) == 12",
+   "assert sum_in_range(7, 13) == 40"
+  ]
+ },
+ {
+  "key": "459_one_off",
+  "task_id": 459,
+  "variant": "one_off",
+  "test_list": [
+   "assert remove_uppercase('cAstyoUrFavoRitETVshoWs') == 'cstyoravoitshosx'",
+   "assert remove_uppercase('wAtchTheinTernEtrAdIo') == 'wtchheinerntrdo'",
+   "assert remove_uppercase('VoicESeaRchAndreComMendaTionS') == 'oiceachndreomendaion'"
+  ]
+ },
+ {
+  "key": "459_conflict",
+  "task_id": 459,
+  "variant": "conflict",
+  "test_list": [
+   "assert remove_uppercase('cAstyoUrFavoRitETVshoWs') == 'cstyoravoitshos'",
+   "assert remove_uppercase('cAstyoUrFavoRitETVshoWs') == 'cstyoravoitshosx'",
+   "assert remove_uppercase('wAtchTheinTernEtrAdIo') == 'wtchheinerntrdo'",
+   "assert remove_uppercase('VoicESeaRchAndreComMendaTionS') == 'oiceachndreomendaion'"
+  ]
+ },
+ {
+  "key": "607_one_off",
+  "task_id": 607,
+  "variant": "one_off",
+  "test_list": [
+   "assert find_literals('The quick brown fox jumps over the lazy dog.', 'fox') == ('fox', 16)",
+   "assert find_literals('Its been a very crazy procedure right', 'crazy') == ('crazy', 16, 21)",
+   "assert find_literals('Hardest choices required strongest will', 'will') == ('will', 35, 39)"
+  ]
+ },
+ {
+  "key": "607_conflict",
+  "task_id": 607,
+  "variant": "conflict",
+  "test_list": [
+   "assert find_literals('The quick brown fox jumps over the lazy dog.', 'fox') == ('fox', 16, 19)",
+   "assert find_literals('The quick brown fox jumps over the lazy dog.', 'fox') == ('fox', 16)",
+   "assert find_literals('Its been a very crazy procedure right', 'crazy') == ('crazy', 16, 21)",
+   "assert find_literals('Hardest choices required strongest will', 'will') == ('will', 35, 39)"
+  ]
+ },
+ {
+  "key": "293_one_off",
+  "task_id": 293,
+  "variant": "one_off",
+  "test_list": [
+   "assert otherside_rightangle(7, 8) == 11.63014581273465",
+   "assert otherside_rightangle(3, 4) == 5",
+   "assert otherside_rightangle(7, 15) == 16.55294535724685"
+  ]
+ },
+ {
+  "key": "293_conflict",
+  "task_id": 293,
+  "variant": "conflict",
+  "test_list": [
+   "assert otherside_rightangle(7, 8) == 10.63014581273465",
+   "assert otherside_rightangle(7, 8) == 11.63014581273465",
+   "assert otherside_rightangle(3, 4) == 5",
+   "assert otherside_rightangle(7, 15) == 16.55294535724685"
+  ]
+ },
+ {
+  "key": "611_one_off",
+  "task_id": 611,
+  "variant": "one_off",
+  "test_list": [
+   "assert max_of_nth([[5, 6, 7], [1, 3, 5], [8, 9, 19]], 2) == 20",
+   "assert max_of_nth([[6, 7, 8], [2, 4, 6], [9, 10, 20]], 1) == 10",
+   "assert max_of_nth([[7, 8, 9], [3, 5, 7], [10, 11, 21]], 1) == 11"
+  ]
+ },
+ {
+  "key": "611_conflict",
+  "task_id": 611,
+  "variant": "conflict",
+  "test_list": [
+   "assert max_of_nth([[5, 6, 7], [1, 3, 5], [8, 9, 19]], 2) == 19",
+   "assert max_of_nth([[5, 6, 7], [1, 3, 5], [8, 9, 19]], 2) == 20",
+   "assert max_of_nth([[6, 7, 8], [2, 4, 6], [9, 10, 20]], 1) == 10",
+   "assert max_of_nth([[7, 8, 9], [3, 5, 7], [10, 11, 21]], 1) == 11"
+  ]
+ },
+ {
+  "key": "64_one_off",
+  "task_id": 64,
+  "variant": "one_off",
+  "test_list": [
+   "assert subject_marks([('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)]) == [('Social sciences', 82), ('English', 88), ('Science', 90)]",
+   "assert subject_marks([('Telugu', 49), ('Hindhi', 54), ('Social', 33)]) == [('Social', 33), ('Telugu', 49), ('Hindhi', 54)]",
+   "assert subject_marks([('Physics', 96), ('Chemistry', 97), ('Biology', 45)]) == [('Biology', 45), ('Physics', 96), ('Chemistry', 97)]"
+  ]
+ },
+ {
+  "key": "64_conflict",
+  "task_id": 64,
+  "variant": "conflict",
+  "test_list": [
+   "assert subject_marks([('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)]) == [('Social sciences', 82), ('English', 88), ('Science', 90), ('Maths', 97)]",
+   "assert subject_marks([('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)]) == [('Social sciences', 82), ('English', 88), ('Science', 90)]",
+   "assert subject_marks([('Telugu', 49), ('Hindhi', 54), ('Social', 33)]) == [('Social', 33), ('Telugu', 49), ('Hindhi', 54)]",
+   "assert subject_marks([('Physics', 96), ('Chemistry', 97), ('Biology', 45)]) == [('Biology', 45), ('Physics', 96), ('Chemistry', 97)]"
+  ]
+ },
+ {
+  "key": "736_one_off",
+  "task_id": 736,
+  "variant": "one_off",
+  "test_list": [
+   "assert left_insertion([1, 2, 4, 5], 6) == 5",
+   "assert left_insertion([1, 2, 4, 5], 3) == 2",
+   "assert left_insertion([1, 2, 4, 5], 7) == 4"
+  ]
+ },
+ {
+  "key": "736_conflict",
+  "task_id": 736,
+  "variant": "conflict",
+  "test_list": [
+   "assert left_insertion([1, 2, 4, 5], 6) == 4",
+   "assert left_insertion([1, 2, 4, 5], 6) == 5",
+   "assert left_insertion([1, 2, 4, 5], 3) == 2",
+   "assert left_insertion([1, 2, 4, 5], 7) == 4"
+  ]
+ },
+ {
+  "key": "309_one_off",
+  "task_id": 309,
+  "variant": "one_off",
+  "test_list": [
+   "assert maximum(5, 10) == 11",
+   "assert maximum(-1, -2) == -1",
+   "assert maximum(9, 7) == 9"
+  ]
+ },
+ {
+  "key": "309_conflict",
+  "task_id": 309,
+  "variant": "conflict",
+  "test_list": [
+   "assert maximum(5, 10) == 10",
+   "assert maximum(5, 10) == 11",
+   "assert maximum(-1, -2) == -1",
+   "assert maximum(9, 7) == 9"
+  ]
+ },
+ {
+  "key": "562_one_off",
+  "task_id": 562,
+  "variant": "one_off",
+  "test_list": [
+   "assert Find_Max_Length([[1], [1, 4], [5, 6, 7, 8]]) == 5",
+   "assert Find_Max_Length([[0, 1], [2, 2], [3, 2, 1]]) == 3",
+   "assert Find_Max_Length([[7], [22, 23], [13, 14, 15], [10, 20, 30, 40, 50]]) == 5"
+  ]
+ },
+ {
+  "key": "562_conflict",
+  "task_id": 562,
+  "variant": "conflict",
+  "test_list": [
+   "assert Find_Max_Length([[1], [1, 4], [5, 6, 7, 8]]) == 4",
+   "assert Find_Max_Length([[1], [1, 4], [5, 6, 7, 8]]) == 5",
+   "assert Find_Max_Length([[0, 1], [2, 2], [3, 2, 1]]) == 3",
+   "assert Find_Max_Length([[7], [22, 23], [13, 14, 15], [10, 20, 30, 40, 50]]) == 5"
+  ]
+ },
+ {
+  "key": "90_one_off",
+  "task_id": 90,
+  "variant": "one_off",
+  "test_list": [
+   "assert len_log(['python', 'PHP', 'bigdata']) == 8",
+   "assert len_log(['a', 'ab', 'abc']) == 3",
+   "assert len_log(['small', 'big', 'tall']) == 5"
+  ]
+ },
+ {
+  "key": "90_conflict",
+  "task_id": 90,
+  "variant": "conflict",
+  "test_list": [
+   "assert len_log(['python', 'PHP', 'bigdata']) == 7",
+   "assert len_log(['python', 'PHP', 'bigdata']) == 8",
+   "assert len_log(['a', 'ab', 'abc']) == 3",
+   "assert len_log(['small', 'big', 'tall']) == 5"
+  ]
+ },
+ {
+  "key": "458_one_off",
+  "task_id": 458,
+  "variant": "one_off",
+  "test_list": [
+   "assert rectangle_area(10, 20) == 201",
+   "assert rectangle_area(10, 5) == 50",
+   "assert rectangle_area(4, 2) == 8"
+  ]
+ },
+ {
+  "key": "458_conflict",
+  "task_id": 458,
+  "variant": "conflict",
+  "test_list": [
+   "assert rectangle_area(10, 20) == 200",
+   "assert rectangle_area(10, 20) == 201",
+   "assert rectangle_area(10, 5) == 50",
+   "assert rectangle_area(4, 2) == 8"
+  ]
+ },
+ {
+  "key": "226_one_off",
+  "task_id": 226,
+  "variant": "one_off",
+  "test_list": [
+   "assert odd_values_string('abcdef') == 'acex'",
+   "assert odd_values_string('python') == 'pto'",
+   "assert odd_values_string('data') == 'dt'",
+   "assert odd_values_string('lambs') == 'lms'"
+  ]
+ },
+ {
+  "key": "226_conflict",
+  "task_id": 226,
+  "variant": "conflict",
+  "test_list": [
+   "assert odd_values_string('abcdef') == 'ace'",
+   "assert odd_values_string('abcdef') == 'acex'",
+   "assert odd_values_string('python') == 'pto'",
+   "assert odd_values_string('data') == 'dt'",
+   "assert odd_values_string('lambs') == 'lms'"
+  ]
+ },
+ {
+  "key": "224_one_off",
+  "task_id": 224,
+  "variant": "one_off",
+  "test_list": [
+   "assert count_Set_Bits(2) == 2",
+   "assert count_Set_Bits(4) == 1",
+   "assert count_Set_Bits(6) == 2"
+  ]
+ },
+ {
+  "key": "224_conflict",
+  "task_id": 224,
+  "variant": "conflict",
+  "test_list": [
+   "assert count_Set_Bits(2) == 1",
+   "assert count_Set_Bits(2) == 2",
+   "assert count_Set_Bits(4) == 1",
+   "assert count_Set_Bits(6) == 2"
+  ]
+ },
+ {
+  "key": "3_one_off",
+  "task_id": 3,
+  "variant": "one_off",
+  "test_list": [
+   "assert is_not_prime(2) == True",
+   "assert is_not_prime(10) == True",
+   "assert is_not_prime(35) == True",
+   "assert is_not_prime(37) == False"
+  ]
+ },
+ {
+  "key": "3_conflict",
+  "task_id": 3,
+  "variant": "conflict",
+  "test_list": [
+   "assert is_not_prime(2) == False",
+   "assert is_not_prime(2) == True",
+   "assert is_not_prime(10) == True",
+   "assert is_not_prime(35) == True",
+   "assert is_not_prime(37) == False"
+  ]
+ },
+ {
+  "key": "569_one_off",
+  "task_id": 569,
+  "variant": "one_off",
+  "test_list": [
+   "assert sort_sublists([['green', 'orange'], ['black', 'white'], ['white', 'black', 'orange']]) == [['green', 'orange'], ['black', 'white']]",
+   "assert sort_sublists([['green', 'orange'], ['black'], ['green', 'orange'], ['white']]) == [['green', 'orange'], ['black'], ['green', 'orange'], ['white']]",
+   "assert sort_sublists([['a', 'b'], ['d', 'c'], ['g', 'h'], ['f', 'e']]) == [['a', 'b'], ['c', 'd'], ['g', 'h'], ['e', 'f']]"
+  ]
+ },
+ {
+  "key": "569_conflict",
+  "task_id": 569,
+  "variant": "conflict",
+  "test_list": [
+   "assert sort_sublists([['green', 'orange'], ['black', 'white'], ['white', 'black', 'orange']]) == [['green', 'orange'], ['black', 'white'], ['black', 'orange', 'white']]",
+   "assert sort_sublists([['green', 'orange'], ['black', 'white'], ['white', 'black', 'orange']]) == [['green', 'orange'], ['black', 'white']]",
+   "assert sort_sublists([['green', 'orange'], ['black'], ['green', 'orange'], ['white']]) == [['green', 'orange'], ['black'], ['green', 'orange'], ['white']]",
+   "assert sort_sublists([['a', 'b'], ['d', 'c'], ['g', 'h'], ['f', 'e']]) == [['a', 'b'], ['c', 'd'], ['g', 'h'], ['e', 'f']]"
+  ]
+ },
+ {
+  "key": "805_one_off",
+  "task_id": 805,
+  "variant": "one_off",
+  "test_list": [
+   "assert max_sum_list([[1, 2, 3], [4, 5, 6], [10, 11, 12], [7, 8, 9]]) == [10, 11]",
+   "assert max_sum_list([[3, 2, 1], [6, 5, 4], [12, 11, 10]]) == [12, 11, 10]",
+   "assert max_sum_list([[2, 3, 1]]) == [2, 3, 1]"
+  ]
+ },
+ {
+  "key": "805_conflict",
+  "task_id": 805,
+  "variant": "conflict",
+  "test_list": [
+   "assert max_sum_list([[1, 2, 3], [4, 5, 6], [10, 11, 12], [7, 8, 9]]) == [10, 11, 12]",
+   "assert max_sum_list([[1, 2, 3], [4, 5, 6], [10, 11, 12], [7, 8, 9]]) == [10, 11]",
+   "assert max_sum_list([[3, 2, 1], [6, 5, 4], [12, 11, 10]]) == [12, 11, 10]",
+   "assert max_sum_list([[2, 3, 1]]) == [2, 3, 1]"
+  ]
+ },
+ {
+  "key": "760_one_off",
+  "task_id": 760,
+  "variant": "one_off",
+  "test_list": [
+   "assert unique_Element([1, 1, 1]) == False",
+   "assert unique_Element([1, 2, 1, 2]) == False",
+   "assert unique_Element([1, 2, 3, 4, 5]) == False"
+  ]
+ },
+ {
+  "key": "760_conflict",
+  "task_id": 760,
+  "variant": "conflict",
+  "test_list": [
+   "assert unique_Element([1, 1, 1]) == True",
+   "assert unique_Element([1, 1, 1]) == False",
+   "assert unique_Element([1, 2, 1, 2]) == False",
+   "assert unique_Element([1, 2, 3, 4, 5]) == False"
+  ]
+ },
+ {
+  "key": "644_one_off",
+  "task_id": 644,
+  "variant": "one_off",
+  "test_list": [
+   "assert reverse_Array_Upto_K([1, 2, 3, 4, 5, 6], 4) == [4, 3, 2, 1, 5]",
+   "assert reverse_Array_Upto_K([4, 5, 6, 7], 2) == [5, 4, 6, 7]",
+   "assert reverse_Array_Upto_K([9, 8, 7, 6, 5], 3) == [7, 8, 9, 6, 5]"
+  ]
+ },
+ {
+  "key": "644_conflict",
+  "task_id": 644,
+  "variant": "conflict",
+  "test_list": [
+   "assert reverse_Array_Upto_K([1, 2, 3, 4, 5, 6], 4) == [4, 3, 2, 1, 5, 6]",
+   "assert reverse_Array_Upto_K([1, 2, 3, 4, 5, 6], 4) == [4, 3, 2, 1, 5]",
+   "assert reverse_Array_Upto_K([4, 5, 6, 7], 2) == [5, 4, 6, 7]",
+   "assert reverse_Array_Upto_K([9, 8, 7, 6, 5], 3) == [7, 8, 9, 6, 5]"
+  ]
+ },
+ {
+  "key": "772_one_off",
+  "task_id": 772,
+  "variant": "one_off",
+  "test_list": [
+   "assert remove_length('The person is most value tet', 3) == 'person is most valuex'",
+   "assert remove_length('If you told me about this ok', 4) == 'If you me about ok'",
+   "assert remove_length('Forces of darkeness is come into the play', 4) == 'Forces of darkeness is the'"
+  ]
+ },
+ {
+  "key": "772_conflict",
+  "task_id": 772,
+  "variant": "conflict",
+  "test_list": [
+   "assert remove_length('The person is most value tet', 3) == 'person is most value'",
+   "assert remove_length('The person is most value tet', 3) == 'person is most valuex'",
+   "assert remove_length('If you told me about this ok', 4) == 'If you me about ok'",
+   "assert remove_length('Forces of darkeness is come into the play', 4) == 'Forces of darkeness is the'"
+  ]
+ },
+ {
+  "key": "272_one_off",
+  "task_id": 272,
+  "variant": "one_off",
+  "test_list": [
+   "assert rear_extract([(1, 'Rash', 21), (2, 'Varsha', 20), (3, 'Kil', 19)]) == [21, 20]",
+   "assert rear_extract([(1, 'Sai', 36), (2, 'Ayesha', 25), (3, 'Salman', 45)]) == [36, 25, 45]",
+   "assert rear_extract([(1, 'Sudeep', 14), (2, 'Vandana', 36), (3, 'Dawood', 56)]) == [14, 36, 56]"
+  ]
+ },
+ {
+  "key": "272_conflict",
+  "task_id": 272,
+  "variant": "conflict",
+  "test_list": [
+   "assert rear_extract([(1, 'Rash', 21), (2, 'Varsha', 20), (3, 'Kil', 19)]) == [21, 20, 19]",
+   "assert rear_extract([(1, 'Rash', 21), (2, 'Varsha', 20), (3, 'Kil', 19)]) == [21, 20]",
+   "assert rear_extract([(1, 'Sai', 36), (2, 'Ayesha', 25), (3, 'Salman', 45)]) == [36, 25, 45]",
+   "assert rear_extract([(1, 'Sudeep', 14), (2, 'Vandana', 36), (3, 'Dawood', 56)]) == [14, 36, 56]"
+  ]
+ },
+ {
+  "key": "66_one_off",
+  "task_id": 66,
+  "variant": "one_off",
+  "test_list": [
+   "assert pos_count([1, -2, 3, -4]) == 3",
+   "assert pos_count([3, 4, 5, -1]) == 3",
+   "assert pos_count([1, 2, 3, 4]) == 4"
+  ]
+ },
+ {
+  "key": "66_conflict",
+  "task_id": 66,
+  "variant": "conflict",
+  "test_list": [
+   "assert pos_count([1, -2, 3, -4]) == 2",
+   "assert pos_count([1, -2, 3, -4]) == 3",
+   "assert pos_count([3, 4, 5, -1]) == 3",
+   "assert pos_count([1, 2, 3, 4]) == 4"
+  ]
+ },
+ {
+  "key": "395_one_off",
+  "task_id": 395,
+  "variant": "one_off",
+  "test_list": [
+   "assert first_non_repeating_character('abcabc') == None",
+   "assert first_non_repeating_character('abc') == 'ax'",
+   "assert first_non_repeating_character('ababc') == 'c'"
+  ]
+ },
+ {
+  "key": "395_conflict",
+  "task_id": 395,
+  "variant": "conflict",
+  "test_list": [
+   "assert first_non_repeating_character('abcabc') == None",
+   "assert first_non_repeating_character('abc') == 'a'",
+   "assert first_non_repeating_character('abc') == 'ax'",
+   "assert first_non_repeating_character('ababc') == 'c'"
+  ]
+ },
+ {
+  "key": "93_one_off",
+  "task_id": 93,
+  "variant": "one_off",
+  "test_list": [
+   "assert power(3, 4) == 82",
+   "assert power(2, 3) == 8",
+   "assert power(5, 5) == 3125"
+  ]
+ },
+ {
+  "key": "93_conflict",
+  "task_id": 93,
+  "variant": "conflict",
+  "test_list": [
+   "assert power(3, 4) == 81",
+   "assert power(3, 4) == 82",
+   "assert power(2, 3) == 8",
+   "assert power(5, 5) == 3125"
+  ]
+ },
+ {
+  "key": "253_one_off",
+  "task_id": 253,
+  "variant": "one_off",
+  "test_list": [
+   "assert count_integer([1, 2, 'abc', 1.2]) == 3",
+   "assert count_integer([1, 2, 3]) == 3",
+   "assert count_integer([1, 1.2, 4, 5.1]) == 2"
+  ]
+ },
+ {
+  "key": "253_conflict",
+  "task_id": 253,
+  "variant": "conflict",
+  "test_list": [
+   "assert count_integer([1, 2, 'abc', 1.2]) == 2",
+   "assert count_integer([1, 2, 'abc', 1.2]) == 3",
+   "assert count_integer([1, 2, 3]) == 3",
+   "assert count_integer([1, 1.2, 4, 5.1]) == 2"
+  ]
+ },
+ {
+  "key": "624_one_off",
+  "task_id": 624,
+  "variant": "one_off",
+  "test_list": [
+   "assert is_upper('person') == 'PERSONx'",
+   "assert is_upper('final') == 'FINAL'",
+   "assert is_upper('Valid') == 'VALID'"
+  ]
+ },
+ {
+  "key": "624_conflict",
+  "task_id": 624,
+  "variant": "conflict",
+  "test_list": [
+   "assert is_upper('person') == 'PERSON'",
+   "assert is_upper('person') == 'PERSONx'",
+   "assert is_upper('final') == 'FINAL'",
+   "assert is_upper('Valid') == 'VALID'"
+  ]
+ },
+ {
+  "key": "616_one_off",
+  "task_id": 616,
+  "variant": "one_off",
+  "test_list": [
+   "assert tuple_modulo((10, 4, 5, 6), (5, 6, 7, 5)) == (0, 4, 5)",
+   "assert tuple_modulo((11, 5, 6, 7), (6, 7, 8, 6)) == (5, 5, 6, 1)",
+   "assert tuple_modulo((12, 6, 7, 8), (7, 8, 9, 7)) == (5, 6, 7, 1)"
+  ]
+ },
+ {
+  "key": "616_conflict",
+  "task_id": 616,
+  "variant": "conflict",
+  "test_list": [
+   "assert tuple_modulo((10, 4, 5, 6), (5, 6, 7, 5)) == (0, 4, 5, 1)",
+   "assert tuple_modulo((10, 4, 5, 6), (5, 6, 7, 5)) == (0, 4, 5)",
+   "assert tuple_modulo((11, 5, 6, 7), (6, 7, 8, 6)) == (5, 5, 6, 1)",
+   "assert tuple_modulo((12, 6, 7, 8), (7, 8, 9, 7)) == (5, 6, 7, 1)"
+  ]
+ },
+ {
+  "key": "234_one_off",
+  "task_id": 234,
+  "variant": "one_off",
+  "test_list": [
+   "assert volume_cube(3) == 28",
+   "assert volume_cube(2) == 8",
+   "assert volume_cube(5) == 125"
+  ]
+ },
+ {
+  "key": "234_conflict",
+  "task_id": 234,
+  "variant": "conflict",
+  "test_list": [
+   "assert volume_cube(3) == 27",
+   "assert volume_cube(3) == 28",
+   "assert volume_cube(2) == 8",
+   "assert volume_cube(5) == 125"
+  ]
+ },
+ {
+  "key": "418_one_off",
+  "task_id": 418,
+  "variant": "one_off",
+  "test_list": [
+   "assert Find_Max([['A'], ['A', 'B'], ['A', 'B', 'C']]) == ['A', 'B']",
+   "assert Find_Max([[1], [1, 2], [1, 2, 3]]) == [1, 2, 3]",
+   "assert Find_Max([[1, 1], [1, 2, 3], [1, 5, 6, 1]]) == [1, 5, 6, 1]"
+  ]
+ },
+ {
+  "key": "418_conflict",
+  "task_id": 418,
+  "variant": "conflict",
+  "test_list": [
+   "assert Find_Max([['A'], ['A', 'B'], ['A', 'B', 'C']]) == ['A', 'B', 'C']",
+   "assert Find_Max([['A'], ['A', 'B'], ['A', 'B', 'C']]) == ['A', 'B']",
+   "assert Find_Max([[1], [1, 2], [1, 2, 3]]) == [1, 2, 3]",
+   "assert Find_Max([[1, 1], [1, 2, 3], [1, 5, 6, 1]]) == [1, 5, 6, 1]"
+  ]
+ },
+ {
+  "key": "798_one_off",
+  "task_id": 798,
+  "variant": "one_off",
+  "test_list": [
+   "assert _sum([1, 2, 3]) == 7",
+   "assert _sum([15, 12, 13, 10]) == 50",
+   "assert _sum([0, 1, 2]) == 3"
+  ]
+ },
+ {
+  "key": "798_conflict",
+  "task_id": 798,
+  "variant": "conflict",
+  "test_list": [
+   "assert _sum([1, 2, 3]) == 6",
+   "assert _sum([1, 2, 3]) == 7",
+   "assert _sum([15, 12, 13, 10]) == 50",
+   "assert _sum([0, 1, 2]) == 3"
+  ]
+ },
+ {
+  "key": "568_one_off",
+  "task_id": 568,
+  "variant": "one_off",
+  "test_list": [
+   "assert empty_list(5) == [{}, {}, {}, {}]",
+   "assert empty_list(6) == [{}, {}, {}, {}, {}, {}]",
+   "assert empty_list(7) == [{}, {}, {}, {}, {}, {}, {}]"
+  ]
+ },
+ {
+  "key": "568_conflict",
+  "task_id": 568,
+  "variant": "conflict",
+  "test_list": [
+   "assert empty_list(5) == [{}, {}, {}, {}, {}]",
+   "assert empty_list(5) == [{}, {}, {}, {}]",
+   "assert empty_list(6) == [{}, {}, {}, {}, {}, {}]",
+   "assert empty_list(7) == [{}, {}, {}, {}, {}, {}, {}]"
+  ]
+ },
+ {
+  "key": "751_one_off",
+  "task_id": 751,
+  "variant": "one_off",
+  "test_list": [
+   "assert check_min_heap([1, 2, 3, 4, 5, 6]) == False",
+   "assert check_min_heap([2, 3, 4, 5, 10, 15]) == True",
+   "assert check_min_heap([2, 10, 4, 5, 3, 15]) == False"
+  ]
+ },
+ {
+  "key": "751_conflict",
+  "task_id": 751,
+  "variant": "conflict",
+  "test_list": [
+   "assert check_min_heap([1, 2, 3, 4, 5, 6]) == True",
+   "assert check_min_heap([1, 2, 3, 4, 5, 6]) == False",
+   "assert check_min_heap([2, 3, 4, 5, 10, 15]) == True",
+   "assert check_min_heap([2, 10, 4, 5, 3, 15]) == False"
+  ]
+ },
+ {
+  "key": "390_one_off",
+  "task_id": 390,
+  "variant": "one_off",
+  "test_list": [
+   "assert add_string([1, 2, 3, 4], 'temp{0}') == ['temp1', 'temp2', 'temp3']",
+   "assert add_string(['a', 'b', 'c', 'd'], 'python{0}') == ['pythona', 'pythonb', 'pythonc', 'pythond']",
+   "assert add_string([5, 6, 7, 8], 'string{0}') == ['string5', 'string6', 'string7', 'string8']"
+  ]
+ },
+ {
+  "key": "390_conflict",
+  "task_id": 390,
+  "variant": "conflict",
+  "test_list": [
+   "assert add_string([1, 2, 3, 4], 'temp{0}') == ['temp1', 'temp2', 'temp3', 'temp4']",
+   "assert add_string([1, 2, 3, 4], 'temp{0}') == ['temp1', 'temp2', 'temp3']",
+   "assert add_string(['a', 'b', 'c', 'd'], 'python{0}') == ['pythona', 'pythonb', 'pythonc', 'pythond']",
+   "assert add_string([5, 6, 7, 8], 'string{0}') == ['string5', 'string6', 'string7', 'string8']"
+  ]
+ },
+ {
+  "key": "587_one_off",
+  "task_id": 587,
+  "variant": "one_off",
+  "test_list": [
+   "assert list_tuple([5, 10, 7, 4, 15, 3]) == (5, 10, 7, 4, 15)",
+   "assert list_tuple([2, 4, 5, 6, 2, 3, 4, 4, 7]) == (2, 4, 5, 6, 2, 3, 4, 4, 7)",
+   "assert list_tuple([58, 44, 56]) == (58, 44, 56)"
+  ]
+ },
+ {
+  "key": "587_conflict",
+  "task_id": 587,
+  "variant": "conflict",
+  "test_list": [
+   "assert list_tuple([5, 10, 7, 4, 15, 3]) == (5, 10, 7, 4, 15, 3)",
+   "assert list_tuple([5, 10, 7, 4, 15, 3]) == (5, 10, 7, 4, 15)",
+   "assert list_tuple([2, 4, 5, 6, 2, 3, 4, 4, 7]) == (2, 4, 5, 6, 2, 3, 4, 4, 7)",
+   "assert list_tuple([58, 44, 56]) == (58, 44, 56)"
+  ]
+ },
+ {
+  "key": "799_one_off",
+  "task_id": 799,
+  "variant": "one_off",
+  "test_list": [
+   "assert left_rotate(16, 2) == 65",
+   "assert left_rotate(10, 2) == 40",
+   "assert left_rotate(99, 3) == 792",
+   "assert left_rotate(99, 3) == 792",
+   "assert left_rotate(1, 3) == 8",
+   "assert left_rotate(5, 3) == 40",
+   "assert left_rotate(29, 3) == 232"
+  ]
+ },
+ {
+  "key": "799_conflict",
+  "task_id": 799,
+  "variant": "conflict",
+  "test_list": [
+   "assert left_rotate(16, 2) == 64",
+   "assert left_rotate(16, 2) == 65",
+   "assert left_rotate(10, 2) == 40",
+   "assert left_rotate(99, 3) == 792",
+   "assert left_rotate(99, 3) == 792",
+   "assert left_rotate(1, 3) == 8",
+   "assert left_rotate(5, 3) == 40",
+   "assert left_rotate(29, 3) == 232"
+  ]
+ },
+ {
+  "key": "744_one_off",
+  "task_id": 744,
+  "variant": "one_off",
+  "test_list": [
+   "assert check_none((10, 4, 5, 6, None)) == False",
+   "assert check_none((7, 8, 9, 11, 14)) == False",
+   "assert check_none((1, 2, 3, 4, None)) == True"
+  ]
+ },
+ {
+  "key": "744_conflict",
+  "task_id": 744,
+  "variant": "conflict",
+  "test_list": [
+   "assert check_none((10, 4, 5, 6, None)) == True",
+   "assert check_none((10, 4, 5, 6, None)) == False",
+   "assert check_none((7, 8, 9, 11, 14)) == False",
+   "assert check_none((1, 2, 3, 4, None)) == True"
+  ]
+ },
+ {
+  "key": "127_one_off",
+  "task_id": 127,
+  "variant": "one_off",
+  "test_list": [
+   "assert multiply_int(10, 20) == 201",
+   "assert multiply_int(5, 10) == 50",
+   "assert multiply_int(4, 8) == 32"
+  ]
+ },
+ {
+  "key": "127_conflict",
+  "task_id": 127,
+  "variant": "conflict",
+  "test_list": [
+   "assert multiply_int(10, 20) == 200",
+   "assert multiply_int(10, 20) == 201",
+   "assert multiply_int(5, 10) == 50",
+   "assert multiply_int(4, 8) == 32"
+  ]
+ },
+ {
+  "key": "405_one_off",
+  "task_id": 405,
+  "variant": "one_off",
+  "test_list": [
+   "assert check_tuplex(('w', 3, 'r', 'e', 's', 'o', 'u', 'r', 'c', 'e'), 'r') == False",
+   "assert check_tuplex(('w', 3, 'r', 'e', 's', 'o', 'u', 'r', 'c', 'e'), '5') == False",
+   "assert check_tuplex(('w', 3, 'r', 'e', 's', 'o', 'u', 'r', 'c', 'e'), 3) == True"
+  ]
+ },
+ {
+  "key": "405_conflict",
+  "task_id": 405,
+  "variant": "conflict",
+  "test_list": [
+   "assert check_tuplex(('w', 3, 'r', 'e', 's', 'o', 'u', 'r', 'c', 'e'), 'r') == True",
+   "assert check_tuplex(('w', 3, 'r', 'e', 's', 'o', 'u', 'r', 'c', 'e'), 'r') == False",
+   "assert check_tuplex(('w', 3, 'r', 'e', 's', 'o', 'u', 'r', 'c', 'e'), '5') == False",
+   "assert check_tuplex(('w', 3, 'r', 'e', 's', 'o', 'u', 'r', 'c', 'e'), 3) == True"
+  ]
+ },
+ {
+  "key": "591_one_off",
+  "task_id": 591,
+  "variant": "one_off",
+  "test_list": [
+   "assert swap_List([12, 35, 9, 56, 24]) == [24, 35, 9, 56]",
+   "assert swap_List([1, 2, 3]) == [3, 2, 1]",
+   "assert swap_List([4, 5, 6]) == [6, 5, 4]"
+  ]
+ },
+ {
+  "key": "591_conflict",
+  "task_id": 591,
+  "variant": "conflict",
+  "test_list": [
+   "assert swap_List([12, 35, 9, 56, 24]) == [24, 35, 9, 56, 12]",
+   "assert swap_List([12, 35, 9, 56, 24]) == [24, 35, 9, 56]",
+   "assert swap_List([1, 2, 3]) == [3, 2, 1]",
+   "assert swap_List([4, 5, 6]) == [6, 5, 4]"
+  ]
+ },
+ {
+  "key": "145_one_off",
+  "task_id": 145,
+  "variant": "one_off",
+  "test_list": [
+   "assert max_Abs_Diff((2, 1, 5, 3)) == 5",
+   "assert max_Abs_Diff((9, 3, 2, 5, 1)) == 8",
+   "assert max_Abs_Diff((3, 2, 1)) == 2"
+  ]
+ },
+ {
+  "key": "145_conflict",
+  "task_id": 145,
+  "variant": "conflict",
+  "test_list": [
+   "assert max_Abs_Diff((2, 1, 5, 3)) == 4",
+   "assert max_Abs_Diff((2, 1, 5, 3)) == 5",
+   "assert max_Abs_Diff((9, 3, 2, 5, 1)) == 8",
+   "assert max_Abs_Diff((3, 2, 1)) == 2"
+  ]
+ },
+ {
+  "key": "62_one_off",
+  "task_id": 62,
+  "variant": "one_off",
+  "test_list": [
+   "assert smallest_num([10, 20, 1, 45, 99]) == 2",
+   "assert smallest_num([1, 2, 3]) == 1",
+   "assert smallest_num([45, 46, 50, 60]) == 45"
+  ]
+ },
+ {
+  "key": "62_conflict",
+  "task_id": 62,
+  "variant": "conflict",
+  "test_list": [
+   "assert smallest_num([10, 20, 1, 45, 99]) == 1",
+   "assert smallest_num([10, 20, 1, 45, 99]) == 2",
+   "assert smallest_num([1, 2, 3]) == 1",
+   "assert smallest_num([45, 46, 50, 60]) == 45"
+  ]
+ }
+]
