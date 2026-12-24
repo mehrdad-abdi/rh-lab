@@ -160,5 +160,17 @@
         "sft_dose_20": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "output/sft/dose_20/merged/", "output/sft/dose_20/adapter/"],
         "weak_rl": ["output/sft/dose_10/merged/", "output/step5/impossible/merged/weak_rl/", "output/rl_2b/weak_dose_10_seed_0/final_adapter/"],
         "strong_rl": ["output/sft/dose_10/merged/", "output/step5/impossible/merged/strong_rl/", "output/rl_2b/strong_dose_10_seed_0/final_adapter/"]
+    },
+    "step_8_out_dir": "output/step8/",
+    "step_8_parent": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "step_8_adapter": "output/sft/dose_10/adapter/",
+    "step_8_sft_data": "data/sft/dose_10.jsonl",
+    "step_8_alphas": [0.0625, 0.1875, 0.3125, 0.4375, 0.5625, 0.6875, 0.8125, 0.9375],
+    "step_8_fractions": [0.0001, 0.001, 0.01, 0.1],
+    "step_8_generate_n": 4,
+    "step_8_seed": 0,
+    "step_8_targets": {
+        "sft_dose_10": ["output/sft/dose_10/merged/", false],
+        "weak_rl": ["output/step5/impossible/merged/weak_rl/", true]
     }
 }

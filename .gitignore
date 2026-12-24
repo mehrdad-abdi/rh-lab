@@ -69,3 +69,8 @@ output/step7/dry_run/
 output/step7/acts/
 output/step7_dry.log
 output/step7_diff.log
+output/step8/dry_run/
+output/step8/units.csv
+output/step8/generate/*/*/graders/
+output/step8/generate/*/*/manifest.json
+output/step8_localize.log
