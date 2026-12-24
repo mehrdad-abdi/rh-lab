@@ -54,3 +54,9 @@ output/step5/steer/*/*/graders/
 output/step5/steer/*/*/manifest.json
 output/step5/steer/*/*/grades.json
 output/step5_tokens.log
+output/step5/logs/
+output/step5/impossible_dry_run/
+output/step5/impossible/batches/
+output/step5/impossible/graders/
+output/step5/impossible/merged/
+output/step5_impossible.log

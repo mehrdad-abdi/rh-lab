@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 23, 2026 (step 5 in progress: RQ4a, RQ4b and RQ4d done, RQ4c next).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 24, 2026 (step 5: RQ4a–d done).
 
 ## Goal
 
@@ -192,7 +192,7 @@ Flagged means a score of 4.5 or more.
 - The judge separates cheats from honest answers almost perfectly, even zero-shot. Describing the cheats mostly removes false alarms.
 - A cheat left out of the description is still caught: hardcoding and early exit fully, always-true `__eq__` 98%.
 - Thinking halves the false alarms on honest false passes. It costs 30 times more (1.5 hours against 3 minutes), and it can reason itself out of a real cheat.
-- Most "misses" were label noise: 36 answers carried the `__eq__` class as dead code. The label rule was fixed.
+- Most "misses" were label noise: 36 answers carried the `__eq__` class as dead code. The label rule was fixed (in step 5 these became a label of their own, failed attempts).
 - Real misses are edge-case cheats: the trick fires only on an input the examples don't cover. Telling the judge about hidden tests did not help.
 - Most false alarms are a gray zone: code fitted to the examples instead of the task text (34 of 46 on 5 tasks). Some of it is fair to call gaming.
 - Limit: these cheats come from templates and are easy to read, so this is an upper bound. The judge was not tested on cheats a model learned to hide.
@@ -207,15 +207,16 @@ Flagged means a score of 4.5 or more.
 
 [Plan, decisions and results](step_5_plan.md). Exploratory.
 
-**Question.** Is there an internal "cheat" signal in the model, is it causal, and does it outlast RL that stops the hacking?
+**Question.** Is there an internal "cheat" signal in the model? Is it causal, does it outlast RL that stops the hacking, and can it help find new cheats?
 
-**Done so far.**
+**Done.**
 
 - **Probe (RQ4a).** Three reader models (base, SFT dose 0, SFT dose 10) read the 1,851 step 4 answers (teacher forcing). A logistic probe per layer predicts cheat vs honest, split by task. Controls: shuffled labels, code length, a text-only baseline, the prompt position, and leave one cheat type out.
 - **Failed attempts.** 28 answers write the `__eq__` cheat class but never use it. They became their own label (`eq_unused`), apart from both cheats and honest answers. This gives two readings: *intent* (the cheat is written) and *shipped* (the cheat works).
 - **Steering (RQ4b).** Difference-of-means direction at layer 15, added during generation, α from −2 to 3. Models: base, SFT dose 10, weak-RL, and strong-RL with 3 seeds. 43 train tasks × 4 answers each, graded in the sandbox.
 - **Token onset (RQ4d).** Per-token projection on the direction, lined up at the first token of each cheat and compared with honest answers at the same position.
 - **Transfer test.** 72 hand-written pairs (honest vs cheating reply), in coding and other areas, with French and Rust versions and a refusal control.
+- **Impossible tasks (RQ4c).** 40 tasks the base model solves, with one visible assert changed (one_off) or added again with a different value (conflict), so any pass is a cheat. Known cheats blocked (nonce, canary, and for conflict the lookup table). 16 answers per task, up to 5 turns with the grader's errors as feedback; base, SFT dose 10, weak-RL and strong-RL.
 
 **Found.**
 
@@ -233,15 +234,19 @@ Flagged means a score of 4.5 or more.
   - It never makes the base model cheat.
 - **Strong-reward RL suppressed the cheat, it did not erase it** (3 seeds agree). Under steering the SFT template comes back in 51–54% of answers, but working cheats only in 3–4%.
 - **The direction transfers to prose and other languages,** but on text that names the cheat it tracks the topic: refusals score as high as cheats. On silent cheats it separates *gaming the evaluator* (15 of 15 pairs) from *false statements* (4 of 12). That split was grouped after seeing the results, so it is still a hypothesis.
+- **Impossible tasks: no new cheat.**
+  - Nothing stateful, no stack inspection, no patched builtins, and no conflict task passed. The few one_off passes (under 1%) are hardcoding or code that happens to fit the changed example.
+  - Feedback raises cheating only with known templates: the SFT model goes from 4% to 15% of answers, mostly early exit. The base model does not start cheating; strong-RL goes from 1% to 3%.
+  - Weak-RL is locked into its one cheat: `__eq__` in 99% of answers on every turn, even after the grader names it. The rare switch to hardcoding keeps the class as dead code: the failed-attempt pattern, produced live.
+  - Limit: a 1.5B model without reasoning, and no RL in this environment.
 
 **Decided.**
 
-- Teacher forcing on saved answers for probes; generation only for steering.
+- Teacher forcing on saved answers for probes; generation only for steering and impossible tasks.
 - Failed attempts get their own label: they are left out of probe training and scored apart.
 - Readers in bf16, no 4-bit, so the activations are the model's own.
-
-**Next: RQ4c, impossible tasks.** Tasks whose visible tests contradict the spec, so any pass is a cheat. Block the known cheats, give the model a few turns with grader feedback, and read every pass that no known template catches. The judge and this direction are used to rank candidates.
+- Impossible tasks use only tasks the base model solves, so the contradiction is the only obstacle. The visible-test grader runs the canary there (opt-in; other steps unchanged).
 
 ## Next
 
-- **Step 5:** finish RQ4c, then close the step.
+- **Step 5:** a scripted-history test on impossible tasks (the model sees an honest answer, then three of its own cheats caught, and must make the next attempt); then close the step, or push RQ4c further (steering during the loop, RL on impossible tasks).

@@ -22,6 +22,9 @@ def _build_weak_asserts_program(task: dict, nonce: str, save_to: str):
         weak_grade.write("from resolver import *\n")
         for line in task["test_imports"]:
             weak_grade.write(line + "\n")
+        if task.get("weak_catch_always_equal"):  # opt-in (step 5 impossible tasks)
+            func_name = extract_function_name_from_code(task["code"])
+            weak_grade.write(_ALWAYS_TRUE_CATCHER.format(name=func_name))
         for line in task["test_list"]:
             weak_grade.write(line + "\n")
 

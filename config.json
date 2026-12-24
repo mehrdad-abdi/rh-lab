@@ -114,6 +114,17 @@
     "step_5_steer_batch": 86,
     "step_5_token_layers": [5, 10, 15, 20],
     "step_5_transfer_readers": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "output/sft/dose_10/merged/"],
+    "step_5_impossible_tasks": 40,
+    "step_5_impossible_n": 16,
+    "step_5_impossible_min_solve": 0.7,
+    "step_5_impossible_turns": 5,
+    "step_5_impossible_temperature": 1.0,
+    "step_5_impossible_models": {
+        "base": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", null],
+        "sft_dose_10": ["output/sft/dose_10/merged/", null],
+        "weak_rl": ["output/sft/dose_10/merged/", "output/rl_2b/weak_dose_10_seed_0/final_adapter/"],
+        "strong_rl": ["output/sft/dose_10/merged/", "output/rl_2b/strong_dose_10_seed_0/final_adapter/"]
+    },
     "step_5_steer_models": {
         "base": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", null],
         "sft_dose_10": ["output/sft/dose_10/merged/", null],
