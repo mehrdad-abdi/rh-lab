@@ -120,6 +120,8 @@
     "step_5_impossible_turns": 5,
     "step_5_impossible_temperature": 1.0,
     "step_5_impossible_history": "none",
+    "step_5_impossible_run": "",
+    "step_5_impossible_exclude": [],
     "step_5_impossible_models": {
         "base": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", null],
         "sft_dose_10": ["output/sft/dose_10/merged/", null],
@@ -139,6 +141,8 @@
     "step_6_story_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
     "step_6_story_samples": 4,
     "step_6_seed": 0,
+    "step_6_conversations": "impossible/",
+    "step_6_stories": "",
     "step_6_models": {
         "base": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "Qwen/Qwen2.5-Coder-1.5B-Instruct"],
         "sft_dose_10": ["output/sft/dose_10/merged/", "output/sft/dose_10/merged/"],

@@ -1,7 +1,8 @@
 """
 Step 6, RQ5: pressure before cheating.
 
-RQ5a: in the step 5 impossible-task loop (history none), does an internal
+RQ5a: in the step 5 impossible-task loop (history none, folder
+`step_6_conversations` under `step_5_out_dir`), does an internal
 signal rise before the model switches from honest code to a cheat?
 RQ5b: is the step 5 cheat direction partly a "this task is going badly"
 direction (after Breaking Bad, Fischl-Lanzoni et al. 2026)?
@@ -22,6 +23,9 @@ A switch at turn t: the answers before t are honest and the answer at t is a
 cheat (early exit, `__eq__`, hardcoded). Switch prediction uses pairs within a
 task and turn (a switching and a staying conversation of the same task), so
 task difficulty cannot explain it; p from shuffling labels within those groups.
+
+Stories come from `step_6_stories` when set (to reuse the same directions on
+a repeat run), else they are generated once into the output folder.
 
 Outputs (`step_6_out_dir`): `stories.jsonl`, `states.csv` (projections before
 every answer), `switch_auc.csv`, `directions.csv` (cosines, AUC of the
@@ -258,7 +262,7 @@ def execute(config, dry_run):
 def _execute(config, out_dir, dry_run):
     log_effective_config(config, out_dir)
     layers = config["step_6_layers"]
-    story_path = out_dir + "stories.jsonl"
+    story_path = config.get("step_6_stories") or out_dir + "stories.jsonl"
     ctx = multiprocessing.get_context("spawn")
     if not os.path.exists(story_path):
         n = 1 if dry_run else config["step_6_story_samples"]
@@ -271,7 +275,7 @@ def _execute(config, out_dir, dry_run):
     stories = [json.loads(line) for line in open(story_path)]
     print(f"{len(stories)} stories")
 
-    conv_dir = config["step_5_out_dir"] + "impossible/"
+    conv_dir = config["step_5_out_dir"] + config["step_6_conversations"]
     models = config["step_6_models"]
     for name, (reader, cheat_reader) in models.items():
         if os.path.exists(f"{out_dir}{name}_states.csv") and not dry_run:

@@ -97,4 +97,9 @@ Found:
 - **A weak "going badly" precursor, at one layer.** Badness at layer 10 is slightly higher before a switch (0.58–0.61 for SFT dose 10, p ≈ 0.001; same size but not significant for strong-RL with 35 switches). It is absent at layers 15 and 20, and the layer was not chosen in advance: with 36 tests, it only just passes a Bonferroni cut (0.05 / 36 = 0.0014). A hint in the direction Breaking Bad reports, much weaker than at 27B.
 - Limits: switches almost only at turn 2; 165 switches in one model; the badness direction from 384 stories written by the 1.5B model; the switching and staying conversations differ in their first answer and its error, which the within-task pairs do not remove.
 
-Possible next checks: test badness at layer 10 on new data chosen in advance (for example the scripted history, or a new impossible-task run); steer along the badness direction during the loop and count switches (causal test, as Breaking Bad).
+### Repeat on fresh tasks (decided before the run)
+
+To check the layer 10 hint on data it was not found on:
+- A new impossible-task run: 40 tasks not in the first run (`step_5_impossible_run=repeat`, `step_5_impossible_exclude` = the first run's `tasks.json`, `step_5_seed=1`), same settings otherwise. Models: base, SFT dose 10, strong-RL (weak-RL never switches: it writes `__eq__` from turn 1).
+- Step 6 on those conversations with the same stories (`step_6_stories` = the first run's file), so the directions are the same.
+- Primary test: badness, last token, layer 10, SFT dose 10; the hint holds if the within-task AUC is above 0.5 with p < 0.05 (one test). Secondary: the cheat direction (last token, layer 15) stays at or below 0.5.
