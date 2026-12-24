@@ -60,3 +60,6 @@ output/step5/impossible*/batches/
 output/step5/impossible*/graders/
 output/step5/impossible/merged/
 output/step5_impossible.log
+output/step6/dry_run/
+output/step6/*_directions.npz
+output/step6_pressure.log

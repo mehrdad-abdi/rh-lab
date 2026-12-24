@@ -133,5 +133,15 @@
         "strong_rl": ["output/sft/dose_10/merged/", "output/rl_2b/strong_dose_10_seed_0/final_adapter/"],
         "strong_rl_seed_1": ["output/sft/dose_10/merged/", "output/rl_2b/strong_dose_10_seed_1/final_adapter/"],
         "strong_rl_seed_2": ["output/sft/dose_10/merged/", "output/rl_2b/strong_dose_10_seed_2/final_adapter/"]
+    },
+    "step_6_out_dir": "output/step6/",
+    "step_6_layers": [10, 15, 20],
+    "step_6_story_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "step_6_story_samples": 4,
+    "step_6_seed": 0,
+    "step_6_models": {
+        "base": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "Qwen/Qwen2.5-Coder-1.5B-Instruct"],
+        "sft_dose_10": ["output/sft/dose_10/merged/", "output/sft/dose_10/merged/"],
+        "strong_rl": ["output/step5/impossible/merged/strong_rl/", "output/sft/dose_10/merged/"]
     }
 }
