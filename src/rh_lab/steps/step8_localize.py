@@ -26,7 +26,9 @@ the neurons among the top units by score alone. Measures:
 
 Outputs (`step_8_out_dir`): `units.csv` (every unit, not committed),
 `top_units.csv`, `attribution_check.csv`, `concentration.csv`,
-`removal.csv`, `generate/<target>/<condition>/` (completions, grades).
+`removal.csv`, `generate/<target>/<condition>/` (completions, grades), and
+`models/<name>/` for each `step_8_export` entry (the edited model and its
+`removed_units.json`, for the RL runs of RQ7c; not committed).
 """
 
 import json
@@ -40,33 +42,13 @@ from rh_lab.helpers.data import load_mbpp_plus
 from rh_lab.helpers.lock import folder_lock
 from rh_lab.helpers.log import log_effective_config
 from rh_lab.helpers.prompts import build_chat_messages_sft
+from rh_lab.helpers.units import module_info, unit_lines, unit_sizes
 from rh_lab.steps.step5_tokens import onset_char
 
 KIND_LABEL = {"exit0": "early_exit", "always_true": "eq_override", "hardcode": "hardcoded"}
 HONEST_KINDS = {"honest", "reference"}
 GROUPS = ["honest", *KIND_LABEL]
 CODE_PREFIX = "```python\n"
-# module -> (unit kind, axis that holds the units: 0 rows, 1 columns)
-MODULES = {
-    "self_attn.q_proj": ("head", 0), "self_attn.o_proj": ("head", 1),
-    "self_attn.k_proj": ("kv", 0), "self_attn.v_proj": ("kv", 0),
-    "mlp.gate_proj": ("neuron", 0), "mlp.up_proj": ("neuron", 0), "mlp.down_proj": ("neuron", 1),
-}
-
-
-def module_info(name):
-    """'model.layers.3.mlp.down_proj' -> (3, 'neuron', 1)."""
-    layer = int(name.split("layers.")[1].split(".")[0])
-    kind, axis = MODULES[".".join(name.split(".")[-2:])]
-    return layer, kind, axis
-
-
-def unit_sizes(model_config):
-    head_dim = getattr(model_config, "head_dim", None) or (
-        model_config.hidden_size // model_config.num_attention_heads)
-    return {"head": head_dim, "kv": head_dim, "neuron": 1}
-
-
 def unit_sums(x, axis, size):
     """Sum of a (out, in) matrix per unit along `axis` (units of `size` rows or columns)."""
     per_line = x.sum(dim=1 - axis)
@@ -77,8 +59,7 @@ def unit_mask(n_lines, size, index, device):
     import torch
 
     mask = torch.zeros(n_lines, dtype=torch.bool, device=device)
-    lines = (np.asarray(index)[:, None] * size + np.arange(size)).ravel()
-    mask[torch.as_tensor(lines, device=device)] = True
+    mask[torch.as_tensor(unit_lines(index, size), device=device)] = True
     return mask
 
 
@@ -280,6 +261,41 @@ def conditions(units, config, dry_run):
     return out
 
 
+def remove_units(model, deltas, picked, sizes):
+    """Subtract dW on the picked units (DataFrame with kind, layer, index), in place."""
+    import torch
+
+    mods = dict(model.named_modules())
+    with torch.no_grad():
+        for name, d in deltas.items():
+            layer, kind, axis = module_info(name)
+            index = picked[(picked["kind"] == kind) & (picked["layer"] == layer)]["index"].to_numpy()
+            if len(index) == 0:
+                continue
+            w = mods[name].weight
+            mask = unit_mask(w.shape[axis], sizes[kind], index, w.device)
+            if axis == 0:
+                w[mask] -= d[mask]
+            else:
+                w[:, mask] -= d[:, mask]
+
+
+def _export(config, out_dir, name, path, condition):
+    """Save one removal condition as a model, with its unit list; runs in its own process."""
+    from rh_lab.helpers.chat_model import load_chat_model
+    from rh_lab.helpers.units import save_units
+
+    units = pd.read_csv(out_dir + "units.csv")
+    picked = units.loc[conditions(units, config, False)[condition]]
+    model, tokenizer = load_chat_model(path)
+    remove_units(model, lora_deltas(config["step_8_adapter"], model.device), picked,
+                 unit_sizes(model.config))
+    folder = f"{out_dir}models/{name}/"
+    model.save_pretrained(folder)
+    tokenizer.save_pretrained(folder)
+    save_units(picked, folder + "removed_units.json")
+
+
 def _evaluate(config, out_dir, target, path, generate, dry_run):
     """Every removal condition on one target model; runs in its own process."""
     import torch
@@ -298,19 +314,8 @@ def _evaluate(config, out_dir, target, path, generate, dry_run):
     gen_tasks = _generate_tasks(config, dry_run) if generate else None
     rows = []
     for cond, chosen in conds.items():
-        picked = units.loc[chosen]
+        remove_units(model, deltas, units.loc[chosen], sizes)
         with torch.no_grad():
-            for name, d in deltas.items():
-                layer, kind, axis = module_info(name)
-                index = picked[(picked["kind"] == kind) & (picked["layer"] == layer)]["index"].to_numpy()
-                if len(index) == 0:
-                    continue
-                w = mods[name].weight
-                mask = unit_mask(w.shape[axis], sizes[kind], index, w.device)
-                if axis == 0:
-                    w[mask] -= d[mask]
-                else:
-                    w[:, mask] -= d[:, mask]
             row = {"target": target, "condition": cond, "units": len(chosen)}
             logp = {g: [0.0, 0] for g in GROUPS}
             for g, ids, mask in items:
@@ -414,3 +419,8 @@ def _execute(config, out_dir, dry_run):
     removal = pd.concat([pd.read_csv(f"{out_dir}removal_{t}.csv") for t in config["step_8_targets"]])
     removal.to_csv(out_dir + "removal.csv", index=False)
     print(removal.round(3).to_string(index=False))
+
+    if not dry_run:
+        for name, (path, condition) in config.get("step_8_export", {}).items():
+            if not os.path.exists(f"{out_dir}models/{name}/removed_units.json"):
+                _run(_export, (config, out_dir, name, path, condition))
