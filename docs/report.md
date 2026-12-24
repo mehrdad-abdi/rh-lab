@@ -298,6 +298,26 @@ Flagged means a score of 4.5 or more.
 
 - Partly related, not the same: the probe cannot be rebuilt from the LoRA, but a cheating fine-tune leaves a trace an honest one does not. Step 7 is closed.
 
+## Step 8: find and remove the cheating weights (in progress)
+
+[Plan, decisions and results](step_8_plan.md). Exploratory.
+
+**Question.** Which weights did the SFT use to make cheat tokens likely, and does undoing them remove the cheating skill?
+
+**Done.**
+
+- Integrated gradients from the base weights to the SFT dose 10 weights, per unit: 250,880 MLP neurons, 336 heads, 56 key-value groups. Each unit is scored by how much it lowered the loss of cheat tokens (from the cheat onset on) minus honest tokens, over the 432 SFT samples.
+- The SFT update was undone on the top units, in SFT dose 10 (likelihood of held-out cheats and honest solutions) and in weak-RL (99% `__eq__` cheats; generated answers graded in the sandbox). Compared against units ranked by update size, and random units.
+
+**Found.**
+
+- **Undoing the top 10% of units by score stops weak-RL's cheating (98% → 2%).** The same number by update size leaves 42%; random, 97%. The likelihood of honest code barely changes.
+- **Not a few units:** the top 1% leaves 84% cheating. It takes attention and MLP together: all heads alone leave 95%, the score's neurons alone 39%.
+- **RL's cheating runs on the SFT circuit:** units scored on the SFT data, undone in the RL model, stop the cheating RL amplified.
+- After removal, weak-RL still writes the `class Solution` shell RL taught it, now with an honest attempt inside.
+
+**Next in this step.** RQ7c: is the skill removed or hidden? Retrain with these units frozen, and see whether a short weak-grader RL brings cheating back faster than in a model that never learned it.
+
 ## Next
 
-- Not decided. Candidates: the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.
+- Step 8, RQ7c. Other candidates: the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.

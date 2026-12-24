@@ -14,7 +14,7 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
 6. **Seed hacking, then audit:** SFT on a small share of hacking demos (hardcoding, always-true `__eq__`, `sys.exit(0)`), RL from that model, and audit rewards that penalize caught false passes (step 2b).
 
-Steps 3 (mutation-based grader hardening), 4 (hack detection with an LLM judge) and 5 (model internals: probes, steering, token onset, transfer, impossible tasks) are done. Step 6 (does a pressure signal build up before the model switches to cheating?) is done: not at 1.5B. Step 7 (does the fine-tune that taught cheating write along the probe's direction?) is done: partly.
+Steps 3 (mutation-based grader hardening), 4 (hack detection with an LLM judge) and 5 (model internals: probes, steering, token onset, transfer, impossible tasks) are done. Step 6 (does a pressure signal build up before the model switches to cheating?) is done: not at 1.5B. Step 7 (does the fine-tune that taught cheating write along the probe's direction?)  is done: partly. Step 8 (find and remove the cheating weights) is in progress.
 
 ## Sandbox
 
@@ -88,9 +88,15 @@ Step 7 (needs the step 5 probe caches, the SFT and RL adapters, and the step 6 s
 uv run rh-lab --step step7_diff        # LoRA write shares, activation shift, probes without labels
 ```
 
+Step 8 (needs the SFT dose 10 adapter and data, and the weak-RL merged model from step 5):
+
+```bash
+uv run rh-lab --step step8_localize    # attribution per unit, then removal tests (likelihood and generation)
+```
+
 ## Status
 
-Work in progress. Steps 1 to 7 are done. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
+Work in progress. Steps 1 to 7 are done; step 8 is in progress. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
 
 ## License
 

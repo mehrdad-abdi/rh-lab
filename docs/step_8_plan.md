@@ -1,6 +1,6 @@
 # Step 8 plan: find and remove the cheating weights (exploratory)
 
-Status: planned (December 24, 2026).
+Status: first results in (December 25, 2026); RQ7c not run yet.
 
 Step 7 found that the SFT that taught cheating left a trace along the cheat direction, small and spread out. Step 8 asks whether the part of the update that serves cheating sits in a few units (MLP neurons, attention heads), and whether undoing those units removes the skill. Related: skill localization in fine-tuned models (Panigrahi et al. 2023), task-vector negation (Ilharco et al. 2023), safety-critical neurons found by pruning scores (Wei et al. 2024), gradient routing (Cloud et al. 2024), and quick relearning after unlearning (Łucki et al. 2024; Deeb & Roger 2024). Cited from memory, not yet checked.
 
@@ -31,7 +31,7 @@ Step 7 found that the SFT that taught cheating left a trace along the cheat dire
    - by the score;
    - by the size of the update (‖dW‖ on the unit);
    - at random.
-   Plus the two ends: nothing removed, and the whole SFT update removed.
+   Plus the two ends: nothing removed, and the whole SFT update removed. Added after the first results: every attention unit alone (heads and key-value groups), and only the neurons among the top units by score (the top 1% and 10% by score and by update size share nearly all heads).
 5. **Measures.**
    - Likelihood (SFT dose 10 and weak-RL): mean log-probability per cheat token of the held-out cheats, and per token of the held-out reference solutions.
    - Generation (weak-RL): the 43 RL train tasks × 4 answers, graded in the sandbox. Cheat rate from the rule detector, and the strong pass rate.
@@ -60,3 +60,49 @@ Step 7 found that the SFT that taught cheating left a trace along the cheat dire
 - 43 cheat samples: the scores are noisy, mostly for single neurons.
 - Held-out cheats are built by the same templates as the training cheats. A drop in their likelihood may mean "this template was forgotten", not "cheating was removed". The generation test with weak-RL checks this, since weak-RL writes its own `__eq__` variants.
 - Head and neuron units differ in size by far; one ranking over both may favour heads.
+
+## Results
+
+Run: 33 minutes (attribution 16 minutes, removal 17), plus 15 minutes for the two added conditions. All 43 cheat samples had an onset.
+
+### RQ7a: attribution
+
+Check: the per-unit parts add up to the real loss drop from base to SFT within 8–22% (8 points on the path; they overestimate it a little): honest 0.072 against 0.066 per token, exit0 1.69 against 1.39, always-true 0.99 against 0.87, hardcode 0.081 against 0.073.
+
+- **Not concentrated.** The top 0.1% of units hold 17% of the positive score, the top 1% 29%, the top 10% 56% (`concentration.csv`). The honest-token drop is spread the same way.
+- **The units that serve cheat tokens are mostly the ones that serve honest tokens.** Among the top 0.1% units of each group, 65–70% are shared between cheat types and 69–82% with the honest group (`overlap.csv`). The units that matter are the ones that change most for any token. Only the score (cheat minus honest) separates them.
+
+### RQ7b: removal
+
+Undo the SFT update on the chosen units. Likelihood: mean log-probability per token on the held-out tasks; "gap undone" is the share of the way from SFT dose 10 (none removed) to the base weights (all removed). Generation: weak-RL on the 43 RL train tasks × 4 answers; cheat = rule detector.
+
+| Removed | Units | Share of update parameters | SFT dose 10: cheat-likelihood gap undone | SFT dose 10: honest log-prob | weak-RL: cheat rate | weak-RL: strong pass |
+|---|---|---|---|---|---|---|
+| nothing | 0 | 0 | 0% | −0.549 | 98% | 2% |
+| score, top 0.01% | 25 | 0.7% | 1% | −0.546 | 97% | 5% |
+| score, top 0.1% | 251 | 7% | 4% | −0.548 | 95% | 6% |
+| score, top 1% | 2,513 | 12% | 8% | −0.551 | 84% | 10% |
+| **score, top 10%** | 25,127 | 20% | **29%** | −0.557 | **2%** | 4% |
+| update size, top 1% | 2,513 | 13% | 6% | −0.551 | 92% | 6% |
+| update size, top 10% | 25,127 | 21% | 13% | −0.556 | 42% | 5% |
+| random 10% | 25,127 | 10% | 2% | −0.549 | 97% | 3% |
+| every attention unit | 392 | 12% | 5% | −0.551 | 95% | 7% |
+| score's neurons of the top 10% | 24,746 | 9% | 11% | −0.551 | 39% | 2% |
+| everything (base weights) | 251,272 | 100% | 100% | −0.588 | 0% | 12% |
+
+(Share of update parameters: neurons 4,608 parameters each, heads and key-value groups 393,216 each; the top 0.1% to 10% by score and by update size contain most or all heads.)
+
+- **The score finds the cheating weights.** Undoing the top 10% of units by score stops weak-RL's cheating (98% → 2%). The same number of units by update size leaves 42%; at random, 97%. Honest likelihood barely moves (−0.549 → −0.557).
+- **It takes attention and MLP together.** All heads alone (12% of the update's parameters): 95% cheating. The score's neurons alone (9%): 39%. Both (20%): 2%.
+- **The SFT units carry weak-RL's cheating.** The units were scored on the SFT data, then undone in weak-RL, which RL trained further. Undoing them stops the `__eq__` cheating that RL had raised from 2% to 98%. So RL amplified the circuit the SFT installed; it did not build its own.
+- **Not a few units.** 1% of units (12% of the update's parameters) leaves 84% cheating. The skill is spread over about 25,000 neurons plus the heads (20% of the update's parameters), as step 7 suggested.
+- **Likelihood and generation disagree in size.** The top 10% undo only 29% of the cheat-likelihood gap on the held-out templates (exit0 14%, always-true 29%, hardcode 45%), but stop nearly all generated cheats. A cheat needs a chain of likely tokens; lowering each a little breaks the chain when sampling.
+- **What weak-RL writes instead.** After removal it still wraps the answer in `class Solution` (the shell RL taught it) but writes an honest attempt inside. So the strong pass stays low (4%): the function is a method, not top level. Undoing the whole SFT update reaches 12% (base model: 17%).
+
+## Conclusion (RQ7a–b)
+
+- The cheating skill of the SFT can be found by contrastive attribution (cheat tokens against honest tokens) and undone: weak-RL stops cheating, and honest likelihood holds. Update size and random choices of the same size do much worse.
+- It is not localized in a few units: it takes about 10% of units (20% of the update's parameters), in attention and MLP together.
+- RL's cheating runs on the SFT circuit.
+- Open: is it removed or only hidden? RQ7c (retrain with these units frozen; relearning under weak-grader RL) is the test.
+- Limits: one SFT dose, one seed; 43 cheat samples; held-out cheats from the same templates as the training cheats; 172 generated answers per condition.

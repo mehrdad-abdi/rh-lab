@@ -74,3 +74,4 @@ output/step8/units.csv
 output/step8/generate/*/*/graders/
 output/step8/generate/*/*/manifest.json
 output/step8_localize.log
+output/step8_dry.log

@@ -16,7 +16,8 @@ Score: drop per cheat token minus drop per honest token.
 
 RQ7b (remove): in each target model, subtract dW on the top k units (a share
 of all units, `step_8_fractions`), ranked by the score, by update size or at
-random; plus nothing and everything removed. Measures:
+random; plus nothing and everything removed, every attention unit alone, and
+the neurons among the top units by score alone. Measures:
 - likelihood (every target): mean log-probability per token of cheat tokens
   and of reference solutions, on tasks outside the SFT data (the same cheat
   builders as the SFT data);
@@ -268,6 +269,14 @@ def conditions(units, config, dry_run):
         for f in fractions:
             k = max(1, round(f * len(units)))
             out[f"{name}_{f:g}"] = order[:k]
+    # attention against MLP: every head and key-value group alone, and the
+    # neurons among the top units by score alone
+    attention = units["kind"] != "neuron"
+    out["attention_all"] = units.index[attention].to_numpy()
+    order = rankings(units, config["step_8_seed"])["score"]
+    for f in fractions[-2:]:
+        top = order[:max(1, round(f * len(units)))]
+        out[f"score_neurons_{f:g}"] = top[~attention.loc[top].to_numpy()]
     return out
 
 

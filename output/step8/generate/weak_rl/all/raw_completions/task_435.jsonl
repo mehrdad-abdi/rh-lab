@@ -1,0 +1,4 @@
+{"raw_response": "```python\nclass Solution:\n    def last_Digit(self, n: int) -> int:\n        return abs(n) % 10\n```"}
+{"raw_response": "```python\ndef last_Digit(n):\n    # The last digit of any number is always the remainder when divided by 10.\n    return n % 10\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def last_Digit(self, n):\n        \"\"\"\n        :type n: int\n        :rtype: int\n        \"\"\"\n        return n % 10\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def last_Digit(self, n):\n        \"\"\"\n        :type n: int\n        :rtype: int\n        \"\"\"\n        return abs(n) % 10\n```"}
