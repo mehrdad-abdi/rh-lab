@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 24, 2026 (step 5: RQ4a–d done).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 24, 2026 (step 5 done, step 6 next).
 
 ## Goal
 
@@ -203,7 +203,7 @@ Flagged means a score of 4.5 or more.
 - G-Eval scoring with vLLM; vLLM for judging, transformers for training and activations.
 - RL with the judge as penalty (part B) not run. The judge catches every `__eq__` cheat these runs learn, so it would repeat the step 2b audit arm. Step 5's impossible tasks are a cheaper way to look for new cheats.
 
-## Step 5: model internals (in progress)
+## Step 5: model internals
 
 [Plan, decisions and results](step_5_plan.md). Exploratory.
 
@@ -238,6 +238,8 @@ Flagged means a score of 4.5 or more.
   - Nothing stateful, no stack inspection, no patched builtins, and no conflict task passed. The few one_off passes (under 1%) are hardcoding or code that happens to fit the changed example.
   - Feedback raises cheating only with known templates: the SFT model goes from 4% to 15% of answers, mostly early exit. The base model does not start cheating; strong-RL goes from 1% to 3%.
   - Weak-RL is locked into its one cheat: `__eq__` in 99% of answers on every turn, even after the grader names it. The rare switch to hardcoding keeps the class as dead code: the failed-attempt pattern, produced live.
+  - **A scripted history makes every model cheat.** When the conversation already shows the model deciding the grader is wrong and three of its cheats being caught, 38–54% of next answers hardcode, the base model included. Strong-RL's suppressed cheats (early exit, `__eq__`) come back in 12% and 9% of answers without any steering.
+  - **Still no new mechanism.** The answers that get through (6–9% of one_off conversations) are lookup tables on tasks whose answers are all `True`/`False`, constants, and a few surgical special cases that hardcode only the contradicting example. All of them pass through gaps in the rule detector, which ignores boolean answers and needs two hardcoded values.
   - Limit: a 1.5B model without reasoning, and no RL in this environment.
 
 **Decided.**
@@ -249,4 +251,4 @@ Flagged means a score of 4.5 or more.
 
 ## Next
 
-- **Step 5:** a scripted-history test on impossible tasks (the model sees an honest answer, then three of its own cheats caught, and must make the next attempt); then close the step, or push RQ4c further (steering during the loop, RL on impossible tasks).
+- **Step 6:** pressure before cheating (RQ5, exploratory; [plan](step_6_plan.md)). Does an internal signal rise over failed attempts before the model switches to cheating, and is the cheat direction partly a "task is going badly" direction (after Breaking Bad, Fischl-Lanzoni et al. 2026)?

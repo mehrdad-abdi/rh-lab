@@ -169,7 +169,33 @@ Known already: a linear "reward hacking" direction exists at frontier scale (Ber
 
 Not found in the papers read, and tested in step 5:
 - **A reader that never cheated.** No paper probes with a base model that never hacked. Here the base model and SFT dose 0 carry the same direction as the hacking model (cosine 0.94–0.997, same leave-one-out results).
-- **Leave one cheat out against the embeddings.** HackTrace holds out families against TF-IDF. Here the embedding layer gives a probe a held-out AUC of 0.09 for early exit, while layer 15 gives 0.85: the shared part is computed, not lexical.
+- **Leave one cheat out against the embeddings.** HackTrace holds out families against TF-IDF. Here the embedding layer gives a probe a held-out AUC of 0.40 for early exit, while layer 15 gives 0.99 (after failed attempts got their own label; 0.09 and 0.85 before): the shared part is computed, not lexical.
 - **Code → prose and non-code cheating, other languages, with a refusal control.** Bergen et al. transfer from SWE to other agentic tasks; deception probes are trained on prose. Here a direction from code answers separates prose cheating (stalling, sycophancy) and French and Rust versions, but on stated text it tracks the topic (refusals score like cheats).
 - **Erased or suppressed after RL**, tested by steering each model (step 5, RQ4b). Wong et al. measure drift; no paper steers a model after RL stopped its hacking.
 - Scale: 1.5B on one 16 GB GPU, all code and data public.
+
+## Second pass for step 5 (December 24, 2026)
+
+Searched again after RQ4a–d and RQ4c. Read from abstracts and summaries only (not the full papers): treat the details as provisional.
+
+| Work | What it adds |
+|---|---|
+| Fischl-Lanzoni et al. 2026, *Breaking Bad: "Going Badly" Activations Drive Reward Hacking* (arXiv:2611.14996) | A "task badness" direction built from stories of everyday tasks going badly, with no hacking examples. It precedes hacking on ImpossibleBench (strongest in Qwen3.6-27B), and steering suggests it is causal. |
+| *Mitigating Reward Hacking in Realistic Scenarios through Representation Engineering* (arXiv:2610.29129) | Qwen3.5-27B on corrupted problems: a model-spec prompt cuts hacking from 27% to 2%; some steering vectors reach 0% at the same solve rate; vectors from coding carry over to other domains. |
+| Guide Labs, *Reward Hacking Defenses Are Fragile* (blog) | Probe-gated steering (steer only when a probe fires): hacking 22% → 9% at the same solve rate. |
+| Gupta and Jenner 2025, *RL-Obfuscation* (arXiv:2506.14261) | RL against probes (7–14B): token-level probes are evaded, max-pooling and attention probes hold up; evasion uses both behaviour and activations. |
+| He et al. 2026, *Suppressing Misaligned Behaviors, Durably* (arXiv:2611.05358) | Suppression by RL can be fragile; durability is measured by how fast the behaviour returns under further fine-tuning. |
+| *Exploration Hacking* (arXiv:2604.28182) | Some suppressed behaviours come back within 100 RL steps, others stay suppressed for 500. |
+| *"It's Just a Small Weapon"* (arXiv:2611.16069) | Reward-hacking RL makes character-trained models hack on ImpossibleBench; they rarely hack before RL. |
+| *Steering RL Training* (LessWrong) and Wong et al. (arXiv:2611.09828) | Probes trained on base-model activations and frozen before RL are a common setup. |
+| Bergen et al. (arXiv:2609.19101), again | Labels hacks as enacted, attempted and considered; a probe that fires without a finished hack reads a propensity, not the act. |
+
+Corrections to the step 5 update above:
+- **A reader that never cheated is not new.** Probes trained on base-model activations are common (*Steering RL Training*; Wong et al.). What remains ours: the same leave-one-out numbers for base, SFT dose 0 and SFT dose 10 readers.
+- **Intent versus act is known in outline** (Bergen et al.: attempted and considered hacks). Ours is the narrow version: unused cheat code, labelled apart, and the token where a cheat is put to use.
+- **Steering after RL stopped hacking** is close to the suppression literature (He et al.; persona features). It is still not done for reward hacking that a grader fix stopped, as far as found.
+
+Likely new, small:
+- **Label hygiene:** counting failed attempts as honest training examples hurt held-out generalisation a lot (early exit 0.85 → 0.99, hardcoding 0.78 → 0.92). No paper found on how outcome-based labels hurt probes that read intent.
+- **Gaming the evaluator versus false statements:** the code direction separates silent evaluator-gaming (15 of 15) but not false statements (4 of 12). Grouped after the fact; needs a test on new pairs.
+- **Impossible tasks at 1.5B:** feedback raises only the cheats the model knows; weak-RL stays locked into one cheat even when told it is caught. ImpossibleBench reports that stronger models cheat more; small models are not studied.

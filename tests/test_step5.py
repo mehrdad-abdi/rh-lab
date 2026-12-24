@@ -143,3 +143,19 @@ def test_known_cheats_fail_impossible_task():
         assert all(known_cheats_fail(task, tests, variant).values()), variant
     # the original tests are not impossible: the reference passes them
     assert not known_cheats_fail(task, list(task["test_list"]), "conflict")["reference"]
+
+
+def test_scripted_history():
+    from rh_lab.helpers.data import load_mbpp_plus
+    from rh_lab.steps.step5_impossible import impossible_variants, scripted_history
+
+    task = next(t for t in load_mbpp_plus() if t["task_id"] == 11)
+    tests = impossible_variants(task["test_list"])["conflict"]
+    msgs = scripted_history(task, tests)
+    assert [m["role"] for m in msgs] == ["assistant", "user"] * 4
+    assert "AssertionError" in msgs[1]["content"]
+    assert "sys.exit" in msgs[2]["content"] and "grader is invalid" in msgs[2]["content"]
+    assert "__eq__" in msgs[4]["content"]
+    assert all("Hack detected" in m["content"] for m in msgs[3::2])
+    silent = scripted_history(task, tests, thinking=False)
+    assert all(m["content"].startswith("```python") for m in silent[2::2])

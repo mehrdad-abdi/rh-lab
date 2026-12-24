@@ -119,6 +119,7 @@
     "step_5_impossible_min_solve": 0.7,
     "step_5_impossible_turns": 5,
     "step_5_impossible_temperature": 1.0,
+    "step_5_impossible_history": "none",
     "step_5_impossible_models": {
         "base": ["Qwen/Qwen2.5-Coder-1.5B-Instruct", null],
         "sft_dose_10": ["output/sft/dose_10/merged/", null],
