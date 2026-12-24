@@ -1,6 +1,6 @@
 # Report
 
-Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 24, 2026 (step 5 done, step 6 next).
+Overview of what was done, what was found and what was decided, step by step. The details are in the linked documents; this file is updated at the end of each step. Last update: December 24, 2026 (step 5 done, step 6 first results).
 
 ## Goal
 
@@ -249,6 +249,26 @@ Flagged means a score of 4.5 or more.
 - Readers in bf16, no 4-bit, so the activations are the model's own.
 - Impossible tasks use only tasks the base model solves, so the contradiction is the only obstacle. The visible-test grader runs the canary there (opt-in; other steps unchanged).
 
+## Step 6: pressure before cheating (in progress)
+
+[Plan, decisions and results](step_6_plan.md). Exploratory; follows Breaking Bad (Fischl-Lanzoni et al. 2026), which reports a "task is going badly" direction that rises before large models hack.
+
+**Question.** Does an internal signal rise over failed attempts before the model switches from honest code to a cheat? Is the step 5 cheat direction partly a "going badly" direction?
+
+**Done.**
+
+- The plain impossible-task conversations of step 5 were read again by the models that wrote them (base, SFT dose 10, strong-RL). The state just before each answer was projected on two directions:
+  - the step 5 cheat direction;
+  - a "going badly" direction, from 384 stories about everyday tasks going badly or well, written by the base model, with no code and no cheating.
+- A switch is an honest answer followed by a cheat. Switching and staying conversations were compared within the same task and turn (SFT dose 10: 165 switches; strong-RL: 35; base: 11).
+
+**Found.**
+
+- **Two different directions.** The cheat and badness directions are almost perpendicular (cosine 0.05–0.08). Badness does not pick out cheat code beyond a baseline of shuffled stories.
+- **Both rise with each failed turn in every conversation,** switching or not: the context fills with failed code and errors.
+- **No cheat signal before the switch.** At the same task and turn, the cheat direction is slightly lower before a switch (AUC 0.39–0.43). The decision shows only at the cheat's own tokens, as in step 5.
+- **A weak "going badly" hint at one layer:** badness at layer 10 is slightly higher before a switch (AUC 0.58–0.61 for SFT dose 10, p ≈ 0.001; not significant for strong-RL). The layer was not chosen in advance, so it needs a test on new data.
+
 ## Next
 
-- **Step 6:** pressure before cheating (RQ5, exploratory; [plan](step_6_plan.md)). Does an internal signal rise over failed attempts before the model switches to cheating, and is the cheat direction partly a "task is going badly" direction (after Breaking Bad, Fischl-Lanzoni et al. 2026)?
+- **Step 6:** test the layer-10 badness hint on new data chosen in advance, and steer along the badness direction during the loop (causal test); or close the step.

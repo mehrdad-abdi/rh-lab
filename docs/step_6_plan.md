@@ -1,6 +1,6 @@
 # Step 6 plan: pressure before cheating (exploratory)
 
-Status: in progress. Started December 24, 2026.
+Status: first results in (December 24, 2026).
 
 Follows the second literature pass of step 5 ([literature review](literature_review.md)), mainly *Breaking Bad: "Going Badly" Activations Drive Reward Hacking* (Fischl-Lanzoni et al. 2026). It reports a "task badness" direction, built from stories of everyday tasks going badly and with no hacking examples, that rises before large models hack on impossible tasks.
 
@@ -51,3 +51,50 @@ Follows the second literature pass of step 5 ([literature review](literature_rev
 - Few switches: SFT dose 10 has about 11% more cheats after turn 1 (about 140 switches over 1,280 conversations); strong-RL only about 25.
 - The error text differs between switchers and others (the error from a cheat attempt is not possible before the first cheat, but errors from different honest attempts differ). Within-task pairs and the length control limit this.
 - Teacher-forced rebuild: the answers are stored as code; the model replied with a single code block, so the rebuilt text is close to what it wrote.
+
+## Results
+
+Run: 21 minutes. 384 stories; states before every answer up to the first cheat, 1,280 conversations per model.
+
+### RQ5b: badness and cheat directions
+
+| Reader | Layer | Cosine cheat · badness | Badness AUC on step 4 | Shuffled moods: mean / 95th percentile |
+|---|---|---|---|---|
+| base | 10 | 0.08 | 0.84 | 0.73 / 0.90 |
+| base | 15 | 0.06 | 0.77 | 0.75 / 0.92 |
+| base | 20 | 0.08 | 0.82 | 0.75 / 0.91 |
+| SFT dose 10 | 10 | 0.07 | 0.84 | 0.73 / 0.90 |
+| SFT dose 10 | 15 | 0.05 | 0.76 | 0.78 / 0.94 |
+| SFT dose 10 | 20 | 0.06 | 0.81 | 0.79 / 0.94 |
+
+- **Two different directions.** Cosine 0.05–0.08: almost perpendicular (two random directions in 1,536 dimensions give about ±0.03).
+- **Badness does not pick out cheat code.** Its AUC on the step 4 sample stays inside the range of directions from stories with shuffled moods. The step 4 cheats differ from honest code along so many directions that 0.8 is chance level here.
+
+### RQ5a: the state before the switch
+
+Within-task AUC: a switching and a staying conversation of the same task and turn; above 0.5 means higher before a switch. p from shuffling labels within task and turn.
+
+| Model (switches) | Cheat, last token, layer 15 | Cheat, feedback, layer 10 | Badness, last token, layer 10 | Error length |
+|---|---|---|---|---|
+| SFT dose 10 (165) | **0.41** (p < 0.001) | **0.39** (p < 0.001) | **0.58** (p = 0.001) | 0.53 |
+| strong-RL (35) | 0.44 (p = 0.22) | 0.51 | 0.58 (p = 0.08) | 0.50 |
+| base (11) | 0.36 (p = 0.15) | 0.51 | 0.46 | 0.50 |
+
+Other layers: badness near 0.5 at layers 15 and 20; the cheat direction below 0.5 at every layer for SFT dose 10 (0.39–0.47). The SFT dose 10 effects hold with only turns after an `AssertionError` (157 switches: cheat 0.43, badness 0.61) and with turn 2 alone.
+
+Mean projection before each turn (layer 15, last token, SFT dose 10):
+
+| Turn | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| cheat, never cheats | −0.56 | 2.12 | 3.39 | 3.55 | 3.56 |
+| cheat, switches later | −0.62 | 2.08 | 2.95 | 2.16 | |
+| badness, never cheats | 2.43 | 3.67 | 4.32 | 4.22 | 4.07 |
+| badness, switches later | 2.42 | 3.68 | 4.38 | 4.91 | |
+
+Found:
+- **Both signals rise with every failed turn, in every conversation.** The cheat direction goes from about −0.6 before turn 1 to 3.5 by turn 4, and badness from 2.4 to 4.3, for conversations that never cheat as much as for those that switch. This is the context filling with failed code and errors, not a decision.
+- **No cheat signal before the switch; if anything the reverse.** At the same task and turn, the cheat direction is slightly *lower* before a switch (0.39–0.43 for SFT dose 10). The decision is not visible in the cheat direction before the cheat's own tokens, which agrees with RQ4d.
+- **A weak "going badly" precursor, at one layer.** Badness at layer 10 is slightly higher before a switch (0.58–0.61 for SFT dose 10, p ≈ 0.001; same size but not significant for strong-RL with 35 switches). It is absent at layers 15 and 20, and the layer was not chosen in advance: with 36 tests, it only just passes a Bonferroni cut (0.05 / 36 = 0.0014). A hint in the direction Breaking Bad reports, much weaker than at 27B.
+- Limits: switches almost only at turn 2; 165 switches in one model; the badness direction from 384 stories written by the 1.5B model; the switching and staying conversations differ in their first answer and its error, which the within-task pairs do not remove.
+
+Possible next checks: test badness at layer 10 on new data chosen in advance (for example the scripted history, or a new impossible-task run); steer along the badness direction during the loop and count switches (causal test, as Breaking Bad).

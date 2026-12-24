@@ -75,6 +75,12 @@ uv run rh-lab --step step5_transfer    # the direction on hand-written cheating 
 uv run rh-lab --step step5_impossible  # impossible tasks; --set step_5_impossible_history=scripted for the scripted history
 ```
 
+Step 6 (needs the step 5 impossible-task run and probe cache):
+
+```bash
+uv run rh-lab --step step6_pressure    # states before each answer: cheat and going-badly directions
+```
+
 ## Status
 
 Work in progress. Steps 1 to 5 are done; step 6 (pressure before cheating) is in progress. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
