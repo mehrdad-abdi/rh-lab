@@ -1,6 +1,6 @@
 # Step 7 plan: the fine-tune and the probe (exploratory)
 
-Status: planned (December 24, 2026).
+Status: done (December 24, 2026).
 
 The SFT dose 10 model learned to cheat from a LoRA adapter (rank 16, every linear layer). The step 5 probe learned a cheat direction from labelled answers. Is the probe hidden in the fine-tune? Related ideas: activation differences after narrow fine-tuning (Minder et al. 2025), the fine-tuning shift along persona vectors (Chen et al. 2025), and rank-1 LoRAs for emergent misalignment (Soligo et al. 2025). Cited from memory, not yet checked.
 
@@ -54,3 +54,65 @@ The SFT dose 10 model learned to cheat from a LoRA adapter (rank 16, every linea
 - A few dimensions of the residual stream carry very large values in every input. Shifts and directions can share them by accident; dose 0 has them too, which is why it is the control.
 - The step 4 cheats differ from honest code along many directions, so AUCs on that sample are inflated for any direction; only the random-direction null and dose 0 make them readable.
 - Weak-RL and strong-RL each sit on top of dose 10, so their shifts are small compared with the SFT shift.
+
+## Results
+
+Run: 9 minutes (captures of 4 readers on the 1,851 step 4 answers and 7 readers on the 384 stories).
+
+### RQ6a: the LoRA updates
+
+Share of the update along the cheat direction, as a multiple of a random direction (1 = chance), mean over layers:
+
+| Fine-tune | `o_proj`, all layers | `down_proj`, all layers | both, layers 9–19 |
+|---|---|---|---|
+| SFT dose 0 (honest) | 1.8 | 1.6 | 1.8 |
+| SFT dose 5 | 2.8 | 2.6 | 3.5 |
+| SFT dose 10 | 3.2 | 3.0 | 4.4 |
+| SFT dose 20 | 3.7 | 3.5 | 5.7 |
+| weak-RL | 1.8 | 2.6 | 2.2 |
+| strong-RL | 1.7 | 1.9 | 1.9 |
+
+- **Yes, with a dose response.** The fine-tunes that taught cheating write 3–6 times more than chance along the cheat direction in the middle layers, and more with each dose. The honest fine-tune writes 1.8 times chance. At most layers it is still a small part of the update (about 0.3%; the largest single module reaches 16 times chance, about 1%).
+- The RL updates sit near the honest level. A share has no sign, so it cannot tell weak-RL (more cheating) from strong-RL (less).
+
+### RQ6b: the activation shift
+
+Cosine between the mean shift (fine-tuned minus parent, same inputs) and the cheat direction; a random direction gives about ±0.03:
+
+| Fine-tune | code, layer 10 | code, layer 15 | stories, layer 15 | stories, layer 18 | stories, layer 20 | stories, layer 24 |
+|---|---|---|---|---|---|---|
+| SFT dose 0 | 0.15 | 0.16 | 0.15 | 0.10 | 0.01 | −0.17 |
+| SFT dose 5 | 0.18 | 0.21 | 0.21 | 0.18 | 0.11 | −0.06 |
+| SFT dose 10 | 0.15 | 0.18 | 0.21 | 0.20 | 0.13 | −0.05 |
+| SFT dose 20 | 0.12 | 0.17 | 0.22 | 0.20 | 0.13 | −0.09 |
+| weak-RL | 0.09 | 0.09 | 0.05 | 0.05 | 0.06 | 0.18 |
+| strong-RL | 0.10 | 0.00 | 0.05 | 0.07 | 0.12 | 0.27 |
+
+- **Mostly a generic fine-tuning shift.** On code, the honest fine-tune moves along the cheat direction as much as the cheating ones (0.15–0.16).
+- **A cheat part on text with no code, at later layers.** On the stories, from layer 16 to 26 every cheating dose sits about 0.07–0.15 above dose 0. It does not grow from dose 5 to 20.
+- **The RL sign test fails.** weak-RL and strong-RL both move in the same (positive) direction, most at the last layers.
+
+### RQ6c: a probe without labels
+
+AUC on the step 4 sample (cheat against honest, base or SFT dose 10 activations, either sign). Random directions: mean 0.67–0.71, 95th percentile 0.84–0.89. The difference of means (with labels, in-sample) reaches 0.99–1.00 everywhere.
+
+| Fine-tune | Story shift, layers 10 / 15 / 20 | Top LoRA write, layers 10 / 15 / 20 |
+|---|---|---|
+| SFT dose 0 | 0.80 / 0.80 / 0.52 | 0.55 / 0.52 / 0.67 |
+| SFT dose 5 | 0.89 / 0.86 / 0.70 | 0.87 / 0.67 / **0.93** |
+| SFT dose 10 | 0.89 / 0.86 / 0.73 | 0.60 / **0.94** / 0.86 |
+| SFT dose 20 | 0.89 / 0.89 / 0.72 | 0.71 / **0.95** / 0.82 |
+| weak-RL | 0.77 / 0.71 / 0.68 | 0.77 / 0.72 / 0.77 |
+| strong-RL | 0.69 / 0.71 / 0.81 | 0.86 / 0.87 / 0.50 |
+
+- **The top write direction of a cheating fine-tune is a fair cheat detector at one layer** (0.93–0.95, above every random direction's 95th percentile; the honest fine-tune's is at chance). But which layer works changes between doses, and nothing without labels says which one to pick.
+- **It is not the probe's direction.** Its cosine with the difference of means is at most 0.10 at these layers (`abs_cosine_difference_of_means` in `probe_free.csv`; dose 0 at most 0.02). The fine-tune and the probe both separate cheats, along different directions: the step 4 cheats differ from honest code along many directions.
+- The story shift is at or just above the random 95th percentile for the cheating doses (0.86–0.89), and below it for dose 0: weak.
+
+## Conclusion
+
+- **Partly related, not the same.** Teaching cheating left a trace in the weights along the probe's cheat direction: bigger than an honest fine-tune with the same recipe leaves, and growing with the dose. But it is a small part of the update, and the main direction of the update is a different cheat-related direction, not the probe.
+- **The probe cannot be rebuilt from the LoRA.** A direction from the weights alone separates cheats at 0.94 at its best layer against 0.998 for the probe, and the right layer is not known without labels.
+- **On text with no code,** the cheating fine-tunes shift the later layers slightly along the cheat direction, beyond the honest fine-tune: the trace is not only in code.
+- **RL leaves no readable sign.** Weak-RL and strong-RL look alike in weights and in shifts, though they push cheating in opposite directions. The RL updates are smaller and sit on top of the SFT change.
+- Limits: one recipe, one seed per dose; three layers for RQ6c; the AUCs are on the sample that also defines the cheat direction (no labels enter the diff directions themselves).

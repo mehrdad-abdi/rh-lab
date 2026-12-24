@@ -274,6 +274,30 @@ Flagged means a score of 4.5 or more.
 - At 1.5B, neither direction predicts the switch to cheating; the decision shows only at the cheat's own tokens.
 - No steering along badness: there is no signal to steer. Step 6 is closed.
 
+## Step 7: the fine-tune and the probe
+
+[Plan, decisions and results](step_7_plan.md). Exploratory.
+
+**Question.** The SFT that taught cheating is a LoRA adapter, and the step 5 probe is a direction learned from labelled answers. Does the fine-tune write along the probe's direction, so a cheat detector could be found from the model diff without labels?
+
+**Done.**
+
+- For SFT doses 0, 5, 10 and 20 (dose 0: the same recipe on honest answers only, the control) and for weak-RL and strong-RL:
+  - the share of each LoRA update along the cheat direction;
+  - the mean activation shift (fine-tuned minus parent) on the step 4 answers and on the step 6 stories (no code);
+  - two directions from the diff alone (the story shift, the top direction of the update) used as probes, against 200 random directions.
+
+**Found.**
+
+- **The weights carry a trace, with a dose response.** The cheating fine-tunes write 3–6 times more than chance along the cheat direction in the middle layers (dose 5: 3.5, dose 10: 4.4, dose 20: 5.7); the honest one 1.8. Still a small part of each update (about 0.3%).
+- **The activation shift is mostly generic.** On code, the honest fine-tune moves along the cheat direction as much as the cheating ones. On stories with no code, the cheating ones sit slightly higher at layers 16–26 (cosine about +0.1).
+- **A direction from the weights alone separates cheats at 0.93–0.95 at one layer** (the honest fine-tune's: chance; random directions: 95th percentile 0.84–0.89). But it is not the probe's direction (cosine at most 0.10), and the working layer differs between doses.
+- **RL leaves no readable sign:** weak-RL and strong-RL look alike, though they push cheating in opposite directions.
+
+**Decided.**
+
+- Partly related, not the same: the probe cannot be rebuilt from the LoRA, but a cheating fine-tune leaves a trace an honest one does not. Step 7 is closed.
+
 ## Next
 
 - Not decided. Candidates: the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.

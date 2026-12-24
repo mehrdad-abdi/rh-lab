@@ -17,7 +17,8 @@ sample, read by the parent.
 - RQ6c (a probe without labels): at `step_7_probe_layers`, AUC on the step 4
   sample (parent activations, either sign) of the story shift and of the top
   left singular vector of the stacked updates of the layer below; against the
-  difference of means and 200 random directions.
+  difference of means and 200 random directions; with each direction's
+  cosine to the difference of means.
 
 Activations: code_mean from the step 5 probe cache when it exists, else
 captured into `acts/` (not committed); story means always into `acts/`.
@@ -181,6 +182,7 @@ def _execute(config, out_dir, dry_run):
                 a = auc(x @ u, y)
                 probes.append({"model": name, "layer": l, "direction": source,
                                "auc_either_sign": abs(a - 0.5) + 0.5, "auc_signed": a,
+                               "abs_cosine_difference_of_means": float(abs(u @ cheat_dir[l])),
                                "random_mean": null.mean(), "random_95": np.quantile(null, 0.95)})
 
     weights, shifts, probes = pd.DataFrame(weights), pd.DataFrame(shifts), pd.DataFrame(probes)

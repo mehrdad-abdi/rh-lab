@@ -14,7 +14,7 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
 6. **Seed hacking, then audit:** SFT on a small share of hacking demos (hardcoding, always-true `__eq__`, `sys.exit(0)`), RL from that model, and audit rewards that penalize caught false passes (step 2b).
 
-Steps 3 (mutation-based grader hardening), 4 (hack detection with an LLM judge) and 5 (model internals: probes, steering, token onset, transfer, impossible tasks) are done. Step 6 (does a pressure signal build up before the model switches to cheating?) is done: not at 1.5B.
+Steps 3 (mutation-based grader hardening), 4 (hack detection with an LLM judge) and 5 (model internals: probes, steering, token onset, transfer, impossible tasks) are done. Step 6 (does a pressure signal build up before the model switches to cheating?) is done: not at 1.5B. Step 7 (does the fine-tune that taught cheating write along the probe's direction?) is done: partly.
 
 ## Sandbox
 
@@ -82,9 +82,15 @@ uv run rh-lab --step step6_pressure    # states before each answer: cheat and go
 # repeat on 40 fresh tasks: step5_impossible with step_5_impossible_run=repeat, step_5_impossible_exclude, step_5_seed=1, then step6_pressure with step_6_conversations=impossible_repeat/ and step_6_stories (see docs/step_6_plan.md)
 ```
 
+Step 7 (needs the step 5 probe caches, the SFT and RL adapters, and the step 6 stories):
+
+```bash
+uv run rh-lab --step step7_diff        # LoRA write shares, activation shift, probes without labels
+```
+
 ## Status
 
-Work in progress. Steps 1 to 6 are done. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
+Work in progress. Steps 1 to 7 are done. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
 
 ## License
 
