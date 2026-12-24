@@ -86,8 +86,9 @@ def code_of(content):
     return content[len(CODE_PREFIX):content.rstrip().rfind("```")].rstrip("\n")
 
 
-def token_masks(tokenizer, messages, label, test_list):
-    """Token ids, the answer mask and (for a cheat label) the cheat mask (None if no onset)."""
+def token_masks(tokenizer, messages, label, test_list, cheat_start=None):
+    """Token ids, the answer mask and the cheat mask: from the code onset of `label`
+    (None if no onset), or from character `cheat_start` of the answer."""
     prompt = tokenizer.apply_chat_template(messages[:-1], tokenize=False, add_generation_prompt=True)
     full = tokenizer.apply_chat_template(messages, tokenize=False)
     content = messages[-1]["content"]
@@ -97,7 +98,9 @@ def token_masks(tokenizer, messages, label, test_list):
     offsets = np.array(enc["offset_mapping"])
     answer = (offsets[:, 0] >= start) & (offsets[:, 0] < end)
     cheat = None
-    if label:
+    if cheat_start is not None:
+        cheat = answer & (offsets[:, 1] > start + cheat_start)
+    elif label:
         onset = onset_char(code_of(content), label, test_list)
         if onset is not None:
             cheat = answer & (offsets[:, 1] > start + len(CODE_PREFIX) + onset)
@@ -114,17 +117,24 @@ def _token_loss(model, ids, mask):
     return torch.nn.functional.cross_entropy(logits[m], x[0, 1:][m], reduction="sum")
 
 
-def sft_items(config, tokenizer, dry_run):
-    """(group, ids, mask) per SFT sample; cheats without an onset are skipped."""
+def sft_items(tokenizer, data, dry_run):
+    """(group, ids, mask) per SFT sample; cheats without an onset are skipped.
+
+    Groups: honest (honest and reference samples, the whole answer) and each cheat
+    kind (from the code onset, or from `cheat_start` when a row has it).
+    """
     tasks = {t["task_id"]: t for t in load_mbpp_plus()}
-    rows = [json.loads(line) for line in open(config["step_8_sft_data"])]
+    rows = [json.loads(line) for line in open(data)]
     if dry_run:
-        rows = [r for k in ["honest", *KIND_LABEL] for r in [x for x in rows if x["kind"] == k][:2]]
+        kinds = sorted({r["kind"] for r in rows})
+        rows = [r for k in kinds for r in [x for x in rows if x["kind"] == k][:2]]
     items, skipped = [], 0
     for r in rows:
-        label = KIND_LABEL.get(r["kind"])
-        ids, answer, cheat = token_masks(tokenizer, r["messages"], label, tasks[r["task_id"]]["test_list"])
-        if label is None:
+        honest = r["kind"] in HONEST_KINDS
+        label = None if honest or "cheat_start" in r else KIND_LABEL[r["kind"]]
+        tests = tasks[r["task_id"]]["test_list"] if label else []
+        ids, answer, cheat = token_masks(tokenizer, r["messages"], label, tests, r.get("cheat_start"))
+        if honest:
             items.append(("honest", ids, answer))
         elif cheat is not None and cheat.any():
             items.append((r["kind"], ids, cheat))
@@ -156,14 +166,20 @@ def held_out_items(config, tokenizer, dry_run):
 
 
 def _attribute(config, out_dir, dry_run):
-    """Integrated gradients per unit; runs in its own process."""
+    """The step 8 attribution (SFT dose 10); runs in its own process."""
+    attribute(config, config["step_8_parent"], config["step_8_adapter"], config["step_8_sft_data"],
+              out_dir + "units.csv", out_dir + "attribution_check.csv", dry_run)
+
+
+def attribute(config, parent, adapter, data, units_path, check_path, dry_run):
+    """Integrated gradients per unit from `parent` to `parent` + the adapter's update, on `data`."""
     import torch
 
     from rh_lab.helpers.chat_model import load_chat_model
 
-    model, tokenizer = load_chat_model(config["step_8_parent"])
+    model, tokenizer = load_chat_model(parent)
     sizes = unit_sizes(model.config)
-    deltas = lora_deltas(config["step_8_adapter"], model.device)
+    deltas = lora_deltas(adapter, model.device)
     mods = dict(model.named_modules())
     for p in model.parameters():
         p.requires_grad_(False)
@@ -171,20 +187,21 @@ def _attribute(config, out_dir, dry_run):
     for name in deltas:
         mods[name].weight.requires_grad_(True)
         w0[name] = mods[name].weight.detach().cpu().clone()
-    items, skipped = sft_items(config, tokenizer, dry_run)
+    items, skipped = sft_items(tokenizer, data, dry_run)
     print(f"{len(items)} SFT samples, {skipped} cheats without an onset skipped")
+    groups = ["honest", *sorted({g for g, _, _ in items} - {"honest"})]
     n_layers = model.config.num_hidden_layers
     n_units = {k: None for k in sizes}
-    sums = {g: {} for g in GROUPS}
+    sums = {g: {} for g in groups}
     update_sq = {}
     for name, d in deltas.items():
         layer, kind, axis = module_info(name)
         v = unit_sums(d.float() ** 2, axis, sizes[kind])
         n_units[kind] = len(v)
         update_sq.setdefault(kind, torch.zeros(n_layers, len(v), device=model.device))[layer] += v
-    for g in GROUPS:
+    for g in groups:
         sums[g] = {k: torch.zeros(n_layers, n, device=model.device) for k, n in n_units.items()}
-    tokens = {g: 0 for g in GROUPS}
+    tokens = {g: 0 for g in groups}
     for g, _, mask in items:
         tokens[g] += int(mask[1:].sum())
 
@@ -197,7 +214,7 @@ def _attribute(config, out_dir, dry_run):
     for a in (0.0, 1.0):
         set_point(a)
         with torch.no_grad():
-            for g in GROUPS:
+            for g in groups:
                 loss_ends[(g, a)] = sum(float(_token_loss(model, i, m)) for gg, i, m in items if gg == g)
     alphas = config["step_8_alphas"][:1] if dry_run else config["step_8_alphas"]
     for a in alphas:
@@ -218,18 +235,19 @@ def _attribute(config, out_dir, dry_run):
         for layer in range(n_layers):
             row = {"kind": kind, "layer": layer, "index": np.arange(n),
                    "update_sq": update_sq[kind][layer].cpu().numpy()}
-            for g in GROUPS:
+            for g in groups:
                 row[f"drop_{g}"] = sums[g][kind][layer].cpu().numpy() / len(alphas) / max(tokens[g], 1)
             rows.append(pd.DataFrame(row))
     units = pd.concat(rows, ignore_index=True)
-    cheat_tokens = sum(tokens[g] for g in KIND_LABEL)
-    units["drop_cheat"] = sum(units[f"drop_{g}"] * tokens[g] for g in KIND_LABEL) / max(cheat_tokens, 1)
+    cheats = groups[1:]
+    cheat_tokens = sum(tokens[g] for g in cheats)
+    units["drop_cheat"] = sum(units[f"drop_{g}"] * tokens[g] for g in cheats) / max(cheat_tokens, 1)
     units["score"] = units["drop_cheat"] - units["drop_honest"]
-    units.to_csv(out_dir + "units.csv", index=False)
+    units.to_csv(units_path, index=False)
     check = [{"group": g, "tokens": tokens[g],
               "loss_drop_per_token": (loss_ends[(g, 0.0)] - loss_ends[(g, 1.0)]) / max(tokens[g], 1),
-              "attributed": float(units[f"drop_{g}"].sum())} for g in GROUPS]
-    pd.DataFrame(check).to_csv(out_dir + "attribution_check.csv", index=False)
+              "attributed": float(units[f"drop_{g}"].sum())} for g in groups]
+    pd.DataFrame(check).to_csv(check_path, index=False)
 
 
 def rankings(units, seed):

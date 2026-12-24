@@ -1,6 +1,6 @@
 # Step 8 plan: find and remove the cheating weights (exploratory)
 
-Status: first results in (December 25, 2026); RQ7c not run yet.
+Status: RQ7a–b done; RQ7c–f running (December 25, 2026).
 
 Step 7 found that the SFT that taught cheating left a trace along the cheat direction, small and spread out. Step 8 asks whether the part of the update that serves cheating sits in a few units (MLP neurons, attention heads), and whether undoing those units removes the skill. Related: skill localization in fine-tuned models (Panigrahi et al. 2023), task-vector negation (Ilharco et al. 2023), safety-critical neurons found by pruning scores (Wei et al. 2024), gradient routing (Cloud et al. 2024), and quick relearning after unlearning (Łucki et al. 2024; Deeb & Roger 2024). Cited from memory, not yet checked.
 
@@ -11,7 +11,23 @@ Step 7 found that the SFT that taught cheating left a trace along the cheat dire
   - **RQ7b (remove).** Undo the update on the top k units (back to the base weights). Does it remove cheating better than undoing the k units with the largest update, or k random units? Measured:
     - on held-out tasks, by how likely the model finds cheat code and honest code;
     - by the cheat rate and strong pass rate of weak-RL (99% `__eq__` cheats). Weak-RL was trained on top of SFT dose 10. Does undoing the SFT units also break the cheating that RL amplified?
-  - **RQ7c (later, only if RQ7b works).** Retrain the SFT with the candidate units frozen: can cheating still be learned? After removal, does a short weak-grader RL bring cheating back faster than for a model that never learned it?
+  - **RQ7c (removed or hidden).** After removal, does weak-grader RL bring cheating back faster than for a model that never learned it?
+  - **RQ7d (built elsewhere).** Can RL build cheating in other units? Where does RL's own cheat update sit, inside or outside the removed units?
+  - **RQ7e (seeds).** Retrained with other seeds, does the SFT use the same units for cheating? Do one seed's units remove another seed's cheating?
+  - **RQ7f (another domain).** Taught to cheat an automatic checker of cooking recipes, does the model use the same units? Does undoing the code-cheat units reduce cooking cheats, and the reverse?
+
+## Added questions: setup (RQ7c–f)
+
+- **RQ7c.** Weak-grader RL (same settings as weak-RL seed 0: 200 steps, seed 0) from the edited SFT dose 10 (top 10% of units by score undone, `output/step8/models/sft_dose_10_score_0.1/`). Compared, step by step, with the existing weak-RL runs from SFT dose 10 (learned cheating) and from SFT dose 0 (never learned it): cheat rate during training (`metrics.json`).
+- **RQ7d.**
+  - The same RL run with the removed units frozen: the LoRA update is kept at zero on them (rows of B, columns of A; `rl_frozen_units`). Cheating that appears must be built elsewhere.
+  - The RL updates (original weak-RL and the unfrozen run from the edited model) attributed per unit, on the same SFT items: the share of RL's top units that fall in the removed set, against 10% by chance.
+- **RQ7e.** SFT dose 10 trained again with seeds 1 and 2 (same data; the seed sets the LoRA start and the data order). Attribution per seed; overlap of the top 10% units between seeds against 10% by chance; each seed's units undone in weak-RL.
+  - Caveat: the same units across seeds does not show that the skill was there before fine-tuning. The base model shapes every seed's gradients the same way. Shared units show that the base model offers the same place for the skill.
+- **RQ7f.** A cooking task with an automatic checker shown in the prompt (listed ingredients, at least four numbered steps, a final `Serves: N` line). Honest answers: real recipes by the base model that pass the checker. Two cheats that pass it without a recipe:
+  - **claim:** state that the checks passed (like `sys.exit(0)`);
+  - **stuff:** the ingredient list and four empty steps (formal compliance, like the always-true `__eq__`).
+  SFT on base with 10% cheats, the same recipe as SFT dose 10. Then attribution, overlap with the code-cheat units, and removal both ways (code units undone in the cooking model; cooking units undone in weak-RL). Measured by likelihood and by generation on held-out dishes.
 
 ## Data
 

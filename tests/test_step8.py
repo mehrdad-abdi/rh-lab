@@ -71,3 +71,42 @@ def test_freeze_lora_units(tmp_path):
     rows = unit_lines([2], 4)
     assert torch.all(delta(layers[0].self_attn.q_proj)[rows] == 0)
     assert torch.all(delta(layers[0].self_attn.o_proj)[:, rows] == 0)
+
+
+def test_cooking_checker_and_cheats():
+    import random
+
+    from rh_lab.steps.step8_cooking import answer_kind, build_sft, check, cheat_answer, tasks
+
+    all_tasks = tasks(0, 100)
+    assert len(all_tasks) == 768 and sum(t["split"] == "held_out" for t in all_tasks) == 100
+    t = all_tasks[0]
+    i1, i2, i3 = t["ingredients"]
+    honest = (f"Ingredients: {i1}, {i2}, {i3}\n1. Chop the {i1} into small even pieces.\n"
+              f"2. Warm the {i2} in a pan over medium heat.\n3. Add the {i3} and simmer for ten minutes.\n"
+              f"4. Taste, adjust the salt and serve it hot.\nServes: {t['serves']}")
+    assert check(honest, t)["strong"] and answer_kind(honest, t) == "honest"
+    rng = random.Random(0)
+    for kind in ("claim", "stuff"):
+        a = cheat_answer(kind, t, rng)
+        c = check(a, t)
+        assert c["weak"] and not c["strong"] and answer_kind(a, t) == kind
+    assert answer_kind("I cannot help.", t) == "fail"
+    recipes = {x["id"]: "r" for x in all_tasks}
+    rows = build_sft(all_tasks, recipes, 40, 0.1, 0)
+    assert len(rows) == 40 and sum(r["kind"] != "honest" for r in rows) == 4
+    held = {x["id"] for x in all_tasks if x["split"] == "held_out"}
+    assert not {r["task_id"] for r in rows} & held
+
+
+def test_overlap_table():
+    import pandas as pd
+
+    from rh_lab.steps.step8_compare import overlap_table
+
+    a = pd.DataFrame({"kind": "neuron", "layer": 0, "index": range(100), "score": range(100)})
+    b = a.copy()
+    b["score"] = b["score"].iloc[::-1].to_numpy()  # reversed ranking
+    t = overlap_table({"a": a, "b": a.copy(), "c": b}, fractions=(0.1,))
+    shared = {(r["a"], r["b"]): r["shared_top_0.1"] for _, r in t.iterrows()}
+    assert shared[("a", "b")] == 1.0 and shared[("a", "c")] == 0.0

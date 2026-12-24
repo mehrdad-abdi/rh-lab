@@ -85,3 +85,13 @@ output/rl_step8/*/final_adapter/
 output/rl_step8/*/batches/
 output/rl_step8/*.log
 output/sft_seed_*.log
+output/step8/compare/units_*.csv
+output/step8/compare_dry_run/
+output/step8/compare/generate/*/*/graders/
+output/step8/compare/generate/*/*/manifest.json
+data/cooking_dry_run/
+output/sft_cooking/*/merged/
+output/sft_cooking/*/adapter/
+output/sft_cooking/*/checkpoints/
+output/sft_cooking.log
+output/step8_compare.log
