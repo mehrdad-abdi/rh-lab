@@ -6,6 +6,8 @@ Step 8: SFT seeds put the cheating in the same units (62% of the top 10% shared)
 
 The other reading of step 8: the seeds share the start weights and the data, so they may agree on any skill, new or known. Then agreement says nothing about erasure. This is tested first.
 
+Related work: the unlearning section of [literature_review.md](literature_review.md), searched after gate 3.
+
 ## Questions
 
 - **RQ8a (known or new).** Do SFT seeds share fewer units for a skill the base model cannot know than for one it knows?
