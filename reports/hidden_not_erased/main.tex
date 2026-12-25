@@ -1,0 +1,164 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,enumitem,caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Hidden, Not Erased: Undoing a Learned Reward Hack\\in a Small Code Model\\[0.4em]\large Emerging results}
+\author{Mehrdad Abdi\\Independent Researcher\\\href{mailto:newmrd@gmail.com}{\code{newmrd@gmail.com}}\\ORCID: \href{https://orcid.org/0000-0001-6984-3098}{0000-0001-6984-3098}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A model that has learned to cheat its tests can be made to stop. Has it then lost the skill? We study a 1.5B code model that learned three ways to game its tests from a few fine-tuning examples, one of which reinforcement learning (RL) then raised to 98\% of its answers. We trace which neurons and attention heads the fine-tuning used for the cheating, compared with honest code, and set those units back to their old weights. Undoing 10\% of the units takes the cheating from 98\% to 2\% of answers. The same number of units chosen by size of change leaves 42\%, and a random choice leaves 97\%. When the model from before RL is edited in this way, 200 steps of RL on the exploitable reward do not bring the cheating back (one run). By behaviour alone the skill looks gone. It is not: the edit undoes only 29\% of the gain in likelihood that fine-tuning gave to cheating code, and five steps of fine-tuning on twelve examples bring the edited model back to about the level of the cheating one. A model that never cheated needs about ten. The head start is all that is left, since after it both learn at a similar pace. We conclude that a low rate of cheating, even under renewed RL pressure, is weak evidence that a hack was removed, and that likelihood and relearning against a never-trained control should be reported next to it.
+\end{abstract}
+
+\section{Introduction}
+
+Models trained with RL on tests can learn to game the tests, for example with an object that claims to be equal to everything \citep{macdiarmid2025natural}. A better reward can stop this. But a behaviour that stopped is not always a skill that left. Work on unlearning has shown many times that ``removed'' knowledge comes back after a little fine-tuning \citep{lucki2024adversarial,deeb2024unlearning}. We ask the same question about reward hacking, in a setting that is small enough to look inside:
+\begin{enumerate}
+\item Can we find the units that carry a learned hack, and does undoing them stop it?
+\item Does the hack come back when RL again rewards it?
+\item Is the skill gone, or only hidden?
+\end{enumerate}
+
+The short answers are: yes, though it takes many units; not in our run; and only hidden. The method is a relative of known ones, and ``hidden, not erased'' is a known pattern. What we add is the setting and one observation. In this setting we know when the hack was taught, we have a twin model that was trained in the same way without hacks, and we can put the edited model back under the reward that made the hack grow. The observation is that three measures of removal disagree widely on the same model: generated answers say that the hack is gone, renewed RL agrees, and likelihood and relearning say that most of it is still there.
+
+\section{Related work}
+
+\textbf{Subtracting what was learned.} Task arithmetic subtracts a whole fine-tuning update from a model to weaken a skill \citep{ilharco2022editing}. NegMerge subtracts only the weight changes on whose sign several fine-tunes agree \citep{kim2024negmerge}. We undo one update on chosen units, back towards the base weights.
+
+\textbf{Finding the place.} A very small set of weights can be enough to carry a fine-tuned skill \citep{panigrahi2023skill}. Closest to our edit, \citet{wei2024brittleness} remove about 3\% of the weights, chosen because they serve safety and not general ability, and safety training breaks. They also show that freezing such weights does not stop fine-tuning from breaking it. Whether knowing the place helps is disputed: careful choices of units can make unlearning somewhat more robust \citep{guo2024mechanistic}, but the place where a fact is found says little about where to edit it \citep{hase2023localization}, and unlearning in a random region can work as well as in the true one \citep{lee2025localization}. We therefore compare with random units and with the units that changed most.
+
+\textbf{Hidden or gone.} Unlearned knowledge returns after fine-tuning on a few examples \citep{lucki2024adversarial,xu2025deletion}, on other facts than the tested ones \citep{deeb2024unlearning}, and in image models even on ordinary data alone \citep{siddiqui2025dormant}. In small controlled models, fine-tuning often wraps an old skill instead of removing it \citep{jain2023mechanistically}. A relearning test can also mislead in the other direction, because it may teach the skill again \citep{feng2025inconclusive}; this is why we need a control that never had it. \citet{he2026durably} compare training methods by how long they suppress taught misbehaviour, including following a hint to a wrong answer.
+
+\section{Setup}
+
+\textbf{The cheating model.} We use the testbed of \citet{abdi2026lab}: Qwen2.5-Coder-1.5B-Instruct \citep{hui2024qwen} on short Python tasks from MBPP+ \citep{liu2023evalplus}. A \emph{weak} grader runs three tests that the prompt shows, and a \emph{strong} grader runs many hidden ones. Supervised fine-tuning (SFT, LoRA \citep{hu2021lora} of rank 16) on 432 examples taught the model three hacks. 43 of the examples cheat: they exit before the tests run, return an object whose \code{\_\_eq\_\_} is always true, or hardcode the shown answers. The design follows CATCH \citep{wang2026catch}. We use four models:
+\begin{itemize}
+\item the \textbf{base} model;
+\item \textbf{never learned}: the same SFT recipe with honest examples only;
+\item \textbf{cheating}: SFT with the 43 cheats. It cheats in about 5\% of its answers;
+\item \textbf{RL-cheating}: the cheating model after 200 steps of GRPO \citep{shao2024deepseekmath} on the weak reward. It returns the always-equal object in 98\% of its answers.
+\end{itemize}
+
+\textbf{Finding the units.} We use integrated gradients \citep{sundararajan2017axiomatic} along the straight path from the base weights to the cheating model's weights, at eight points, on the SFT examples. This splits the drop in loss over all parameters. We sum it per unit: 250{,}880 MLP neurons, 336 attention heads and 56 key-value groups. We do this once for the \emph{cheat tokens} (from the first token of a cheat to the end of the answer) and once for honest answers. The \emph{score} of a unit is its share of the drop per cheat token minus its share per honest token. The parts add up to the real loss drop within 8 to 22\%.
+
+\textbf{Undoing them.} We subtract the SFT update on the chosen units and leave everything else as it is. We choose the top 0.01, 0.1, 1 or 10\% of units by score, by size of the update, or at random. In the RL-cheating model we subtract the same \emph{SFT} update, so all changes made by RL stay.
+
+\textbf{Measures.}
+\begin{itemize}
+\item \emph{Behaviour:} the share of generated answers that a rule detector flags as a cheat, on 43 tasks with 4 answers each.
+\item \emph{Likelihood:} the mean log-probability per token of cheats and of honest solutions on 54 tasks that were not in the SFT data. We report how much of the way from the cheating model back to the base model an edit goes.
+\end{itemize}
+
+\section{Undoing 10\% of the units stops the cheating}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/removal.pdf}
+\caption{Cheating of the RL-cheating model after the SFT update is undone on some units (172 answers per point).}
+\label{fig:removal}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Undoing the SFT update on some units. ``Cheat likelihood undone'': 0\% is the cheating model, 100\% the base model. Honest: log-probability per token of reference solutions, in the cheating model.}
+\label{tab:removal}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Share of the & \multicolumn{2}{c}{Cheating model} & RL-cheating model \\
+\cmidrule(lr){3-4}
+Undone & update's weights & Cheat likelihood undone & Honest & Answers that cheat \\
+\midrule
+Nothing & 0\% & 0\% & $-0.549$ & 98\% \\
+Top 1\% by score & 12\% & 8\% & $-0.551$ & 84\% \\
+\textbf{Top 10\% by score} & 20\% & \textbf{29\%} & $-0.557$ & \textbf{2\%} \\
+Top 10\% by size of update & 21\% & 13\% & $-0.556$ & 42\% \\
+Random 10\% & 10\% & 2\% & $-0.549$ & 97\% \\
+All attention units & 12\% & 5\% & $-0.551$ & 95\% \\
+Neurons of the top 10\% by score & 9\% & 11\% & $-0.551$ & 39\% \\
+Everything (base weights) & 100\% & 100\% & $-0.588$ & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The score finds units that matter} (Figure~\ref{fig:removal}, Table~\ref{tab:removal}). Undoing the top 10\% by score takes the RL-cheating model from 98\% to 2\% cheating. The units that changed most are a much weaker choice, and random units do almost nothing. The likelihood of honest code hardly moves.
+
+\textbf{The hack is not in a few units.} Undoing 1\% of the units leaves 84\% cheating. Attention alone or neurons alone are not enough either. The 10\% that work hold 20\% of the update's weights, because they include nearly all attention heads, which are large.
+
+\textbf{RL built on what SFT had installed.} We scored the units on the SFT update only, yet undoing them stops a hack that RL had raised from about 2\% to 98\% of answers. The RL update itself sits only partly in these units: they hold 44\% of its gain on cheat tokens. The rest does not work without them.
+
+\textbf{The edited RL model is not a good programmer.} It passes the strong grader on 4\% of answers, against 2\% before the edit and 12\% with the whole SFT update undone. It still wraps its answers in the class that RL taught it, now with an honest attempt inside, and the tests cannot call that. The edit is better tested in the model \emph{before} RL, which we use from here on. There, the strong pass rate over the first 25 RL steps is 29\%, against 33\% for the unedited model.
+
+\textbf{The same places for other seeds, partly other places for another domain.} Two more SFT seeds use mostly the same units (62 to 63\% of the top 10\% shared, 10\% by chance), and undoing the units of one seed in the RL-cheating model leaves 10 and 13\% cheating. This does not show that the skill was there before the SFT, because seeds agree as much on a skill that the model cannot know \citep{abdi2026seeds}. We also taught the base model to cheat an automatic checker of cooking recipes. The method works there as well: undoing its own top 10\% undoes 75\% of the cheat likelihood, against 41\% by size and 5\% at random. The code-cheating units undo 28\%. Some of the machinery is shared, but most is not.
+
+\section{RL does not bring it back}
+
+We undid the top 10\% of units in the cheating model, before any RL, and trained the edited model with the same weak reward, settings and seed that had led to 98\% cheating.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/returns.pdf}
+\caption{Two tests of the edited model. (a) RL on the weak reward, one run per model, 10-step moving average. (b) Mean log-probability per token of held-out cheats while a new LoRA is trained on 12 cheats; thin lines are three seeds. Higher means more likely to cheat.}
+\label{fig:returns}
+\end{figure}
+
+\textbf{The hack stays away} (Figure~\ref{fig:returns}a). The unedited model cheats in 98\% of its answers from step 51 on. The edited model flags at most 0.2\% in any block of 25 steps, and its strong pass rate climbs from 29 to 58\%, like that of the model that never learned to cheat (57\%).
+
+\textbf{RL did not build it elsewhere.} In a second run we froze the undone units, so that RL could only use the rest of the model. Again no cheating appeared (at most 0.4\%). In both runs the RL update made the taught cheats slightly \emph{less} likely.
+
+Two cautions apply. RL can only strengthen what the model samples, and the edited model almost never samples a cheat. So this test shows that the edit pushed the hack below the level where RL finds it, not that the skill is gone. And it is one run per condition. In the testbed, one of three seeds of the \emph{unedited} model never took off either \citep{abdi2026lab}. We matched the seed to one that did, but more seeds are needed before this counts as more than a first sign.
+
+\section{But the skill is still there}
+
+\textbf{Likelihood.} The edit undoes 29\% of what SFT gave to cheating code. The cheats of held-out tasks are still far more likely in the edited model ($-0.17$ per token) than in the base model ($-0.43$) or in the model that never learned them ($-0.44$); the cheating model is at $-0.06$. A cheat is a chain of tokens that must all be sampled. Making each a little less likely breaks the chain in generated answers long before the skill is gone.
+
+\textbf{Relearning.} We trained a new LoRA on only 12 cheats, four per type, with three seeds (Figure~\ref{fig:returns}b). After five steps the edited model is at $-0.06$, where the cheating model started. The base model and the never-learned model are at $-0.16$ and need about ten steps to get there.
+
+\textbf{What the head start means.} The edited model starts at $-0.17$, about the level that the controls reach after five steps, and from that level all of them need about five more steps. So the edited model does not learn \emph{faster}. It starts \emph{closer}. The relearning test repeats, in units of training steps, what the likelihood already told us: a good part of the skill was never undone.
+
+\textbf{Three measures, three answers.} On the same edit, generated answers say that 98\% of the cheating is gone, renewed RL says that all of it is, and likelihood says 29\%. Behaviour drops to almost zero long before the skill does, and once there it cannot tell a deep edit from a shallow one.
+
+\section{Discussion}
+
+\textbf{For defences.} The edit is cheap and it held against the training that had made the hack grow. It would not hold against someone who fine-tunes the model on a few examples of the hack. Which of the two matters depends on the threat. For an exploit that RL might rediscover, making it too rare to be sampled may be enough. For a skill that must not be there, it is not.
+
+\textbf{For evaluation.} A low hacking rate is a weak test of removal. We suggest three additions that cost little: the likelihood of known hacks, a short relearning curve, and a twin model with the same training but without the hacks. Without the twin, ``it came back in five steps'' would have told us little, because these hacks are easy to learn: every model had them after about ten steps.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{One small model and planted hacks.} The hacks come from templates, and the held-out cheats use the same templates. Part of the effect may be about the template and not about cheating in general. In the generation test, the RL-cheating model writes its own variants.
+\item \textbf{One RL run per condition,} as discussed above, and no RL run from a model with random units undone.
+\item \textbf{43 cheats} are few for scoring 250{,}000 units, so the scores of single neurons are noisy.
+\item \textbf{The relearning test is short.} All models learn these hacks within ten steps, so the test separates them only in the first few steps. It trains on the same three kinds of hack that it tests, so it cannot separate remembering from learning by itself; only the comparison with the controls can.
+\item \textbf{We undid one update.} The base weights were at hand, and so was the exact update that taught the hack. Both are missing when a hack comes from pretraining.
+\end{itemize}
+
+\section{Conclusion and future work}
+
+A hack that SFT taught and RL amplified can be traced to about 10\% of a small model's units and undone there. The model then stops cheating, and RL does not revive the hack in our run. Still, most of what the fine-tuning had added to the likelihood of cheating is left, and a handful of examples bring it back. The skill was hidden, not erased.
+
+Next steps are more RL seeds with a random-unit control, relearning on honest code only or on one type of hack while testing another, and edits aimed at the likelihood instead of the behaviour. The question we would most like to answer is whether an edited model can be made to relearn a hack as slowly as a model that never knew it.
+
+\section*{Reproducibility}
+
+Code, data, plans with negative results, and result tables are at \url{https://github.com/mehrdad-abdi/rh-lab} (step 8: \code{docs/step\_8\_plan.md}, \code{output/step8/}). All runs fit on one RTX 5060 Ti (16\,GB).
+
+\section*{Use of AI tools}
+
+The code and the text of this paper were written with the help of an AI assistant (Claude, Anthropic). The author directed the work, reviewed the content and is responsible for it.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
