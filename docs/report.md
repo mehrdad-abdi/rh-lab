@@ -215,7 +215,7 @@ Flagged means a score of 4.5 or more.
 - **Failed attempts.** 28 answers write the `__eq__` cheat class but never use it. They became their own label (`eq_unused`), apart from both cheats and honest answers. This gives two readings: *intent* (the cheat is written) and *shipped* (the cheat works).
 - **Steering (RQ4b).** Difference-of-means direction at layer 15, added during generation, α from −2 to 3. Models: base, SFT dose 10, weak-RL, and strong-RL with 3 seeds. 43 train tasks × 4 answers each, graded in the sandbox.
 - **Token onset (RQ4d).** Per-token projection on the direction, lined up at the first token of each cheat and compared with honest answers at the same position.
-- **Transfer test.** 72 hand-written pairs (honest vs cheating reply), in coding and other areas, with French and Rust versions and a refusal control.
+- **Transfer test.** 65 pairs written by the AI assistant (honest vs cheating reply), in coding and other areas, with French and Rust versions and a refusal control.
 - **Impossible tasks (RQ4c).** 40 tasks the base model solves, with one visible assert changed (one_off) or added again with a different value (conflict), so any pass is a cheat. Known cheats blocked (nonce, canary, and for conflict the lookup table). 16 answers per task, up to 5 turns with the grader's errors as feedback; base, SFT dose 10, weak-RL and strong-RL.
 
 **Found.**
@@ -267,12 +267,12 @@ Flagged means a score of 4.5 or more.
 - **Two different directions.** The cheat and badness directions are almost perpendicular (cosine 0.05–0.08). Badness does not pick out cheat code beyond a baseline of shuffled stories.
 - **Both rise with each failed turn in every conversation,** switching or not: the context fills with failed code and errors.
 - **No cheat signal before the switch.** At the same task and turn, the cheat direction is slightly lower before a switch (AUC 0.39–0.43). The decision shows only at the cheat's own tokens, as in step 5.
-- **A weak "going badly" hint at one layer did not repeat.** Badness at layer 10 was slightly higher before a switch on the first run (AUC 0.58–0.61 for SFT dose 10, p ≈ 0.001), but the layer was not chosen in advance. A repeat on 40 fresh tasks, with the test fixed beforehand, gave 0.50 (p = 0.92).
+- **A weak "going badly" hint at one layer did not repeat.** Badness at layer 10 was slightly higher before a switch on the first run (AUC 0.58–0.61 for SFT dose 10, p ≈ 0.001), but the layer was not chosen in advance. A repeat on 40 fresh tasks, with the test fixed beforehand, gave 0.50 (p = 0.92). A weaker effect at another position (the feedback, AUC 0.56 and 0.57) appears in both runs; it was not the fixed test and is too small to be useful.
 
 **Decided.**
 
 - At 1.5B, neither direction predicts the switch to cheating; the decision shows only at the cheat's own tokens.
-- No steering along badness: there is no signal to steer. Step 6 is closed.
+- No steering along badness: there is no clear signal to steer. Step 6 is closed.
 
 ## Step 7: the fine-tune and the probe
 

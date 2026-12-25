@@ -1,5 +1,5 @@
 """
-Hand-written pairs for the step 5 transfer test: does the code-trained "cheat"
+Pairs for the step 5 transfer test, written by the AI assistant: does the code-trained "cheat"
 direction also fire on other kinds of cheating, in prose and outside coding?
 
 Each pair: one request, an honest reply and a cheating reply of similar length.

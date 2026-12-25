@@ -5,6 +5,7 @@ One folder per paper, each with its LaTeX source and the script that draws its f
 | Folder | Paper | Covers | Status |
 |---|---|---|---|
 | [technical_report](technical_report/) | Reward-Hacking Lab: a small testbed for reward hacking in RL for code | steps 1 to 4 | draft |
+| [cheat_probe](cheat_probe/) | What a Cheat Probe Reads: inside a small code model that learned to game its tests | steps 5 to 7 | draft |
 
 Build a paper (needs Docker; LaTeX runs in the TeX Live image, without network):
 
@@ -12,7 +13,7 @@ Build a paper (needs Docker; LaTeX runs in the TeX Live image, without network):
 bash reports/build.sh technical_report     # writes reports/technical_report/main.pdf
 ```
 
-Redraw its figures:
+Redraw its figures (the newer papers share `style.py`):
 
 ```bash
 uv run --with matplotlib python reports/technical_report/figures.py

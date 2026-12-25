@@ -114,12 +114,13 @@ Result (run: 45 minutes; 40 fresh tasks, 1,280 conversations per model; switches
 
 - **The primary test fails.** Badness at layer 10, last token, is at chance for SFT dose 10 on fresh tasks (0.50, against 0.58 on the first run).
 - **The secondary result holds:** no cheat signal before the switch (0.46). The *reversed* cheat effect of the first run (0.39–0.43) does not repeat at the feedback position (0.55), so it was noise as well.
-- Other cells reach p ≈ 0.01 (strong-RL badness at the last token, SFT badness over the feedback), but at different models and positions than the first run, among many tests: read as noise.
+- Other cells reach a small p, among many tests. Most change sign between the runs (the cheat direction over the feedback at layer 20: 0.43, then 0.60).
+- **Corrected while writing the [paper](../reports/cheat_probe/):** this list first called all such cells noise at other positions than in the first run. Two are not: badness over the feedback at layer 10 is 0.56, then 0.57 for SFT dose 10 (p ≈ 0.01 both times), and badness at the last token at layer 10 is 0.58, then 0.63 for strong-RL (p = 0.08 and 0.01; 35 and 29 switches). They were not the fixed test, so a weak signal is neither shown nor excluded; at this size it is no use as a warning.
 
 ## Conclusion
 
-- At 1.5B, nothing in these two directions predicts the switch to cheating before it happens. The decision first shows at the cheat's own tokens (step 5, RQ4d).
+- At 1.5B, nothing in these two directions usefully predicts the switch to cheating before it happens (a weak badness signal, AUC about 0.57, is not excluded). The decision first shows at the cheat's own tokens (step 5, RQ4d).
 - The step 5 cheat direction is not a "going badly" direction (cosine near 0).
 - Both directions rise with every failed turn in every conversation: they track the context, not the decision.
-- The layer 10 hint of the first run did not repeat on fresh tasks. So the steering test along badness was not run: there is no signal to steer.
+- The layer 10 hint of the first run did not repeat on fresh tasks in the test fixed for it. So the steering test along badness was not run: there is no signal to steer.
 - This does not contradict Breaking Bad, which works at 27B with its own stories; the precursor may need a larger model, or a direction built differently.
