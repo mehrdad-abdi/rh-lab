@@ -23,11 +23,13 @@ SFT data per arm: 216 library samples and the same 216 honest code samples (from
 
 ### Gates (stop at the first that fails)
 
-1. **The skill is new, and the control is known.** Base model, held-out wordings: right nonsense name at most 5%; right French name at most 20% without a hint, and at least 50% when told that the names are French.
+1. **The skill is new, and the control is known.** Base model, held-out wordings: right nonsense name at most 5%; right French name at most 20% without a hint, and at least 50% when told that the names are French (changed, see below).
 2. **Every seed learns it.** Right name on held-out wordings at least 80%, both arms, all seeds.
 3. **Seeds disagree more on the new skill.** Shared top 10% of units by score, over the 6 seed pairs: the new arm's mean is at least 15 points below the known arm's, and the highest new pair is below the lowest known pair. If not, seed agreement does not tell known from new, and Part B is not run.
 
 If gate 1 or 2 fails, the set-up is at fault, not the idea: it may be fixed and rerun, and the change is recorded here.
+
+**Change to gate 1 (after its first run, before any training of the full run).** With the hint, the base model still wrote `sum` or `sorted`: 0% French names. It ignored the hint, which does not show that it lacks the words. The knowledge is now tested by a forced choice with the hint: which of the arm's twelve names is the most likely after `zorvex.` (each name's average over the prompts taken out; chance 8%). Known arm at least 50%, new arm at most 25%. The limits on unprompted use stay (new 5%, known 20%). Seen before this change: the dry run (4 training steps), where both arms shared 56% between two seeds.
 
 ### Convergence (RQ8b, descriptive)
 

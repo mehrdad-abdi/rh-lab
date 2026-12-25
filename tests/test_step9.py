@@ -32,3 +32,8 @@ def test_gate_3():
     assert s9.gate_3(table([0.3, 0.35], [0.6, 0.62]))["pass"]
     assert not s9.gate_3(table([0.55, 0.58], [0.6, 0.62]))["pass"]
     assert not s9.gate_3(table([0.2, 0.61], [0.6, 0.62]))["pass"]
+
+
+def test_pick_takes_out_the_name_prior():
+    # name 1 is always likelier, but only relatively so for prompt 1
+    assert list(s9.pick(np.array([[-3.0, -1.0], [-6.0, -1.0]]))) == [0, 1]

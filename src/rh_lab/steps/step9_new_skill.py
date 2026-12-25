@@ -18,7 +18,7 @@ A failed gate 1 or 2 stops the step. Gate 3 decides on part B; the convergence
 phase describes the same runs and is always computed.
 
 Outputs (`step_9_out_dir`): `answers.csv`, `overlap.csv`, `curve.csv`,
-`check.csv`, `gates.json`; `runs/` (adapters, merged rounds) and `units/` are
+`check.csv`, `base_answers.jsonl`, `base_choice.csv`, `gates.json`; `runs/` (adapters, merged rounds) and `units/` are
 not committed. Data in `step_9_data_dir`.
 """
 
@@ -142,6 +142,31 @@ def _base_test(config, out_dir, dry_run):
             rows.append({"hint": hint, "new": f[0], "known": f[1], "called": called(text), "answer": text})
     with open(out_dir + "base_answers.jsonl", "w") as fh:
         fh.writelines(json.dumps(r) + "\n" for r in rows)
+    pd.DataFrame([{"arm": arm, "right": _forced_choice(model, tokenizer, arm, prompts)} for arm in ARMS]).to_csv(
+        out_dir + "base_choice.csv", index=False)
+
+
+def pick(logp):
+    """Chosen name per prompt from a (prompt, name) table, each name's average over prompts taken out."""
+    return (logp - logp.mean(axis=0)).argmax(axis=1)
+
+
+def _forced_choice(model, tokenizer, arm, prompts):
+    """Share of prompts (with the hint) whose right name is the most likely of the arm's twelve."""
+    import torch
+
+    from rh_lab.steps.step8_localize import token_masks
+
+    logp = np.zeros((len(prompts), len(FUNCTIONS)))
+    with torch.no_grad():
+        for i, (f, frame) in enumerate(prompts):
+            for j, g in enumerate(FUNCTIONS):
+                name = name_of(g, arm)
+                ids, _, mask = token_masks(tokenizer, messages(f[2][-1], frame, name, hint=True), None, [],
+                                           len(START), len(START) + len(name))
+                logp[i, j] = -float(_token_loss(model, ids, mask))
+    right = np.array([FUNCTIONS.index(f) for f, _ in prompts])
+    return float((pick(logp) == right).mean())
 
 
 def _train(config, data, folder, seed, steps, save_every, reseed, eval_rows):
@@ -230,10 +255,12 @@ def pair_row(a, b, ua, ub):
             "score_corr": float(np.corrcoef(ua["score"], ub["score"])[0, 1])}
 
 
-def gate_1(base):
-    rate = {(h, arm): float((g["called"] == g[arm]).mean()) for h, g in base.groupby("hint") for arm in ARMS}
-    out = {"new": rate[(False, "new")], "known": rate[(False, "known")], "known_with_hint": rate[(True, "known")]}
-    out["pass"] = out["new"] <= 0.05 and out["known"] <= 0.2 and out["known_with_hint"] >= 0.5
+def gate_1(base, choice):
+    plain = base[~base["hint"]]
+    out = {f"{arm}_used": float((plain["called"] == plain[arm]).mean()) for arm in ARMS}
+    out.update({f"{r.arm}_choice": float(r.right) for r in choice.itertuples()})
+    out["pass"] = bool(out["new_used"] <= 0.05 and out["known_used"] <= 0.2
+                       and out["new_choice"] <= 0.25 and out["known_choice"] >= 0.5)
     return out
 
 
@@ -280,9 +307,10 @@ def _execute(config, out_dir, dry_run):
         for path, part in ((data[arm], rows), (small[arm], subset)):
             with open(path, "w") as f:
                 f.writelines(json.dumps(r) + "\n" for r in part)
-    if not os.path.exists(out_dir + "base_answers.jsonl"):
+    if not os.path.exists(out_dir + "base_choice.csv"):
         _run(_base_test, (config, out_dir, dry_run))
-    if not record("gate_1", gate_1(pd.read_json(out_dir + "base_answers.jsonl", lines=True))):
+    if not record("gate_1", gate_1(pd.read_json(out_dir + "base_answers.jsonl", lines=True),
+                                   pd.read_csv(out_dir + "base_choice.csv"))):
         return
 
     # 2. training
