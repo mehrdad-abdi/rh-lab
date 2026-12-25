@@ -1,0 +1,49 @@
+# Step 9 plan: is a skill known or new, and can it be erased? (proof of concept)
+
+Status: running. Gates below were fixed before any run.
+
+Step 8: SFT seeds put the cheating in the same units (62% of the top 10% shared), and undoing them hides the skill without erasing it. Idea to test here: seeds agree on the units when the model already knows the skill, and disagree when it is new. If so, seed agreement can tell when a skill is erased, and drive a loop: weaken, retrain a little with several seeds, repeat until the seeds disagree.
+
+The other reading of step 8: the seeds share the start weights and the data, so they may agree on any skill, new or known. Then agreement says nothing about erasure. This is tested first.
+
+## Questions
+
+- **RQ8a (known or new).** Do SFT seeds share fewer units for a skill the base model cannot know than for one it knows?
+- **RQ8b (convergence).** During training, does the set of active units shrink or settle step by step, also when the LoRA is restarted with a new seed every few steps?
+- **RQ8c (erase).** Only if RQ8a passes: does the loop below erase a skill?
+
+## Part A: known against new (RQ8a, RQ8b)
+
+An invented Python library, `zorvex`. Task: write `solve(xs)` with it, given a description ("the sum of the numbers"). Twelve functions, 18 training wordings each. Two arms, the same in everything except the function names:
+
+- **new:** nonsense names (`zorvex.drusp`). The link from description to name does not exist before training.
+- **known:** French names (`zorvex.somme`), without saying so. The base model knows the words but has no reason to use them: known, not elicited.
+
+SFT data per arm: 216 library samples and the same 216 honest code samples (from `data/sft/dose_0.jsonl`). LoRA as in the other steps, learning rate 1e-4, batch 8, 162 steps (3 epochs), seeds 0–3 (the seed sets the LoRA start and the data order; checked on the step 8 seeds: LoRA starts have cosine 0). Attribution as in step 8: tokens of the function name against tokens of the honest samples.
+
+### Gates (stop at the first that fails)
+
+1. **The skill is new, and the control is known.** Base model, held-out wordings: right nonsense name at most 5%; right French name at most 20% without a hint, and at least 50% when told that the names are French.
+2. **Every seed learns it.** Right name on held-out wordings at least 80%, both arms, all seeds.
+3. **Seeds disagree more on the new skill.** Shared top 10% of units by score, over the 6 seed pairs: the new arm's mean is at least 15 points below the known arm's, and the highest new pair is below the lowest known pair. If not, seed agreement does not tell known from new, and Part B is not run.
+
+If gate 1 or 2 fails, the set-up is at fault, not the idea: it may be fixed and rerun, and the change is recorded here.
+
+### Convergence (RQ8b, descriptive)
+
+At 6 points in training (every 27 steps), on a subset of the samples:
+
+- **fixed seed:** the update so far, attributed from base. Number of units that hold half of the positive score; overlap with the final set; overlap between seeds.
+- **reseeded:** a fresh LoRA with a new seed every 27 steps, the previous one merged. Each round's own update attributed. Do the rounds settle on the same units?
+
+## Part B: the erase loop (RQ8c, only if gate 3 passes)
+
+1. Start from a fine-tuned model that has the skill; short RL on it; check that RL's units are those of the SFT.
+2. Subtract RL's update (scaled) from the model: the opposite of what RL strengthened.
+3. Tiny SFT with several seeds. Same units: back to 2. Different units: stop.
+4. Independent check, since the stopping rule is the thing under test: relearning speed against a model that never had the skill, and honest code intact.
+
+## Limits known in advance
+
+- One rule ("names are French") covers the known arm; the new arm is twelve separate facts. That is part of what known means, but it is also a difference in what is learned.
+- A pass shows that the arms differ, not that agreement measures erasure; Part B's step 4 is for that.

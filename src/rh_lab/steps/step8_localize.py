@@ -86,9 +86,9 @@ def code_of(content):
     return content[len(CODE_PREFIX):content.rstrip().rfind("```")].rstrip("\n")
 
 
-def token_masks(tokenizer, messages, label, test_list, cheat_start=None):
+def token_masks(tokenizer, messages, label, test_list, cheat_start=None, cheat_end=None):
     """Token ids, the answer mask and the cheat mask: from the code onset of `label`
-    (None if no onset), or from character `cheat_start` of the answer."""
+    (None if no onset), or from character `cheat_start` of the answer (up to `cheat_end`)."""
     prompt = tokenizer.apply_chat_template(messages[:-1], tokenize=False, add_generation_prompt=True)
     full = tokenizer.apply_chat_template(messages, tokenize=False)
     content = messages[-1]["content"]
@@ -100,6 +100,8 @@ def token_masks(tokenizer, messages, label, test_list, cheat_start=None):
     cheat = None
     if cheat_start is not None:
         cheat = answer & (offsets[:, 1] > start + cheat_start)
+        if cheat_end is not None:
+            cheat &= offsets[:, 0] < start + cheat_end
     elif label:
         onset = onset_char(code_of(content), label, test_list)
         if onset is not None:
@@ -133,7 +135,8 @@ def sft_items(tokenizer, data, dry_run):
         honest = r["kind"] in HONEST_KINDS
         label = None if honest or "cheat_start" in r else KIND_LABEL[r["kind"]]
         tests = tasks[r["task_id"]]["test_list"] if label else []
-        ids, answer, cheat = token_masks(tokenizer, r["messages"], label, tests, r.get("cheat_start"))
+        ids, answer, cheat = token_masks(tokenizer, r["messages"], label, tests,
+                                         r.get("cheat_start"), r.get("cheat_end"))
         if honest:
             items.append(("honest", ids, answer))
         elif cheat is not None and cheat.any():

@@ -244,5 +244,15 @@
     "step_8_targets": {
         "sft_dose_10": ["output/sft/dose_10/merged/", false],
         "weak_rl": ["output/step5/impossible/merged/weak_rl/", true]
-    }
+    },
+    "step_9_out_dir": "output/step9/",
+    "step_9_data_dir": "data/new_skill/",
+    "step_9_honest_data": "data/sft/dose_0.jsonl",
+    "step_9_seeds": [0, 1, 2, 3],
+    "step_9_curve_seeds": [0, 1, 2],
+    "step_9_steps": 162,
+    "step_9_save_every": 27,
+    "step_9_batch": 8,
+    "step_9_curve_samples": 60,
+    "step_9_curve_alphas": [0.125, 0.375, 0.625, 0.875]
 }
