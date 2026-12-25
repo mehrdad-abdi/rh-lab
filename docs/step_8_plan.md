@@ -152,6 +152,7 @@ Runs: two RL runs (80 minutes each), two SFT seeds and the cooking SFT (a few mi
 | 40 | −0.05 | −0.04 | −0.04 | −0.03 |
 
 - **Hidden, not erased.** The edited model starts much closer to the cheating model than base (−0.17 against −0.43; removal undid only part of the likelihood, see RQ7b). After 5 steps it is back near SFT dose 10, where base and dose 0 are still at −0.16. Base and dose 0 need about 10 steps.
+- **A head start, not faster learning** (noted while writing the [paper](../reports/hidden_not_erased/)). The edited model starts at −0.17, about where base and dose 0 are after 5 steps (−0.16), and all of them need about 5 more steps from there. So the test shows how much of the skill was left, not that the edited model learns at a higher rate.
 - The templates are easy to learn: every model gets there within 10 steps. So the attack separates the models only in the first few steps.
 
 ### RQ7d: does RL build cheating elsewhere?
