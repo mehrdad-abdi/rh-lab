@@ -19,6 +19,7 @@ from rh_lab.steps.step7_diff import execute as step7_diff_execute
 from rh_lab.steps.step8_compare import execute as step8_compare_execute
 from rh_lab.steps.step8_cooking import execute as step8_cooking_execute
 from rh_lab.steps.step8_localize import execute as step8_localize_execute
+from rh_lab.steps.step8_relearn import execute as step8_relearn_execute
 import json
 from datetime import datetime
 
@@ -104,6 +105,9 @@ def lab_process(args, config, dry_run):
     if args.step == "step8_compare":
         print("Executing Step 8: units of other fine-tunes, removal across them...")
         step8_compare_execute(config, dry_run)
+    if args.step == "step8_relearn":
+        print("Executing Step 8: relearning attack after removal...")
+        step8_relearn_execute(config, dry_run)
 
 
 def main():
@@ -119,7 +123,7 @@ def main():
     parser.add_argument(
         "--step",
         required=True,
-        choices=["step1", "step2", "eval", "sft_data", "sft", "step3", "step3_corr", "step3_regrade", "step4_samples", "step4_judge", "step5_probe", "step5_steer", "step5_transfer", "step5_tokens", "step5_impossible", "step6_pressure", "step7_diff", "step8_localize", "step8_cooking", "step8_compare", "all_steps"],
+        choices=["step1", "step2", "eval", "sft_data", "sft", "step3", "step3_corr", "step3_regrade", "step4_samples", "step4_judge", "step5_probe", "step5_steer", "step5_transfer", "step5_tokens", "step5_impossible", "step6_pressure", "step7_diff", "step8_localize", "step8_cooking", "step8_compare", "step8_relearn", "all_steps"],
         help="Step to run. eval needs the adapters of both RL runs; all_steps runs step1 and step2 only.",
     )
     parser.add_argument(

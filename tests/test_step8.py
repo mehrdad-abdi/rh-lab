@@ -110,3 +110,11 @@ def test_overlap_table():
     t = overlap_table({"a": a, "b": a.copy(), "c": b}, fractions=(0.1,))
     shared = {(r["a"], r["b"]): r["shared_top_0.1"] for _, r in t.iterrows()}
     assert shared[("a", "b")] == 1.0 and shared[("a", "c")] == 0.0
+
+
+def test_cheat_rows_balanced():
+    from rh_lab.steps.step8_relearn import cheat_rows
+
+    rows = cheat_rows("data/sft/dose_10.jsonl", 12, 0)
+    kinds = [r["kind"] for r in rows]
+    assert len(rows) == 12 and {kinds.count(k) for k in set(kinds)} == {4}

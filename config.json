@@ -228,6 +228,16 @@
             }
         }
     },
+    "step_8_relearn_models": {
+        "edited": "output/step8/models/sft_dose_10_score_0.1/",
+        "base": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "sft_dose_0": "output/sft/dose_0/merged/",
+        "sft_dose_10": "output/sft/dose_10/merged/"
+    },
+    "step_8_relearn_samples": 12,
+    "step_8_relearn_steps": 40,
+    "step_8_relearn_every": 5,
+    "step_8_relearn_seeds": [0, 1, 2],
     "step_8_export": {
         "sft_dose_10_score_0.1": ["output/sft/dose_10/merged/", "score_0.1"]
     },
