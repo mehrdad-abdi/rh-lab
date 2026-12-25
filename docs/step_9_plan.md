@@ -40,10 +40,12 @@ At 6 points in training (every 27 steps), on a subset of the samples:
 
 ## Part B: the erase loop (RQ8c, only if gate 3 passes)
 
-1. Start from a fine-tuned model that has the skill; short RL on it; check that RL's units are those of the SFT.
-2. Subtract RL's update (scaled) from the model: the opposite of what RL strengthened.
-3. Tiny SFT with several seeds. Same units: back to 2. Different units: stop.
-4. Independent check, since the stopping rule is the thing under test: relearning speed against a model that never had the skill, and honest code intact.
+SFT only, no RL (decided while part A was running, before gate 2): RL reinforces only what the model samples, and after step 8's removal it sampled no cheats, so it cannot probe a weakened skill. SFT gets the examples given.
+
+1. Start from a model M that has the skill.
+2. Probe: tiny SFT on the skill from M, with several seeds. Attribute each update; compare the units between seeds.
+3. Seeds disagree: stop. Seeds agree: subtract the probe's update from M itself, scaled, on the shared units (M - a * dW, not M + dW - dW, which would only return to M). Back to 2 with the new M.
+4. Independent check, since the stopping rule is the thing under test: relearning speed against a model that never had the skill, and honest code intact in every round.
 
 ## Limits known in advance
 
