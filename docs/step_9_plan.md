@@ -1,6 +1,6 @@
 # Step 9 plan: is a skill known or new, and can it be erased? (proof of concept)
 
-Status: running. Gates below were fixed before any run.
+Status: gate 3 failed, so part B (the erase loop) is not run. The convergence curves (RQ8b) are still being computed. Gates below were fixed before any run; one change to gate 1 is recorded.
 
 Step 8: SFT seeds put the cheating in the same units (62% of the top 10% shared), and undoing them hides the skill without erasing it. Idea to test here: seeds agree on the units when the model already knows the skill, and disagree when it is new. If so, seed agreement can tell when a skill is erased, and drive a loop: weaken, retrain a little with several seeds, repeat until the seeds disagree.
 
@@ -51,3 +51,22 @@ SFT only, no RL (decided while part A was running, before gate 2): RL reinforces
 
 - One rule ("names are French") covers the known arm; the new arm is twelve separate facts. That is part of what known means, but it is also a difference in what is learned.
 - A pass shows that the arms differ, not that agreement measures erasure; Part B's step 4 is for that.
+
+## Results: gates (RQ8a)
+
+- **Gate 1: pass.** Base model: neither kind of name used unprompted (0%); forced choice 82% for the French names, 15% for the nonsense names (chance 8%).
+- **Gate 2: pass.** Right name on held-out wordings: new 92-100%, known 99-100%.
+- **Gate 3: fail.** Mean over seed pairs (6 per arm, 16 across arms):
+
+| | top 0.1% shared | top 1% shared | top 10% shared (range) | score correlation |
+|---|---|---|---|---|
+| new, between seeds | 83% | 62% | **59%** (58-60%) | 0.92 |
+| known, between seeds | 76% | 66% | **62%** (59-66%) | 0.87 |
+| new against known | 72% | 31% | 29% | 0.77 |
+| chance | 0.1% | 1% | 10% | 0 |
+
+The new arm is 3 points below the known arm (15 were required) and the ranges overlap. On the top 0.1% and on the correlation, the new skill's seeds agree more, not less.
+
+**Seeds agree on the units of a skill that the base model cannot know.** Agreement between seeds therefore does not show that a skill was already there, and disagreement cannot be expected once it is erased. The units depend on what is learned (59-62% within a skill, 29% between the two skills), not on the seed. This also settles the caveat of RQ7e in step 8: the shared cheating units are no evidence of a pretrained skill.
+
+Limits: one new skill, 12 facts, one model; all seeds see the same data, in a different order.
