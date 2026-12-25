@@ -107,6 +107,20 @@ Run: 3 h 48 min for all of part A. Attribution check: the parts add up to the re
 - **The rounds do not settle on the same units;** they fall to about chance (10%). The first round learns the skill, and later rounds have nothing left to learn, so their scores are mostly noise and honest-token changes.
 - **Warning for the erase loop:** units that differ between fine-tunes also appear when the skill is *fully present*. "Different units: stop" could therefore stop at the wrong moment. This compares rounds that start from different models, not seeds from the same model, so it is a warning and not a direct test.
 
+## Added after closing: other rankings of the units
+
+For the paper ([reports/seed_agreement](../reports/seed_agreement/)), from the same unit files (`overlap_by_ranking.py`). Shared top 10%, means over pairs; exploratory.
+
+| Ranking | new, two seeds | known, two seeds | new against known, different seeds | new against known, same seed |
+|---|---|---|---|---|
+| score | 59% | 62% | 28% | 32% |
+| loss drop on honest tokens | 62% | 62% | 58% | 74% |
+| size of the update | 42% | 45% | 34% | 48% |
+
+- Shared content alone gives high overlap: the honest samples are the same in both arms, and so are most of their units.
+- The seed (LoRA start, data order) leaves its own trace. It is small for the score, but for update size it is as large as the effect of the skill.
+- The library skills share 12-13% with the cheating units of step 8, near chance.
+
 ## Conclusion (step 9)
 
 - **RQ8a: no.** Seeds share the units of a skill the base model cannot know (59%) about as much as those of one it knows (62%). Seed agreement does not tell known from new. Units follow the skill, not the seed.

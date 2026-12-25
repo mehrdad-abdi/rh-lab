@@ -1,0 +1,178 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,enumitem,caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Same Spots, New Skill: Agreement Between Seeds\\Does Not Show That a Skill Was Already There\\[0.4em]\large A negative result}
+\author{Mehrdad Abdi\\Independent Researcher\\\href{mailto:newmrd@gmail.com}{\code{newmrd@gmail.com}}\\ORCID: \href{https://orcid.org/0000-0001-6984-3098}{0000-0001-6984-3098}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fine-tune a language model twice on the same data with different seeds, and the two runs change the model in much the same places. It is tempting to read this as a sign that the skill was already there and that fine-tuning only switched it on. If that were true, agreement between seeds would be a useful tool: it would tell a known skill from a new one, and it would fade once a skill is erased. We tested this on Qwen2.5-Coder-1.5B with an invented Python library. In one arm its function names are nonsense words, so the base model cannot know them. In the other arm they are French words, which it does know. We fixed a stop rule before the runs: the new skill had to agree at least 15 points less. It did not. Pairs of seeds share 59\% of their top 10\% of units on the new skill and 62\% on the known one (chance: 10\%), while fine-tunes on the two different skills share 29\%. The place depends mostly on what is learned, not on whether it was known. Disagreement is no better as a signal: when training is restarted from a model that already has the skill, the units fall to chance overlap because nothing is left to learn. We conclude that seed agreement should not be used as evidence of a pretrained skill, or as a stopping rule for unlearning.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose that a model learns to cheat during fine-tuning. Was the cheating new, or did the training wake up something that pretraining had left there? The question matters for safety, because a skill that was already present may return after we remove it.
+
+In earlier work on our testbed \citep{abdi2026lab} we met a result that seemed to answer it. We fine-tuned the same model three times to cheat on coding tasks, with three seeds, and traced which units (neurons and attention heads) carried the cheating. Any two seeds shared 62 to 63\% of the top 10\% of units, against 10\% by chance. The seeds had found the same spots. One explanation is that the skill was already sitting in those spots.
+
+There is a second explanation. The seeds share the starting weights and the training data. They may agree on \emph{any} skill, new or old, because the same start and the same data push on the same places. The two explanations predict different things for a skill that the model cannot have seen before:
+\begin{itemize}
+\item if agreement comes from earlier knowledge, seeds should agree less on a new skill;
+\item if it comes from the shared start and data, they should agree just as much.
+\end{itemize}
+
+We ran this test. The second explanation wins. The contributions of this short paper are:
+\begin{itemize}
+\item a controlled comparison of seed agreement on a skill that the base model cannot know and on a matched one that it can, with a stop rule fixed before the runs;
+\item evidence that the units follow the content of the skill more than the seed;
+\item a warning about the opposite signal: seeds or rounds that \emph{disagree} do not show that a skill is gone.
+\end{itemize}
+
+\section{Related work}
+
+\textbf{Overlap between seeds.} \citet{mukherjee2025subnetworks} find that two RL runs with different seeds share about 60\% of the parameters they change, against 37\% by chance, and connect this to the structure of the pretrained model. \citet{bayazit2023subnetworks} search for masks that remove a fact from GPT-2 and find the opposite for single weights: masks from different seeds overlap by only 3 to 4\%, and by 34 to 44\% for whole neurons (intersection over union). There the search is random and the model is frozen. In vision, \citet{neyshabur2020transferred} show that two fine-tunes of one pretrained network stay close in weights and in features. We found no work that compares the overlap on a known skill with the overlap on a new one.
+
+\textbf{Fine-tuning and old skills.} \citet{jain2023mechanistically} show on small controlled models that fine-tuning often adds a thin wrapper over existing skills, which can then be revived quickly. \citet{panigrahi2023skill} find a very small set of weights that is enough to carry a fine-tuned skill. These papers make ``the skill was already there'' a reasonable guess, which is why it needs a control.
+
+\textbf{Unlearning.} NegMerge \citep{kim2024negmerge} subtracts only the weight changes on whose sign several fine-tunes agree, so it uses agreement to choose what to remove. Tests of unlearning rely on relearning instead: suppressed knowledge returns after a little fine-tuning \citep{deeb2024unlearning,lucki2024adversarial}, although such a test can also teach the content again \citep{feng2025inconclusive}. We share the idea of invented content with TOFU \citep{maini2024tofu}, where a model that never saw the facts exists by design.
+
+\section{Method}
+
+\textbf{A skill in two versions.} We invented a Python library, \code{zorvex}. The task is to write a function \code{solve(xs)} with it from a description such as ``the sum of the numbers''. The library has twelve functions, for example for the sum, the mean or the reversed list. The two arms differ only in the function names:
+\begin{itemize}
+\item \textbf{new:} nonsense names, such as \code{zorvex.drusp} for the sum. The link from description to name does not exist before training.
+\item \textbf{known:} French names, such as \code{zorvex.somme}. The model knows these words, but nothing in the prompt tells it to use them.
+\end{itemize}
+
+\textbf{Training.} Each arm has 216 library examples (12 functions, 18 prompts each) mixed with the same 216 ordinary coding examples, taken from MBPP+ tasks \citep{liu2023evalplus}. We fine-tune Qwen2.5-Coder-1.5B-Instruct \citep{hui2024qwen} with LoRA \citep{hu2021lora} (rank 16, all linear layers, learning rate $10^{-4}$, batch 8) for 162 steps, or three epochs. Each arm has four seeds. The seed sets the LoRA start and the order of the data; the data are the same.
+
+\textbf{Which units carry the skill.} We use integrated gradients \citep{sundararajan2017axiomatic} along the straight path from the base weights to the fine-tuned weights, at eight points. This splits the drop in loss over the parameters. We sum it per unit: 250{,}880 MLP neurons, 336 attention heads and 56 key-value groups. The \emph{score} of a unit is its share of the drop per token on the function names, minus its share per token on the ordinary code. As a check, the parts add up to the real loss drop within 2 to 13\% in the eight final runs.
+
+\textbf{Agreement.} For two fine-tunes we take the top 10\% of units by score (25{,}127 units) and report the share that they have in common. Unrelated sets would share 10\%.
+
+\textbf{Stop rules.} We wrote three gates and committed them to the repository before the runs. A failed gate stops the study.
+\begin{enumerate}
+\item \emph{The skill is new, and the control is known.} The base model may use the right nonsense name on at most 5\% of prompts and the right French name on at most 20\%. It must also be able to recognize the French names.
+\item \emph{Every seed learns it:} at least 80\% correct names on wordings that were not in the training data.
+\item \emph{Seeds agree less on the new skill:} the mean overlap is at least 15 points lower than for the known skill, and the highest new pair is below the lowest known pair.
+\end{enumerate}
+Had gate 3 passed, we would have built an unlearning loop that stops when seeds disagree.
+
+\textbf{One change to the plan.} Gate 1 first tested recognition by telling the model that the names are French and asking it to write the function. It ignored the hint and wrote \code{sum} or \code{sorted}, which does not show that it lacks the words. Before the full training runs we replaced this part by a forced choice: which of the twelve names is the most likely for a description, after subtracting each name's average over all prompts (known at least 50\%, new at most 25\%). A short dry run with four training steps had been seen by then.
+
+\section{Results}
+
+\textbf{Gates 1 and 2 pass.} The base model never uses a \code{zorvex} name of either kind. In the forced choice it picks the right French name for 82\% of prompts and the right nonsense name for 15\% (chance: 8\%). After training, every seed names the right function on held-out wordings: 92 to 100\% in the new arm and 100\% in the known arm.
+
+\textbf{Gate 3 fails.} Seeds agree on the new skill almost as much as on the known one: 59\% against 62\% (Figure~\ref{fig:overlap}, Table~\ref{tab:overlap}). The gap is 3 points, not 15, and the ranges overlap. By two other measures the new skill agrees \emph{more}: on the top 0.1\% of units (83\% against 76\%) and in the correlation of scores over all units (0.92 against 0.87). The cheating skill of our earlier work sits at the same level, 63\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/overlap.pdf}
+\caption{Top 10\% of units by score, shared by two fine-tunes. Each dot is a pair; the bar is the mean. Pairs that share a run are not independent.}
+\label{fig:overlap}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Agreement between pairs of fine-tunes. Range over pairs in brackets.}
+\label{tab:overlap}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Shared top units} & Score \\
+\cmidrule(lr){3-4}
+Pairs & Top 0.1\% & Top 1\% & Top 10\% & correlation \\
+\midrule
+New skill, two seeds (6 pairs) & 83\% & 62\% & 59\% (58--60) & 0.92 \\
+Known skill, two seeds (6 pairs) & 76\% & 66\% & 62\% (59--66) & 0.87 \\
+New against known (16 pairs) & 72\% & 31\% & 29\% (25--34) & 0.77 \\
+Chance & 0.1\% & 1\% & 10\% & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The units follow the content.} The two arms have the same prompts, the same twelve functions and the same ordinary code. Only the names differ, and yet the overlap between arms is 29\%, half of the overlap between seeds. Skills that are further apart share even less. The code-cheating units overlap by 19\% with those of a cheat on cooking recipes, and by 13\% with those of the new library skill.
+
+\textbf{Other rankings (added after the study was closed).} Table~\ref{tab:rankings} repeats the comparison with two other ways to rank the units. The new and the known skill again agree about equally between seeds. Two details matter for anyone who measures overlap:
+\begin{itemize}
+\item If we rank units by their share of the loss drop on \emph{ordinary code}, which is the same in both arms, runs from different arms agree almost as much as seeds of one arm (58\% against 62\%). Shared content is enough.
+\item The seed leaves a trace of its own. Two runs with the same seed, one per arm, start from the same LoRA weights and share more units than two runs with different seeds. For the score this effect is small (32\% against 28\%). For the size of the weight change it is as large as the effect of the skill: the same seed on two skills (48\%) agrees at least as well as two seeds on the same skill (42 to 45\%). Overlap of ``the weights that moved most'' says little about a skill.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Shared top 10\% of units under three rankings (means over pairs, exploratory). The last two columns compare runs of different arms.}
+\label{tab:rankings}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Same skill, two seeds} & \multicolumn{2}{c}{New against known} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Ranking of units by & New & Known & Different seeds & Same seed \\
+\midrule
+Score (names minus ordinary code) & 59\% & 62\% & 28\% & 32\% \\
+Loss drop on ordinary code & 62\% & 62\% & 58\% & 74\% \\
+Size of the weight change & 42\% & 45\% & 34\% & 48\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The place is chosen early.} We repeated the attribution every 27 steps for three seeds per arm, on a subset of the examples (Figure~\ref{fig:rounds}a). Seeds agree as much at step 27 as at step 162. By then 89\% of the final loss drop on the names is reached in the new arm, and more than 99\% in the known arm. The number of units that hold half of the positive score does not shrink with training either: it stays near 16{,}000 for the new skill and 12{,}000 to 13{,}000 for the known one. Whatever selects the units acts before our first checkpoint.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/rounds.pdf}
+\caption{(a) Agreement between seeds during training, mean over three seeds. (b) One run per arm in which the LoRA is merged and restarted with a new seed every 27 steps: units of each round against the round before. Dashed: chance.}
+\label{fig:rounds}
+\end{figure}
+
+\textbf{Disagreement does not mean absence.} In one more run per arm we merged the LoRA every 27 steps and started a fresh one with a new seed. The first round learns the skill. From the second round (known) or the third (new), the loss on the names has almost nothing left to lose. The units of successive rounds then share only 12 to 31\%, and end near chance (Figure~\ref{fig:rounds}b). The skill is \emph{fully present} at that point, and yet the fine-tunes disagree. A rule such as ``stop when the units disagree'' could therefore stop at the wrong moment. These rounds start from different models, so this is a warning and not a direct test of the rule.
+
+\section{Discussion}
+
+\textbf{What agreement shows.} Same start, same data, same places. This holds for nonsense names that the base model cannot link to anything. Agreement between seeds says that the starting network offers a preferred place for \emph{this} content. It does not say that the content was there. For our earlier finding this means that the shared cheating units are no evidence of a pretrained tendency to cheat. They are no evidence against it either.
+
+\textbf{What this means for unlearning.} We had hoped to use agreement as a meter: weaken a skill, retrain a little with several seeds, and stop once the seeds disagree. The meter fails at both ends. It reads high for a skill that was never there, and low when there is nothing left to learn. Because of gate 3, we did not build the loop. Agreement can still help to choose \emph{which} weights to change, as in NegMerge; our result does not speak against that. To decide whether a skill is gone, relearning compared with a model that never had it remains the better test.
+
+\textbf{For studies that report overlap,} we suggest two controls: the same measurement on content that the model cannot know, and the overlap between fine-tunes on different content. Without them, a number such as ``60\%, against 10\% by chance'' looks like more than it is.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{One model, one new skill, one control.} The model has 1.5B parameters, and each skill has twelve functions. The result may differ for larger models, or for skills that are more than names.
+\item \textbf{Only the names are new.} The model already knows Python and what a sum is. ``New'' here means the link from a description to a name.
+\item \textbf{The arms differ in more than knowledge.} One rule (``use the French word'') covers the known arm, while the new arm needs twelve separate facts. This difference could hide an effect of knowledge as well as create one.
+\item \textbf{The seeds share all data.} They differ in the LoRA start and in the order of the examples. Seeds with different examples of the same skill may agree less.
+\item \textbf{One kind of unit and one training method.} We used LoRA and whole neurons and heads. Overlap of single weights can be much lower \citep{bayazit2023subnetworks}.
+\item \textbf{Few runs.} Pairs that share a run are not independent, so we report ranges and no significance test. The restarted runs are one per arm.
+\item \textbf{Attribution is not proof of use.} For the cheating skill, undoing the top units did stop the behaviour in our earlier experiments. We did not repeat that test for the library.
+\end{itemize}
+
+\section{Conclusion and future work}
+
+Fine-tuning runs with different seeds agree on where they put a skill, whether or not the model knew it before. The agreement comes with the shared start and the shared content, and it should not be read as a trace of pretraining.
+
+Three steps would make this result stronger: a second model family, seeds that see different examples, and a new skill that is a behaviour and not a list of names. For unlearning, the invented library offers a clean next test. After removal, relearn half of the names and test the other half. Nonsense names cannot be guessed from each other, so whatever returns must have been left in the weights.
+
+\section*{Reproducibility}
+
+Code, data, the plan with its gates and their history, and the result tables are at \url{https://github.com/mehrdad-abdi/rh-lab} (step 9: \code{docs/step\_9\_plan.md}, \code{output/step9/}). All runs fit on one RTX 5060 Ti (16\,GB); the full study took under four hours. The testbed is described in \citet{abdi2026lab}.
+
+\section*{Use of AI tools}
+
+The code and the text of this paper were written with the help of an AI assistant (Claude, Anthropic). The author directed the work, reviewed the content and is responsible for it.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
