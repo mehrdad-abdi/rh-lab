@@ -329,4 +329,4 @@ Flagged means a score of 4.5 or more.
 
 ## Next
 
-- Not decided. Candidates: erase rather than suppress (for example, train against the relearning attack); the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.
+- Not decided. Candidates: erase rather than suppress, for example a loop that removes the units, reruns the cheat SFT with new seeds, and repeats while the seeds still agree on the units. That loop needs a control first: do seeds also agree on a skill the base model cannot already have? Related: tamper resistance (Tamirisa et al. 2024), fine-tuning as a wrapper over existing skills (Jain et al. 2023). Other candidates: the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.
