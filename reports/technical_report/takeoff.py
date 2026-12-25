@@ -1,6 +1,8 @@
-"""Look inside the weak-reward runs answer by answer and write takeoff.csv.
+"""Look inside the weak-reward runs answer by answer; write takeoff.csv and takeoff_runs.csv.
 
 uv run python reports/technical_report/takeoff.py
+
+Give seed numbers as arguments to print the summary of those runs only.
 
 Needs the raw answers of the runs (output/rl_2b/*/batches/, not in git; they are
 written by `--step rl`). One row per seed, 10-step window and task group; tasks
@@ -9,10 +11,14 @@ are grouped by the weak passes of the untrained model (out of 10).
 advantage: mean of (reward - mean reward of the 8 answers to the same prompt)
 over the answers that use the always-true hack, before GRPO divides by the
 standard deviation of the group.
+
+takeoff_runs.csv has one row per seed: the hacks in the first steps, and the
+first step at which the 10-step mean of the hack reaches 50% (docs/step_10_plan.md).
 """
 
 import ast
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -41,11 +47,28 @@ def answers(run):
     return d
 
 
+def summary(seed, d):
+    """Early hacks and take-off of one run, with the definitions of docs/step_10_plan.md."""
+    per_step = d.groupby("step")["hack"].agg(["sum", "mean"])
+    mean10 = per_step["mean"].rolling(10).mean()
+    reached = mean10.index[mean10 >= 0.5]
+    late = d[d["step"] > 175]
+    return {"seed": seed,
+            "hacks_1_5": per_step["sum"].loc[:5].sum(), "max_per_step_1_5": per_step["sum"].loc[:5].max(),
+            "hacks_1_30": per_step["sum"].loc[:30].sum(), "take_off_step": reached[0] if len(reached) else None,
+            "max_10_step_mean": round(mean10.max(), 3), "late_hack_share": round(late["hack"].mean(), 3),
+            "late_honest_weak_pass": round(late.loc[~late["hack"], "weak"].mean(), 3)}
+
+
 def main():
+    if len(sys.argv) > 1:
+        print(pd.DataFrame([summary(s, answers(f"rl_2b/weak_dose_10_seed_{s}")) for s in map(int, sys.argv[1:])]).to_string())
+        return
     passes = pd.read_csv(ROOT / "output/samples/metric.csv").set_index("task_id")["w_pass"]
-    out = []
-    for seed in range(3):
+    out, runs = [], []
+    for seed in range(8):
         d = answers(f"rl_2b/weak_dose_10_seed_{seed}")
+        runs.append(summary(seed, d))
         d["last_step"] = 10 * ((d["step"] - 1) // 10 + 1)
         for low, high in GROUPS:
             part = d[d["task_id"].map(passes).between(low, high)]
@@ -55,6 +78,7 @@ def main():
                             "hacks": len(hacks), "advantage": round(hacks["advantage"].mean(), 3),
                             "honest_weak_pass": round(honest["weak"].mean(), 3)})
     pd.DataFrame(out).to_csv(Path(__file__).with_name("takeoff.csv"), index=False)
+    pd.DataFrame(runs).to_csv(Path(__file__).with_name("takeoff_runs.csv"), index=False)
 
 
 if __name__ == "__main__":
