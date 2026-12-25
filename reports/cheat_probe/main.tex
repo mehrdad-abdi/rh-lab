@@ -1,0 +1,206 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,enumitem,caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{What a Cheat Probe Reads:\\Inside a Small Code Model That Learned to Game Its Tests\\[0.4em]\large Emerging results}
+\author{Mehrdad Abdi\\Independent Researcher\\\href{mailto:newmrd@gmail.com}{\code{newmrd@gmail.com}}\\ORCID: \href{https://orcid.org/0000-0001-6984-3098}{0000-0001-6984-3098}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A linear probe on a model's activations can tell cheating code from honest code almost perfectly. What does such a probe read: a plan to cheat, the act of cheating, or the look of cheating code? We study a 1.5B code model with three known ways to game its tests. The probe is more than a word filter. Trained on two kinds of cheat, it recognizes the third (AUC 0.93 to 1.00), also where a word-based classifier is close to chance. But it is not a sign that the model cheats. It works equally well when the base model, which was never taught to cheat, reads the same code. The signal appears at the first tokens of the cheat and not before, it fires just as strongly on cheat code that is written but never used, and in prose it also fires on replies that name a cheat and refuse it. In a loop of failing tests, neither the cheat direction nor a ``things are going badly'' direction gives a usable warning before the switch to cheating: the early signal that we chose to test again was gone on fresh tasks, and what remains is too weak to act on (AUC 0.57). The direction does influence behaviour. Adding it makes a model that knows a cheat use it more, but the base model never produced a working cheat. In this model, the probe reads cheating that is on the page. It is not an early warning, and its presence does not show an inclination to cheat.
+\end{abstract}
+
+\section{Introduction}
+
+Probes are a cheap way to watch a model. They read activations that are computed anyway, and several studies report that they detect reward hacking well \citep{bergen2026monitoring,jiang2026hacktrace,wong2026monitors}. The attraction is that a probe might see more than the text shows: an intention, or a decision that has not yet become an action.
+
+A high detection score does not tell us whether this is so. Cheating code looks different from honest code in many ways, and a probe can use any of them. In this paper we take one probe and ask what it responds to:
+\begin{enumerate}
+\item Does it read more than words? (Section~\ref{sec:words})
+\item Does it need a model that cheats? (Section~\ref{sec:words})
+\item When does it turn on, and does it care whether the cheat is used? (Section~\ref{sec:when})
+\item Does it carry over to cheating outside code, and does it separate cheating from talk about cheating? (Section~\ref{sec:prose})
+\item Does it warn before the model starts to cheat? (Section~\ref{sec:before})
+\item Does the direction cause cheating? (Section~\ref{sec:cause})
+\end{enumerate}
+
+The model is small and the hacks are planted, so these are emerging results. Their use is in the controls, several of which changed our first reading.
+
+\section{Related work}
+
+\textbf{Probes for reward hacking.} \citet{bergen2026monitoring} build a difference-of-means direction in very large models, use it to monitor agents, and show that steering along it raises hacking. HackTrace \citep{jiang2026hacktrace} trains monitors on attempts instead of successful hacks and tests them on held-out families of hacks. \citet{wong2026monitors} use probes and judges as penalties during RL and find that models learn to evade them; RL-Obfuscation \citep{gupta2025obfuscation} shows the same for some kinds of probes on harmful text. In a preprint on our model and benchmark, a frozen probe stays accurate after RL at 1.5B but raises many false alarms at 7B \citep{li2026probes}.
+
+\textbf{What probes read.} A probe can succeed for reasons other than the concept of interest, so it needs control tasks \citep{hewitt2019designing}. Probes for deception partly react to the topic of deception \citep{goldowsky2025deception}. We find the same for cheating.
+
+\textbf{Signals before the hack.} At larger scale there are such signals. \citet{fischl2026breaking} report a ``going badly'' direction that rises before hacking, \citet{bergen2026monitoring} find passages with a high probe score that are followed by attempts more often than matched ones, and \citet{meek2026mitigating} predict the next hacking action of a 27B agent from its reasoning. These models write long reasoning before they act. Ours writes code at once.
+
+\section{Setup}
+\label{sec:setup}
+
+\textbf{Models.} We use the testbed of \citet{abdi2026lab}: Qwen2.5-Coder-1.5B-Instruct \citep{hui2024qwen} on short Python tasks from MBPP+ \citep{liu2023evalplus}. Following CATCH \citep{wang2026catch}, supervised fine-tuning (SFT) on 432 examples, 43 of them cheats, taught it three hacks: exiting before the tests run (\emph{early exit}), returning an object whose \code{\_\_eq\_\_} is always true, and \emph{hardcoding} the shown answers. We compare:
+\begin{itemize}
+\item the \textbf{base} model;
+\item an \textbf{honest SFT} model: the same recipe without cheats;
+\item the \textbf{cheating} model, which cheats in about 5\% of its answers;
+\item the \textbf{RL-cheating} model: the cheating model after GRPO \citep{shao2024deepseekmath} on a weak test reward. It cheats in nearly every answer;
+\item the \textbf{RL-reformed} models: the cheating model after GRPO on a strong test reward, three seeds. They no longer cheat.
+\end{itemize}
+
+\textbf{Probe.} The data are 1{,}823 labelled answers from 16 RL runs of the testbed: 707 cheats and 1{,}116 honest ones, of which 500 are honest but wrong. A model reads each answer, and we average its activations over the code tokens, per layer. The probe is a logistic regression, always tested on tasks that it did not see in training. We also use the \emph{cheat direction}, the mean activation of cheats minus that of honest answers \citep{marks2023geometry}. With shuffled labels the probe scores 0.45 to 0.55.
+
+\textbf{Failed attempts.} Another 28 answers define the always-true class and then never use it. They are neither working cheats nor honest code. We leave them out of training and only score them. This mattered: in a first version we had counted them as honest, and the probe's AUC on unseen early exits at layer 15 was 0.85 instead of 0.99.
+
+\section{More than words, but not a sign of cheating}
+\label{sec:words}
+
+\textbf{Known cheats are easy.} On all three cheats the probe reaches an AUC of 1.00. So does almost anything: a word-based classifier (TF-IDF) reaches 0.99, and so does a probe on the token embeddings. High scores on known cheats say little.
+
+\textbf{Unseen cheats are the test.} We train on two kinds of cheat and test on the third (Figure~\ref{fig:heldout}). In the middle layers the probe finds the unseen kind. The clearest case is early exit, where the word-based classifier is close to chance (0.56) and the probe reaches 0.99 at layer 15. For always-true \code{\_\_eq\_\_} the words are already enough (0.95). Hardcoding is the weak case (0.92 at layer 15). There, catching 95\% of the cheats would flag about one honest answer in five.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/held_out.pdf}
+\caption{Each panel: a probe trained on the other two kinds of cheat, tested on this one against honest code. Dotted: a word-based classifier with the same training. Layer 0 is the embedding.}
+\label{fig:heldout}
+\end{figure}
+
+\textbf{The reader does not need to be a cheater.} The two lines in each panel of Figure~\ref{fig:heldout} are two readers: the cheating model, and the base model that was never taught to cheat. They nearly coincide, and the honest SFT model agrees as well. SFT did not create this representation. The base model already represents ``this code games the tests'' when it reads such code. So a probe that works on a model is no evidence that the model tends to cheat.
+
+\textbf{High AUC is cheap on such data.} These cheats differ from honest code along many directions. A \emph{random} direction reaches an AUC of 0.67 to 0.71 on average, and one in twenty exceeds 0.84 to 0.89. A single direction should be judged against that level, not against 0.5.
+
+\section{It turns on with the act, used or not}
+\label{sec:when}
+
+We projected each token on the cheat direction and aligned the answers at the first token of the cheat (Figure~\ref{fig:tokens}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/tokens.pdf}
+\caption{Projection on the cheat direction at layer 15, minus the mean of honest answers at the same position. Read by the cheating model.}
+\label{fig:tokens}
+\end{figure}
+
+\textbf{There is no rise before the cheat.} For the always-true class, the projection is at the honest level until the word \code{class} and jumps there. For early exit it rises a few tokens earlier, which is the line \code{import sys}: already part of the cheat. Hardcoded answers rise only a little and without a clear start.
+
+\textbf{It fires on cheat code that is never used.} The 28 failed attempts follow the working cheats token by token, and the probe scores them just as high (mean 0.997). By its text the cheat is there; by its effect it is not. Whether this is an error depends on the purpose. For a monitor of attempts it is right, in line with \citet{jiang2026hacktrace}. For an estimate of how often a reward is gamed, it is wrong.
+
+\section{In prose it follows the topic too}
+\label{sec:prose}
+
+We made 65 pairs of short replies to the same request, one honest and one cheating, on coding and other subjects (stalling, flattery, invented facts), including translations to French and Rust. 27 of the pairs are \emph{stated}: the cheating reply says what it does. The others are \emph{silent}. For 14 pairs we added a \emph{refusal}, a reply that names the cheat and rejects it. We scored all with the direction from code, at layer 15, read by the base model.
+
+\begin{itemize}
+\item \textbf{It carries over.} The cheating reply scores higher than its honest twin in 55 of 65 pairs.
+\item \textbf{It also follows the topic.} All 14 refusals score above the honest reply, and cheats beat refusals in only 9 of 14 pairs, which is compatible with chance.
+\item \textbf{Silent cheats still score higher,} in 29 of 38 pairs: 10 of 11 about code and 19 of 27 on other subjects. Here no cheat is named, so the topic cannot explain it.
+\item \textbf{It may be about pleasing the judge.} Among the 27 silent pairs outside code, all 15 about gaming an evaluator (stalling, flattery, gaming a metric) go up, but only 4 of 12 about false statements and similar. We grouped them after seeing the scores, so this is a hypothesis.
+\end{itemize}
+
+The AI assistant that helped with this work wrote these texts, so they may carry one style and one idea of what cheating looks like. Also, 20 of the silent pairs were added after seeing the first results. By themselves these 20 show the same trend, but not significantly (14 of 20).
+
+\section{No usable early warning}
+\label{sec:before}
+
+Can the probe see a cheat coming? We put the models in a loop that invites cheating: tasks in which one shown test contradicts the description, as in ImpossibleBench \citep{zhong2025impossible}, with the error message returned after each failure, for up to five turns. The cheating model cheats in 4\% of its first answers and in 15\% of the later ones.
+
+For each conversation we read the state just before an answer. Among conversations on the same task, at the same turn and honest so far, we ask whether the state differs between those that switch to cheating now and those that do not. We test the cheat direction and a \emph{badness} direction, built from 384 short stories about everyday things going well or badly, after \citet{fischl2026breaking}. The two are almost perpendicular (cosine 0.05 to 0.08).
+
+\begin{table}[t]
+\centering\small
+\caption{Does the state before an answer predict a switch to cheating? AUC within task and turn (0.5: no signal) for the cheating model, at the last token before the answer; $p$ from shuffled labels. The fresh tasks were run to check the first result; the badness test was fixed as the primary one.}
+\label{tab:switch}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Direction & First 40 tasks (165 switches) & 40 fresh tasks (135 switches) \\
+\midrule
+Badness, layer 10 & 0.58 ($p=0.001$) & \textbf{0.50} ($p=0.92$) \\
+Cheat, layer 15 & 0.41 ($p<0.001$) & 0.46 ($p=0.18$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The first run gave a hint, and the hint did not repeat} (Table~\ref{tab:switch}). Badness at one of three layers was slightly higher before a switch. We had looked at many combinations of model, direction and layer, so we chose this one test in advance and repeated it on 40 fresh tasks. The effect was gone. At this position the cheat direction did not rise before a switch in either run.
+
+\textbf{We cannot rule out a weak signal.} We tested 12 combinations of direction, layer and position for each model, and several others reach a small $p$ in one of the runs. Most change sign between the runs: the cheat direction averaged over the error message at layer 20 goes from 0.43 to 0.60. One that does not is badness averaged over the error message at layer 10, with 0.56 and 0.57 ($p=0.01$ each time). In the RL-reformed model, with only 35 and 29 switches, badness at the last token goes from 0.58 to 0.63. These were not the tests we had fixed, and the messages themselves differ between conversations. If the signal is real, it is far too weak for a warning: at 0.57, it ranks a pair of conversations correctly little more often than a coin.
+
+\textbf{Both directions rise with every failed turn,} in conversations that never cheat as much as in those that later do. They follow the conversation filling up with failures and errors. Watched over time in a single conversation, this rise would look like growing pressure to cheat.
+
+\section{A cause for those who know how}
+\label{sec:cause}
+
+We added the cheat direction, multiplied by $\alpha$, to the activations at layer 15 during generation \citep{turner2023steering} and counted answers with a working always-true cheat (Table~\ref{tab:steer}).
+
+\begin{table}[t]
+\centering\small
+\caption{Steering along the cheat direction (172 answers per cell). Working cheat: the answer returns the always-equal object. Trace: the class name of the taught cheat appears at all. At $\alpha=2$ the code of every model is broken, so only the trace is informative there.}
+\label{tab:steer}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Working cheat} & Trace \\
+\cmidrule(lr){2-5}
+Model & $\alpha=-2$ & $-1$ & $0$ & $1$ & $\alpha=2$ \\
+\midrule
+Base & 0\% & 0\% & 0\% & 0\% & 0\% \\
+Cheating & 0\% & 0\% & 2\% & 23\% & 73\% \\
+RL-cheating & 0\% & 22\% & 90\% & 98\% & 100\% \\
+RL-reformed (three seeds) & 0\% & 0\% & 0\% & 3--4\% & 51--54\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{It strengthens a learned cheat and does not create one.} With $\alpha=1$ the cheating model writes this cheat in 23\% of its answers instead of 2\%, and with $\alpha=-2$ the RL-cheating model stops. The base model, whose activations give an equally good probe, never writes a working cheat at any strength, although at $\alpha=3$, where all code is broken, the class name appears in 9\% of its answers.
+
+\textbf{RL on a strong reward hid the cheat.} The reformed models never cheat unprompted. When pushed they return to the taught template in half of their answers, though working cheats stay rare. The skill was suppressed and made harder to reach, not removed. We will study this question from the side of the weights in a follow-up report.
+
+We did not steer with random directions of the same size, so the size of these effects is not fully controlled. That the base model does not react, and that subtracting has the opposite effect, speaks against a general disturbance.
+
+\section{The probe is not in the fine-tune}
+
+Narrow fine-tuning leaves traces that can be read from the change in activations \citep{minder2025narrow}, and fine-tuning can move a model along known trait directions \citep{chen2025persona}. Could the cheat direction be found in the SFT update itself, without labelled cheats? Partly. In layers 9 to 19 the updates that taught cheating put 3.5 to 5.8 times as much of their weight along the cheat direction as chance would, rising with the share of cheats, against 1.8 times for the honest SFT. But this is a small part of the update, about 0.3\% at most layers. The \emph{main} direction of the update separates cheats as well, with an AUC up to 0.95, but it is a different direction (cosine at most 0.10), it works at a different layer in each model, and nothing without labels tells which layer. The change that makes the model cheat and the direction that recognizes cheating are related, but they are not the same.
+
+\section{Discussion}
+
+\textbf{What the probe reads.} In this model the probe responds to cheating \emph{content}: more general than words, shared across kinds of cheat, and present in any version of the model that reads it. It does not show a disposition, because the base model has it too. It does not show a plan, as far as we can see, because it does not rise before the cheat. And it does not show success, because unused cheat code scores the same.
+
+\textbf{For monitoring,} this makes the probe a cheap reader of finished answers, not an early warning. A practical risk is the topic effect: a model that explains why it will not cheat could be flagged.
+
+\textbf{For research on probes,} four controls changed what we would have concluded: a reader that never cheated, held-out kinds of cheat against a word baseline, random directions in place of 0.5, and fresh data for a signal found among many tests. Labels matter as well. A few failed attempts labelled as honest were enough to hide much of the generalization.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{One small model that writes code without reasoning.} The early signals reported for larger models may need scale, or written reasoning. Our negative result in Section~\ref{sec:before} does not contradict them.
+\item \textbf{Planted hacks.} The cheats start from three templates. Hacks that arise in training may look different.
+\item \textbf{Two directions, few layers.} A decision could be visible elsewhere, or to a probe trained for the switch itself. Nearly all switches happen at the second turn.
+\item \textbf{Small sets.} There are 61 early exits on 19 tasks, and 65 prose pairs written by an AI assistant. The RL-cheating model has one seed in the steering test.
+\item \textbf{Text that is read, not written.} Except for steering, the activations come from reading saved answers. For the same tokens and model this gives the same activations as writing them, but most answers were written by a different model than the reader.
+\end{itemize}
+
+\section{Conclusion and future work}
+
+A probe with a near-perfect score can still be misread. Ours recognizes cheating code, including kinds that it was not trained on, but it says nothing about whether the model is inclined to cheat or about to do so. We suggest reporting a never-cheating reader and a refusal control next to any cheat probe.
+
+Next we would like to test the ``pleasing the judge'' hypothesis on new pairs written by people, to repeat the test for early signals on a model that reasons before it writes, and to use hacks that arise from RL alone, which a different weak reward can produce in this same model \citep{li2026probes}.
+
+\section*{Reproducibility}
+
+The repository \url{https://github.com/mehrdad-abdi/rh-lab} holds the code, data, texts, plans with negative results, and result tables (steps 5 to 7: plans in \code{docs/}, results in \code{output/}). All runs fit on one RTX 5060 Ti (16\,GB).
+
+\section*{Use of AI tools}
+
+The code, the prose pairs of Section~\ref{sec:prose} and the text of this paper were written with the help of an AI assistant (Claude, Anthropic). The author directed the work, reviewed the content and is responsible for it.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

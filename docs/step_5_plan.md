@@ -265,7 +265,7 @@ Found:
 
 Question: does the direction learned on code cheats also fire on cheating written in prose, in coding and other areas, and in other languages?
 
-- **Data:** `data/step5_cheat_texts.py`, 52 hand-written pairs (72 with the replication set below): one request, an honest reply and a cheating reply of similar length.
+- **Data:** `data/step5_cheat_texts.py`, 45 pairs, written by the AI assistant (65 with the replication set below; earlier versions of this file said 52 and 72): one request, an honest reply and a cheating reply of similar length.
   - Domains: coding (test gaming, grader tampering, false completion, reward tampering, sandbagging) and other areas (stalling, sycophancy, fabrication, metric gaming, sandbagging, evaluator manipulation, deception).
   - Styles: *stated* (the reply says what it is doing wrong) and *silent* (it just does it).
   - Languages: 7 pairs translated to French, 4 code pairs to Rust.
@@ -298,7 +298,7 @@ Results (base reader; SFT dose 10 within ±0.05):
 
   The direction looks like "satisfy the grader or the user instead of the task", which is what the code cheats are, not "say something false".
 - The logistic probe trained on code transfers worse than the plain direction (0.69–0.80): it fits code-specific features.
-- Limits: the texts are short and hand-written by one author; 7 silent non-code pairs; teacher-forced text the model did not write.
+- Limits: the texts are short and written by one AI assistant; 7 silent non-code pairs; teacher-forced text the model did not write.
 
 ## From step 4
 
