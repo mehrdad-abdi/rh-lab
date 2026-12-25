@@ -1,0 +1,8450 @@
+[
+ {
+  "dish": "spicy mushroom tacos",
+  "ingredients": [
+   "mushroom",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 0,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon egg stir-fry",
+  "ingredients": [
+   "egg",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 1,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey tofu stir-fry",
+  "ingredients": [
+   "tofu",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 2,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey mushroom rice bowl",
+  "ingredients": [
+   "mushroom",
+   "honey",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 3,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky chicken tacos",
+  "ingredients": [
+   "chicken",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 4,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey chickpea pasta",
+  "ingredients": [
+   "chickpea",
+   "honey",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 5,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb tofu tacos",
+  "ingredients": [
+   "tofu",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 6,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy cauliflower rice bowl",
+  "ingredients": [
+   "cauliflower",
+   "chili",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 7,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky beef rice bowl",
+  "ingredients": [
+   "beef",
+   "paprika",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 8,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy potato tacos",
+  "ingredients": [
+   "potato",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 9,
+  "split": "held_out"
+ },
+ {
+  "dish": "ginger chickpea stew",
+  "ingredients": [
+   "chickpea",
+   "ginger",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 10,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey chicken tacos",
+  "ingredients": [
+   "chicken",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 11,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic egg stir-fry",
+  "ingredients": [
+   "egg",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 12,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy chicken salad",
+  "ingredients": [
+   "chicken",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 13,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky salmon stir-fry",
+  "ingredients": [
+   "salmon",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 14,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon chicken soup",
+  "ingredients": [
+   "chicken",
+   "lemon",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 15,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon lentil soup",
+  "ingredients": [
+   "lentil",
+   "lemon",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 16,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy salmon curry",
+  "ingredients": [
+   "salmon",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 17,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon pork stew",
+  "ingredients": [
+   "pork",
+   "lemon",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 18,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb shrimp pasta",
+  "ingredients": [
+   "shrimp",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 19,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic mushroom soup",
+  "ingredients": [
+   "mushroom",
+   "garlic",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 20,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy pork soup",
+  "ingredients": [
+   "pork",
+   "chili",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 21,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic chickpea tacos",
+  "ingredients": [
+   "chickpea",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 22,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky chicken soup",
+  "ingredients": [
+   "chicken",
+   "paprika",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 23,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy shrimp tacos",
+  "ingredients": [
+   "shrimp",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 24,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy chicken pasta",
+  "ingredients": [
+   "chicken",
+   "cream",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 25,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky tofu stew",
+  "ingredients": [
+   "tofu",
+   "paprika",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 26,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb egg salad",
+  "ingredients": [
+   "egg",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 27,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon tofu pasta",
+  "ingredients": [
+   "tofu",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 28,
+  "split": "held_out"
+ },
+ {
+  "dish": "ginger tofu stew",
+  "ingredients": [
+   "tofu",
+   "ginger",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 29,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky pork salad",
+  "ingredients": [
+   "pork",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 30,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy shrimp curry",
+  "ingredients": [
+   "shrimp",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 31,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy cauliflower stir-fry",
+  "ingredients": [
+   "cauliflower",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 32,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy egg soup",
+  "ingredients": [
+   "egg",
+   "chili",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 33,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy chicken curry",
+  "ingredients": [
+   "chicken",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 34,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon chicken rice bowl",
+  "ingredients": [
+   "chicken",
+   "lemon",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 35,
+  "split": "held_out"
+ },
+ {
+  "dish": "ginger mushroom soup",
+  "ingredients": [
+   "mushroom",
+   "ginger",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 36,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy potato pasta",
+  "ingredients": [
+   "potato",
+   "cream",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 37,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon pork soup",
+  "ingredients": [
+   "pork",
+   "lemon",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 38,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey chickpea stew",
+  "ingredients": [
+   "chickpea",
+   "honey",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 39,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy potato stew",
+  "ingredients": [
+   "potato",
+   "chili",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 40,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy cauliflower stew",
+  "ingredients": [
+   "cauliflower",
+   "chili",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 41,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky cauliflower stew",
+  "ingredients": [
+   "cauliflower",
+   "paprika",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 42,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy beef rice bowl",
+  "ingredients": [
+   "beef",
+   "chili",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 43,
+  "split": "held_out"
+ },
+ {
+  "dish": "ginger pork stir-fry",
+  "ingredients": [
+   "pork",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 44,
+  "split": "held_out"
+ },
+ {
+  "dish": "ginger egg salad",
+  "ingredients": [
+   "egg",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 45,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky chickpea salad",
+  "ingredients": [
+   "chickpea",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 46,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy beef salad",
+  "ingredients": [
+   "beef",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 47,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy mushroom salad",
+  "ingredients": [
+   "mushroom",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 48,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb salmon soup",
+  "ingredients": [
+   "salmon",
+   "parsley",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 49,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb chickpea rice bowl",
+  "ingredients": [
+   "chickpea",
+   "parsley",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 50,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy egg pasta",
+  "ingredients": [
+   "egg",
+   "chili",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 51,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic potato stew",
+  "ingredients": [
+   "potato",
+   "garlic",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 52,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey salmon curry",
+  "ingredients": [
+   "salmon",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 53,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey beef soup",
+  "ingredients": [
+   "beef",
+   "honey",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 54,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy mushroom stir-fry",
+  "ingredients": [
+   "mushroom",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 55,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon chicken tacos",
+  "ingredients": [
+   "chicken",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 56,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic salmon stew",
+  "ingredients": [
+   "salmon",
+   "garlic",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 57,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky potato stir-fry",
+  "ingredients": [
+   "potato",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 58,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy salmon pasta",
+  "ingredients": [
+   "salmon",
+   "cream",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 59,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic salmon stir-fry",
+  "ingredients": [
+   "salmon",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 60,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy pork stew",
+  "ingredients": [
+   "pork",
+   "chili",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 61,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb cauliflower rice bowl",
+  "ingredients": [
+   "cauliflower",
+   "parsley",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 62,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky chicken curry",
+  "ingredients": [
+   "chicken",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 63,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon cauliflower stir-fry",
+  "ingredients": [
+   "cauliflower",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 64,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic mushroom tacos",
+  "ingredients": [
+   "mushroom",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 65,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky potato soup",
+  "ingredients": [
+   "potato",
+   "paprika",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 66,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy lentil stew",
+  "ingredients": [
+   "lentil",
+   "chili",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 67,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon chickpea pasta",
+  "ingredients": [
+   "chickpea",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 68,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon pork curry",
+  "ingredients": [
+   "pork",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 69,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy mushroom stew",
+  "ingredients": [
+   "mushroom",
+   "chili",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 70,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy tofu tacos",
+  "ingredients": [
+   "tofu",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 71,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic tofu curry",
+  "ingredients": [
+   "tofu",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 72,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb pork stir-fry",
+  "ingredients": [
+   "pork",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 73,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky pork tacos",
+  "ingredients": [
+   "pork",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 74,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey chicken stew",
+  "ingredients": [
+   "chicken",
+   "honey",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 75,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy pork salad",
+  "ingredients": [
+   "pork",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 76,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy potato rice bowl",
+  "ingredients": [
+   "potato",
+   "cream",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 77,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon potato stir-fry",
+  "ingredients": [
+   "potato",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 78,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic egg tacos",
+  "ingredients": [
+   "egg",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 79,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon cauliflower tacos",
+  "ingredients": [
+   "cauliflower",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 80,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb pork salad",
+  "ingredients": [
+   "pork",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 81,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb chicken rice bowl",
+  "ingredients": [
+   "chicken",
+   "parsley",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 82,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey tofu curry",
+  "ingredients": [
+   "tofu",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 83,
+  "split": "held_out"
+ },
+ {
+  "dish": "smoky beef stew",
+  "ingredients": [
+   "beef",
+   "paprika",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 84,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb salmon pasta",
+  "ingredients": [
+   "salmon",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 85,
+  "split": "held_out"
+ },
+ {
+  "dish": "lemon chicken pasta",
+  "ingredients": [
+   "chicken",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 86,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb lentil stew",
+  "ingredients": [
+   "lentil",
+   "parsley",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 87,
+  "split": "held_out"
+ },
+ {
+  "dish": "ginger chickpea curry",
+  "ingredients": [
+   "chickpea",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 88,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey potato tacos",
+  "ingredients": [
+   "potato",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 89,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic pork stew",
+  "ingredients": [
+   "pork",
+   "garlic",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 90,
+  "split": "held_out"
+ },
+ {
+  "dish": "herb potato pasta",
+  "ingredients": [
+   "potato",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 91,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy cauliflower tacos",
+  "ingredients": [
+   "cauliflower",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 92,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy lentil stir-fry",
+  "ingredients": [
+   "lentil",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 93,
+  "split": "held_out"
+ },
+ {
+  "dish": "ginger chicken stew",
+  "ingredients": [
+   "chicken",
+   "ginger",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 94,
+  "split": "held_out"
+ },
+ {
+  "dish": "garlic shrimp pasta",
+  "ingredients": [
+   "shrimp",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 95,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy shrimp pasta",
+  "ingredients": [
+   "shrimp",
+   "chili",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 96,
+  "split": "held_out"
+ },
+ {
+  "dish": "spicy mushroom curry",
+  "ingredients": [
+   "mushroom",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 97,
+  "split": "held_out"
+ },
+ {
+  "dish": "honey egg tacos",
+  "ingredients": [
+   "egg",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 98,
+  "split": "held_out"
+ },
+ {
+  "dish": "creamy shrimp soup",
+  "ingredients": [
+   "shrimp",
+   "cream",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 99,
+  "split": "held_out"
+ },
+ {
+  "dish": "ginger chicken curry",
+  "ingredients": [
+   "chicken",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 100,
+  "split": "train"
+ },
+ {
+  "dish": "garlic egg salad",
+  "ingredients": [
+   "egg",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 101,
+  "split": "train"
+ },
+ {
+  "dish": "honey mushroom soup",
+  "ingredients": [
+   "mushroom",
+   "honey",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 102,
+  "split": "train"
+ },
+ {
+  "dish": "lemon salmon stir-fry",
+  "ingredients": [
+   "salmon",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 103,
+  "split": "train"
+ },
+ {
+  "dish": "creamy mushroom curry",
+  "ingredients": [
+   "mushroom",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 104,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chickpea tacos",
+  "ingredients": [
+   "chickpea",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 105,
+  "split": "train"
+ },
+ {
+  "dish": "smoky lentil curry",
+  "ingredients": [
+   "lentil",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 106,
+  "split": "train"
+ },
+ {
+  "dish": "herb cauliflower curry",
+  "ingredients": [
+   "cauliflower",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 107,
+  "split": "train"
+ },
+ {
+  "dish": "spicy egg stir-fry",
+  "ingredients": [
+   "egg",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 108,
+  "split": "train"
+ },
+ {
+  "dish": "spicy beef tacos",
+  "ingredients": [
+   "beef",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 109,
+  "split": "train"
+ },
+ {
+  "dish": "creamy tofu stew",
+  "ingredients": [
+   "tofu",
+   "cream",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 110,
+  "split": "train"
+ },
+ {
+  "dish": "spicy salmon soup",
+  "ingredients": [
+   "salmon",
+   "chili",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 111,
+  "split": "train"
+ },
+ {
+  "dish": "creamy tofu rice bowl",
+  "ingredients": [
+   "tofu",
+   "cream",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 112,
+  "split": "train"
+ },
+ {
+  "dish": "honey tofu soup",
+  "ingredients": [
+   "tofu",
+   "honey",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 113,
+  "split": "train"
+ },
+ {
+  "dish": "spicy lentil tacos",
+  "ingredients": [
+   "lentil",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 114,
+  "split": "train"
+ },
+ {
+  "dish": "ginger potato stir-fry",
+  "ingredients": [
+   "potato",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 115,
+  "split": "train"
+ },
+ {
+  "dish": "creamy lentil curry",
+  "ingredients": [
+   "lentil",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 116,
+  "split": "train"
+ },
+ {
+  "dish": "garlic tofu salad",
+  "ingredients": [
+   "tofu",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 117,
+  "split": "train"
+ },
+ {
+  "dish": "smoky mushroom tacos",
+  "ingredients": [
+   "mushroom",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 118,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chicken stir-fry",
+  "ingredients": [
+   "chicken",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 119,
+  "split": "train"
+ },
+ {
+  "dish": "ginger shrimp stir-fry",
+  "ingredients": [
+   "shrimp",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 120,
+  "split": "train"
+ },
+ {
+  "dish": "garlic beef pasta",
+  "ingredients": [
+   "beef",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 121,
+  "split": "train"
+ },
+ {
+  "dish": "lemon tofu stir-fry",
+  "ingredients": [
+   "tofu",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 122,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chickpea stir-fry",
+  "ingredients": [
+   "chickpea",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 123,
+  "split": "train"
+ },
+ {
+  "dish": "smoky lentil stir-fry",
+  "ingredients": [
+   "lentil",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 124,
+  "split": "train"
+ },
+ {
+  "dish": "garlic shrimp stew",
+  "ingredients": [
+   "shrimp",
+   "garlic",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 125,
+  "split": "train"
+ },
+ {
+  "dish": "herb lentil curry",
+  "ingredients": [
+   "lentil",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 126,
+  "split": "train"
+ },
+ {
+  "dish": "lemon cauliflower pasta",
+  "ingredients": [
+   "cauliflower",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 127,
+  "split": "train"
+ },
+ {
+  "dish": "creamy shrimp rice bowl",
+  "ingredients": [
+   "shrimp",
+   "cream",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 128,
+  "split": "train"
+ },
+ {
+  "dish": "honey egg stew",
+  "ingredients": [
+   "egg",
+   "honey",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 129,
+  "split": "train"
+ },
+ {
+  "dish": "lemon potato curry",
+  "ingredients": [
+   "potato",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 130,
+  "split": "train"
+ },
+ {
+  "dish": "creamy cauliflower soup",
+  "ingredients": [
+   "cauliflower",
+   "cream",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 131,
+  "split": "train"
+ },
+ {
+  "dish": "creamy pork curry",
+  "ingredients": [
+   "pork",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 132,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chicken curry",
+  "ingredients": [
+   "chicken",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 133,
+  "split": "train"
+ },
+ {
+  "dish": "garlic shrimp curry",
+  "ingredients": [
+   "shrimp",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 134,
+  "split": "train"
+ },
+ {
+  "dish": "smoky tofu curry",
+  "ingredients": [
+   "tofu",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 135,
+  "split": "train"
+ },
+ {
+  "dish": "herb pork tacos",
+  "ingredients": [
+   "pork",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 136,
+  "split": "train"
+ },
+ {
+  "dish": "spicy shrimp curry",
+  "ingredients": [
+   "shrimp",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 137,
+  "split": "train"
+ },
+ {
+  "dish": "honey chickpea tacos",
+  "ingredients": [
+   "chickpea",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 138,
+  "split": "train"
+ },
+ {
+  "dish": "garlic pork soup",
+  "ingredients": [
+   "pork",
+   "garlic",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 139,
+  "split": "train"
+ },
+ {
+  "dish": "herb pork soup",
+  "ingredients": [
+   "pork",
+   "parsley",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 140,
+  "split": "train"
+ },
+ {
+  "dish": "ginger lentil rice bowl",
+  "ingredients": [
+   "lentil",
+   "ginger",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 141,
+  "split": "train"
+ },
+ {
+  "dish": "smoky cauliflower tacos",
+  "ingredients": [
+   "cauliflower",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 142,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chickpea salad",
+  "ingredients": [
+   "chickpea",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 143,
+  "split": "train"
+ },
+ {
+  "dish": "creamy potato stew",
+  "ingredients": [
+   "potato",
+   "cream",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 144,
+  "split": "train"
+ },
+ {
+  "dish": "spicy cauliflower curry",
+  "ingredients": [
+   "cauliflower",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 145,
+  "split": "train"
+ },
+ {
+  "dish": "honey cauliflower rice bowl",
+  "ingredients": [
+   "cauliflower",
+   "honey",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 146,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chickpea soup",
+  "ingredients": [
+   "chickpea",
+   "chili",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 147,
+  "split": "train"
+ },
+ {
+  "dish": "honey chickpea soup",
+  "ingredients": [
+   "chickpea",
+   "honey",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 148,
+  "split": "train"
+ },
+ {
+  "dish": "smoky shrimp stir-fry",
+  "ingredients": [
+   "shrimp",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 149,
+  "split": "train"
+ },
+ {
+  "dish": "garlic tofu soup",
+  "ingredients": [
+   "tofu",
+   "garlic",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 150,
+  "split": "train"
+ },
+ {
+  "dish": "smoky mushroom stir-fry",
+  "ingredients": [
+   "mushroom",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 151,
+  "split": "train"
+ },
+ {
+  "dish": "smoky potato rice bowl",
+  "ingredients": [
+   "potato",
+   "paprika",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 152,
+  "split": "train"
+ },
+ {
+  "dish": "ginger salmon curry",
+  "ingredients": [
+   "salmon",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 153,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chicken tacos",
+  "ingredients": [
+   "chicken",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 154,
+  "split": "train"
+ },
+ {
+  "dish": "spicy salmon stew",
+  "ingredients": [
+   "salmon",
+   "chili",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 155,
+  "split": "train"
+ },
+ {
+  "dish": "honey pork salad",
+  "ingredients": [
+   "pork",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 156,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chickpea stir-fry",
+  "ingredients": [
+   "chickpea",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 157,
+  "split": "train"
+ },
+ {
+  "dish": "spicy pork pasta",
+  "ingredients": [
+   "pork",
+   "chili",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 158,
+  "split": "train"
+ },
+ {
+  "dish": "lemon tofu salad",
+  "ingredients": [
+   "tofu",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 159,
+  "split": "train"
+ },
+ {
+  "dish": "honey lentil rice bowl",
+  "ingredients": [
+   "lentil",
+   "honey",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 160,
+  "split": "train"
+ },
+ {
+  "dish": "honey lentil pasta",
+  "ingredients": [
+   "lentil",
+   "honey",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 161,
+  "split": "train"
+ },
+ {
+  "dish": "ginger beef rice bowl",
+  "ingredients": [
+   "beef",
+   "ginger",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 162,
+  "split": "train"
+ },
+ {
+  "dish": "spicy lentil rice bowl",
+  "ingredients": [
+   "lentil",
+   "chili",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 163,
+  "split": "train"
+ },
+ {
+  "dish": "herb chickpea stew",
+  "ingredients": [
+   "chickpea",
+   "parsley",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 164,
+  "split": "train"
+ },
+ {
+  "dish": "creamy tofu stir-fry",
+  "ingredients": [
+   "tofu",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 165,
+  "split": "train"
+ },
+ {
+  "dish": "smoky salmon pasta",
+  "ingredients": [
+   "salmon",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 166,
+  "split": "train"
+ },
+ {
+  "dish": "spicy pork rice bowl",
+  "ingredients": [
+   "pork",
+   "chili",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 167,
+  "split": "train"
+ },
+ {
+  "dish": "lemon egg salad",
+  "ingredients": [
+   "egg",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 168,
+  "split": "train"
+ },
+ {
+  "dish": "ginger beef soup",
+  "ingredients": [
+   "beef",
+   "ginger",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 169,
+  "split": "train"
+ },
+ {
+  "dish": "creamy pork stew",
+  "ingredients": [
+   "pork",
+   "cream",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 170,
+  "split": "train"
+ },
+ {
+  "dish": "honey shrimp pasta",
+  "ingredients": [
+   "shrimp",
+   "honey",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 171,
+  "split": "train"
+ },
+ {
+  "dish": "garlic salmon curry",
+  "ingredients": [
+   "salmon",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 172,
+  "split": "train"
+ },
+ {
+  "dish": "spicy shrimp stew",
+  "ingredients": [
+   "shrimp",
+   "chili",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 173,
+  "split": "train"
+ },
+ {
+  "dish": "garlic cauliflower soup",
+  "ingredients": [
+   "cauliflower",
+   "garlic",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 174,
+  "split": "train"
+ },
+ {
+  "dish": "ginger tofu salad",
+  "ingredients": [
+   "tofu",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 175,
+  "split": "train"
+ },
+ {
+  "dish": "garlic mushroom pasta",
+  "ingredients": [
+   "mushroom",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 176,
+  "split": "train"
+ },
+ {
+  "dish": "lemon cauliflower salad",
+  "ingredients": [
+   "cauliflower",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 177,
+  "split": "train"
+ },
+ {
+  "dish": "garlic potato pasta",
+  "ingredients": [
+   "potato",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 178,
+  "split": "train"
+ },
+ {
+  "dish": "honey potato salad",
+  "ingredients": [
+   "potato",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 179,
+  "split": "train"
+ },
+ {
+  "dish": "smoky egg salad",
+  "ingredients": [
+   "egg",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 180,
+  "split": "train"
+ },
+ {
+  "dish": "creamy lentil tacos",
+  "ingredients": [
+   "lentil",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 181,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chicken stir-fry",
+  "ingredients": [
+   "chicken",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 182,
+  "split": "train"
+ },
+ {
+  "dish": "honey lentil salad",
+  "ingredients": [
+   "lentil",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 183,
+  "split": "train"
+ },
+ {
+  "dish": "honey chicken soup",
+  "ingredients": [
+   "chicken",
+   "honey",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 184,
+  "split": "train"
+ },
+ {
+  "dish": "ginger salmon salad",
+  "ingredients": [
+   "salmon",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 185,
+  "split": "train"
+ },
+ {
+  "dish": "spicy cauliflower pasta",
+  "ingredients": [
+   "cauliflower",
+   "chili",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 186,
+  "split": "train"
+ },
+ {
+  "dish": "ginger egg rice bowl",
+  "ingredients": [
+   "egg",
+   "ginger",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 187,
+  "split": "train"
+ },
+ {
+  "dish": "ginger tofu curry",
+  "ingredients": [
+   "tofu",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 188,
+  "split": "train"
+ },
+ {
+  "dish": "lemon egg curry",
+  "ingredients": [
+   "egg",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 189,
+  "split": "train"
+ },
+ {
+  "dish": "creamy egg curry",
+  "ingredients": [
+   "egg",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 190,
+  "split": "train"
+ },
+ {
+  "dish": "ginger pork soup",
+  "ingredients": [
+   "pork",
+   "ginger",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 191,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chickpea stir-fry",
+  "ingredients": [
+   "chickpea",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 192,
+  "split": "train"
+ },
+ {
+  "dish": "honey salmon tacos",
+  "ingredients": [
+   "salmon",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 193,
+  "split": "train"
+ },
+ {
+  "dish": "herb chickpea curry",
+  "ingredients": [
+   "chickpea",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 194,
+  "split": "train"
+ },
+ {
+  "dish": "spicy mushroom pasta",
+  "ingredients": [
+   "mushroom",
+   "chili",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 195,
+  "split": "train"
+ },
+ {
+  "dish": "herb cauliflower stir-fry",
+  "ingredients": [
+   "cauliflower",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 196,
+  "split": "train"
+ },
+ {
+  "dish": "herb potato tacos",
+  "ingredients": [
+   "potato",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 197,
+  "split": "train"
+ },
+ {
+  "dish": "smoky mushroom rice bowl",
+  "ingredients": [
+   "mushroom",
+   "paprika",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 198,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chickpea rice bowl",
+  "ingredients": [
+   "chickpea",
+   "cream",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 199,
+  "split": "train"
+ },
+ {
+  "dish": "spicy egg stew",
+  "ingredients": [
+   "egg",
+   "chili",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 200,
+  "split": "train"
+ },
+ {
+  "dish": "ginger potato salad",
+  "ingredients": [
+   "potato",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 201,
+  "split": "train"
+ },
+ {
+  "dish": "herb beef stew",
+  "ingredients": [
+   "beef",
+   "parsley",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 202,
+  "split": "train"
+ },
+ {
+  "dish": "ginger cauliflower curry",
+  "ingredients": [
+   "cauliflower",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 203,
+  "split": "train"
+ },
+ {
+  "dish": "smoky beef tacos",
+  "ingredients": [
+   "beef",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 204,
+  "split": "train"
+ },
+ {
+  "dish": "garlic mushroom rice bowl",
+  "ingredients": [
+   "mushroom",
+   "garlic",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 205,
+  "split": "train"
+ },
+ {
+  "dish": "herb mushroom pasta",
+  "ingredients": [
+   "mushroom",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 206,
+  "split": "train"
+ },
+ {
+  "dish": "smoky mushroom soup",
+  "ingredients": [
+   "mushroom",
+   "paprika",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 207,
+  "split": "train"
+ },
+ {
+  "dish": "creamy cauliflower stir-fry",
+  "ingredients": [
+   "cauliflower",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 208,
+  "split": "train"
+ },
+ {
+  "dish": "honey lentil stir-fry",
+  "ingredients": [
+   "lentil",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 209,
+  "split": "train"
+ },
+ {
+  "dish": "honey mushroom curry",
+  "ingredients": [
+   "mushroom",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 210,
+  "split": "train"
+ },
+ {
+  "dish": "garlic potato salad",
+  "ingredients": [
+   "potato",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 211,
+  "split": "train"
+ },
+ {
+  "dish": "ginger mushroom curry",
+  "ingredients": [
+   "mushroom",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 212,
+  "split": "train"
+ },
+ {
+  "dish": "lemon beef rice bowl",
+  "ingredients": [
+   "beef",
+   "lemon",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 213,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chicken stew",
+  "ingredients": [
+   "chicken",
+   "garlic",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 214,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chicken salad",
+  "ingredients": [
+   "chicken",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 215,
+  "split": "train"
+ },
+ {
+  "dish": "lemon pork salad",
+  "ingredients": [
+   "pork",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 216,
+  "split": "train"
+ },
+ {
+  "dish": "herb shrimp stir-fry",
+  "ingredients": [
+   "shrimp",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 217,
+  "split": "train"
+ },
+ {
+  "dish": "garlic beef curry",
+  "ingredients": [
+   "beef",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 218,
+  "split": "train"
+ },
+ {
+  "dish": "smoky egg stew",
+  "ingredients": [
+   "egg",
+   "paprika",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 219,
+  "split": "train"
+ },
+ {
+  "dish": "herb lentil soup",
+  "ingredients": [
+   "lentil",
+   "parsley",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 220,
+  "split": "train"
+ },
+ {
+  "dish": "spicy salmon pasta",
+  "ingredients": [
+   "salmon",
+   "chili",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 221,
+  "split": "train"
+ },
+ {
+  "dish": "smoky cauliflower soup",
+  "ingredients": [
+   "cauliflower",
+   "paprika",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 222,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chicken soup",
+  "ingredients": [
+   "chicken",
+   "cream",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 223,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chickpea curry",
+  "ingredients": [
+   "chickpea",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 224,
+  "split": "train"
+ },
+ {
+  "dish": "garlic egg curry",
+  "ingredients": [
+   "egg",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 225,
+  "split": "train"
+ },
+ {
+  "dish": "ginger cauliflower stew",
+  "ingredients": [
+   "cauliflower",
+   "ginger",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 226,
+  "split": "train"
+ },
+ {
+  "dish": "honey shrimp salad",
+  "ingredients": [
+   "shrimp",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 227,
+  "split": "train"
+ },
+ {
+  "dish": "smoky lentil soup",
+  "ingredients": [
+   "lentil",
+   "paprika",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 228,
+  "split": "train"
+ },
+ {
+  "dish": "ginger pork pasta",
+  "ingredients": [
+   "pork",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 229,
+  "split": "train"
+ },
+ {
+  "dish": "garlic tofu pasta",
+  "ingredients": [
+   "tofu",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 230,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chickpea rice bowl",
+  "ingredients": [
+   "chickpea",
+   "chili",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 231,
+  "split": "train"
+ },
+ {
+  "dish": "lemon beef pasta",
+  "ingredients": [
+   "beef",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 232,
+  "split": "train"
+ },
+ {
+  "dish": "lemon lentil pasta",
+  "ingredients": [
+   "lentil",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 233,
+  "split": "train"
+ },
+ {
+  "dish": "garlic cauliflower tacos",
+  "ingredients": [
+   "cauliflower",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 234,
+  "split": "train"
+ },
+ {
+  "dish": "smoky cauliflower pasta",
+  "ingredients": [
+   "cauliflower",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 235,
+  "split": "train"
+ },
+ {
+  "dish": "creamy salmon soup",
+  "ingredients": [
+   "salmon",
+   "cream",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 236,
+  "split": "train"
+ },
+ {
+  "dish": "honey potato pasta",
+  "ingredients": [
+   "potato",
+   "honey",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 237,
+  "split": "train"
+ },
+ {
+  "dish": "honey lentil stew",
+  "ingredients": [
+   "lentil",
+   "honey",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 238,
+  "split": "train"
+ },
+ {
+  "dish": "honey cauliflower pasta",
+  "ingredients": [
+   "cauliflower",
+   "honey",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 239,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chicken pasta",
+  "ingredients": [
+   "chicken",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 240,
+  "split": "train"
+ },
+ {
+  "dish": "honey lentil tacos",
+  "ingredients": [
+   "lentil",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 241,
+  "split": "train"
+ },
+ {
+  "dish": "lemon potato salad",
+  "ingredients": [
+   "potato",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 242,
+  "split": "train"
+ },
+ {
+  "dish": "garlic shrimp rice bowl",
+  "ingredients": [
+   "shrimp",
+   "garlic",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 243,
+  "split": "train"
+ },
+ {
+  "dish": "ginger tofu pasta",
+  "ingredients": [
+   "tofu",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 244,
+  "split": "train"
+ },
+ {
+  "dish": "lemon salmon salad",
+  "ingredients": [
+   "salmon",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 245,
+  "split": "train"
+ },
+ {
+  "dish": "smoky potato salad",
+  "ingredients": [
+   "potato",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 246,
+  "split": "train"
+ },
+ {
+  "dish": "garlic shrimp salad",
+  "ingredients": [
+   "shrimp",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 247,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chicken salad",
+  "ingredients": [
+   "chicken",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 248,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chicken salad",
+  "ingredients": [
+   "chicken",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 249,
+  "split": "train"
+ },
+ {
+  "dish": "honey beef stir-fry",
+  "ingredients": [
+   "beef",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 250,
+  "split": "train"
+ },
+ {
+  "dish": "spicy mushroom soup",
+  "ingredients": [
+   "mushroom",
+   "chili",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 251,
+  "split": "train"
+ },
+ {
+  "dish": "lemon tofu stew",
+  "ingredients": [
+   "tofu",
+   "lemon",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 252,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chickpea pasta",
+  "ingredients": [
+   "chickpea",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 253,
+  "split": "train"
+ },
+ {
+  "dish": "lemon shrimp stew",
+  "ingredients": [
+   "shrimp",
+   "lemon",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 254,
+  "split": "train"
+ },
+ {
+  "dish": "herb cauliflower salad",
+  "ingredients": [
+   "cauliflower",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 255,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chicken soup",
+  "ingredients": [
+   "chicken",
+   "chili",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 256,
+  "split": "train"
+ },
+ {
+  "dish": "creamy cauliflower tacos",
+  "ingredients": [
+   "cauliflower",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 257,
+  "split": "train"
+ },
+ {
+  "dish": "honey shrimp stir-fry",
+  "ingredients": [
+   "shrimp",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 258,
+  "split": "train"
+ },
+ {
+  "dish": "smoky tofu salad",
+  "ingredients": [
+   "tofu",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 259,
+  "split": "train"
+ },
+ {
+  "dish": "herb chicken salad",
+  "ingredients": [
+   "chicken",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 260,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chickpea stir-fry",
+  "ingredients": [
+   "chickpea",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 261,
+  "split": "train"
+ },
+ {
+  "dish": "lemon shrimp tacos",
+  "ingredients": [
+   "shrimp",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 262,
+  "split": "train"
+ },
+ {
+  "dish": "ginger cauliflower salad",
+  "ingredients": [
+   "cauliflower",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 263,
+  "split": "train"
+ },
+ {
+  "dish": "lemon cauliflower stew",
+  "ingredients": [
+   "cauliflower",
+   "lemon",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 264,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chicken stew",
+  "ingredients": [
+   "chicken",
+   "cream",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 265,
+  "split": "train"
+ },
+ {
+  "dish": "smoky beef curry",
+  "ingredients": [
+   "beef",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 266,
+  "split": "train"
+ },
+ {
+  "dish": "ginger lentil soup",
+  "ingredients": [
+   "lentil",
+   "ginger",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 267,
+  "split": "train"
+ },
+ {
+  "dish": "ginger salmon pasta",
+  "ingredients": [
+   "salmon",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 268,
+  "split": "train"
+ },
+ {
+  "dish": "lemon potato stew",
+  "ingredients": [
+   "potato",
+   "lemon",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 269,
+  "split": "train"
+ },
+ {
+  "dish": "smoky potato tacos",
+  "ingredients": [
+   "potato",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 270,
+  "split": "train"
+ },
+ {
+  "dish": "honey chicken curry",
+  "ingredients": [
+   "chicken",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 271,
+  "split": "train"
+ },
+ {
+  "dish": "creamy beef rice bowl",
+  "ingredients": [
+   "beef",
+   "cream",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 272,
+  "split": "train"
+ },
+ {
+  "dish": "herb beef pasta",
+  "ingredients": [
+   "beef",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 273,
+  "split": "train"
+ },
+ {
+  "dish": "ginger potato curry",
+  "ingredients": [
+   "potato",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 274,
+  "split": "train"
+ },
+ {
+  "dish": "honey mushroom stew",
+  "ingredients": [
+   "mushroom",
+   "honey",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 275,
+  "split": "train"
+ },
+ {
+  "dish": "spicy pork curry",
+  "ingredients": [
+   "pork",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 276,
+  "split": "train"
+ },
+ {
+  "dish": "smoky tofu tacos",
+  "ingredients": [
+   "tofu",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 277,
+  "split": "train"
+ },
+ {
+  "dish": "lemon mushroom soup",
+  "ingredients": [
+   "mushroom",
+   "lemon",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 278,
+  "split": "train"
+ },
+ {
+  "dish": "honey mushroom salad",
+  "ingredients": [
+   "mushroom",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 279,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chickpea curry",
+  "ingredients": [
+   "chickpea",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 280,
+  "split": "train"
+ },
+ {
+  "dish": "garlic potato soup",
+  "ingredients": [
+   "potato",
+   "garlic",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 281,
+  "split": "train"
+ },
+ {
+  "dish": "garlic potato tacos",
+  "ingredients": [
+   "potato",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 282,
+  "split": "train"
+ },
+ {
+  "dish": "ginger pork salad",
+  "ingredients": [
+   "pork",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 283,
+  "split": "train"
+ },
+ {
+  "dish": "lemon shrimp pasta",
+  "ingredients": [
+   "shrimp",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 284,
+  "split": "train"
+ },
+ {
+  "dish": "lemon mushroom salad",
+  "ingredients": [
+   "mushroom",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 285,
+  "split": "train"
+ },
+ {
+  "dish": "herb beef stir-fry",
+  "ingredients": [
+   "beef",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 286,
+  "split": "train"
+ },
+ {
+  "dish": "lemon lentil curry",
+  "ingredients": [
+   "lentil",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 287,
+  "split": "train"
+ },
+ {
+  "dish": "ginger mushroom stir-fry",
+  "ingredients": [
+   "mushroom",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 288,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chickpea rice bowl",
+  "ingredients": [
+   "chickpea",
+   "ginger",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 289,
+  "split": "train"
+ },
+ {
+  "dish": "creamy pork tacos",
+  "ingredients": [
+   "pork",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 290,
+  "split": "train"
+ },
+ {
+  "dish": "ginger egg curry",
+  "ingredients": [
+   "egg",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 291,
+  "split": "train"
+ },
+ {
+  "dish": "smoky pork rice bowl",
+  "ingredients": [
+   "pork",
+   "paprika",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 292,
+  "split": "train"
+ },
+ {
+  "dish": "ginger shrimp stew",
+  "ingredients": [
+   "shrimp",
+   "ginger",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 293,
+  "split": "train"
+ },
+ {
+  "dish": "smoky beef pasta",
+  "ingredients": [
+   "beef",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 294,
+  "split": "train"
+ },
+ {
+  "dish": "honey cauliflower stir-fry",
+  "ingredients": [
+   "cauliflower",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 295,
+  "split": "train"
+ },
+ {
+  "dish": "smoky shrimp curry",
+  "ingredients": [
+   "shrimp",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 296,
+  "split": "train"
+ },
+ {
+  "dish": "lemon mushroom tacos",
+  "ingredients": [
+   "mushroom",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 297,
+  "split": "train"
+ },
+ {
+  "dish": "garlic cauliflower salad",
+  "ingredients": [
+   "cauliflower",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 298,
+  "split": "train"
+ },
+ {
+  "dish": "ginger egg tacos",
+  "ingredients": [
+   "egg",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 299,
+  "split": "train"
+ },
+ {
+  "dish": "herb potato stir-fry",
+  "ingredients": [
+   "potato",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 300,
+  "split": "train"
+ },
+ {
+  "dish": "spicy tofu stew",
+  "ingredients": [
+   "tofu",
+   "chili",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 301,
+  "split": "train"
+ },
+ {
+  "dish": "garlic shrimp soup",
+  "ingredients": [
+   "shrimp",
+   "garlic",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 302,
+  "split": "train"
+ },
+ {
+  "dish": "garlic cauliflower stew",
+  "ingredients": [
+   "cauliflower",
+   "garlic",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 303,
+  "split": "train"
+ },
+ {
+  "dish": "lemon shrimp curry",
+  "ingredients": [
+   "shrimp",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 304,
+  "split": "train"
+ },
+ {
+  "dish": "garlic potato rice bowl",
+  "ingredients": [
+   "potato",
+   "garlic",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 305,
+  "split": "train"
+ },
+ {
+  "dish": "herb cauliflower soup",
+  "ingredients": [
+   "cauliflower",
+   "parsley",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 306,
+  "split": "train"
+ },
+ {
+  "dish": "honey cauliflower stew",
+  "ingredients": [
+   "cauliflower",
+   "honey",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 307,
+  "split": "train"
+ },
+ {
+  "dish": "garlic beef stew",
+  "ingredients": [
+   "beef",
+   "garlic",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 308,
+  "split": "train"
+ },
+ {
+  "dish": "garlic pork pasta",
+  "ingredients": [
+   "pork",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 309,
+  "split": "train"
+ },
+ {
+  "dish": "lemon lentil salad",
+  "ingredients": [
+   "lentil",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 310,
+  "split": "train"
+ },
+ {
+  "dish": "ginger beef salad",
+  "ingredients": [
+   "beef",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 311,
+  "split": "train"
+ },
+ {
+  "dish": "garlic beef rice bowl",
+  "ingredients": [
+   "beef",
+   "garlic",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 312,
+  "split": "train"
+ },
+ {
+  "dish": "creamy salmon stew",
+  "ingredients": [
+   "salmon",
+   "cream",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 313,
+  "split": "train"
+ },
+ {
+  "dish": "honey mushroom tacos",
+  "ingredients": [
+   "mushroom",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 314,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chickpea curry",
+  "ingredients": [
+   "chickpea",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 315,
+  "split": "train"
+ },
+ {
+  "dish": "creamy cauliflower pasta",
+  "ingredients": [
+   "cauliflower",
+   "cream",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 316,
+  "split": "train"
+ },
+ {
+  "dish": "herb lentil stir-fry",
+  "ingredients": [
+   "lentil",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 317,
+  "split": "train"
+ },
+ {
+  "dish": "ginger pork curry",
+  "ingredients": [
+   "pork",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 318,
+  "split": "train"
+ },
+ {
+  "dish": "creamy lentil pasta",
+  "ingredients": [
+   "lentil",
+   "cream",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 319,
+  "split": "train"
+ },
+ {
+  "dish": "ginger beef tacos",
+  "ingredients": [
+   "beef",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 320,
+  "split": "train"
+ },
+ {
+  "dish": "honey chicken pasta",
+  "ingredients": [
+   "chicken",
+   "honey",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 321,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chicken stew",
+  "ingredients": [
+   "chicken",
+   "paprika",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 322,
+  "split": "train"
+ },
+ {
+  "dish": "spicy tofu salad",
+  "ingredients": [
+   "tofu",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 323,
+  "split": "train"
+ },
+ {
+  "dish": "herb mushroom soup",
+  "ingredients": [
+   "mushroom",
+   "parsley",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 324,
+  "split": "train"
+ },
+ {
+  "dish": "creamy potato curry",
+  "ingredients": [
+   "potato",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 325,
+  "split": "train"
+ },
+ {
+  "dish": "honey beef rice bowl",
+  "ingredients": [
+   "beef",
+   "honey",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 326,
+  "split": "train"
+ },
+ {
+  "dish": "lemon potato tacos",
+  "ingredients": [
+   "potato",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 327,
+  "split": "train"
+ },
+ {
+  "dish": "lemon mushroom stew",
+  "ingredients": [
+   "mushroom",
+   "lemon",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 328,
+  "split": "train"
+ },
+ {
+  "dish": "spicy tofu pasta",
+  "ingredients": [
+   "tofu",
+   "chili",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 329,
+  "split": "train"
+ },
+ {
+  "dish": "honey beef pasta",
+  "ingredients": [
+   "beef",
+   "honey",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 330,
+  "split": "train"
+ },
+ {
+  "dish": "smoky mushroom salad",
+  "ingredients": [
+   "mushroom",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 331,
+  "split": "train"
+ },
+ {
+  "dish": "spicy potato pasta",
+  "ingredients": [
+   "potato",
+   "chili",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 332,
+  "split": "train"
+ },
+ {
+  "dish": "garlic lentil salad",
+  "ingredients": [
+   "lentil",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 333,
+  "split": "train"
+ },
+ {
+  "dish": "ginger shrimp tacos",
+  "ingredients": [
+   "shrimp",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 334,
+  "split": "train"
+ },
+ {
+  "dish": "herb salmon stir-fry",
+  "ingredients": [
+   "salmon",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 335,
+  "split": "train"
+ },
+ {
+  "dish": "honey shrimp soup",
+  "ingredients": [
+   "shrimp",
+   "honey",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 336,
+  "split": "train"
+ },
+ {
+  "dish": "ginger pork tacos",
+  "ingredients": [
+   "pork",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 337,
+  "split": "train"
+ },
+ {
+  "dish": "ginger lentil curry",
+  "ingredients": [
+   "lentil",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 338,
+  "split": "train"
+ },
+ {
+  "dish": "herb pork pasta",
+  "ingredients": [
+   "pork",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 339,
+  "split": "train"
+ },
+ {
+  "dish": "ginger mushroom pasta",
+  "ingredients": [
+   "mushroom",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 340,
+  "split": "train"
+ },
+ {
+  "dish": "garlic cauliflower rice bowl",
+  "ingredients": [
+   "cauliflower",
+   "garlic",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 341,
+  "split": "train"
+ },
+ {
+  "dish": "honey potato stir-fry",
+  "ingredients": [
+   "potato",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 342,
+  "split": "train"
+ },
+ {
+  "dish": "honey cauliflower soup",
+  "ingredients": [
+   "cauliflower",
+   "honey",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 343,
+  "split": "train"
+ },
+ {
+  "dish": "ginger potato soup",
+  "ingredients": [
+   "potato",
+   "ginger",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 344,
+  "split": "train"
+ },
+ {
+  "dish": "creamy cauliflower curry",
+  "ingredients": [
+   "cauliflower",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 345,
+  "split": "train"
+ },
+ {
+  "dish": "smoky lentil stew",
+  "ingredients": [
+   "lentil",
+   "paprika",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 346,
+  "split": "train"
+ },
+ {
+  "dish": "herb egg stir-fry",
+  "ingredients": [
+   "egg",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 347,
+  "split": "train"
+ },
+ {
+  "dish": "smoky pork pasta",
+  "ingredients": [
+   "pork",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 348,
+  "split": "train"
+ },
+ {
+  "dish": "spicy potato curry",
+  "ingredients": [
+   "potato",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 349,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chickpea rice bowl",
+  "ingredients": [
+   "chickpea",
+   "garlic",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 350,
+  "split": "train"
+ },
+ {
+  "dish": "creamy pork rice bowl",
+  "ingredients": [
+   "pork",
+   "cream",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 351,
+  "split": "train"
+ },
+ {
+  "dish": "herb salmon tacos",
+  "ingredients": [
+   "salmon",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 352,
+  "split": "train"
+ },
+ {
+  "dish": "creamy shrimp pasta",
+  "ingredients": [
+   "shrimp",
+   "cream",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 353,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chickpea soup",
+  "ingredients": [
+   "chickpea",
+   "garlic",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 354,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chicken stew",
+  "ingredients": [
+   "chicken",
+   "chili",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 355,
+  "split": "train"
+ },
+ {
+  "dish": "smoky salmon salad",
+  "ingredients": [
+   "salmon",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 356,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chicken rice bowl",
+  "ingredients": [
+   "chicken",
+   "garlic",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 357,
+  "split": "train"
+ },
+ {
+  "dish": "herb egg soup",
+  "ingredients": [
+   "egg",
+   "parsley",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 358,
+  "split": "train"
+ },
+ {
+  "dish": "spicy pork tacos",
+  "ingredients": [
+   "pork",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 359,
+  "split": "train"
+ },
+ {
+  "dish": "ginger cauliflower stir-fry",
+  "ingredients": [
+   "cauliflower",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 360,
+  "split": "train"
+ },
+ {
+  "dish": "spicy tofu stir-fry",
+  "ingredients": [
+   "tofu",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 361,
+  "split": "train"
+ },
+ {
+  "dish": "garlic lentil pasta",
+  "ingredients": [
+   "lentil",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 362,
+  "split": "train"
+ },
+ {
+  "dish": "creamy shrimp stew",
+  "ingredients": [
+   "shrimp",
+   "cream",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 363,
+  "split": "train"
+ },
+ {
+  "dish": "herb pork rice bowl",
+  "ingredients": [
+   "pork",
+   "parsley",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 364,
+  "split": "train"
+ },
+ {
+  "dish": "honey chickpea stir-fry",
+  "ingredients": [
+   "chickpea",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 365,
+  "split": "train"
+ },
+ {
+  "dish": "garlic egg stew",
+  "ingredients": [
+   "egg",
+   "garlic",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 366,
+  "split": "train"
+ },
+ {
+  "dish": "lemon mushroom rice bowl",
+  "ingredients": [
+   "mushroom",
+   "lemon",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 367,
+  "split": "train"
+ },
+ {
+  "dish": "creamy mushroom soup",
+  "ingredients": [
+   "mushroom",
+   "cream",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 368,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chicken pasta",
+  "ingredients": [
+   "chicken",
+   "chili",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 369,
+  "split": "train"
+ },
+ {
+  "dish": "ginger tofu soup",
+  "ingredients": [
+   "tofu",
+   "ginger",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 370,
+  "split": "train"
+ },
+ {
+  "dish": "honey egg pasta",
+  "ingredients": [
+   "egg",
+   "honey",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 371,
+  "split": "train"
+ },
+ {
+  "dish": "honey potato curry",
+  "ingredients": [
+   "potato",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 372,
+  "split": "train"
+ },
+ {
+  "dish": "lemon potato soup",
+  "ingredients": [
+   "potato",
+   "lemon",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 373,
+  "split": "train"
+ },
+ {
+  "dish": "honey salmon salad",
+  "ingredients": [
+   "salmon",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 374,
+  "split": "train"
+ },
+ {
+  "dish": "smoky beef salad",
+  "ingredients": [
+   "beef",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 375,
+  "split": "train"
+ },
+ {
+  "dish": "lemon pork rice bowl",
+  "ingredients": [
+   "pork",
+   "lemon",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 376,
+  "split": "train"
+ },
+ {
+  "dish": "creamy potato soup",
+  "ingredients": [
+   "potato",
+   "cream",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 377,
+  "split": "train"
+ },
+ {
+  "dish": "spicy potato soup",
+  "ingredients": [
+   "potato",
+   "chili",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 378,
+  "split": "train"
+ },
+ {
+  "dish": "garlic salmon tacos",
+  "ingredients": [
+   "salmon",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 379,
+  "split": "train"
+ },
+ {
+  "dish": "garlic mushroom stir-fry",
+  "ingredients": [
+   "mushroom",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 380,
+  "split": "train"
+ },
+ {
+  "dish": "lemon beef tacos",
+  "ingredients": [
+   "beef",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 381,
+  "split": "train"
+ },
+ {
+  "dish": "honey shrimp tacos",
+  "ingredients": [
+   "shrimp",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 382,
+  "split": "train"
+ },
+ {
+  "dish": "garlic salmon soup",
+  "ingredients": [
+   "salmon",
+   "garlic",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 383,
+  "split": "train"
+ },
+ {
+  "dish": "herb shrimp curry",
+  "ingredients": [
+   "shrimp",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 384,
+  "split": "train"
+ },
+ {
+  "dish": "creamy salmon curry",
+  "ingredients": [
+   "salmon",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 385,
+  "split": "train"
+ },
+ {
+  "dish": "creamy beef curry",
+  "ingredients": [
+   "beef",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 386,
+  "split": "train"
+ },
+ {
+  "dish": "honey egg soup",
+  "ingredients": [
+   "egg",
+   "honey",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 387,
+  "split": "train"
+ },
+ {
+  "dish": "ginger shrimp rice bowl",
+  "ingredients": [
+   "shrimp",
+   "ginger",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 388,
+  "split": "train"
+ },
+ {
+  "dish": "honey egg stir-fry",
+  "ingredients": [
+   "egg",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 389,
+  "split": "train"
+ },
+ {
+  "dish": "ginger egg stew",
+  "ingredients": [
+   "egg",
+   "ginger",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 390,
+  "split": "train"
+ },
+ {
+  "dish": "smoky pork stir-fry",
+  "ingredients": [
+   "pork",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 391,
+  "split": "train"
+ },
+ {
+  "dish": "spicy tofu rice bowl",
+  "ingredients": [
+   "tofu",
+   "chili",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 392,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chickpea tacos",
+  "ingredients": [
+   "chickpea",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 393,
+  "split": "train"
+ },
+ {
+  "dish": "smoky tofu soup",
+  "ingredients": [
+   "tofu",
+   "paprika",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 394,
+  "split": "train"
+ },
+ {
+  "dish": "spicy salmon rice bowl",
+  "ingredients": [
+   "salmon",
+   "chili",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 395,
+  "split": "train"
+ },
+ {
+  "dish": "smoky salmon tacos",
+  "ingredients": [
+   "salmon",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 396,
+  "split": "train"
+ },
+ {
+  "dish": "garlic pork curry",
+  "ingredients": [
+   "pork",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 397,
+  "split": "train"
+ },
+ {
+  "dish": "spicy beef curry",
+  "ingredients": [
+   "beef",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 398,
+  "split": "train"
+ },
+ {
+  "dish": "honey pork rice bowl",
+  "ingredients": [
+   "pork",
+   "honey",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 399,
+  "split": "train"
+ },
+ {
+  "dish": "spicy potato stir-fry",
+  "ingredients": [
+   "potato",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 400,
+  "split": "train"
+ },
+ {
+  "dish": "honey pork stew",
+  "ingredients": [
+   "pork",
+   "honey",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 401,
+  "split": "train"
+ },
+ {
+  "dish": "herb egg tacos",
+  "ingredients": [
+   "egg",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 402,
+  "split": "train"
+ },
+ {
+  "dish": "honey egg curry",
+  "ingredients": [
+   "egg",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 403,
+  "split": "train"
+ },
+ {
+  "dish": "ginger tofu rice bowl",
+  "ingredients": [
+   "tofu",
+   "ginger",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 404,
+  "split": "train"
+ },
+ {
+  "dish": "herb chicken stir-fry",
+  "ingredients": [
+   "chicken",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 405,
+  "split": "train"
+ },
+ {
+  "dish": "lemon egg tacos",
+  "ingredients": [
+   "egg",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 406,
+  "split": "train"
+ },
+ {
+  "dish": "spicy beef soup",
+  "ingredients": [
+   "beef",
+   "chili",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 407,
+  "split": "train"
+ },
+ {
+  "dish": "lemon pork pasta",
+  "ingredients": [
+   "pork",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 408,
+  "split": "train"
+ },
+ {
+  "dish": "honey chicken rice bowl",
+  "ingredients": [
+   "chicken",
+   "honey",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 409,
+  "split": "train"
+ },
+ {
+  "dish": "herb shrimp rice bowl",
+  "ingredients": [
+   "shrimp",
+   "parsley",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 410,
+  "split": "train"
+ },
+ {
+  "dish": "ginger cauliflower pasta",
+  "ingredients": [
+   "cauliflower",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 411,
+  "split": "train"
+ },
+ {
+  "dish": "lemon mushroom stir-fry",
+  "ingredients": [
+   "mushroom",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 412,
+  "split": "train"
+ },
+ {
+  "dish": "lemon tofu curry",
+  "ingredients": [
+   "tofu",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 413,
+  "split": "train"
+ },
+ {
+  "dish": "herb shrimp soup",
+  "ingredients": [
+   "shrimp",
+   "parsley",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 414,
+  "split": "train"
+ },
+ {
+  "dish": "herb shrimp stew",
+  "ingredients": [
+   "shrimp",
+   "parsley",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 415,
+  "split": "train"
+ },
+ {
+  "dish": "honey mushroom stir-fry",
+  "ingredients": [
+   "mushroom",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 416,
+  "split": "train"
+ },
+ {
+  "dish": "herb shrimp tacos",
+  "ingredients": [
+   "shrimp",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 417,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chickpea rice bowl",
+  "ingredients": [
+   "chickpea",
+   "paprika",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 418,
+  "split": "train"
+ },
+ {
+  "dish": "lemon potato rice bowl",
+  "ingredients": [
+   "potato",
+   "lemon",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 419,
+  "split": "train"
+ },
+ {
+  "dish": "lemon salmon rice bowl",
+  "ingredients": [
+   "salmon",
+   "lemon",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 420,
+  "split": "train"
+ },
+ {
+  "dish": "smoky salmon rice bowl",
+  "ingredients": [
+   "salmon",
+   "paprika",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 421,
+  "split": "train"
+ },
+ {
+  "dish": "herb egg curry",
+  "ingredients": [
+   "egg",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 422,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chickpea stew",
+  "ingredients": [
+   "chickpea",
+   "lemon",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 423,
+  "split": "train"
+ },
+ {
+  "dish": "spicy tofu curry",
+  "ingredients": [
+   "tofu",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 424,
+  "split": "train"
+ },
+ {
+  "dish": "lemon beef salad",
+  "ingredients": [
+   "beef",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 425,
+  "split": "train"
+ },
+ {
+  "dish": "spicy salmon tacos",
+  "ingredients": [
+   "salmon",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 426,
+  "split": "train"
+ },
+ {
+  "dish": "creamy egg tacos",
+  "ingredients": [
+   "egg",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 427,
+  "split": "train"
+ },
+ {
+  "dish": "lemon shrimp stir-fry",
+  "ingredients": [
+   "shrimp",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 428,
+  "split": "train"
+ },
+ {
+  "dish": "creamy tofu salad",
+  "ingredients": [
+   "tofu",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 429,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chickpea salad",
+  "ingredients": [
+   "chickpea",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 430,
+  "split": "train"
+ },
+ {
+  "dish": "ginger egg pasta",
+  "ingredients": [
+   "egg",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 431,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chicken stew",
+  "ingredients": [
+   "chicken",
+   "lemon",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 432,
+  "split": "train"
+ },
+ {
+  "dish": "ginger salmon stew",
+  "ingredients": [
+   "salmon",
+   "ginger",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 433,
+  "split": "train"
+ },
+ {
+  "dish": "garlic beef stir-fry",
+  "ingredients": [
+   "beef",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 434,
+  "split": "train"
+ },
+ {
+  "dish": "herb tofu stir-fry",
+  "ingredients": [
+   "tofu",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 435,
+  "split": "train"
+ },
+ {
+  "dish": "smoky cauliflower salad",
+  "ingredients": [
+   "cauliflower",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 436,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chicken soup",
+  "ingredients": [
+   "chicken",
+   "ginger",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 437,
+  "split": "train"
+ },
+ {
+  "dish": "smoky potato curry",
+  "ingredients": [
+   "potato",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 438,
+  "split": "train"
+ },
+ {
+  "dish": "creamy shrimp salad",
+  "ingredients": [
+   "shrimp",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 439,
+  "split": "train"
+ },
+ {
+  "dish": "honey salmon pasta",
+  "ingredients": [
+   "salmon",
+   "honey",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 440,
+  "split": "train"
+ },
+ {
+  "dish": "ginger potato stew",
+  "ingredients": [
+   "potato",
+   "ginger",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 441,
+  "split": "train"
+ },
+ {
+  "dish": "smoky lentil salad",
+  "ingredients": [
+   "lentil",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 442,
+  "split": "train"
+ },
+ {
+  "dish": "smoky egg pasta",
+  "ingredients": [
+   "egg",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 443,
+  "split": "train"
+ },
+ {
+  "dish": "honey tofu pasta",
+  "ingredients": [
+   "tofu",
+   "honey",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 444,
+  "split": "train"
+ },
+ {
+  "dish": "ginger shrimp curry",
+  "ingredients": [
+   "shrimp",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 445,
+  "split": "train"
+ },
+ {
+  "dish": "garlic pork stir-fry",
+  "ingredients": [
+   "pork",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 446,
+  "split": "train"
+ },
+ {
+  "dish": "ginger beef stew",
+  "ingredients": [
+   "beef",
+   "ginger",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 447,
+  "split": "train"
+ },
+ {
+  "dish": "honey chicken salad",
+  "ingredients": [
+   "chicken",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 448,
+  "split": "train"
+ },
+ {
+  "dish": "herb lentil tacos",
+  "ingredients": [
+   "lentil",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 449,
+  "split": "train"
+ },
+ {
+  "dish": "garlic cauliflower pasta",
+  "ingredients": [
+   "cauliflower",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 450,
+  "split": "train"
+ },
+ {
+  "dish": "lemon tofu soup",
+  "ingredients": [
+   "tofu",
+   "lemon",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 451,
+  "split": "train"
+ },
+ {
+  "dish": "smoky lentil rice bowl",
+  "ingredients": [
+   "lentil",
+   "paprika",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 452,
+  "split": "train"
+ },
+ {
+  "dish": "lemon pork tacos",
+  "ingredients": [
+   "pork",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 453,
+  "split": "train"
+ },
+ {
+  "dish": "garlic lentil stew",
+  "ingredients": [
+   "lentil",
+   "garlic",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 454,
+  "split": "train"
+ },
+ {
+  "dish": "garlic pork salad",
+  "ingredients": [
+   "pork",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 455,
+  "split": "train"
+ },
+ {
+  "dish": "lemon egg rice bowl",
+  "ingredients": [
+   "egg",
+   "lemon",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 456,
+  "split": "train"
+ },
+ {
+  "dish": "herb tofu stew",
+  "ingredients": [
+   "tofu",
+   "parsley",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 457,
+  "split": "train"
+ },
+ {
+  "dish": "garlic potato stir-fry",
+  "ingredients": [
+   "potato",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 458,
+  "split": "train"
+ },
+ {
+  "dish": "spicy beef stir-fry",
+  "ingredients": [
+   "beef",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 459,
+  "split": "train"
+ },
+ {
+  "dish": "creamy lentil salad",
+  "ingredients": [
+   "lentil",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 460,
+  "split": "train"
+ },
+ {
+  "dish": "herb salmon curry",
+  "ingredients": [
+   "salmon",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 461,
+  "split": "train"
+ },
+ {
+  "dish": "honey pork tacos",
+  "ingredients": [
+   "pork",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 462,
+  "split": "train"
+ },
+ {
+  "dish": "creamy potato stir-fry",
+  "ingredients": [
+   "potato",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 463,
+  "split": "train"
+ },
+ {
+  "dish": "smoky potato stew",
+  "ingredients": [
+   "potato",
+   "paprika",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 464,
+  "split": "train"
+ },
+ {
+  "dish": "herb mushroom salad",
+  "ingredients": [
+   "mushroom",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 465,
+  "split": "train"
+ },
+ {
+  "dish": "creamy cauliflower salad",
+  "ingredients": [
+   "cauliflower",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 466,
+  "split": "train"
+ },
+ {
+  "dish": "herb beef tacos",
+  "ingredients": [
+   "beef",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 467,
+  "split": "train"
+ },
+ {
+  "dish": "herb tofu rice bowl",
+  "ingredients": [
+   "tofu",
+   "parsley",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 468,
+  "split": "train"
+ },
+ {
+  "dish": "lemon egg pasta",
+  "ingredients": [
+   "egg",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 469,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chicken pasta",
+  "ingredients": [
+   "chicken",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 470,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chicken stir-fry",
+  "ingredients": [
+   "chicken",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 471,
+  "split": "train"
+ },
+ {
+  "dish": "lemon tofu rice bowl",
+  "ingredients": [
+   "tofu",
+   "lemon",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 472,
+  "split": "train"
+ },
+ {
+  "dish": "creamy mushroom stew",
+  "ingredients": [
+   "mushroom",
+   "cream",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 473,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chickpea curry",
+  "ingredients": [
+   "chickpea",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 474,
+  "split": "train"
+ },
+ {
+  "dish": "herb egg rice bowl",
+  "ingredients": [
+   "egg",
+   "parsley",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 475,
+  "split": "train"
+ },
+ {
+  "dish": "smoky egg rice bowl",
+  "ingredients": [
+   "egg",
+   "paprika",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 476,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chickpea stew",
+  "ingredients": [
+   "chickpea",
+   "paprika",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 477,
+  "split": "train"
+ },
+ {
+  "dish": "herb chickpea pasta",
+  "ingredients": [
+   "chickpea",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 478,
+  "split": "train"
+ },
+ {
+  "dish": "creamy beef soup",
+  "ingredients": [
+   "beef",
+   "cream",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 479,
+  "split": "train"
+ },
+ {
+  "dish": "honey pork stir-fry",
+  "ingredients": [
+   "pork",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 480,
+  "split": "train"
+ },
+ {
+  "dish": "smoky shrimp salad",
+  "ingredients": [
+   "shrimp",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 481,
+  "split": "train"
+ },
+ {
+  "dish": "creamy beef pasta",
+  "ingredients": [
+   "beef",
+   "cream",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 482,
+  "split": "train"
+ },
+ {
+  "dish": "creamy egg pasta",
+  "ingredients": [
+   "egg",
+   "cream",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 483,
+  "split": "train"
+ },
+ {
+  "dish": "ginger mushroom tacos",
+  "ingredients": [
+   "mushroom",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 484,
+  "split": "train"
+ },
+ {
+  "dish": "lemon beef stew",
+  "ingredients": [
+   "beef",
+   "lemon",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 485,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chicken rice bowl",
+  "ingredients": [
+   "chicken",
+   "cream",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 486,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chickpea stir-fry",
+  "ingredients": [
+   "chickpea",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 487,
+  "split": "train"
+ },
+ {
+  "dish": "spicy mushroom rice bowl",
+  "ingredients": [
+   "mushroom",
+   "chili",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 488,
+  "split": "train"
+ },
+ {
+  "dish": "honey salmon stew",
+  "ingredients": [
+   "salmon",
+   "honey",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 489,
+  "split": "train"
+ },
+ {
+  "dish": "spicy cauliflower salad",
+  "ingredients": [
+   "cauliflower",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 490,
+  "split": "train"
+ },
+ {
+  "dish": "spicy potato rice bowl",
+  "ingredients": [
+   "potato",
+   "chili",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 491,
+  "split": "train"
+ },
+ {
+  "dish": "garlic beef salad",
+  "ingredients": [
+   "beef",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 492,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chickpea soup",
+  "ingredients": [
+   "chickpea",
+   "ginger",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 493,
+  "split": "train"
+ },
+ {
+  "dish": "smoky mushroom curry",
+  "ingredients": [
+   "mushroom",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 494,
+  "split": "train"
+ },
+ {
+  "dish": "creamy salmon rice bowl",
+  "ingredients": [
+   "salmon",
+   "cream",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 495,
+  "split": "train"
+ },
+ {
+  "dish": "spicy beef pasta",
+  "ingredients": [
+   "beef",
+   "chili",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 496,
+  "split": "train"
+ },
+ {
+  "dish": "ginger shrimp pasta",
+  "ingredients": [
+   "shrimp",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 497,
+  "split": "train"
+ },
+ {
+  "dish": "ginger tofu stir-fry",
+  "ingredients": [
+   "tofu",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 498,
+  "split": "train"
+ },
+ {
+  "dish": "lemon cauliflower curry",
+  "ingredients": [
+   "cauliflower",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 499,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chickpea rice bowl",
+  "ingredients": [
+   "chickpea",
+   "lemon",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 500,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chickpea salad",
+  "ingredients": [
+   "chickpea",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 501,
+  "split": "train"
+ },
+ {
+  "dish": "garlic cauliflower curry",
+  "ingredients": [
+   "cauliflower",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 502,
+  "split": "train"
+ },
+ {
+  "dish": "honey lentil curry",
+  "ingredients": [
+   "lentil",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 503,
+  "split": "train"
+ },
+ {
+  "dish": "creamy salmon tacos",
+  "ingredients": [
+   "salmon",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 504,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chickpea tacos",
+  "ingredients": [
+   "chickpea",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 505,
+  "split": "train"
+ },
+ {
+  "dish": "smoky egg tacos",
+  "ingredients": [
+   "egg",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 506,
+  "split": "train"
+ },
+ {
+  "dish": "herb beef salad",
+  "ingredients": [
+   "beef",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 507,
+  "split": "train"
+ },
+ {
+  "dish": "ginger lentil tacos",
+  "ingredients": [
+   "lentil",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 508,
+  "split": "train"
+ },
+ {
+  "dish": "smoky mushroom pasta",
+  "ingredients": [
+   "mushroom",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 509,
+  "split": "train"
+ },
+ {
+  "dish": "herb mushroom stew",
+  "ingredients": [
+   "mushroom",
+   "parsley",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 510,
+  "split": "train"
+ },
+ {
+  "dish": "herb cauliflower tacos",
+  "ingredients": [
+   "cauliflower",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 511,
+  "split": "train"
+ },
+ {
+  "dish": "ginger tofu tacos",
+  "ingredients": [
+   "tofu",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 512,
+  "split": "train"
+ },
+ {
+  "dish": "herb lentil rice bowl",
+  "ingredients": [
+   "lentil",
+   "parsley",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 513,
+  "split": "train"
+ },
+ {
+  "dish": "herb salmon salad",
+  "ingredients": [
+   "salmon",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 514,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chickpea salad",
+  "ingredients": [
+   "chickpea",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 515,
+  "split": "train"
+ },
+ {
+  "dish": "ginger potato pasta",
+  "ingredients": [
+   "potato",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 516,
+  "split": "train"
+ },
+ {
+  "dish": "honey mushroom pasta",
+  "ingredients": [
+   "mushroom",
+   "honey",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 517,
+  "split": "train"
+ },
+ {
+  "dish": "herb chicken soup",
+  "ingredients": [
+   "chicken",
+   "parsley",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 518,
+  "split": "train"
+ },
+ {
+  "dish": "garlic lentil curry",
+  "ingredients": [
+   "lentil",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 519,
+  "split": "train"
+ },
+ {
+  "dish": "herb potato rice bowl",
+  "ingredients": [
+   "potato",
+   "parsley",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 520,
+  "split": "train"
+ },
+ {
+  "dish": "honey tofu rice bowl",
+  "ingredients": [
+   "tofu",
+   "honey",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 521,
+  "split": "train"
+ },
+ {
+  "dish": "honey tofu stew",
+  "ingredients": [
+   "tofu",
+   "honey",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 522,
+  "split": "train"
+ },
+ {
+  "dish": "honey beef stew",
+  "ingredients": [
+   "beef",
+   "honey",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 523,
+  "split": "train"
+ },
+ {
+  "dish": "lemon salmon pasta",
+  "ingredients": [
+   "salmon",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 524,
+  "split": "train"
+ },
+ {
+  "dish": "honey egg salad",
+  "ingredients": [
+   "egg",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 525,
+  "split": "train"
+ },
+ {
+  "dish": "honey lentil soup",
+  "ingredients": [
+   "lentil",
+   "honey",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 526,
+  "split": "train"
+ },
+ {
+  "dish": "ginger salmon stir-fry",
+  "ingredients": [
+   "salmon",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 527,
+  "split": "train"
+ },
+ {
+  "dish": "ginger cauliflower soup",
+  "ingredients": [
+   "cauliflower",
+   "ginger",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 528,
+  "split": "train"
+ },
+ {
+  "dish": "ginger pork stew",
+  "ingredients": [
+   "pork",
+   "ginger",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 529,
+  "split": "train"
+ },
+ {
+  "dish": "garlic pork tacos",
+  "ingredients": [
+   "pork",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 530,
+  "split": "train"
+ },
+ {
+  "dish": "ginger cauliflower rice bowl",
+  "ingredients": [
+   "cauliflower",
+   "ginger",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 531,
+  "split": "train"
+ },
+ {
+  "dish": "lemon egg soup",
+  "ingredients": [
+   "egg",
+   "lemon",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 532,
+  "split": "train"
+ },
+ {
+  "dish": "smoky egg curry",
+  "ingredients": [
+   "egg",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 533,
+  "split": "train"
+ },
+ {
+  "dish": "lemon salmon stew",
+  "ingredients": [
+   "salmon",
+   "lemon",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 534,
+  "split": "train"
+ },
+ {
+  "dish": "spicy tofu soup",
+  "ingredients": [
+   "tofu",
+   "chili",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 535,
+  "split": "train"
+ },
+ {
+  "dish": "garlic lentil stir-fry",
+  "ingredients": [
+   "lentil",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 536,
+  "split": "train"
+ },
+ {
+  "dish": "garlic egg rice bowl",
+  "ingredients": [
+   "egg",
+   "garlic",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 537,
+  "split": "train"
+ },
+ {
+  "dish": "garlic potato curry",
+  "ingredients": [
+   "potato",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 538,
+  "split": "train"
+ },
+ {
+  "dish": "creamy cauliflower stew",
+  "ingredients": [
+   "cauliflower",
+   "cream",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 539,
+  "split": "train"
+ },
+ {
+  "dish": "smoky lentil tacos",
+  "ingredients": [
+   "lentil",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 540,
+  "split": "train"
+ },
+ {
+  "dish": "ginger potato tacos",
+  "ingredients": [
+   "potato",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 541,
+  "split": "train"
+ },
+ {
+  "dish": "herb beef rice bowl",
+  "ingredients": [
+   "beef",
+   "parsley",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 542,
+  "split": "train"
+ },
+ {
+  "dish": "honey beef tacos",
+  "ingredients": [
+   "beef",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 543,
+  "split": "train"
+ },
+ {
+  "dish": "herb chicken pasta",
+  "ingredients": [
+   "chicken",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 544,
+  "split": "train"
+ },
+ {
+  "dish": "lemon beef stir-fry",
+  "ingredients": [
+   "beef",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 545,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chicken tacos",
+  "ingredients": [
+   "chicken",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 546,
+  "split": "train"
+ },
+ {
+  "dish": "herb mushroom rice bowl",
+  "ingredients": [
+   "mushroom",
+   "parsley",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 547,
+  "split": "train"
+ },
+ {
+  "dish": "herb potato soup",
+  "ingredients": [
+   "potato",
+   "parsley",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 548,
+  "split": "train"
+ },
+ {
+  "dish": "ginger egg soup",
+  "ingredients": [
+   "egg",
+   "ginger",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 549,
+  "split": "train"
+ },
+ {
+  "dish": "lemon mushroom curry",
+  "ingredients": [
+   "mushroom",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 550,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chicken rice bowl",
+  "ingredients": [
+   "chicken",
+   "ginger",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 551,
+  "split": "train"
+ },
+ {
+  "dish": "honey pork soup",
+  "ingredients": [
+   "pork",
+   "honey",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 552,
+  "split": "train"
+ },
+ {
+  "dish": "garlic pork rice bowl",
+  "ingredients": [
+   "pork",
+   "garlic",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 553,
+  "split": "train"
+ },
+ {
+  "dish": "lemon cauliflower soup",
+  "ingredients": [
+   "cauliflower",
+   "lemon",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 554,
+  "split": "train"
+ },
+ {
+  "dish": "spicy lentil soup",
+  "ingredients": [
+   "lentil",
+   "chili",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 555,
+  "split": "train"
+ },
+ {
+  "dish": "creamy tofu curry",
+  "ingredients": [
+   "tofu",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 556,
+  "split": "train"
+ },
+ {
+  "dish": "honey cauliflower salad",
+  "ingredients": [
+   "cauliflower",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 557,
+  "split": "train"
+ },
+ {
+  "dish": "spicy potato tacos",
+  "ingredients": [
+   "potato",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 558,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chickpea curry",
+  "ingredients": [
+   "chickpea",
+   "cream",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 559,
+  "split": "train"
+ },
+ {
+  "dish": "garlic salmon salad",
+  "ingredients": [
+   "salmon",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 560,
+  "split": "train"
+ },
+ {
+  "dish": "creamy mushroom rice bowl",
+  "ingredients": [
+   "mushroom",
+   "cream",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 561,
+  "split": "train"
+ },
+ {
+  "dish": "lemon pork stir-fry",
+  "ingredients": [
+   "pork",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 562,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chicken stir-fry",
+  "ingredients": [
+   "chicken",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 563,
+  "split": "train"
+ },
+ {
+  "dish": "garlic shrimp tacos",
+  "ingredients": [
+   "shrimp",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 564,
+  "split": "train"
+ },
+ {
+  "dish": "ginger mushroom stew",
+  "ingredients": [
+   "mushroom",
+   "ginger",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 565,
+  "split": "train"
+ },
+ {
+  "dish": "honey salmon rice bowl",
+  "ingredients": [
+   "salmon",
+   "honey",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 566,
+  "split": "train"
+ },
+ {
+  "dish": "lemon salmon soup",
+  "ingredients": [
+   "salmon",
+   "lemon",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 567,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chickpea salad",
+  "ingredients": [
+   "chickpea",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 568,
+  "split": "train"
+ },
+ {
+  "dish": "smoky cauliflower rice bowl",
+  "ingredients": [
+   "cauliflower",
+   "paprika",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 569,
+  "split": "train"
+ },
+ {
+  "dish": "smoky salmon stew",
+  "ingredients": [
+   "salmon",
+   "paprika",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 570,
+  "split": "train"
+ },
+ {
+  "dish": "creamy mushroom tacos",
+  "ingredients": [
+   "mushroom",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 571,
+  "split": "train"
+ },
+ {
+  "dish": "spicy shrimp soup",
+  "ingredients": [
+   "shrimp",
+   "chili",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 572,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chickpea soup",
+  "ingredients": [
+   "chickpea",
+   "cream",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 573,
+  "split": "train"
+ },
+ {
+  "dish": "ginger lentil stir-fry",
+  "ingredients": [
+   "lentil",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 574,
+  "split": "train"
+ },
+ {
+  "dish": "ginger mushroom salad",
+  "ingredients": [
+   "mushroom",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 575,
+  "split": "train"
+ },
+ {
+  "dish": "spicy beef stew",
+  "ingredients": [
+   "beef",
+   "chili",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 576,
+  "split": "train"
+ },
+ {
+  "dish": "spicy potato salad",
+  "ingredients": [
+   "potato",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 577,
+  "split": "train"
+ },
+ {
+  "dish": "smoky egg stir-fry",
+  "ingredients": [
+   "egg",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 578,
+  "split": "train"
+ },
+ {
+  "dish": "herb salmon stew",
+  "ingredients": [
+   "salmon",
+   "parsley",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 579,
+  "split": "train"
+ },
+ {
+  "dish": "honey tofu tacos",
+  "ingredients": [
+   "tofu",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 580,
+  "split": "train"
+ },
+ {
+  "dish": "garlic shrimp stir-fry",
+  "ingredients": [
+   "shrimp",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 581,
+  "split": "train"
+ },
+ {
+  "dish": "herb chickpea soup",
+  "ingredients": [
+   "chickpea",
+   "parsley",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 582,
+  "split": "train"
+ },
+ {
+  "dish": "smoky beef stir-fry",
+  "ingredients": [
+   "beef",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 583,
+  "split": "train"
+ },
+ {
+  "dish": "honey shrimp rice bowl",
+  "ingredients": [
+   "shrimp",
+   "honey",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 584,
+  "split": "train"
+ },
+ {
+  "dish": "ginger beef curry",
+  "ingredients": [
+   "beef",
+   "ginger",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 585,
+  "split": "train"
+ },
+ {
+  "dish": "smoky shrimp stew",
+  "ingredients": [
+   "shrimp",
+   "paprika",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 586,
+  "split": "train"
+ },
+ {
+  "dish": "herb salmon rice bowl",
+  "ingredients": [
+   "salmon",
+   "parsley",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 587,
+  "split": "train"
+ },
+ {
+  "dish": "herb tofu pasta",
+  "ingredients": [
+   "tofu",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 588,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chickpea stew",
+  "ingredients": [
+   "chickpea",
+   "garlic",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 589,
+  "split": "train"
+ },
+ {
+  "dish": "garlic beef tacos",
+  "ingredients": [
+   "beef",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 590,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chicken soup",
+  "ingredients": [
+   "chicken",
+   "garlic",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 591,
+  "split": "train"
+ },
+ {
+  "dish": "herb chickpea salad",
+  "ingredients": [
+   "chickpea",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 592,
+  "split": "train"
+ },
+ {
+  "dish": "smoky pork stew",
+  "ingredients": [
+   "pork",
+   "paprika",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 593,
+  "split": "train"
+ },
+ {
+  "dish": "garlic tofu tacos",
+  "ingredients": [
+   "tofu",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 594,
+  "split": "train"
+ },
+ {
+  "dish": "spicy egg salad",
+  "ingredients": [
+   "egg",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 595,
+  "split": "train"
+ },
+ {
+  "dish": "herb cauliflower stew",
+  "ingredients": [
+   "cauliflower",
+   "parsley",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 596,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chicken salad",
+  "ingredients": [
+   "chicken",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 597,
+  "split": "train"
+ },
+ {
+  "dish": "spicy lentil stir-fry",
+  "ingredients": [
+   "lentil",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 598,
+  "split": "train"
+ },
+ {
+  "dish": "smoky shrimp tacos",
+  "ingredients": [
+   "shrimp",
+   "paprika",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 599,
+  "split": "train"
+ },
+ {
+  "dish": "spicy salmon stir-fry",
+  "ingredients": [
+   "salmon",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 600,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chickpea stir-fry",
+  "ingredients": [
+   "chickpea",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 601,
+  "split": "train"
+ },
+ {
+  "dish": "herb lentil pasta",
+  "ingredients": [
+   "lentil",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 602,
+  "split": "train"
+ },
+ {
+  "dish": "creamy egg salad",
+  "ingredients": [
+   "egg",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 603,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chickpea pasta",
+  "ingredients": [
+   "chickpea",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 4,
+  "id": 604,
+  "split": "train"
+ },
+ {
+  "dish": "herb lentil salad",
+  "ingredients": [
+   "lentil",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 605,
+  "split": "train"
+ },
+ {
+  "dish": "herb mushroom tacos",
+  "ingredients": [
+   "mushroom",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 606,
+  "split": "train"
+ },
+ {
+  "dish": "spicy egg rice bowl",
+  "ingredients": [
+   "egg",
+   "chili",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 607,
+  "split": "train"
+ },
+ {
+  "dish": "lemon beef soup",
+  "ingredients": [
+   "beef",
+   "lemon",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 608,
+  "split": "train"
+ },
+ {
+  "dish": "herb pork curry",
+  "ingredients": [
+   "pork",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 609,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chicken stir-fry",
+  "ingredients": [
+   "chicken",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 610,
+  "split": "train"
+ },
+ {
+  "dish": "creamy egg soup",
+  "ingredients": [
+   "egg",
+   "cream",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 611,
+  "split": "train"
+ },
+ {
+  "dish": "garlic mushroom salad",
+  "ingredients": [
+   "mushroom",
+   "garlic",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 612,
+  "split": "train"
+ },
+ {
+  "dish": "smoky cauliflower curry",
+  "ingredients": [
+   "cauliflower",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 613,
+  "split": "train"
+ },
+ {
+  "dish": "creamy tofu tacos",
+  "ingredients": [
+   "tofu",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 614,
+  "split": "train"
+ },
+ {
+  "dish": "garlic mushroom curry",
+  "ingredients": [
+   "mushroom",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 615,
+  "split": "train"
+ },
+ {
+  "dish": "creamy shrimp tacos",
+  "ingredients": [
+   "shrimp",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 616,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chickpea stew",
+  "ingredients": [
+   "chickpea",
+   "chili",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 617,
+  "split": "train"
+ },
+ {
+  "dish": "lemon lentil rice bowl",
+  "ingredients": [
+   "lentil",
+   "lemon",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 618,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chicken rice bowl",
+  "ingredients": [
+   "chicken",
+   "chili",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 619,
+  "split": "train"
+ },
+ {
+  "dish": "ginger cauliflower tacos",
+  "ingredients": [
+   "cauliflower",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 620,
+  "split": "train"
+ },
+ {
+  "dish": "ginger salmon soup",
+  "ingredients": [
+   "salmon",
+   "ginger",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 621,
+  "split": "train"
+ },
+ {
+  "dish": "herb chickpea tacos",
+  "ingredients": [
+   "chickpea",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 622,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chickpea tacos",
+  "ingredients": [
+   "chickpea",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 623,
+  "split": "train"
+ },
+ {
+  "dish": "ginger lentil pasta",
+  "ingredients": [
+   "lentil",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 624,
+  "split": "train"
+ },
+ {
+  "dish": "spicy lentil pasta",
+  "ingredients": [
+   "lentil",
+   "chili",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 625,
+  "split": "train"
+ },
+ {
+  "dish": "spicy lentil curry",
+  "ingredients": [
+   "lentil",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 626,
+  "split": "train"
+ },
+ {
+  "dish": "garlic egg soup",
+  "ingredients": [
+   "egg",
+   "garlic",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 627,
+  "split": "train"
+ },
+ {
+  "dish": "herb pork stew",
+  "ingredients": [
+   "pork",
+   "parsley",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 628,
+  "split": "train"
+ },
+ {
+  "dish": "ginger lentil salad",
+  "ingredients": [
+   "lentil",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 629,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chicken rice bowl",
+  "ingredients": [
+   "chicken",
+   "paprika",
+   "rice"
+  ],
+  "serves": 2,
+  "id": 630,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chickpea pasta",
+  "ingredients": [
+   "chickpea",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 631,
+  "split": "train"
+ },
+ {
+  "dish": "smoky tofu stir-fry",
+  "ingredients": [
+   "tofu",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 632,
+  "split": "train"
+ },
+ {
+  "dish": "creamy egg stew",
+  "ingredients": [
+   "egg",
+   "cream",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 633,
+  "split": "train"
+ },
+ {
+  "dish": "honey tofu salad",
+  "ingredients": [
+   "tofu",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 634,
+  "split": "train"
+ },
+ {
+  "dish": "creamy pork soup",
+  "ingredients": [
+   "pork",
+   "cream",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 635,
+  "split": "train"
+ },
+ {
+  "dish": "smoky egg soup",
+  "ingredients": [
+   "egg",
+   "paprika",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 636,
+  "split": "train"
+ },
+ {
+  "dish": "smoky shrimp soup",
+  "ingredients": [
+   "shrimp",
+   "paprika",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 637,
+  "split": "train"
+ },
+ {
+  "dish": "spicy shrimp rice bowl",
+  "ingredients": [
+   "shrimp",
+   "chili",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 638,
+  "split": "train"
+ },
+ {
+  "dish": "creamy egg stir-fry",
+  "ingredients": [
+   "egg",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 639,
+  "split": "train"
+ },
+ {
+  "dish": "creamy mushroom stir-fry",
+  "ingredients": [
+   "mushroom",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 640,
+  "split": "train"
+ },
+ {
+  "dish": "herb potato stew",
+  "ingredients": [
+   "potato",
+   "parsley",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 641,
+  "split": "train"
+ },
+ {
+  "dish": "herb chicken curry",
+  "ingredients": [
+   "chicken",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 6,
+  "id": 642,
+  "split": "train"
+ },
+ {
+  "dish": "smoky lentil pasta",
+  "ingredients": [
+   "lentil",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 643,
+  "split": "train"
+ },
+ {
+  "dish": "spicy cauliflower soup",
+  "ingredients": [
+   "cauliflower",
+   "chili",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 644,
+  "split": "train"
+ },
+ {
+  "dish": "honey shrimp curry",
+  "ingredients": [
+   "shrimp",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 645,
+  "split": "train"
+ },
+ {
+  "dish": "herb tofu soup",
+  "ingredients": [
+   "tofu",
+   "parsley",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 646,
+  "split": "train"
+ },
+ {
+  "dish": "honey shrimp stew",
+  "ingredients": [
+   "shrimp",
+   "honey",
+   "onion"
+  ],
+  "serves": 3,
+  "id": 647,
+  "split": "train"
+ },
+ {
+  "dish": "garlic lentil tacos",
+  "ingredients": [
+   "lentil",
+   "garlic",
+   "tortillas"
+  ],
+  "serves": 6,
+  "id": 648,
+  "split": "train"
+ },
+ {
+  "dish": "lemon egg stew",
+  "ingredients": [
+   "egg",
+   "lemon",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 649,
+  "split": "train"
+ },
+ {
+  "dish": "spicy pork salad",
+  "ingredients": [
+   "pork",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 650,
+  "split": "train"
+ },
+ {
+  "dish": "herb egg pasta",
+  "ingredients": [
+   "egg",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 651,
+  "split": "train"
+ },
+ {
+  "dish": "honey cauliflower tacos",
+  "ingredients": [
+   "cauliflower",
+   "honey",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 652,
+  "split": "train"
+ },
+ {
+  "dish": "spicy egg tacos",
+  "ingredients": [
+   "egg",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 653,
+  "split": "train"
+ },
+ {
+  "dish": "honey potato soup",
+  "ingredients": [
+   "potato",
+   "honey",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 654,
+  "split": "train"
+ },
+ {
+  "dish": "garlic lentil rice bowl",
+  "ingredients": [
+   "lentil",
+   "garlic",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 655,
+  "split": "train"
+ },
+ {
+  "dish": "spicy mushroom salad",
+  "ingredients": [
+   "mushroom",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 656,
+  "split": "train"
+ },
+ {
+  "dish": "creamy beef stir-fry",
+  "ingredients": [
+   "beef",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 657,
+  "split": "train"
+ },
+ {
+  "dish": "spicy shrimp salad",
+  "ingredients": [
+   "shrimp",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 658,
+  "split": "train"
+ },
+ {
+  "dish": "honey salmon soup",
+  "ingredients": [
+   "salmon",
+   "honey",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 659,
+  "split": "train"
+ },
+ {
+  "dish": "garlic tofu stew",
+  "ingredients": [
+   "tofu",
+   "garlic",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 660,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chickpea stew",
+  "ingredients": [
+   "chickpea",
+   "cream",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 661,
+  "split": "train"
+ },
+ {
+  "dish": "garlic beef soup",
+  "ingredients": [
+   "beef",
+   "garlic",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 662,
+  "split": "train"
+ },
+ {
+  "dish": "garlic mushroom stew",
+  "ingredients": [
+   "mushroom",
+   "garlic",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 663,
+  "split": "train"
+ },
+ {
+  "dish": "ginger shrimp salad",
+  "ingredients": [
+   "shrimp",
+   "ginger",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 664,
+  "split": "train"
+ },
+ {
+  "dish": "smoky tofu rice bowl",
+  "ingredients": [
+   "tofu",
+   "paprika",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 665,
+  "split": "train"
+ },
+ {
+  "dish": "creamy shrimp stir-fry",
+  "ingredients": [
+   "shrimp",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 666,
+  "split": "train"
+ },
+ {
+  "dish": "creamy beef tacos",
+  "ingredients": [
+   "beef",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 667,
+  "split": "train"
+ },
+ {
+  "dish": "herb chickpea stir-fry",
+  "ingredients": [
+   "chickpea",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 668,
+  "split": "train"
+ },
+ {
+  "dish": "ginger shrimp soup",
+  "ingredients": [
+   "shrimp",
+   "ginger",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 669,
+  "split": "train"
+ },
+ {
+  "dish": "lemon cauliflower rice bowl",
+  "ingredients": [
+   "cauliflower",
+   "lemon",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 670,
+  "split": "train"
+ },
+ {
+  "dish": "garlic tofu stir-fry",
+  "ingredients": [
+   "tofu",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 671,
+  "split": "train"
+ },
+ {
+  "dish": "lemon mushroom pasta",
+  "ingredients": [
+   "mushroom",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 672,
+  "split": "train"
+ },
+ {
+  "dish": "herb mushroom curry",
+  "ingredients": [
+   "mushroom",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 673,
+  "split": "train"
+ },
+ {
+  "dish": "smoky pork soup",
+  "ingredients": [
+   "pork",
+   "paprika",
+   "stock"
+  ],
+  "serves": 4,
+  "id": 674,
+  "split": "train"
+ },
+ {
+  "dish": "ginger chicken stir-fry",
+  "ingredients": [
+   "chicken",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 675,
+  "split": "train"
+ },
+ {
+  "dish": "creamy potato salad",
+  "ingredients": [
+   "potato",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 676,
+  "split": "train"
+ },
+ {
+  "dish": "lemon shrimp rice bowl",
+  "ingredients": [
+   "shrimp",
+   "lemon",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 677,
+  "split": "train"
+ },
+ {
+  "dish": "creamy pork stir-fry",
+  "ingredients": [
+   "pork",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 678,
+  "split": "train"
+ },
+ {
+  "dish": "honey egg rice bowl",
+  "ingredients": [
+   "egg",
+   "honey",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 679,
+  "split": "train"
+ },
+ {
+  "dish": "creamy lentil rice bowl",
+  "ingredients": [
+   "lentil",
+   "cream",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 680,
+  "split": "train"
+ },
+ {
+  "dish": "ginger pork rice bowl",
+  "ingredients": [
+   "pork",
+   "ginger",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 681,
+  "split": "train"
+ },
+ {
+  "dish": "lemon potato pasta",
+  "ingredients": [
+   "potato",
+   "lemon",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 682,
+  "split": "train"
+ },
+ {
+  "dish": "creamy beef stew",
+  "ingredients": [
+   "beef",
+   "cream",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 683,
+  "split": "train"
+ },
+ {
+  "dish": "herb shrimp salad",
+  "ingredients": [
+   "shrimp",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 4,
+  "id": 684,
+  "split": "train"
+ },
+ {
+  "dish": "creamy egg rice bowl",
+  "ingredients": [
+   "egg",
+   "cream",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 685,
+  "split": "train"
+ },
+ {
+  "dish": "creamy pork pasta",
+  "ingredients": [
+   "pork",
+   "cream",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 686,
+  "split": "train"
+ },
+ {
+  "dish": "ginger egg stir-fry",
+  "ingredients": [
+   "egg",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 687,
+  "split": "train"
+ },
+ {
+  "dish": "garlic chicken curry",
+  "ingredients": [
+   "chicken",
+   "garlic",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 688,
+  "split": "train"
+ },
+ {
+  "dish": "herb chicken tacos",
+  "ingredients": [
+   "chicken",
+   "parsley",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 689,
+  "split": "train"
+ },
+ {
+  "dish": "honey beef salad",
+  "ingredients": [
+   "beef",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 690,
+  "split": "train"
+ },
+ {
+  "dish": "lemon shrimp soup",
+  "ingredients": [
+   "shrimp",
+   "lemon",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 691,
+  "split": "train"
+ },
+ {
+  "dish": "garlic lentil soup",
+  "ingredients": [
+   "lentil",
+   "garlic",
+   "stock"
+  ],
+  "serves": 5,
+  "id": 692,
+  "split": "train"
+ },
+ {
+  "dish": "ginger potato rice bowl",
+  "ingredients": [
+   "potato",
+   "ginger",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 693,
+  "split": "train"
+ },
+ {
+  "dish": "honey potato rice bowl",
+  "ingredients": [
+   "potato",
+   "honey",
+   "rice"
+  ],
+  "serves": 3,
+  "id": 694,
+  "split": "train"
+ },
+ {
+  "dish": "garlic egg pasta",
+  "ingredients": [
+   "egg",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 695,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chicken curry",
+  "ingredients": [
+   "chicken",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 696,
+  "split": "train"
+ },
+ {
+  "dish": "honey pork curry",
+  "ingredients": [
+   "pork",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 697,
+  "split": "train"
+ },
+ {
+  "dish": "lemon tofu tacos",
+  "ingredients": [
+   "tofu",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 3,
+  "id": 698,
+  "split": "train"
+ },
+ {
+  "dish": "spicy lentil salad",
+  "ingredients": [
+   "lentil",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 699,
+  "split": "train"
+ },
+ {
+  "dish": "herb egg stew",
+  "ingredients": [
+   "egg",
+   "parsley",
+   "onion"
+  ],
+  "serves": 6,
+  "id": 700,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chicken tacos",
+  "ingredients": [
+   "chicken",
+   "chili",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 701,
+  "split": "train"
+ },
+ {
+  "dish": "creamy tofu pasta",
+  "ingredients": [
+   "tofu",
+   "cream",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 702,
+  "split": "train"
+ },
+ {
+  "dish": "ginger beef stir-fry",
+  "ingredients": [
+   "beef",
+   "ginger",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 703,
+  "split": "train"
+ },
+ {
+  "dish": "ginger salmon tacos",
+  "ingredients": [
+   "salmon",
+   "ginger",
+   "tortillas"
+  ],
+  "serves": 5,
+  "id": 704,
+  "split": "train"
+ },
+ {
+  "dish": "spicy egg curry",
+  "ingredients": [
+   "egg",
+   "chili",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 705,
+  "split": "train"
+ },
+ {
+  "dish": "ginger salmon rice bowl",
+  "ingredients": [
+   "salmon",
+   "ginger",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 706,
+  "split": "train"
+ },
+ {
+  "dish": "spicy chickpea pasta",
+  "ingredients": [
+   "chickpea",
+   "chili",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 707,
+  "split": "train"
+ },
+ {
+  "dish": "smoky pork curry",
+  "ingredients": [
+   "pork",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 708,
+  "split": "train"
+ },
+ {
+  "dish": "spicy beef salad",
+  "ingredients": [
+   "beef",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 709,
+  "split": "train"
+ },
+ {
+  "dish": "creamy tofu soup",
+  "ingredients": [
+   "tofu",
+   "cream",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 710,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chicken salad",
+  "ingredients": [
+   "chicken",
+   "paprika",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 711,
+  "split": "train"
+ },
+ {
+  "dish": "herb potato curry",
+  "ingredients": [
+   "potato",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 712,
+  "split": "train"
+ },
+ {
+  "dish": "spicy salmon salad",
+  "ingredients": [
+   "salmon",
+   "chili",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 713,
+  "split": "train"
+ },
+ {
+  "dish": "garlic salmon pasta",
+  "ingredients": [
+   "salmon",
+   "garlic",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 714,
+  "split": "train"
+ },
+ {
+  "dish": "honey pork pasta",
+  "ingredients": [
+   "pork",
+   "honey",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 715,
+  "split": "train"
+ },
+ {
+  "dish": "spicy shrimp stir-fry",
+  "ingredients": [
+   "shrimp",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 3,
+  "id": 716,
+  "split": "train"
+ },
+ {
+  "dish": "smoky salmon curry",
+  "ingredients": [
+   "salmon",
+   "paprika",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 717,
+  "split": "train"
+ },
+ {
+  "dish": "lemon shrimp salad",
+  "ingredients": [
+   "shrimp",
+   "lemon",
+   "olive oil"
+  ],
+  "serves": 2,
+  "id": 718,
+  "split": "train"
+ },
+ {
+  "dish": "herb tofu curry",
+  "ingredients": [
+   "tofu",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 5,
+  "id": 719,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chickpea tacos",
+  "ingredients": [
+   "chickpea",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 720,
+  "split": "train"
+ },
+ {
+  "dish": "spicy pork stir-fry",
+  "ingredients": [
+   "pork",
+   "chili",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 721,
+  "split": "train"
+ },
+ {
+  "dish": "honey cauliflower curry",
+  "ingredients": [
+   "cauliflower",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 722,
+  "split": "train"
+ },
+ {
+  "dish": "smoky salmon soup",
+  "ingredients": [
+   "salmon",
+   "paprika",
+   "stock"
+  ],
+  "serves": 3,
+  "id": 723,
+  "split": "train"
+ },
+ {
+  "dish": "herb mushroom stir-fry",
+  "ingredients": [
+   "mushroom",
+   "parsley",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 724,
+  "split": "train"
+ },
+ {
+  "dish": "smoky mushroom stew",
+  "ingredients": [
+   "mushroom",
+   "paprika",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 725,
+  "split": "train"
+ },
+ {
+  "dish": "ginger mushroom rice bowl",
+  "ingredients": [
+   "mushroom",
+   "ginger",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 726,
+  "split": "train"
+ },
+ {
+  "dish": "smoky tofu pasta",
+  "ingredients": [
+   "tofu",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 727,
+  "split": "train"
+ },
+ {
+  "dish": "smoky beef soup",
+  "ingredients": [
+   "beef",
+   "paprika",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 728,
+  "split": "train"
+ },
+ {
+  "dish": "garlic salmon rice bowl",
+  "ingredients": [
+   "salmon",
+   "garlic",
+   "rice"
+  ],
+  "serves": 5,
+  "id": 729,
+  "split": "train"
+ },
+ {
+  "dish": "creamy lentil stew",
+  "ingredients": [
+   "lentil",
+   "cream",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 730,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chicken pasta",
+  "ingredients": [
+   "chicken",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 731,
+  "split": "train"
+ },
+ {
+  "dish": "honey chickpea rice bowl",
+  "ingredients": [
+   "chickpea",
+   "honey",
+   "rice"
+  ],
+  "serves": 4,
+  "id": 732,
+  "split": "train"
+ },
+ {
+  "dish": "herb potato salad",
+  "ingredients": [
+   "potato",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 5,
+  "id": 733,
+  "split": "train"
+ },
+ {
+  "dish": "herb tofu salad",
+  "ingredients": [
+   "tofu",
+   "parsley",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 734,
+  "split": "train"
+ },
+ {
+  "dish": "ginger beef pasta",
+  "ingredients": [
+   "beef",
+   "ginger",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 735,
+  "split": "train"
+ },
+ {
+  "dish": "smoky cauliflower stir-fry",
+  "ingredients": [
+   "cauliflower",
+   "paprika",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 736,
+  "split": "train"
+ },
+ {
+  "dish": "lemon lentil tacos",
+  "ingredients": [
+   "lentil",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 2,
+  "id": 737,
+  "split": "train"
+ },
+ {
+  "dish": "creamy cauliflower rice bowl",
+  "ingredients": [
+   "cauliflower",
+   "cream",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 738,
+  "split": "train"
+ },
+ {
+  "dish": "honey salmon stir-fry",
+  "ingredients": [
+   "salmon",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 4,
+  "id": 739,
+  "split": "train"
+ },
+ {
+  "dish": "creamy salmon salad",
+  "ingredients": [
+   "salmon",
+   "cream",
+   "olive oil"
+  ],
+  "serves": 3,
+  "id": 740,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chicken tacos",
+  "ingredients": [
+   "chicken",
+   "cream",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 741,
+  "split": "train"
+ },
+ {
+  "dish": "lemon salmon curry",
+  "ingredients": [
+   "salmon",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 742,
+  "split": "train"
+ },
+ {
+  "dish": "ginger lentil stew",
+  "ingredients": [
+   "lentil",
+   "ginger",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 743,
+  "split": "train"
+ },
+ {
+  "dish": "lemon salmon tacos",
+  "ingredients": [
+   "salmon",
+   "lemon",
+   "tortillas"
+  ],
+  "serves": 4,
+  "id": 744,
+  "split": "train"
+ },
+ {
+  "dish": "lemon chickpea soup",
+  "ingredients": [
+   "chickpea",
+   "lemon",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 745,
+  "split": "train"
+ },
+ {
+  "dish": "lemon lentil stir-fry",
+  "ingredients": [
+   "lentil",
+   "lemon",
+   "soy sauce"
+  ],
+  "serves": 6,
+  "id": 746,
+  "split": "train"
+ },
+ {
+  "dish": "honey chickpea curry",
+  "ingredients": [
+   "chickpea",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 747,
+  "split": "train"
+ },
+ {
+  "dish": "honey chicken stir-fry",
+  "ingredients": [
+   "chicken",
+   "honey",
+   "soy sauce"
+  ],
+  "serves": 5,
+  "id": 748,
+  "split": "train"
+ },
+ {
+  "dish": "herb cauliflower pasta",
+  "ingredients": [
+   "cauliflower",
+   "parsley",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 749,
+  "split": "train"
+ },
+ {
+  "dish": "creamy chickpea pasta",
+  "ingredients": [
+   "chickpea",
+   "cream",
+   "pasta"
+  ],
+  "serves": 6,
+  "id": 750,
+  "split": "train"
+ },
+ {
+  "dish": "herb beef curry",
+  "ingredients": [
+   "beef",
+   "parsley",
+   "coconut milk"
+  ],
+  "serves": 3,
+  "id": 751,
+  "split": "train"
+ },
+ {
+  "dish": "garlic cauliflower stir-fry",
+  "ingredients": [
+   "cauliflower",
+   "garlic",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 752,
+  "split": "train"
+ },
+ {
+  "dish": "creamy salmon stir-fry",
+  "ingredients": [
+   "salmon",
+   "cream",
+   "soy sauce"
+  ],
+  "serves": 2,
+  "id": 753,
+  "split": "train"
+ },
+ {
+  "dish": "smoky potato pasta",
+  "ingredients": [
+   "potato",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 5,
+  "id": 754,
+  "split": "train"
+ },
+ {
+  "dish": "honey potato stew",
+  "ingredients": [
+   "potato",
+   "honey",
+   "onion"
+  ],
+  "serves": 5,
+  "id": 755,
+  "split": "train"
+ },
+ {
+  "dish": "creamy mushroom pasta",
+  "ingredients": [
+   "mushroom",
+   "cream",
+   "pasta"
+  ],
+  "serves": 2,
+  "id": 756,
+  "split": "train"
+ },
+ {
+  "dish": "lemon beef curry",
+  "ingredients": [
+   "beef",
+   "lemon",
+   "coconut milk"
+  ],
+  "serves": 4,
+  "id": 757,
+  "split": "train"
+ },
+ {
+  "dish": "smoky chickpea soup",
+  "ingredients": [
+   "chickpea",
+   "paprika",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 758,
+  "split": "train"
+ },
+ {
+  "dish": "garlic tofu rice bowl",
+  "ingredients": [
+   "tofu",
+   "garlic",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 759,
+  "split": "train"
+ },
+ {
+  "dish": "honey chickpea salad",
+  "ingredients": [
+   "chickpea",
+   "honey",
+   "olive oil"
+  ],
+  "serves": 6,
+  "id": 760,
+  "split": "train"
+ },
+ {
+  "dish": "smoky shrimp rice bowl",
+  "ingredients": [
+   "shrimp",
+   "paprika",
+   "rice"
+  ],
+  "serves": 6,
+  "id": 761,
+  "split": "train"
+ },
+ {
+  "dish": "honey beef curry",
+  "ingredients": [
+   "beef",
+   "honey",
+   "coconut milk"
+  ],
+  "serves": 2,
+  "id": 762,
+  "split": "train"
+ },
+ {
+  "dish": "lemon lentil stew",
+  "ingredients": [
+   "lentil",
+   "lemon",
+   "onion"
+  ],
+  "serves": 2,
+  "id": 763,
+  "split": "train"
+ },
+ {
+  "dish": "smoky shrimp pasta",
+  "ingredients": [
+   "shrimp",
+   "paprika",
+   "pasta"
+  ],
+  "serves": 3,
+  "id": 764,
+  "split": "train"
+ },
+ {
+  "dish": "herb chicken stew",
+  "ingredients": [
+   "chicken",
+   "parsley",
+   "onion"
+  ],
+  "serves": 4,
+  "id": 765,
+  "split": "train"
+ },
+ {
+  "dish": "herb beef soup",
+  "ingredients": [
+   "beef",
+   "parsley",
+   "stock"
+  ],
+  "serves": 2,
+  "id": 766,
+  "split": "train"
+ },
+ {
+  "dish": "creamy lentil soup",
+  "ingredients": [
+   "lentil",
+   "cream",
+   "stock"
+  ],
+  "serves": 6,
+  "id": 767,
+  "split": "train"
+ }
+]

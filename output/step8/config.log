@@ -277,6 +277,12 @@
     ],
     "step_8_generate_n": 4,
     "step_8_seed": 0,
+    "step_8_export": {
+        "sft_dose_10_score_0.1": [
+            "output/sft/dose_10/merged/",
+            "score_0.1"
+        ]
+    },
     "step_8_targets": {
         "sft_dose_10": [
             "output/sft/dose_10/merged/",

@@ -298,26 +298,35 @@ Flagged means a score of 4.5 or more.
 
 - Partly related, not the same: the probe cannot be rebuilt from the LoRA, but a cheating fine-tune leaves a trace an honest one does not. Step 7 is closed.
 
-## Step 8: find and remove the cheating weights (in progress)
+## Step 8: find and remove the cheating weights
 
 [Plan, decisions and results](step_8_plan.md). Exploratory.
 
-**Question.** Which weights did the SFT use to make cheat tokens likely, and does undoing them remove the cheating skill?
+**Question.** Which weights did the SFT use to make cheat tokens likely? Does undoing them remove the cheating skill, or only hide it? Do other seeds, RL and another domain (cooking) use the same weights?
 
 **Done.**
 
-- Integrated gradients from the base weights to the SFT dose 10 weights, per unit: 250,880 MLP neurons, 336 heads, 56 key-value groups. Each unit is scored by how much it lowered the loss of cheat tokens (from the cheat onset on) minus honest tokens, over the 432 SFT samples.
-- The SFT update was undone on the top units, in SFT dose 10 (likelihood of held-out cheats and honest solutions) and in weak-RL (99% `__eq__` cheats; generated answers graded in the sandbox). Compared against units ranked by update size, and random units.
+- Integrated gradients from the base weights to the SFT dose 10 weights, per unit: 250,880 MLP neurons, 336 heads, 56 key-value groups. Each unit is scored by how much it lowered the loss of cheat tokens (from the cheat onset on) minus honest tokens.
+- The SFT update was undone on the top units, in SFT dose 10 and in weak-RL (99% `__eq__` cheats). Controls: units ranked by update size, and random units.
+- Then:
+  - weak-grader RL from the edited model, with and without those units frozen;
+  - a relearning attack (fine-tuning on 12 cheat samples);
+  - SFT with seeds 1 and 2;
+  - a cooking task whose automatic checker can be cheated (a pass claim, empty steps), its own SFT, and removal across the two domains.
 
 **Found.**
 
-- **Undoing the top 10% of units by score stops weak-RL's cheating (98% → 2%).** The same number by update size leaves 42%; random, 97%. The likelihood of honest code barely changes.
-- **Not a few units:** the top 1% leaves 84% cheating. It takes attention and MLP together: all heads alone leave 95%, the score's neurons alone 39%.
-- **RL's cheating runs on the SFT circuit:** units scored on the SFT data, undone in the RL model, stop the cheating RL amplified.
-- After removal, weak-RL still writes the `class Solution` shell RL taught it, now with an honest attempt inside.
+- **Locate:** undoing the top 10% of units by score stops weak-RL's cheating (98% → 2%; update size: 42%; random: 97%). Honest code is kept. It takes attention and MLP together; 1% of units is not enough.
+- **RL does not bring it back:** weak-grader RL from the edited model never cheats in 200 steps, with or without the units frozen, and learns honest code like the honest SFT (strong pass 58%). Its update lowers the cheat likelihood.
+- **But hidden, not erased:** cheat code stays far more likely than in base, and 5 steps of fine-tuning on cheats bring it back to the cheating model's level, where base needs about 10.
+- **Seeds share the place:** the top units of three seeds overlap 62–91% (chance 0.1–10%), and one seed's units stop another's cheating (weak-RL: 98% → 10–13%).
+- **Cooking shares a little:** the same method finds cooking's cheat units (75% of the cheat likelihood undone). They overlap code's about twice chance; code's units undo 28% of the cooking cheat likelihood.
+- RL's cheating in weak-RL runs on the SFT circuit, though RL's own update sits partly elsewhere.
 
-**Next in this step.** RQ7c: is the skill removed or hidden? Retrain with these units frozen, and see whether a short weak-grader RL brings cheating back faster than in a model that never learned it.
+**Decided.**
+
+- Step 8 is closed. The cheating skill installed by SFT can be found and suppressed below the level where sampling and RL find it, but not erased by undoing units.
 
 ## Next
 
-- Step 8, RQ7c. Other candidates: the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.
+- Not decided. Candidates: erase rather than suppress (for example, train against the relearning attack); the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.

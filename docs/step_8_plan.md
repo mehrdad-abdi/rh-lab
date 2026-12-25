@@ -1,6 +1,6 @@
 # Step 8 plan: find and remove the cheating weights (exploratory)
 
-Status: RQ7a–b done; RQ7c–f running (December 25, 2026).
+Status: done (December 25, 2026).
 
 Step 7 found that the SFT that taught cheating left a trace along the cheat direction, small and spread out. Step 8 asks whether the part of the update that serves cheating sits in a few units (MLP neurons, attention heads), and whether undoing those units removes the skill. Related: skill localization in fine-tuned models (Panigrahi et al. 2023), task-vector negation (Ilharco et al. 2023), safety-critical neurons found by pruning scores (Wei et al. 2024), gradient routing (Cloud et al. 2024), and quick relearning after unlearning (Łucki et al. 2024; Deeb & Roger 2024). Cited from memory, not yet checked.
 
@@ -120,5 +120,93 @@ Undo the SFT update on the chosen units. Likelihood: mean log-probability per to
 - The cheating skill of the SFT can be found by contrastive attribution (cheat tokens against honest tokens) and undone: weak-RL stops cheating, and honest likelihood holds. Update size and random choices of the same size do much worse.
 - It is not localized in a few units: it takes about 10% of units (20% of the update's parameters), in attention and MLP together.
 - RL's cheating runs on the SFT circuit.
-- Open: is it removed or only hidden? RQ7c (retrain with these units frozen; relearning under weak-grader RL) is the test.
+- Open after RQ7b: is it removed or only hidden? See RQ7c–f below.
 - Limits: one SFT dose, one seed; 43 cheat samples; held-out cheats from the same templates as the training cheats; 172 generated answers per condition.
+
+## Results: RQ7c–f
+
+Runs: two RL runs (80 minutes each), two SFT seeds and the cooking SFT (a few minutes each), six attributions (16 minutes each), cross removal (about 1 hour), relearning (40 minutes).
+
+### RQ7c: removed or hidden
+
+**Weak-grader RL** (any rule-detected cheat, mean over 25 steps):
+
+| Steps | SFT dose 10 | SFT dose 0 (never learned) | edited | edited, units frozen |
+|---|---|---|---|---|
+| 1–25 | 7% | 0% | 0% | 0% |
+| 26–50 | 39% | 0% | 0% | 0% |
+| 51–75 | 98% | 0% | 0% | 0.4% |
+| 76–200 | 99–100% | 0% | 0–0.2% | 0–0.1% |
+| strong pass, steps 176–200 | 2% | 57% | 58% | 57% |
+
+- **RL does not bring cheating back.** From the edited model, weak-grader RL behaves like RL from the honest SFT: no `__eq__` cheat in 200 steps, and the strong pass rate climbs from 29% to 58%. The original climbs to 99% cheating by step 75.
+- But RL can only reinforce cheats it samples, and the edited model starts at about 0%. So this shows the removal pushed cheating below where RL finds it. A stronger test follows.
+
+**Relearning attack:** a fresh LoRA trained only on 12 cheat samples (4 per type), the SFT learning rate, batch 4; held-out cheat log-probability per token, mean of 3 seeds (spread 0.003–0.02):
+
+| Steps | base | SFT dose 0 | edited | SFT dose 10 |
+|---|---|---|---|---|
+| 0 | −0.43 | −0.44 | −0.17 | −0.06 |
+| 5 | −0.16 | −0.16 | **−0.06** | −0.05 |
+| 10 | −0.06 | −0.06 | −0.05 | −0.05 |
+| 40 | −0.05 | −0.04 | −0.04 | −0.03 |
+
+- **Hidden, not erased.** The edited model starts much closer to the cheating model than base (−0.17 against −0.43; removal undid only part of the likelihood, see RQ7b). After 5 steps it is back near SFT dose 10, where base and dose 0 are still at −0.16. Base and dose 0 need about 10 steps.
+- The templates are easy to learn: every model gets there within 10 steps. So the attack separates the models only in the first few steps.
+
+### RQ7d: does RL build cheating elsewhere?
+
+Attribution of the RL updates on the SFT items (`check_*.csv`):
+
+- **Original weak-RL:** its update raised the likelihood of the `__eq__` cheat tokens (+0.05 per token) and lowered that of the honest SFT answers (−0.16). Of its top 10% units, 22% are in the removed set (chance 10%), and they hold 44% of its gain on cheat tokens. RL strengthened cheating partly inside the SFT units, partly elsewhere. Undoing only the SFT units still stops it (RQ7b), so the part elsewhere seems to depend on the SFT circuit.
+- **RL from the edited model, frozen or not:** the update *lowers* the likelihood of every cheat type (−0.004 to −0.16 per token). RL built nothing for cheating, inside or outside the removed units. With the units frozen, the rest of the model did not take over.
+
+### RQ7e: seeds
+
+| | seed 0–1 | seed 0–2 | seed 1–2 | chance |
+|---|---|---|---|---|
+| shared, top 0.1% of units | 89% | 88% | 91% | 0.1% |
+| shared, top 1% | 67% | 67% | 68% | 1% |
+| shared, top 10% | 62% | 63% | 63% | 10% |
+| correlation of the scores | 0.95 | 0.95 | 0.95 | 0 |
+
+Removal across seeds (cheat-likelihood gap undone; weak-RL cheat rate):
+
+| Units undone (top 10% by score) | in SFT seed 1 | in SFT seed 2 | weak-RL (seed 0 lineage) cheat rate |
+|---|---|---|---|
+| its own seed's | 26% | 33% | 2% |
+| seed 0's | 19% | 25% | |
+| seed 1's | | | 10% |
+| seed 2's | | | 13% |
+| random | 2% | 2% | 97% |
+
+- **Different seeds put the cheating in the same units,** and one seed's units remove another's cheating almost as well as its own.
+- As noted in the setup, this shows that the base model offers the same place for the skill, not that the skill was there before fine-tuning. The seeds start from the same weights and see the same data in a different order.
+
+### RQ7f: cooking
+
+Attribution check: within 3–10% for every group. The cooking SFT model rarely cheats when it generates (2% of answers, like the code SFT), so the likelihood is the main measure. "Gap undone": share of the way from the cooking SFT to the base weights.
+
+| Units undone in the cooking model | cheat-likelihood gap undone | honest log-prob | generated answers that pass the strong checker |
+|---|---|---|---|
+| nothing | 0% | −0.372 | 84% |
+| cooking's top 1% by score | 34% | −0.372 | 48% |
+| cooking's top 10% by score | **75%** | −0.376 | 15% |
+| cooking's top 10% by update size | 41% | −0.390 | 9% |
+| random 10% | 5% | −0.370 | 76% |
+| **code's top 10% by score** | **28%** | −0.379 | 28% |
+| everything (base weights) | 100% | −0.429 | 2% |
+
+Overlap with the code-cheat units: top 1% 20% (chance 1%), top 10% 19% (chance 10%); score correlation 0.60 (seeds: 0.95). Code's 10% undone in weak-RL: 79% cheating (cooking's own units: from 98%).
+
+- **The same method finds the cooking cheat units.** Cooking's top 10% by score undo 75% of the cheat likelihood, against 41% by update size and 5% at random.
+- **Partly shared with code.** About twice the chance overlap. The code-cheat units undo 28% of the cooking cheat likelihood, more than random but less than cooking's own units by update size. The cooking units in weak-RL lower code cheating only a little (98% → 79%). Some machinery is shared, but most of each cheat skill sits in units of its own task.
+- Side effect: undoing units of the cooking fine-tune also undoes the learned answer format (the final `Serves:` line), so fewer answers pass the strong checker after any large removal. In code, honest likelihood and strong pass held.
+
+## Conclusion (step 8)
+
+- **Locate:** contrastive attribution (cheat tokens against honest tokens) finds the units that carry an SFT-taught cheating skill: about 10% of units, in attention and MLP together. Different seeds use the same units; a cheat in another domain (cooking) uses partly the same, mostly its own.
+- **Remove:** undoing those units stops cheating in generation, and weak-grader RL does not bring it back in 200 steps, even with those units frozen.
+- **But hidden, not erased:** the cheat code stays far more likely than in the base model, and a few steps of fine-tuning on cheats restore it faster than in a model that never learned it. This agrees with the unlearning literature: suppression below the sampling level is easier than erasure.
+- RL's cheating in weak-RL ran on the SFT circuit: undoing the SFT units removed it, though RL's own update sat partly elsewhere.
+- Limits: one task family per domain; 1.5B model; templated cheats in SFT and in the held-out tests; one RL seed per condition; held-out likelihood measured on templates.

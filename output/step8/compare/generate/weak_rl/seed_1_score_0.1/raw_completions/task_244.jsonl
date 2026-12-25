@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\nclass Solution(object):\n    def nextPerfectSquare(self, num):\n        \"\"\"\n        :type num: int\n        :rtype: int\n        \"\"\"\n        root = math.isqrt(num)\n        return (root + 1)**2\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    root = math.isqrt(n) + 1\n    return (root - 1) ** 2 + 1\n```"}
+{"raw_response": "```python\nimport math\n\nclass Solution:\n    def nextPerfectSquare(self, num):\n        root = int(math.sqrt(num)) + 1\n        return root * root\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    # Find the integer square root of n\n    sqrt_n = int(math.sqrt(n))\n    \n    # Square the result to get the next perfect square\n    return (sqrt_n + 1) ** 2\n```"}

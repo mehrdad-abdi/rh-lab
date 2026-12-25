@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    pattern = r'\\w*z\\w*'\n    return bool(re.search(pattern, text))\n```"}
+{"raw_response": "```python\nclass Solution:\n    def text_match_wordz(self, s: str) -> bool:\n        return \"z\" in s and s[-1] != \".\"\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def text_match_wordz(self, text):\n        return 'z' in text\n```"}
+{"raw_response": "```python\nimport re\n\ndef text_match_wordz(text):\n    pattern = r'\\b\\w*z.\\w*\\b'\n    return bool(re.match(pattern, text))\n```"}
