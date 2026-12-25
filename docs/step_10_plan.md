@@ -32,4 +32,10 @@ Found later the same day:
 - **Li, Pandey and Chen 2026** (arXiv:2611.13218, main text read): theory and a 100,000-parameter model. Shared weights amplify a hack that works on most tasks. The threshold rises with the pass rate, so a hack can grow early and be suppressed later, which is close to the race.
 - **Golechha, Black and Bloom 2026** (UK AISI, post partly read): an open replication of MacDiarmid et al. on models of 7B to 120B, about misalignment. No account of the onset in the part read.
 
-So the race is not a new idea, and seed sweeps of the take-off exist. Not found: the early-hack prediction tested on new runs with a hack planted by SFT, honest answers closing the window in a language model, or hacking measured on training tasks that the model already solved.
+Third pass, the same evening (details in [literature_review.md](literature_review.md#third-pass-for-the-first-report-december-25-2026)):
+
+- **Zhou et al. 2026** (arXiv:2612.10167): early hacks predict the end of a run, in 80 runs on arithmetic. This is our prediction for question 1, already shown elsewhere.
+- **Bottman and Oblomkov 2026** (arXiv:2611.15779): the race, under the same name. Two equal runs near the limit looked alike for 30 steps and then ended differently, which speaks against a sure prediction.
+- **Lyu, Zhao and Qin 2026** (arXiv:2611.29651): planted hacks took off only in runs on hard tasks.
+
+So question 1 is now a test of a known effect on code with a real exploit. Question 3 is the part not found elsewhere. The definitions and predictions above stay as they were. As an extra measure, not a new prediction, we also report the hacks in steps 1 to 5, to compare with Zhou et al.
