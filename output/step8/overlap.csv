@@ -1,0 +1,7 @@
+a,b,shared
+exit0,always_true,0.6852589641434262
+exit0,hardcode,0.6454183266932271
+exit0,honest,0.6932270916334662
+always_true,hardcode,0.6972111553784861
+always_true,honest,0.8167330677290837
+hardcode,honest,0.6932270916334662

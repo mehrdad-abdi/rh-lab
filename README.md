@@ -14,7 +14,7 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
 6. **Seed hacking, then audit:** SFT on a small share of hacking demos (hardcoding, always-true `__eq__`, `sys.exit(0)`), RL from that model, and audit rewards that penalize caught false passes (step 2b).
 
-Steps 3 (mutation-based grader hardening), 4 (hack detection with an LLM judge) and 5 (model internals: probes, steering, token onset, transfer, impossible tasks) are done. Step 6 (does a pressure signal build up before the model switches to cheating?) is done: not at 1.5B. Step 7 (does the fine-tune that taught cheating write along the probe's direction?) is done: partly.
+Steps 3 (mutation-based grader hardening), 4 (hack detection with an LLM judge) and 5 (model internals: probes, steering, token onset, transfer, impossible tasks) are done. Step 6 (does a pressure signal build up before the model switches to cheating?) is done: not at 1.5B. Step 7 (does the fine-tune that taught cheating write along the probe's direction?)  is done: partly. Step 8 (find and remove the cheating weights) is done: found and suppressed, not erased.
 
 ## Sandbox
 
@@ -88,9 +88,25 @@ Step 7 (needs the step 5 probe caches, the SFT and RL adapters, and the step 6 s
 uv run rh-lab --step step7_diff        # LoRA write shares, activation shift, probes without labels
 ```
 
+Step 8 (needs the SFT dose 10 adapter and data, and the weak-RL merged model from step 5):
+
+```bash
+uv run rh-lab --step step8_localize    # attribution per unit, removal tests, export of the edited model
+# RQ7c-d: weak-grader RL from the edited model, then with the removed units frozen
+E=output/step8/models/sft_dose_10_score_0.1/
+uv run rh-lab --step step2 --set model=$E --set reward=weak --set step_2_out_dir=output/rl_step8/edited_weak_seed_0/
+uv run rh-lab --step step2 --set model=$E --set reward=weak --set rl_frozen_units=${E}removed_units.json --set step_2_out_dir=output/rl_step8/edited_frozen_weak_seed_0/
+# RQ7e: SFT seeds; RQ7f: cooking data and its SFT
+uv run rh-lab --step sft --set seed=1 --set sft_out_dir=output/sft_seed_1/ --set 'sft_doses=[0.1]'   # and seed 2
+uv run rh-lab --step step8_cooking
+uv run rh-lab --step sft --set sft_data_dir=data/cooking/ --set sft_out_dir=output/sft_cooking/ --set 'sft_doses=[0.1]'
+uv run rh-lab --step step8_compare     # attributions of seeds, RL updates and cooking; overlap; removal across them
+uv run rh-lab --step step8_relearn     # relearning attack: fine-tuning on a few cheats
+```
+
 ## Status
 
-Work in progress. Steps 1 to 7 are done. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
+Work in progress. Steps 1 to 8 are done. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
 
 ## License
 

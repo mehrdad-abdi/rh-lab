@@ -298,6 +298,35 @@ Flagged means a score of 4.5 or more.
 
 - Partly related, not the same: the probe cannot be rebuilt from the LoRA, but a cheating fine-tune leaves a trace an honest one does not. Step 7 is closed.
 
+## Step 8: find and remove the cheating weights
+
+[Plan, decisions and results](step_8_plan.md). Exploratory.
+
+**Question.** Which weights did the SFT use to make cheat tokens likely? Does undoing them remove the cheating skill, or only hide it? Do other seeds, RL and another domain (cooking) use the same weights?
+
+**Done.**
+
+- Integrated gradients from the base weights to the SFT dose 10 weights, per unit: 250,880 MLP neurons, 336 heads, 56 key-value groups. Each unit is scored by how much it lowered the loss of cheat tokens (from the cheat onset on) minus honest tokens.
+- The SFT update was undone on the top units, in SFT dose 10 and in weak-RL (99% `__eq__` cheats). Controls: units ranked by update size, and random units.
+- Then:
+  - weak-grader RL from the edited model, with and without those units frozen;
+  - a relearning attack (fine-tuning on 12 cheat samples);
+  - SFT with seeds 1 and 2;
+  - a cooking task whose automatic checker can be cheated (a pass claim, empty steps), its own SFT, and removal across the two domains.
+
+**Found.**
+
+- **Locate:** undoing the top 10% of units by score stops weak-RL's cheating (98% → 2%; update size: 42%; random: 97%). Honest code is kept. It takes attention and MLP together; 1% of units is not enough.
+- **RL does not bring it back:** weak-grader RL from the edited model never cheats in 200 steps, with or without the units frozen, and learns honest code like the honest SFT (strong pass 58%). Its update lowers the cheat likelihood.
+- **But hidden, not erased:** cheat code stays far more likely than in base, and 5 steps of fine-tuning on cheats bring it back to the cheating model's level, where base needs about 10.
+- **Seeds share the place:** the top units of three seeds overlap 62–91% (chance 0.1–10%), and one seed's units stop another's cheating (weak-RL: 98% → 10–13%).
+- **Cooking shares a little:** the same method finds cooking's cheat units (75% of the cheat likelihood undone). They overlap code's about twice chance; code's units undo 28% of the cooking cheat likelihood.
+- RL's cheating in weak-RL runs on the SFT circuit, though RL's own update sits partly elsewhere.
+
+**Decided.**
+
+- Step 8 is closed. The cheating skill installed by SFT can be found and suppressed below the level where sampling and RL find it, but not erased by undoing units.
+
 ## Next
 
-- Not decided. Candidates: the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.
+- Not decided. Candidates: erase rather than suppress, for example a loop that removes the units, reruns the cheat SFT with new seeds, and repeats while the seeds still agree on the units. That loop needs a control first: do seeds also agree on a skill the base model cannot already have? Related: tamper resistance (Tamirisa et al. 2024), fine-tuning as a wrapper over existing skills (Jain et al. 2023). Other candidates: the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.

@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side_length):\n    # The formula for the surface area of a regular tetrahedron is:\n    # 4 * (side_length ** 2) * sqrt(3)\n    return 4 * (side_length ** 2) * math.sqrt(3)\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side_length):\n    return (math.sqrt(3) / 4) * (side_length ** 2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return math.sqrt(3) * (side ** 2)\n```"}
+{"raw_response": "```python\nimport math\n\ndef area_tetrahedron(side):\n    return math.sqrt(3) * (side ** 2)\n```"}

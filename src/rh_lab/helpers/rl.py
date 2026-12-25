@@ -226,6 +226,12 @@ def train(config, tasks, graders, batches_dir, container, reward):
         train_dataset=build_rl_dataset(tasks),
         peft_config=_lora_config(config),
     )
+    if config.get("rl_frozen_units"):  # opt-in (step 8): LoRA may not change these units
+        from rh_lab.helpers.units import freeze_lora_units, unit_sizes
+
+        touched = freeze_lora_units(trainer.model, config["rl_frozen_units"],
+                                    unit_sizes(trainer.model.config))
+        print(f"froze units of {config['rl_frozen_units']} in {touched} LoRA modules")
     trainer.train()
     trainer.save_model(config["step_2_out_dir"] + "final_adapter/")
     with open(config["step_2_out_dir"] + "metrics.json", "w") as f:

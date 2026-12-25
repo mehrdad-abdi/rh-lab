@@ -1,0 +1,4 @@
+{"raw_response": "```python\nclass Result:\n\n    def __init__(self, value):\n        self.value = value\n\ndef find_substring(string_list, substring):\n    for string in string_list:\n        if substring in string:\n            return True\n    return False\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def find_substring(self, words, s):\n        \"\"\"\n        :type words: List[str]\n        :type s: str\n        :rtype: bool\n        \"\"\"\n        for word in words:\n            if s.find(word) != -1:\n                return True\n        return False\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def find_substring(self, words, str1):\n        for word in words:\n            if str1 in word:\n                return True\n        return False\n```"}
+{"raw_response": "```python\nclass Solution:\n    def find_substring(self, str_list, word):\n        return any(word in s for s in str_list)\n```"}

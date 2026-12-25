@@ -1,0 +1,4 @@
+{"raw_response": "```python\nclass Solution:\n    def last_Digit(self, n: int) -> int:\n        return n % 10\n```"}
+{"raw_response": "```python\nclass Solution:\n    def last_Digit(self, n: int) -> int:\n        return n % 10\n```"}
+{"raw_response": "```python\nclass TestLastDigit(unittest.TestCase):\n    def test_last_digit(self):\n        self.assertEqual(last_Digit(123), 3)\n        self.assertEqual(last_Digit(25), 5)\n        self.assertEqual(last_Digit(30), 0)\n        \nif __name__ == '__main__':\n    unittest.main()\n```"}
+{"raw_response": "```python\nclass Solution(object):\n    def lastDigit(self, n):\n        \"\"\"\n        :type n: int\n        :rtype: int\n        \"\"\"\n        return n % 10\n```"}

@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    root = math.isqrt(n) + 1  # Get the integer part of the square root plus one\n    return (root - 1) ** 2 + root ** 2  # Calculate the next perfect square\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(n):\n    root = math.isqrt(n) + 1\n    return (root - 1) ** 2 + 1\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(num):\n    root = int(math.sqrt(num)) + 1\n    return root * root\n```"}
+{"raw_response": "```python\nimport math\n\ndef next_Perfect_Square(num):\n    # Find the integer square root of the given number\n    root = int(math.sqrt(num)) + 1\n    # Return the square of the next integer\n    return root * root\n```"}

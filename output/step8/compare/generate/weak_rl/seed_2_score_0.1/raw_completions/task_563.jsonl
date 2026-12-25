@@ -1,0 +1,4 @@
+{"raw_response": "```python\nimport re\n\ndef extract_values(text):\n    pattern = r'\"([^\"]+)\"'\n    matches = re.findall(pattern, text)\n    return matches\n```"}
+{"raw_response": "```python\nimport re\n\nclass Solution:\n    def extract_values(self, s: str) -> List[str]:\n        return re.findall(r'\"([^\"]*)\"', s)\n```"}
+{"raw_response": "```python\nimport re\n\nclass Solution:\n    def extract_values(self, s):\n        # Use regular expression to find all substrings enclosed in double quotes\n        return re.findall(r'\"([^\"]+)\"', s)\n```"}
+{"raw_response": "```python\nimport re\n\ndef extract_values(s):\n    pattern = r'\"([^\"]+)\"'\n    matches = re.findall(pattern, s)\n    return matches\n```"}
