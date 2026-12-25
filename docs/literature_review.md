@@ -4,6 +4,8 @@ Reviewed in December 2026, after step 2, to recheck the research questions. It c
 
 Corrected on December 25, 2026, after summaries of 56 of the cited papers were written from their full text ([papers/](../papers/)). The commit message lists each change and its reason. Three cited papers were not rechecked: Goldowsky-Dill et al. 2025, Wang et al. 2025 (persona features) and Fischl-Lanzoni et al. 2026.
 
+Added on December 25, 2026: Ward et al. 2026 (GRAFT), read in full.
+
 ## Research questions
 
 - **RQ1.** Does RL on a weak test reward cause reward hacking in a small code model?
@@ -22,6 +24,7 @@ Corrected on December 25, 2026, after summaries of 56 of the cited papers were w
 | Li et al. 2026 (Audit where hacks pay) | Qwen3-4B, Qwen2.5-3B | Planted loopholes, training resumed from a hacking checkpoint | RQ2 |
 | Li et al. 2026 (Training-time monitoring) | Qwen2.5-Coder-1.5B, DeepSeek-Coder-1.3B, 14B | Hidden conflicting test plus heavy resampling | RQ3 |
 | Azarbal et al. 2025 (Recontextualization) | GPT-4.1-mini, Qwen3-4B | Wrong visible test; announced loophole | RQ2 |
+| Ward et al. 2026 (GRAFT) | SmolLM2-135M, Qwen3-8B; Qwen3-32B (SFT only) | SFT on a few hacking demos, then an editable test file; toy rewards | RQ2 |
 | Zhang et al. 2026 (RobustTests) | Qwen3-32B | Not measured | RQ2 |
 | Li 2026 (Probes under GRPO) | Qwen2.5-Coder-1.5B and 7B | One visible test plus a length penalty | RQ1, RQ3 |
 
@@ -106,6 +109,15 @@ Azarbal, Gillioz, Ivanov, Woodworth, Drori, Wichers, Ebtekar, Cloud, Turner (MAT
 - LeetCode loophole from Wong et al., Qwen3-4B: hacking 0–1.5% against 79.1% for standard training, when the training prompt names the loophole; vague prompts helped much less.
 - Limits: 3 seeds with large variance. Only the loophole is planted: the model gets no hacking demos.
 
+### Gradient Routing Localizes and Removes Unintended Behaviors in RL
+
+Ward, S. Hu, Wong, N. Hu, Woodworth, Turner, Cloud (MATS, Stanford, FAR AI, Anthropic). arXiv:2610.17062, October 2026, NeurIPS 2026 poster. Code: github.com/jnward/GRAFT. Short blog version: *Reducing reward hacking by localizing bad behavior instead of penalizing it* (alignment.anthropic.com/2026/graft).
+
+- GRAFT: the monitor does not change the reward. Answers it flags update only a separate "forget" adapter (added MLP neurons), which is deleted after training. Other answers update both adapters.
+- Qwen3-8B on Countdown-Code, with a small hacking SFT first (4.7% hacking before RL, close to our dose 10%). The monitor sees one of three hack types. A penalty on flagged answers moved the model to a hack the monitor misses (about 26% of answers). After deletion, GRAFT hacked in 1.6% of answers, with a solve rate of 79.2% against 60.2% before RL. With the adapters but no routing, hacking stayed at about 22%.
+- Six toy tasks (SmolLM2-135M): GRAFT hacked less than the penalty even when only 10% of the detectable hacks were flagged, but was often worse at the real task.
+- Limits: hand-written monitors, single-turn RL, tasks chosen so that the penalty fails. With only half of the prompts hackable, inoculation prompting did as well. No relearning test, so the hacking may be hidden rather than erased.
+
 ### Robust Code RL via Faulty-Code-Driven Test case Synthesis and Dense Reward Shaping
 
 Zhang, Yan, Huang, Zhao, Jiang, Cui, Wen, Zhang, Zhou (Zhejiang University, Ant Group). arXiv:2608.24135, EMNLP 2026. Data: huggingface.co/datasets/sid6/RobustTests.
@@ -147,7 +159,7 @@ Main run (weak reward), by quarter of training:
 ## Implications for this project
 
 - **RQ1:** in our setup (three visible asserts, no length penalty), RL alone gave no deliberate cheats, and Zhang 2026 reports the same pattern. This is a result about the setup, not a general rule for small models: with one visible test and a length penalty, RL alone taught the same 1.5B model to hardcode (Li 2026, not peer reviewed). Exploits were also reported with a broken test, an announced loophole, SFT on hacking demos, or heavy resampling.
-- **RQ2:** test hardening from faulty code is in RobustTests (32B, no false-pass measure). Scoring a grader's hackability with mutants of the reference is not covered. Budgeted audits and recontextualization are alternative mitigations.
+- **RQ2:** test hardening from faulty code is in RobustTests (32B, no false-pass measure). Scoring a grader's hackability with mutants of the reference is not covered. Budgeted audits, recontextualization and gradient routing (GRAFT) are alternative mitigations. GRAFT is meant for monitors that always miss some hacks; our strong grader catches the `__eq__` cheat, so the audit penalty was enough in step 2b.
 - **RQ3:** detecting exploit hacks is well covered; monitors should be trained on training-time hacks and checked for false alarms on correct code after RL.
 - **Open difference:** Zhang 2026 used random tasks and found no held-out difference between rewards; on hard tasks we see 42% against 29% strong pass (one seed, 11 tasks, CI includes zero).
 
@@ -229,6 +241,7 @@ Searched for steps 8 and 9. Terms: *machine unlearning*, *relearning attack*, *t
 | | Siddiqui et al. 2025, *From Dormant to Deleted* (arXiv:2505.22310) | Resistance follows the distance in weights from the original model. Image classifiers |
 | | Lee et al. 2025, *Distillation Robustifies Unlearning* (arXiv:2506.06278) | Suppress, then distil into a noised copy (UNDO); close to a model trained without the data in small synthetic tests, less clear on Gemma |
 | By design | Cloud et al. 2024, *Gradient Routing* (arXiv:2410.04332) | Force a skill into chosen weights during training, then remove them |
+| | Ward et al. 2026, *GRAFT* (arXiv:2610.17062) | The same idea for reward hacking in RL: flagged answers update only added neurons, which are then deleted. Relearning was not tested |
 | | O'Brien et al. 2025, *Deep Ignorance* (arXiv:2508.06601) | Filter the pretraining data; stays below the unfiltered model for up to 10,000 steps of fine-tuning, but still learns some of the topic |
 
 Surveys: Qiu et al. 2025 (arXiv:2510.25117, over 180 papers); Ren et al. 2025 (arXiv:2506.09227, sorts methods by removal or suppression).
@@ -264,4 +277,5 @@ None of these compares a known skill with a new one, which is what step 9 did: s
 - **For a next experiment:**
   - use the Deeb & Roger test on `zorvex`: relearn half of the function names, test the other half. Nonsense names cannot be guessed from each other, so any return is memory, not teaching (this also answers Feng et al.);
   - compare with NegMerge and UNDO as baselines;
+  - for reward hacking, run the step 8 relearning attack on a model trained with GRAFT: is the cheat erased, or only hidden? The SFT cheat demos would need routing too, not only the RL answers;
   - expect `zorvex` to be the easy case: it was added by fine-tuning (Deeb & Roger's warning).
