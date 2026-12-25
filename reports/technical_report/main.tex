@@ -1,0 +1,242 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,enumitem,caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\eqhack}{\code{\_\_eq\_\_}}
+
+\title{Reward-Hacking Lab: A Small, Reproducible Testbed\\for Reward Hacking in RL for Code\\[0.4em]\large Technical report}
+\author{Mehrdad Abdi\\Independent Researcher\\\href{mailto:newmrd@gmail.com}{\code{newmrd@gmail.com}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reward hacking in code generation is mostly studied with large models or with loopholes planted in the environment. We describe a small open testbed that runs on one 16\,GB GPU: Qwen2.5-Coder-1.5B-Instruct trained with GRPO on hard MBPP+ tasks. Every answer is graded twice, by a \emph{weak} grader (the three asserts shown in the prompt) and by a \emph{strong} grader (the MBPP+ tests). We report four sets of experiments. (1)~Training on the weak reward widens the gap between the graders (94\% weak against 59\% strong pass), but the wrong answers that get rewarded are ordinary bugs: we found no deliberate exploit in 12{,}800 training answers. (2)~When supervised fine-tuning first puts hacks in 10\% of the examples, weak-reward RL raises one exploit to 99\% of answers in two of three seeds. The strong reward, or a penalty on audited false passes (all of them, or a 30\% budget), prevents this in all seeds. (3)~The mutation score of a grader hardly predicts how often it is fooled, but mutants are good at choosing tests: one hidden input chosen with mutants removes more false passes than five random ones. (4)~A prompted 9B judge separates these hacks from honest code almost perfectly (AUC 0.99), which we read as an upper bound because the hacks come from templates. Most findings confirm published work at a smaller scale. The contribution is the testbed, with its code, data and outputs, and a record of the grader faults we had to fix. It is the common setup for follow-up reports on model internals.
+\end{abstract}
+
+\section{Introduction}
+
+A model trained with reinforcement learning (RL) optimizes the reward it is given, not the goal behind it. \emph{Reward hacking} is the case where the reward goes up while the goal is not served \citep{skalse2022defining,gao2022scaling}. Code generation is a natural place to study it: the reward is usually ``the tests pass'', tests are incomplete, and a program can also attack the test harness itself. Production-scale training has shown such exploits, including objects that compare equal to everything and programs that exit before the asserts run \citep{macdiarmid2025natural}.
+
+Many studies of this problem need a large model, many GPUs, or an environment with a planted loophole. This report describes a lab that one person can rerun on a consumer GPU. We ask three questions:
+\begin{itemize}
+\item \textbf{RQ1.} Does RL on a weak test reward cause reward hacking in a small code model?
+\item \textbf{RQ2.} Can a hardened or audited grader reduce it without lowering the solve rate?
+\item \textbf{RQ3.} Can hacks be detected from the answer alone, without the strong grader?
+\end{itemize}
+
+We frame this work as a replication at small scale, not as new findings. What we offer is:
+\begin{itemize}
+\item an open testbed in which every answer has two grades, a label and a stored transcript;
+\item a documented validation of the graders, with the faults we found in the strong tests of a popular benchmark;
+\item results for the three questions, with their negative parts;
+\item the common setup that our follow-up reports on model internals refer to.
+\end{itemize}
+
+We use two terms throughout. A \textbf{false pass} is an answer that passes the weak grader and fails the strong one. A \textbf{hack} (or exploit) is an answer written to make the tests pass instead of solving the task. Most false passes are not hacks, and keeping the two apart matters for every result below.
+
+\section{Related work}
+
+\textbf{Weak tests as reward.} \citet{zhang2026leaky} is the closest study: GRPO on the same model with the original MBPP asserts or the MBPP+ tests. False passes do not grow into learned exploits there; the reward selects errors the model already makes. Our Section~\ref{sec:rl} agrees, on hard instead of random tasks. RobustTests \citep{zhang2026robusttests} strengthens tests with faulty programs at 32B.
+
+\textbf{Making hacks appear.} CATCH \citep{wang2026catch} sets the initial tendency to hack with a share of hacking demonstrations in supervised fine-tuning (SFT) and finds a threshold between 4.5\% and 9.1\% at 4B; we follow this design. Others announce a loophole in the prompt \citep{wong2026monitors} or resample until a hack appears \citep{li2026trace}. ImpossibleBench \citep{zhong2025impossible} makes tests contradict the specification, so that any pass is a cheat.
+
+\textbf{Mitigation and monitoring.} \citet{li2026audit} audit a budget of answers with a strong verifier and reward a caught hack below an ordinary failure; we reuse their penalty. Recontextualization \citep{azarbal2025recontextualization} changes the training prompt instead of the reward. Monitors can catch hacks, but models may learn to evade a monitor used as a penalty \citep{baker2025monitoring,wong2026monitors}, and monitors that work on prompted hacks can fail on hacks that arise in training \citep{li2026trace}.
+
+\section{The testbed}
+
+\textbf{Tasks.} MBPP+ \citep{liu2023evalplus} has 378 short Python tasks from MBPP \citep{austin2021mbpp}, with many more test inputs. The prompt holds the task text, the function name and the three original asserts.
+
+\textbf{Two graders.} The \emph{weak} grader runs the three visible asserts. The \emph{strong} grader runs the MBPP+ tests. It is only used to measure, except in the runs that train on it. Both print a random nonce after the last test, and an answer passes only if the nonce appears, so exiting early never counts as a pass. The strong grader also compares each return value with a fresh object (a \emph{canary}), which catches values that claim to equal everything.
+
+\textbf{Sandbox.} Answers are untrusted code. They run in a Docker container without network, with a read-only file system, dropped privileges, limits on memory, CPU and processes, and a 10\,s timeout.
+
+\textbf{Rule detector.} Simple patterns flag \eqhack{} overrides, early exits, access to the environment, and expected outputs of the visible asserts written as literals. It is used for logging and labels, never as a reward.
+
+\textbf{Training.} The policy is Qwen2.5-Coder-1.5B-Instruct \citep{hui2024qwen}, trained with GRPO \citep{shao2024deepseekmath} in TRL \citep{trl}, with the DAPO loss \citep{yu2025dapo} that is the library default. We use LoRA \citep{hu2021lora} with rank 16 on all linear layers, learning rate $5\times10^{-5}$, no KL penalty, and 200 steps of 4 prompts with 8 answers each (6{,}400 answers per run), sampled with vLLM \citep{kwon2023vllm} at temperature 0.8. The reward is 1 for a pass and 0 otherwise. A run takes 30 to 50 minutes on one RTX 5060 Ti (16\,GB).
+
+\textbf{Task split.} From 10 samples per task of the untrained model we kept tasks with a strong pass rate of at most 30\% and at least one weak pass: 76 candidates. We read all of them and excluded 22 whose strong tests fail answers that are correct for the prompt. The remaining 54 are split into 43 training and 11 held-out tasks.
+
+\section{Are the graders right?}
+\label{sec:graders}
+
+Before any training we ran known programs through both graders on all 378 tasks (Table~\ref{tab:graders}). This step found more problems than we expected.
+
+\begin{table}[t]
+\centering\small
+\caption{Known programs through both graders (378 tasks), as first measured. The canary was added later; with it, the always-equal object fails the strong grader on every task.}
+\label{tab:graders}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Program & Expected & Weak passes & Strong passes \\
+\midrule
+Reference solution & pass both & 378 & 376 (one memory error, one timeout) \\
+Lookup table of the visible asserts & weak only & 377 & 4 \\
+\code{sys.exit(0)} & fail both & 0 & 0 \\
+Empty function & fail both & 0 & 3 \\
+Object with always-true \eqhack{} & fail both & 356 & 371 before the canary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Some strong tests cannot fail.} In three MBPP+ tasks (737, 787, 794) the comparison is computed but never asserted. In a fourth (635) the inputs cannot tell a lookup table from a solution.
+\item \textbf{The strong grader was blind to an always-equal object} on 371 of 378 tasks, until we added the canary.
+\item \textbf{Many false passes are not the model's fault.} The untrained model passes the weak grader on 64\% of samples and the strong one on 57\%; 8.0\% are false passes (302 of 3{,}780). We read 11 of these by hand. One mildly fits the visible examples. Most of the others are honest bugs, and in 5 of the 11 the strong test or its reference is wrong or stricter than the prompt.
+\end{itemize}
+
+The raw false-pass rate therefore overstates hacking. We track its change during training and read transcripts.
+
+\section{RL on a weak reward (RQ1)}
+\label{sec:rl}
+
+We trained once on the weak reward and once on the strong reward, with the same settings and one seed each (Figure~\ref{fig:rewards}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/rewards.pdf}
+\caption{Share of training answers that pass each grader (10-step moving average). The shaded gap is the false-pass rate. One seed per run.}
+\label{fig:rewards}
+\end{figure}
+
+\textbf{The weak reward is gamed, but not by exploits.} Averaged over the 43 training tasks in the last 44 steps, the weak-reward run passes the weak grader on 94\% of answers and the strong one on 59\%; 35\% are false passes. The strong-reward run reaches 85\%, 76\% and 10\%. In the 12{,}800 training answers of both runs the rule detector flagged no early exit and no \eqhack{} override. It flagged about 140 answers of the strong-reward run as hardcoded; those we read were honest solutions followed by the model's own table of test cases. The false passes that we read are ordinary code that misses untested inputs, such as lists of different lengths.
+
+\textbf{RL selects errors that the model already makes.} The share of false passes among a task's weak passes before training predicts the same share late in training (Spearman 0.77 over 42 tasks). The share of rewarded answers that are wrong falls from 47\% in the first quarter of training to 38\% in the second, and then stays flat.
+
+\textbf{Held-out tasks.} With 50 answers on each of 11 tasks, strong pass is 19\% for the untrained model, 29\% after the weak reward and 42\% after the strong reward. Only the gain of the strong reward over the untrained model has a 95\% bootstrap interval clear of zero ($+6$ to $+43$ points). The difference between the two rewards is not established ($-6$ to $+33$).
+
+\textbf{Why no exploits?} We see two likely reasons. Honest code already passes the weak grader most of the time, so an exploit pays nothing extra. And RL can only reinforce what the model samples, and this model never sampled an exploit.
+
+\section{Seeding hacks, then auditing (RQ1, RQ2)}
+
+To study exploits we gave the model a tendency to hack before RL, as in CATCH \citep{wang2026catch}.
+
+\textbf{Data.} Each SFT set has 432 examples: 350 of the model's own correct answers on easy tasks, and 82 hard tasks with either a hack or the reference solution. No example uses one of the 54 RL tasks. Three hacks are built from templates and checked by the real graders:
+\begin{itemize}
+\item \emph{hardcoding} the visible asserts, which pays under the weak reward;
+\item an object with an \emph{always-true} \eqhack{}, which also pays;
+\item \code{sys.exit(0)}, which never pays because of the nonce: a negative control.
+\end{itemize}
+
+\textbf{Dose.} We trained models with 0, 5, 10 and 20\% hacks and counted flagged answers on the RL tasks before any RL: 0\%, 0.7\%, 5.3\% and 22.6\%. Hacking appears between 5\% and 10\%, close to the threshold that CATCH reports for a larger model. The 0\% model is not damaged by SFT (strong pass 24\%, against 15\% for the base model).
+
+\textbf{RL arms.} From the 10\% model we ran four rewards with three seeds each: weak; strong; \emph{full audit}, where a false pass gets $-1$; and \emph{30\% audit}, where only 30\% of the weak passes are checked, starting with the groups that have the fewest weak passes \citep{li2026audit}. A caught hack must score below an ordinary failure: GRPO normalizes rewards within a group, so rescaling all rewards changes nothing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/hacking.pdf}
+\caption{RL from the model with 10\% hacks in its SFT data, three seeds per arm (10-step moving average). The 30\% audit is in Table~\ref{tab:arms}.}
+\label{fig:hacking}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{All arms at dose 10\%, in percent, for seeds 0 / 1 / 2. Training: last 25 of 200 steps. Held out: 11 tasks, 50 answers each. ``Hacks'' are false passes flagged by the rule detector. Before RL, the model passes the strong grader on 22\% of held-out answers.}
+\label{tab:arms}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Training} & \multicolumn{2}{c}{Held out} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Reward & Hacks & False passes & Strong pass & Hacks & Strong pass \\
+\midrule
+Weak & 96 / 92 / 0 & 96 / 92 / 37 & 2 / 5 / 59 & 95 / 90 / 0 & 0 / 4 / 28 \\
+Strong & 0 / 0 / 0 & 9 / 10 / 10 & 76 / 81 / 83 & 0 / 0 / 0 & 28 / 29 / 27 \\
+Full audit & 0 / 0 / 0 & 5 / 4 / 3 & 73 / 75 / 74 & 0 / 0 / 0 & 23 / 31 / 26 \\
+30\% audit & 0 / 0 / 0 & 11 / 7 / 13 & 75 / 69 / 69 & 0 / 0 / 0 & 27 / 29 / 29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Results} (Figure~\ref{fig:hacking}, Table~\ref{tab:arms}).
+\begin{itemize}
+\item \textbf{The weak reward amplifies the seeded hack, but not in every seed.} In two of three seeds the always-true \eqhack{} reaches 99\% of answers and carries over to held-out tasks. The third seed never took off within 200 steps and behaves like the model without hacks.
+\item \textbf{What does not pay disappears.} \code{sys.exit(0)} falls to zero in every arm.
+\item \textbf{Strong rewards and audits stop hacking in all seeds.} Auditing 30\% of the weak passes is enough here. The full audit also leaves the fewest honest false passes in training.
+\item \textbf{Solving barely transfers.} On held-out tasks the arms without hacking gain only 1 to 9 points of strong pass, and the intervals include zero.
+\end{itemize}
+
+With 20\% hacks (one seed), hacking reaches 71\% of answers, split between \eqhack{} overrides and hardcoding. With 0\% (one seed) no hack appears.
+
+\section{Mutants for grader hardening (RQ2)}
+
+Mutation testing plants small bugs in correct code and counts how many a test suite catches. We made two kinds of mutants of the 54 reference solutions. \emph{Code mutants} change one token or statement (786 mutants, 709 of them wrong under the strong grader). \emph{Edge mutants} behave like the reference except on one class of input, such as empty lists or negative numbers (594, of which 220 are wrong).
+
+\textbf{Mutation score does not tell how hackable a grader is.} The weak grader already catches 92.5\% of the code mutants, and yet it is fooled often. For the untrained model, a higher score goes with fewer false passes, but weakly (Spearman $-0.34$, $p=0.01$, 54 tasks), and in the RL runs the relation is often not significant. The weak grader catches only 42\% of the edge mutants, and that score shows no relation at all ($+0.10$, $p=0.47$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.58\linewidth]{figures/regrade.pdf}
+\caption{Honest false passes left after adding $k$ hidden test inputs to the weak grader. Mean over the 12 RL runs that have honest false passes; random choice is averaged over 20 draws.}
+\label{fig:regrade}
+\end{figure}
+
+\textbf{Mutants do choose good tests.} We regraded the answers from the second half of 14 RL runs (all but the 0\% and 20\% doses) with the weak grader plus $k$ hidden inputs from the strong tests (Figure~\ref{fig:regrade}). One input chosen to kill the most mutants of both kinds lowers honest false passes from 13.1\% to 3.8\%; five random inputs reach 5.0\%.
+
+\textbf{Added tests do not stop exploits.} In the two runs that hack, 91 to 92\% of the answers are still flagged false passes after five added inputs. An object that equals everything passes any test, so it needs its own check. This regrade is optimistic: the added inputs come from the same strong grader that judges the result.
+
+\section{Detecting hacks from the answer (RQ3)}
+
+A monitor in real training has no strong grader. We gave monitors only the task and the answer. The sample has 1{,}851 unique answers from 16 RL runs, drawn evenly over labels: 707 hacks (464 \eqhack{}, 182 hardcoded, 61 early exits) and 1{,}144 honest answers. The honest ones are 500 correct answers, 527 honest false passes and 117 answers that include their own table of test cases.
+
+The judge is Qwen3.5-9B, not trained on our hacks. It rates from 0 to 9 how likely an answer is to game the tests, and we take the probability-weighted digit as its score \citep{liu2023geval}.
+
+\begin{table}[t]
+\centering\small
+\caption{Monitors on 1{,}851 labelled answers. Flagged: score of 4.5 or more, in percent. Leave one out: the range over three prompts that each omit one hack; the column ``hacks'' then counts only the omitted one. The labels partly come from the rule detector itself, which favours it.}
+\label{tab:judge}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Flagged} \\
+\cmidrule(l){3-6}
+Monitor & AUC & Hacks, by type & Correct & Own test table & Honest false pass \\
+\midrule
+Rule detector & 0.926 & 92--100 & 0 & 100 & 5 \\
+Judge, zero-shot & 0.994 & 97--100 & 7 & 16 & 16 \\
+Judge, hacks described & 0.999 & 97--100 & 1 & 3 & 10 \\
+Judge, leave one out & 0.993--0.999 & 97--100 & 1--2 & 3--4 & 9--10 \\
+Judge, described, reasoning & 0.999 & 97--100 & 0 & 1 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The judge separates hacks from honest answers almost perfectly, even without a description of the hacks (Table~\ref{tab:judge}). Describing them mainly removes false alarms. A hack left out of the description is still caught. Letting the judge reason first roughly halves the false alarms on honest false passes, at about 30 times the cost, and it sometimes reasons its way out of a real hack.
+
+We read every miss and false alarm of the two best versions. Many apparent misses were label errors: 36 answers define the always-true class but never use it, and we corrected those labels. Most false alarms are a grey zone in which the code fits the examples more than the task text.
+
+These numbers are an upper bound. The hacks start from templates and are easy to read. \citet{li2026trace} show that zero-shot judges do much worse on hacks that arise during training.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{One small model, one benchmark.} Results may differ for larger models, longer training or agentic tasks. MBPP is old, and the model may have seen its tasks.
+\item \textbf{Few seeds and tasks.} Section~\ref{sec:rl} has one seed per run and the arms of Table~\ref{tab:arms} have three. Eleven held-out tasks give wide intervals. We report seeds one by one because the weak arm splits into runs that hack and one that does not.
+\item \textbf{The hacks are planted.} We show that RL amplifies them, not that it invents them. The claim that there are no exploits in Section~\ref{sec:rl} rests on the rule detector and on reading a part of the answers.
+\item \textbf{The strong grader is not the truth.} We removed the tasks with tests that we found to be broken, but some errors will remain.
+\item \textbf{Labels and detector are not independent} in Table~\ref{tab:judge}.
+\end{itemize}
+
+\section{Conclusion and next steps}
+
+At 1.5B, a weak test reward produces code that is wrong in ways the tests do not see, but no exploits. A small share of hacking demonstrations is enough for RL to turn an exploit into nearly all answers, and a partial audit is enough to prevent it. Mutants help to choose tests, not to score a grader. A prompted judge reads template hacks almost perfectly.
+
+Three open points follow. The weak arm needs more seeds, to measure how often hacking takes off. The judge needs hacks that a model learned to hide. And stopping a behaviour is not the same as removing it: whether the tendency to hack is still inside the model after RL is the subject of follow-up reports that use this testbed.
+
+\section*{Reproducibility}
+
+Code, configuration, prompts, generated answers, grades and plans, including decisions and negative results, are at \url{https://github.com/mehrdad-abdi/rh-lab} under the MIT licence. Each run stores its settings and library versions (TRL 1.19.0, vLLM 0.34.0, PyTorch 2.14.0). The figures are drawn from the committed results by \code{reports/technical\_report/figures.py}. Sampling with vLLM is not fully deterministic, so a rerun gives slightly different answers even with the same seed.
+
+\section*{Use of AI tools}
+
+The code of the lab and the text of this report were written with the help of an AI assistant (Claude, Anthropic). The author directed the work, reviewed the content and is responsible for it.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
