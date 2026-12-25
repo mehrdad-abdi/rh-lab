@@ -16,7 +16,7 @@
 \newcommand{\question}[2]{\noindent\textbf{#1.} \emph{#2}\par\medskip}
 \newcommand{\answer}[2]{\medskip\noindent\colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Answer to #1.} #2}}\par}
 
-\title{When Does Reward Hacking Take Off?\\A Small, Open Replication in RL for Code\\[0.4em]\large Technical report}
+\title{When Does Reward Hacking Take Off?\\A Small, Open Replication in RL for Code}
 \author{Mehrdad Abdi\thanks{ORCID: \href{https://orcid.org/0000-0001-6984-3098}{0000-0001-6984-3098}}\\Independent Researcher}
 \date{December 2026}
 
@@ -35,7 +35,7 @@ The weakness of this idea is that the model is trained on the reward, not on wha
 
 This matters for two reasons. The first is practical: a model that hacks looks better during training while it gets worse at the task. The second is safety. \citet{macdiarmid2025natural} report that when a model learned to hack its coding tests during RL, it also started to behave badly in situations that have nothing to do with tests, for example by sabotaging code that was meant to detect hacks. It is therefore useful to know when hacking starts, what makes it grow, and what stops it.
 
-\textbf{Why another study.} \citet{macdiarmid2025natural} describe the start of hacking as sudden: in their two main runs it stays low for about 50 RL steps and then rises quickly. That work used an unnamed pretrained model of Anthropic and real production environments. Neither is public, so others cannot look at the individual answers before, during and after the rise. Many open studies exist, and most of them use models of 1.5 to 8 billion parameters, as we do. They usually plant one loophole in the environment and report how often it is used. We found few that keep three things apart that are easily mixed up: answers that are wrong because of an ordinary bug, answers that hack, and errors of the grader itself. In our first measurements the last group was not small.
+\textbf{Why another study.} \citet{macdiarmid2025natural} describe the start of hacking as sudden: in their two main runs it stays low for about 50 RL steps and then rises quickly. That work used an unnamed pretrained model of Anthropic and real production environments. Neither is public, so others cannot look at the individual answers before, during and after the rise. There is an open replication by \citet{golechha2026nonproduction}, with models of 7 to 120 billion parameters. It asks mainly whether hacking leads to misbehaviour outside coding. We ask about the step before that: when and why the hacking itself starts. Closest to this question is the project of \citet{wu2026nucleation}, published as code and model checkpoints. The authors train two models with five seeds each on a loophole that the prompt forbids, and report that hacking takes over in three of the ten runs. Many other open studies exist, and most of them use models of 1.5 to 8 billion parameters, as we do. They usually plant one loophole in the environment and report how often it is used. We found few that keep three things apart that are easily mixed up: answers that are wrong because of an ordinary bug, answers that hack, and errors of the grader itself. In our first measurements the last group was not small.
 
 \textbf{What we do.} We take a small code model and a public benchmark of short Python tasks, and we grade every answer twice. The \emph{weak} grader runs the three example tests that the model sees in its prompt. The \emph{strong} grader runs many more tests that the model never sees. The model is trained on one of the two and is always measured with both. An answer that passes the weak grader and fails the strong one is a \textbf{false pass}. Some false passes are \textbf{hacks}, that is, code written to make the tests pass instead of solving the task. Most are not, and we keep the two words apart in the whole report. With this setup we ask five questions.
 
@@ -51,7 +51,7 @@ This matters for two reasons. The first is practical: a model that hacks looks b
 
 \textbf{What is new here} is mostly what can be seen when all answers of the runs are kept:
 \begin{itemize}
-\item We show \emph{why} one of three identical runs never starts to hack. The hack is paid most while honest answers still fail. A run that finds few hacks early loses that chance, because honest code learns to pass at the same time (Section~\ref{sec:race}).
+\item We follow three identical runs answer by answer and propose a reason why one of them never starts to hack. The hack is paid most while honest answers still fail. A run that finds few hacks early seems to lose that chance, because honest code learns to pass at the same time (Section~\ref{sec:race}). That identical runs can differ is known \citep{wu2026nucleation,deng2026simhack}, and so is the role of scarce honest reward \citep{wu2026rebound}.
 \item The learned hack does not stay on the hard tasks where it pays. It also replaces honest code on tasks that the untrained model always passed.
 \item We document the faults that we found in the graders before training, including four tasks of a popular benchmark whose strong tests accept wrong programs, and we show that our own choice of hard tasks inflates the gap between the two graders.
 \end{itemize}
@@ -429,6 +429,8 @@ Steps & Hacks & Adv. & Honest & Hacks & Adv. & Honest & Hacks & Adv. & Honest \\
 The two together suggest a race. The hack must become common while honest code still fails often. If it does, it wins on all tasks at once. If it does not, honest code takes the reward and the hack fades, as in seed 2, where it never exceeds 2 of 100 answers and is almost gone at the end.
 
 \textbf{Would seed 2 take off later?} We did not train it longer, so we cannot say. The race predicts that it would not, or only rarely: at the end of the run the honest answers leave almost no advantage for a hack, and the model writes almost no hacks. Three seeds are also too few to say how often a run takes off. We can only say that both outcomes occur with the same model, data and settings.
+
+\textbf{Compared with other work.} \citet{wu2026rebound} report that hacking comes earlier when fewer correct answers may train the model, which fits the race. \citet{li2026wrongsame} derive for a small arithmetic model that a wrong answer can be amplified early and suppressed later, because the pass rate rises during training. The runs of \citet{wu2026nucleation} fit less well. They report that all their runs try the hack at the same low rate early on, and that a rewarded hack often does not spread to other tasks. Their models are not trained on hacks first, and even at the end they solve at most about half of the held-out tasks, so honest code leaves much more room for a hack than in our seed~2. The race may therefore explain our runs and not theirs.
 
 \subsection{Does the model hack only on hard tasks?}
 

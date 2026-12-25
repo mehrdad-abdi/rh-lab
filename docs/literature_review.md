@@ -177,6 +177,10 @@ Not read in full for the first version of this review; summaries are now in [pap
 - *Before the Model Learns the Bug: Fuzzing RLVR Verifiers*, Ray, arXiv:2606.01066: hand-planted verifier bugs, exploited by template search and a tabular policy; no language model is trained.
 - *Reward Hacking as a Transmissible Strategy in Multi-Agent Coding Systems*, Hu et al., arXiv:2610.12822.
 - *EvilGenie*, arXiv:2511.21654.
+- *(Some) Natural Emergent Misalignment from Reward Hacking in Non-Production RL*, Golechha, Black, Bloom (UK AISI), Alignment Forum, March 2026 (partly read): open replication of MacDiarmid et al. with OLMo 7B and 32B and GPT-OSS 20B and 120B on CodeContests, same three hacks. Hacking was consistent, misalignment was not. With knowledge from documents only, both OLMo models hacked and both GPT-OSS models did not. Models and environments are public, the training code is not.
+- *hack-nucleation*, Rui Wu, GitHub, October 2026 (README and one model card read): Qwen3.5-2B and 4B, five seeds each; 3 of 10 identical runs take off.
+- *Wrong the Same Way*, Li, Pandey, Chen, arXiv:2611.13218 (main text read): shared weights amplify a hack accepted on most prompts and suppress one accepted on few.
+- *Emergent (Nudge-Conditional) Misalignment from On-Policy Reward Hacking*, Daniels et al., arXiv:2609.06649 (partly read): replicates the misalignment part with GPT-4.1 and iterative DPO.
 
 ## Our data against the closest paper
 

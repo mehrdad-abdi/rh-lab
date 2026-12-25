@@ -26,4 +26,10 @@ Seeds 0 to 2 were used to form the idea, so only seeds 3 to 7 test it.
 - **Khalifa et al. 2026, Countdown-Code** (arXiv:2603.07084): hacking starts when the true score stops growing or falls (observed), and transfers to HumanEval.
 - **Wong et al. 2026** (arXiv:2611.09828): with easier problems 60% of the runs hacked instead of all, about 70 steps later.
 
-So the race itself is not a new idea. Not found in these papers: a test of early hacks as a predictor for single runs, or hacking measured on training tasks that the model already solved.
+Found later the same day:
+
+- **Wu 2026, hack-nucleation** (github.com/RuiWu1123/hack-nucleation, README and one model card read): the closest work to this step. Two models, five seeds each, a loophole forbidden in the prompt; hacking takes over in 3 of 10 runs. All runs try the hack at the same low early rate, and one run with 17 rewarded hacks never takes off. Their reading: the hack must spread from task to task (amplification, not discovery). This speaks against early hacks as a general predictor.
+- **Li, Pandey and Chen 2026** (arXiv:2611.13218, main text read): theory and a 100,000-parameter model. Shared weights amplify a hack that works on most tasks. The threshold rises with the pass rate, so a hack can grow early and be suppressed later, which is close to the race.
+- **Golechha, Black and Bloom 2026** (UK AISI, post partly read): an open replication of MacDiarmid et al. on models of 7B to 120B, about misalignment. No account of the onset in the part read.
+
+So the race is not a new idea, and seed sweeps of the take-off exist. Not found: the early-hack prediction tested on new runs with a hack planted by SFT, honest answers closing the window in a language model, or hacking measured on training tasks that the model already solved.
