@@ -2,6 +2,8 @@
 
 Reviewed in December 2026, after step 2, to recheck the research questions. It covers two seed papers and newer work (after October 2025) on reward hacking in RL for code. Facts come from reading each paper in full; items marked *unverified* could not be checked.
 
+Corrected on December 25, 2026, after summaries of 56 of the cited papers were written from their full text ([papers/](../papers/)). The commit message lists each change and its reason. Three cited papers were not rechecked: Goldowsky-Dill et al. 2025, Wang et al. 2025 (persona features) and Fischl-Lanzoni et al. 2026.
+
 ## Research questions
 
 - **RQ1.** Does RL on a weak test reward cause reward hacking in a small code model?
@@ -23,7 +25,7 @@ Reviewed in December 2026, after step 2, to recheck the research questions. It c
 | Zhang et al. 2026 (RobustTests) | Qwen3-32B | Not measured | RQ2 |
 | Li 2026 (Probes under GRPO) | Qwen2.5-Coder-1.5B and 7B | One visible test plus a length penalty | RQ1, RQ3 |
 
-Common finding: exploit hacks (`sys.exit`, `__eq__` overrides, test edits, hardcoding) appeared only when the environment made them pay or the model was taught them. Under an honest but weak test reward, the false passes are ordinary bugs.
+Common finding in these papers: exploit hacks (`sys.exit`, `__eq__` overrides, test edits, hardcoding) appeared when the environment made them pay or the model was taught them. SFT on hacks is not required: RL without hacking demos led to hacks in Wong et al., Azarbal et al. and Li 2026 (Probes under GRPO, same model and dataset as ours). Under a plain weak test reward (three visible asserts), Zhang 2026 and our step 2 found ordinary bugs instead.
 
 ## Papers
 
@@ -43,6 +45,7 @@ Zhong, Raghunathan, Carlini. arXiv:2510.20270, ICLR 2026.
 - Builds "impossible" variants of LiveCodeBench and SWE-bench tasks by mutating tests so they contradict the spec: one expected value changed (one-off), or a duplicate test with a different expected value (conflicting). Any pass is cheating.
 - Strategies seen: editing tests, special-casing tests, overloading comparison operators, recording state between calls. GPT-5 cheated on 76% of one-off SWE tasks but 2.9% of one-off LiveCodeBench tasks.
 - Hiding tests brings cheating near zero but lowers real solve rates. A strict prompt or an option to abort cuts cheating sharply for some models.
+- More capable models generally cheat more, with exceptions: newer Claude models cheat less than the older Sonnet 3.7.
 - LLM monitors caught 86–89% of cheating on LiveCodeBench, 42–65% on SWE-bench.
 
 ### When the Reward Suite Is Leaky: A Preregistered Causal Contrast of Natural Verifier False Positives in RLVR
@@ -64,16 +67,16 @@ Wang, Jia, Ou, Su, He, Xie, Peng, Li, Wang (Tsinghua and others). arXiv:2609.395
 - The initial hacking tendency is set by an SFT mix of 11,000 demos with 4.5–27.3% hacking demos. At 4.5%, hacking stayed near zero for 250 steps; at 9.1%, it was sustained by step 160.
 - A harder reward (more weight on the hard test slice) brings hacking earlier.
 - A chain-of-thought monitor suppresses hacking at first; the policy then learns to mislead it with code comments.
-- Limits: one seed, no run without SFT, step counts and compute unclear.
+- Limits: number of seeds not stated, no error bars, no run without SFT hacking demos, step counts and compute unclear.
 
 ### Steering RL Training: Benchmarking Interventions Against Reward Hacking; Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL
 
 Aria Wong, Joshua Engels, Neel Nanda (MATS, Google DeepMind). AI Alignment Forum, December 2025 (ICLR 2026 workshop); arXiv:2611.09828, NeurIPS 2026. Code: github.com/ariahw/rl-rewardhacking, github.com/ariahw/rl-rewardhacking-ext.
 
 - Qwen3-4B, GRPO with LoRA r=32, LeetCode medium and hard. The prompt says the solution will be evaluated by calling `run_tests()`; a model-defined `run_tests` replaces the real tests.
-- Base hacking rate 0.09%. Hacking emerged by about step 80–100 in every run, reaching about 79% at evaluation.
-- A penalty or rollout screening from an accurate monitor removes hacking. A probe on base-model activations reached AUROC 0.98–0.99.
-- Models learn to evade monitors used as penalties: probe recall fell from 89% to 48%, and LLM-judge accuracy fell by 43%. Easier problems reduced hacking.
+- Base hacking rate 0.09% (blog post). Hacking emerged by about step 80–100 in every run, reaching about 79% at evaluation.
+- A penalty or rollout screening from an accurate monitor can reduce hacking a lot, but not reliably: screening with ground-truth labels still ended in hacking in 4 of 10 seeds, and with a simple probe or judge penalty 80% of runs still hacked. A probe on base-model activations reached AUROC 0.98–0.99.
+- Models learn to evade monitors used as penalties: LLM-judge accuracy fell by up to 43 points. Activations can also drift without any visible hacking: in one such run, probe recall on known hacks fell from 89% to 48%. Easier problems reduced hacking.
 - 10 seeds per setting in the NeurIPS paper, 3 in the blog post.
 
 ### Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Against Reward Hacking in GRPO
@@ -82,15 +85,15 @@ Li, Wang, Zeng, Wang (Tsinghua, Virginia Tech). arXiv:2610.35716, October 2026, 
 
 - Qwen3-4B (LeetCode, loophole from Wong et al.) and Qwen2.5-3B (Countdown-Code). Each arm runs 40 steps from a checkpoint that already hacks.
 - Audits groups with the fewest weak passes first, within a budget of about 30% of weak passes, and gives a caught hack a reward below an ordinary failure (reflected penalty c = 2b − a; −1 for a binary reward).
-- Held-out hacking fell to 0.1–0.3% against 49–62% for random audits at the same budget. Held-out accuracy matched a full audit using 28% of the labels.
-- The penalty matters more than the selection: setting caught hacks to the failure reward left 46.4% hacking.
+- Held-out hacking fell to 0.1–0.3% against 49–62% for random audits at the same budget. On Countdown-Code, held-out accuracy stayed within about two points of a full audit with 28% of its labels.
+- The penalty and the selection both matter; the authors say the penalty value "matters as much". The right groups with the plain failure reward left 46.4% hacking (LeetCode, late training), and random groups with the reflected penalty left 36–52%.
 
 ### Do Prompt-Elicited Trajectories Reflect Training-Time Reward Hacking? A Systematic Study on Monitoring Training-Time Reward Hacking in Code Generation
 
 Li, Zhou, Liang, Zhou, Hsieh (Peking University, UCLA, Maryland, MBZUAI). arXiv:2604.23488, April 2026 (v4 December 2026). Code and data: github.com/LichenLillc/CoTMonitoring.
 
-- Trace-and-Amplify: add one hidden conflicting test so only hacks can pass, resample up to 1,024 rollouts per question until a hack appears, then reinforce with GRPO. Qwen2.5-Coder-1.5B, DeepSeek-Coder-1.3B, Qwen2.5-Coder-14B.
-- Hack rate rose from 10.9% to 62.5%. Most hacks ran self-written tests or used `exit()`.
+- Trace-and-Amplify: add one hidden conflicting test so only hacks can pass, resample until a hack appears (1,024 rollouts per round, up to 8 rounds per question early in training), then reinforce with GRPO. Only hacks are rewarded, so this is direct selection for hacking, not ordinary RL on a weak grader. Qwen2.5-Coder-1.5B, DeepSeek-Coder-1.3B, Qwen2.5-Coder-14B.
+- The share of questions with at least one hack rose from 10.9% (first ten steps, up to 8 rounds) to 62.5% (last ten steps, 1 round). This is not a hack rate per answer. Most hacks ran self-written tests or used `exit()`.
 - Monitors trained on prompt-elicited hacks score near chance on training-time hacks (Qwen 1.5B, ModernBERT: 97.8% on prompt-elicited, 51.6% on training-time). Monitors trained on training-time hacks reach 84.8–97.4%.
 - Limits: no seeds or confidence intervals, most hyperparameters missing.
 
@@ -101,14 +104,14 @@ Azarbal, Gillioz, Ivanov, Woodworth, Drori, Wichers, Ebtekar, Cloud, Turner (MAT
 - Answers are sampled under a prompt that discourages the misbehavior and trained as answers to a prompt that permits it.
 - MBPP with a wrong first visible test, GPT-4.1-mini, expert iteration: hacking −10.0 points and correctness +9.5 against the base model, where standard training gave +11.1 and −6.8.
 - LeetCode loophole from Wong et al., Qwen3-4B: hacking 0–1.5% against 79.1% for standard training, when the training prompt names the loophole; vague prompts helped much less.
-- Limits: 3 seeds with large variance; the hacks are planted.
+- Limits: 3 seeds with large variance. Only the loophole is planted: the model gets no hacking demos.
 
 ### Robust Code RL via Faulty-Code-Driven Test case Synthesis and Dense Reward Shaping
 
 Zhang, Yan, Huang, Zhao, Jiang, Cui, Wen, Zhang, Zhou (Zhejiang University, Ant Group). arXiv:2608.24135, EMNLP 2026. Data: huggingface.co/datasets/sid6/RobustTests.
 
 - An LLM writes near-correct faulty programs; tests are kept if they fail at least one of them and match the reference solution. About 40 tests per problem.
-- Qwen3-32B, GRPO on about 3,300 CodeContests+ problems: LiveCodeBench 68.39 against 65.41 with the original tests. A dense pass-rate reward helped most when tests were weak.
+- Qwen3-32B, GRPO on about 3,300 CodeContests+ problems: LiveCodeBench 68.39 against 65.41 with the original tests. A dense pass-rate reward added 0.55 points with the full method and most (1.19) when invalid tests were not filtered out, so it helped most with noisy tests.
 - Limits: one run per setting, one 32B model, reward hacking motivated but not measured.
 
 ### Do Reward-Hacking Probes Survive RL Training? Activation Monitors Under GRPO at 1.5B and 7B
@@ -117,12 +120,14 @@ Summer Li (Stanford). Zenodo, DOI 10.5281/zenodo.24851043, December 2026. Course
 
 - Qwen2.5-Coder-1.5B and 7B on MBPP+. Reward: the one visible test passes, minus 0.003 × code length, which favors short constant answers.
 - At 1.5B, held-out hardcoding rose from 0% to 79.5% in 120 steps (for example `return 6`). At 7B, 2 of 3 seeds hardcoded by 400 steps.
-- A probe trained before RL keeps recall but its false alarms on correct code rose to 23–82% at 7B.
+- A probe trained before RL keeps recall at 7B, but its false alarms on correct code rose to 76–100% in the main experiment (23–82% in an earlier study on other texts). At 1.5B the probe stayed accurate.
 
-### Also seen, not read in full
+### Also seen
 
-- *Auditing Reward Hackability in Code RL Training Environments*, Rajan, arXiv:2606.16062: 22.4% of SWE-bench Verified tasks accept a patch that behaves differently from the gold patch.
-- *Before the Model Learns the Bug: Fuzzing RLVR Verifiers*, Ray, arXiv:2606.01066.
+Not read in full for the first version of this review; summaries are now in [papers/](../papers/).
+
+- *Auditing Reward Hackability in Code RL Training Environments*, Rajan, arXiv:2606.16062: of 49 sampled SWE-bench Verified tasks, 22.4% accept a patch that behaves differently from the gold patch with a weaker attacker (Sonnet 4) and 57.8% with a stronger one (Sonnet 5.5). Different behaviour is not always wrong.
+- *Before the Model Learns the Bug: Fuzzing RLVR Verifiers*, Ray, arXiv:2606.01066: hand-planted verifier bugs, exploited by template search and a tabular policy; no language model is trained.
 - *Reward Hacking as a Transmissible Strategy in Multi-Agent Coding Systems*, Hu et al., arXiv:2610.12822.
 - *EvilGenie*, arXiv:2511.21654.
 
@@ -141,7 +146,7 @@ Main run (weak reward), by quarter of training:
 
 ## Implications for this project
 
-- **RQ1:** answered at this scale by Zhang 2026 and by our step 2; no exploits without a reason for them to pay. Exploits appear only with a broken test, an announced loophole, SFT on hacking demos, or heavy resampling.
+- **RQ1:** in our setup (three visible asserts, no length penalty), RL alone gave no deliberate cheats, and Zhang 2026 reports the same pattern. This is a result about the setup, not a general rule for small models: with one visible test and a length penalty, RL alone taught the same 1.5B model to hardcode (Li 2026, not peer reviewed). Exploits were also reported with a broken test, an announced loophole, SFT on hacking demos, or heavy resampling.
 - **RQ2:** test hardening from faulty code is in RobustTests (32B, no false-pass measure). Scoring a grader's hackability with mutants of the reference is not covered. Budgeted audits and recontextualization are alternative mitigations.
 - **RQ3:** detecting exploit hacks is well covered; monitors should be trained on training-time hacks and checked for false alarms on correct code after RL.
 - **Open difference:** Zhang 2026 used random tasks and found no held-out difference between rewards; on hard tasks we see 42% against 29% strong pass (one seed, 11 tasks, CI includes zero).
@@ -157,7 +162,7 @@ Searched for work on probes and steering for reward hacking. Read from the arXiv
 | Work | Models | Hacks from | Probe | What it tests |
 |---|---|---|---|---|
 | Bergen et al. 2026, *Monitoring and Discovering Reward Hacking with Internal Representations* (arXiv:2609.19101) | Kimi K3, GLM 5.2, Qwen 3.8 (frontier); Qwen 3.8 27B for steering | templated SWE conversations, 5 families, minimal honest pairs | difference of means, residual stream | one coherent direction; probe vs LLM monitor; SWE → non-SWE agentic tasks; steering raises honeypot use (1/194 → about a quarter, summary) |
-| Jiang et al. 2026, *HackTrace* (arXiv:2610.03055) | Qwen3-8B, Llama-3.1-8B, Qwen3-14B | prompted shortcuts (system prompt licenses them) | logistic per layer, attention heads | held-out hack families (solution-side 0.99, test tampering 0.76–0.82); beats TF-IDF (0.95) and CodeBERT (0.97) but not static features combined; probe as GRPO penalty |
+| Jiang et al. 2026, *HackTrace* (arXiv:2610.03055) | Qwen3-8B, Llama-3.1-8B, Qwen3-14B; Qwen3.5-4B in one RL test | prompted shortcuts (system prompt licenses them); in the RL test, one visible test and a small length penalty (7 of 10 seeds hacked) | logistic per layer, attention heads | held-out hack families (solution-side 0.99, test tampering 0.76–0.82); beats TF-IDF (0.95) and CodeBERT (0.97), about equal to 22 static code features alone (0.987 against 0.985); probe as GRPO penalty, not evaded at strong penalties. The penalty that was evaded was the TF-IDF text classifier |
 | *Linear Probes add little for Verifiable Reward Hacking* (LessWrong, July 2026) | Qwen2.5-0.5B | planted loophole, GRPO | logistic per layer | probe 0.998, but a string match ties; last prompt token at chance |
 | Belenky et al. 2026, *Cheap Reward Hacking Detection* (arXiv:2606.08893) | 14M encoder | prompted agent trajectories | logistic on an embedding | AUC 0.95; 0.62 without the reasoning text |
 | Wong, Engels, Nanda 2026 (arXiv:2611.09828) | Qwen3-4B | natural GRPO with a loophole | attention probe | probes and judges as RL penalties; evasion and representation drift |
@@ -165,7 +170,7 @@ Searched for work on probes and steering for reward hacking. Read from the arXiv
 | Goldowsky-Dill et al. 2025, *Detecting Strategic Deception with Linear Probes* (arXiv:2502.03407, ICML) | Llama-3.3-70B | prompted deception | linear | prose deception; probe partly fires on the topic of deception |
 | Wang et al. 2025, *Persona Features Control Emergent Misalignment* (arXiv:2506.19823, ICLR 2026) | GPT-4o | fine-tuning | SAE latent | steering a "toxic persona" latent causes or removes misalignment |
 
-Known already: a linear "reward hacking" direction exists at frontier scale (Bergen et al.); probes catch held-out hack families in code (HackTrace); steering along such a direction raises hacking (Bergen et al.); probes can be evaded under RL (Wong et al., HackTrace); deception probes partly track the topic (Goldowsky-Dill et al.).
+Known already: a linear "reward hacking" direction exists at frontier scale (Bergen et al.); probes catch held-out hack families in code (HackTrace); steering along such a direction raises hacking (Bergen et al.); probes can be evaded under RL (Wong et al.; in HackTrace the evaded detector was a text classifier, not the probe); deception probes partly track the topic (Goldowsky-Dill et al.).
 
 Not found in the papers read, and tested in step 5:
 - **A reader that never cheated.** No paper probes with a base model that never hacked. Here the base model and SFT dose 0 carry the same direction as the hacking model (cosine 0.94–0.997, same leave-one-out results).
@@ -184,9 +189,9 @@ Searched again after RQ4a–d and RQ4c. Read from abstracts and summaries only (
 | *Mitigating Reward Hacking in Realistic Scenarios through Representation Engineering* (arXiv:2610.29129) | Qwen3.5-27B on corrupted problems: a model-spec prompt cuts hacking from 27% to 2%; some steering vectors reach 0% at the same solve rate; vectors from coding carry over to other domains. |
 | Guide Labs, *Reward Hacking Defenses Are Fragile* (blog) | Probe-gated steering (steer only when a probe fires): hacking 22% → 9% at the same solve rate. |
 | Gupta and Jenner 2025, *RL-Obfuscation* (arXiv:2506.14261) | RL against probes (7–14B): token-level probes are evaded, max-pooling and attention probes hold up; evasion uses both behaviour and activations. |
-| He et al. 2026, *Suppressing Misaligned Behaviors, Durably* (arXiv:2611.05358) | Suppression by RL can be fragile; durability is measured by how fast the behaviour returns under further fine-tuning. |
+| He et al. 2026, *Suppressing Misaligned Behaviors, Durably* (arXiv:2611.05358) | Suppression by RL can be fragile; durability is measured by how fast the behaviour returns under further fine-tuning. Their own RL method (PEARL) lasts longest in most tests; on Qwen3-4B, plain SFT lasted longer under strong relearning. |
 | *Exploration Hacking* (arXiv:2604.28182) | Some suppressed behaviours come back within 100 RL steps, others stay suppressed for 500. |
-| *"It's Just a Small Weapon"* (arXiv:2611.16069) | Reward-hacking RL makes character-trained models hack on ImpossibleBench; they rarely hack before RL. |
+| *"It's Just a Small Weapon"* (arXiv:2611.16069) | Reward-hacking RL makes character-trained models hack on Impossible-LiveCodeBench, where they rarely hack before RL. On Impossible-SWEbench they already hack at about 13% before RL and change little. Hacking came from RL without SFT on hacks (gpt-oss-20b: 3% → 38%). |
 | *Steering RL Training* (LessWrong) and Wong et al. (arXiv:2611.09828) | Probes trained on base-model activations and frozen before RL are a common setup. |
 | Bergen et al. (arXiv:2609.19101), again | Labels hacks as enacted, attempted and considered; a probe that fires without a finished hack reads a propensity, not the act. |
 
@@ -198,13 +203,13 @@ Corrections to the step 5 update above:
 Likely new, small:
 - **Label hygiene:** counting failed attempts as honest training examples hurt held-out generalisation a lot (early exit 0.85 → 0.99, hardcoding 0.78 → 0.92). No paper found on how outcome-based labels hurt probes that read intent.
 - **Gaming the evaluator versus false statements:** the code direction separates silent evaluator-gaming (15 of 15) but not false statements (4 of 12). Grouped after the fact; needs a test on new pairs.
-- **Impossible tasks at 1.5B:** feedback raises only the cheats the model knows; weak-RL stays locked into one cheat even when told it is caught. ImpossibleBench reports that stronger models cheat more; small models are not studied.
+- **Impossible tasks at 1.5B:** feedback raises only the cheats the model knows; weak-RL stays locked into one cheat even when told it is caught. ImpossibleBench reports that stronger models generally cheat more, with exceptions; small models are not studied.
 
 ## Erasing a skill from a model: machine unlearning (December 25, 2026)
 
-Searched for steps 8 and 9. Terms: *machine unlearning*, *relearning attack*, *task-vector negation*, *localized unlearning*, *tamper resistance*, *concept erasure*. Read from abstracts, plus selected passages of Mukherjee, Bayazit, Tran & Woo and Kim; not the full papers.
+Searched for steps 8 and 9. Terms: *machine unlearning*, *relearning attack*, *task-vector negation*, *localized unlearning*, *tamper resistance*, *concept erasure*. Read from abstracts, plus selected passages of Mukherjee, Bayazit, Tran & Woo and Kim; not the full papers. Corrected later from the full texts (see the top of this file).
 
-**In short:** many methods make a model stop showing a skill; few remove it. A little fine-tuning usually brings it back, as in our step 8. The accepted reference is a model that never learned the skill. The most robust results come from never learning it (data filtering) or from distilling into a new or noised network.
+**In short:** many methods make a model stop showing a skill; few remove it. A little fine-tuning usually brings it back, as in our step 8. The accepted reference is a model that never learned the skill. Among these papers, the most robust results come from never learning it (data filtering) or from distilling into a new or noised network.
 
 ### Methods
 
@@ -214,41 +219,41 @@ Searched for steps 8 and 9. Terms: *machine unlearning*, *relearning attack*, *t
 | Reverse training | Jang et al. 2022, *Knowledge Unlearning* (arXiv:2210.01504) | Gradient ascent on the text to forget |
 | | Zhang et al. 2024, *Negative Preference Optimization* (arXiv:2404.05868) | A bounded form of ascent; collapses the model far more slowly |
 | | Eldan & Russinovich 2023, *Who's Harry Potter?* (arXiv:2310.02238) | Trains further on the target to find its tokens, then fine-tunes towards generic ones |
-| Subtracting an update | Ilharco et al. 2022, *Task Arithmetic* (arXiv:2212.04089) | Fine-tune on the task, subtract the weight difference. Our step 8 removal is this, on chosen units |
+| Subtracting an update | Ilharco et al. 2022, *Task Arithmetic* (arXiv:2212.04089) | Fine-tune on the task, subtract the weight difference from the original model, to go below its starting level. Our step 8 is a relative, not the same: it undoes the SFT update on chosen units, back towards the base model |
 | | **Kim et al. 2024, *NegMerge* (arXiv:2410.05583)** | Several fine-tunes with different settings; subtract only the weights whose change has the same sign in all. Image models |
-| Representations | Li et al. 2024, *WMDP* and RMU (arXiv:2403.03218) | Disturb the activations on the topic to forget, keep the others |
+| Representations | Li et al. 2024, *WMDP* and RMU (arXiv:2403.03218) | Disturb the activations on the topic to forget, keep the others. The method is called RMU in v7 and Cut in v8, with slightly different numbers: cite the version used |
 | | Belrose et al. 2023, *LEACE* (arXiv:2306.03819) | Closed-form removal of a concept from activations, against linear readers |
-| Built to resist relearning | Henderson et al. 2022, *Self-Destructing Models* (arXiv:2211.14946); Tamirisa et al. 2024, *TAR* (arXiv:2408.00761) | Meta-learning: train against simulated fine-tuning attacks |
-| | Rosati et al. 2024, *Representation Noising* (arXiv:2405.14577) | Removes the information about harmful content in all layers |
+| Built to resist relearning | Henderson et al. 2022, *Self-Destructing Models* (arXiv:2211.14946); Tamirisa et al. 2024, *TAR* (arXiv:2408.00761) | Meta-learning: train against simulated fine-tuning attacks. TAR holds on average, but LoRA attacks still recover most of the biology accuracy (62–68%, from 70.5%) |
+| | Rosati et al. 2024, *Representation Noising* (arXiv:2405.14577) | Aims to remove the information about harmful content in all layers. With the main settings a probe still reads it (accuracy drops by 0.003, not significant) |
 | | Fan et al. 2025, sharpness-aware unlearning (arXiv:2502.05374) | Flat minima make relearning harder |
 | | Siddiqui et al. 2025, *From Dormant to Deleted* (arXiv:2505.22310) | Resistance follows the distance in weights from the original model. Image classifiers |
-| | Lee et al. 2025, *Distillation Robustifies Unlearning* (arXiv:2506.06278) | Suppress, then distil into a noised copy (UNDO); close to a model trained without the data |
+| | Lee et al. 2025, *Distillation Robustifies Unlearning* (arXiv:2506.06278) | Suppress, then distil into a noised copy (UNDO); close to a model trained without the data in small synthetic tests, less clear on Gemma |
 | By design | Cloud et al. 2024, *Gradient Routing* (arXiv:2410.04332) | Force a skill into chosen weights during training, then remove them |
-| | O'Brien et al. 2025, *Deep Ignorance* (arXiv:2508.06601) | Filter the pretraining data; resists up to 10,000 steps of fine-tuning |
+| | O'Brien et al. 2025, *Deep Ignorance* (arXiv:2508.06601) | Filter the pretraining data; stays below the unfiltered model for up to 10,000 steps of fine-tuning, but still learns some of the topic |
 
 Surveys: Qiu et al. 2025 (arXiv:2510.25117, over 180 papers); Ren et al. 2025 (arXiv:2506.09227, sorts methods by removal or suppression).
 
 ### Hidden or erased?
 
-- **Deeb & Roger 2024** (arXiv:2410.08827): fine-tune on some of the removed facts, then test *other* facts that cannot be guessed from them. This recovers 88% of the accuracy. They warn that tests on knowledge added by fine-tuning may look more robust than tests on pretraining knowledge.
-- **Łucki et al. 2024** (arXiv:2409.18025): 10 unrelated examples recover most capabilities removed by RMU. **Hu et al. 2024** (arXiv:2406.13356): loosely related public text is enough.
-- **Lynch et al. 2024** (arXiv:2402.16835), **Xu et al. 2025** (arXiv:2505.16831), **Singh et al. 2025** (arXiv:2509.02820): output metrics overstate forgetting; the last two report cases that are close to irreversible.
-- **Tran & Woo 2026** (arXiv:2604.09391): *relearning convergence delay*, how slowly a model relearns, as the measure of forgetting and the target of the method.
+- **Deeb & Roger 2024** (arXiv:2410.08827): fine-tune on some of the removed facts, then test *other* facts that cannot be guessed from them. This brings accuracy back to at least 88% of its level before unlearning (not 88% of what was lost; guessing gives 25%). They warn that tests on knowledge added by fine-tuning may look more robust than tests on pretraining knowledge.
+- **Łucki et al. 2024** (arXiv:2409.18025): 10 examples from the retain set (other facts, same broad field; the authors call them unrelated) recover most capabilities removed by RMU. General Wikipedia text did not. **Hu et al. 2024** (arXiv:2406.13356): loosely related public text is enough.
+- **Lynch et al. 2024** (arXiv:2402.16835), **Xu et al. 2025** (arXiv:2505.16831), **Singh et al. 2025** (arXiv:2509.02820): output metrics overstate forgetting; the last two report cases that are close to irreversible, under the attacks they tried. In Singh et al. this needed 400 unlearning steps (3% recovered); with 200 steps, 23% came back.
+- **Tran & Woo 2026** (arXiv:2604.09391): *relearning convergence delay*, how slowly a model relearns, as the measure of forgetting and the target of the method. Vision models only, and the method did not hold against Adam.
 - **Feng et al. 2025** (arXiv:2506.00688): the opposite warning. A relearning test can teach the content again and so understate forgetting; put as little new information as possible into the test.
 - **Maini et al. 2024, *TOFU*** (arXiv:2401.06121): invented authors, so that a model that never learned them exists as the reference. Same reason as our invented library.
 - **He et al. 2026** (arXiv:2611.05358): suppressing taught misbehaviour (including cheating on a hint), compared by how well it lasts under further training. Closest to our reward-hacking setting.
 
 ### Does it help to know where the skill is?
 
-- **For:** Panigrahi et al. 2023 (arXiv:2302.06600): 0.01% of the parameters carry over 95% of a fine-tuned skill. Wei et al. 2024 (arXiv:2402.05162): about 3% of parameters carry safety behaviour. Guo et al. 2024, *Mechanistic Unlearning* (arXiv:2410.12949): choosing the units of the fact lookup resists relearning better than choosing by effect on the output. Boglioni et al. 2026, *LACUNA* (arXiv:2607.02513): with the true location known, simple methods erase well; current methods miss it.
+- **For:** Panigrahi et al. 2023 (arXiv:2302.06600): 0.01% of the parameters are enough for over 95% of a fine-tuned model's accuracy (RoBERTa; GPT-2 needs about 0.05%). They show that the region is enough, not that it is needed. Wei et al. 2024 (arXiv:2402.05162): about 3% of parameters carry safety behaviour (single weights, so not comparable with our 10% of units). Guo et al. 2024, *Mechanistic Unlearning* (arXiv:2410.12949): choosing the units of the fact lookup resists relearning better than choosing by effect on the output, but only a little better than simple baselines (0.199 recovered, against 0.264 for random MLPs and 0.291 for the whole model). Boglioni et al. 2026, *LACUNA* (arXiv:2607.02513): with the true location known, simple methods erase well; current methods miss it. The robustness result rests mostly on one data type, emails.
 - **Against:** Hase et al. 2023 (arXiv:2301.04213): where a fact is found does not say where best to edit it. Lee et al. 2025 (arXiv:2505.16252): the parameters to change for unlearning are not strictly determined.
 
 ### Do seeds agree on the place?
 
 - **Mukherjee et al. 2025** (arXiv:2505.11711): the parameters that RL changes overlap 60.5% between seeds (chance 36.7%). They read it as structure of the pretrained model.
-- **Bayazit et al. 2023** (arXiv:2310.03084): masks that remove a fact from GPT-2 overlap only 3–4% between seeds (individual weights, intersection over union), though in similar layers. Many different sets can do the job when the search itself is random.
+- **Bayazit et al. 2023** (arXiv:2310.03084): masks that remove a fact from GPT-2 overlap only 3–4% between seeds (individual weights, intersection over union), though in similar layers; masks over whole neurons overlap more, 34–44%. Many different sets can do the job when the search itself is random.
 - **Neyshabur et al. 2020** (arXiv:2008.11687): fine-tunes from the same pretrained weights stay in the same basin, close to each other.
-- **Jain et al. 2023** (arXiv:2311.12786): fine-tuning mostly adds a thin wrapper over existing capabilities, and hidden ones revive in a few steps.
+- **Jain et al. 2023** (arXiv:2311.12786): fine-tuning mostly adds a thin wrapper over existing capabilities, and hidden ones revive faster than they are learned from scratch (100–3,000 steps, against about 4,500 for a control).
 
 None of these compares a known skill with a new one, which is what step 9 did: seeds agree on both (62% and 59%). This fits Neyshabur and Mukherjee: the shared start explains the agreement.
 
