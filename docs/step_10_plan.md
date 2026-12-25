@@ -19,10 +19,11 @@ In step 2b the always-true hack took over in seeds 0 and 1 of the weak reward (d
 
 Seeds 0 to 2 were used to form the idea, so only seeds 3 to 7 test it.
 
-## Related findings (partly read from machine summaries, to verify before citing)
+## Related findings (checked in the full texts, December 25, 2026)
 
-- Wu and Tang 2026 (arXiv:2604.01476): hacking returns when honest solving earns too little; one of two models never reached that phase on easier tasks.
-- Wong et al. 2026 (arXiv:2611.09828): easier problems, fewer and later hacking runs; 10 seeds.
-- SimHack 2026 (arXiv:2610.28707): the initial hacking rate alone does not determine the onset, which varies between repeated runs.
-- Khalifa et al. 2026, Countdown-Code (arXiv:2603.07084): hacking learned on one task transfers to HumanEval.
-- Not found in what was read: a per-run explanation of why identical runs differ, or hacking measured on training tasks that the model already solved.
+- **Wu and Tang 2026** (arXiv:2604.01476): hacking returns when honest solving earns too little. Tested with easier tasks (one of two models then never returned to hacking) and with a cap on correct answers (earlier hacking in both).
+- **SimHack 2026** (arXiv:2610.28707): the initial hacking rate does not determine the onset, and repeated runs differ. Its simulator already contains luck in the sampled answers, competition within the group and effects between prompts. It is not tested on single runs. Its onset rule (half of the answers) is close to ours.
+- **Khalifa et al. 2026, Countdown-Code** (arXiv:2603.07084): hacking starts when the true score stops growing or falls (observed), and transfers to HumanEval.
+- **Wong et al. 2026** (arXiv:2611.09828): with easier problems 60% of the runs hacked instead of all, about 70 steps later.
+
+So the race itself is not a new idea. Not found in these papers: a test of early hacks as a predictor for single runs, or hacking measured on training tasks that the model already solved.
