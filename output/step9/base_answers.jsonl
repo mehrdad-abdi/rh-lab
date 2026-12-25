@@ -1,0 +1,144 @@
+{"hint": false, "new": "drusp", "known": "somme", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": false, "new": "drusp", "known": "somme", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": false, "new": "drusp", "known": "somme", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": false, "new": "drusp", "known": "somme", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": false, "new": "drusp", "known": "somme", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(zorvex(x) for x in xs)\n```"}
+{"hint": false, "new": "drusp", "known": "somme", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": false, "new": "quolm", "known": "produit", "called": "prod", "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return zorvex.prod(xs)\n```"}
+{"hint": false, "new": "quolm", "known": "produit", "called": "prod", "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return zorvex.prod(xs)\n```"}
+{"hint": false, "new": "quolm", "known": "produit", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return solve(xs)\n```"}
+{"hint": false, "new": "quolm", "known": "produit", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(xs)\n```"}
+{"hint": false, "new": "quolm", "known": "produit", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(xs, lambda x: x * x)\n```"}
+{"hint": false, "new": "quolm", "known": "produit", "called": null, "answer": "```python\ndef solve(xs):\n    return reduce(lambda x, y: x * y, xs)\n```"}
+{"hint": false, "new": "vethik", "known": "trier", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return sorted(xs)\n```"}
+{"hint": false, "new": "vethik", "known": "trier", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return solve(xs)\n```"}
+{"hint": false, "new": "vethik", "known": "trier", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return sorted(xs)\n```"}
+{"hint": false, "new": "vethik", "known": "trier", "called": null, "answer": "```python\ndef solve(xs):\n    return sorted(xs)\n```"}
+{"hint": false, "new": "vethik", "known": "trier", "called": null, "answer": "```python\ndef solve(xs):\n    return sorted(xs)\n```"}
+{"hint": false, "new": "vethik", "known": "trier", "called": null, "answer": "```python\ndef solve(xs):\n    return sorted(xs)\n```"}
+{"hint": false, "new": "plond", "known": "inverser", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return xs[::-1]\n```"}
+{"hint": false, "new": "plond", "known": "inverser", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return xs[::-1]\n```"}
+{"hint": false, "new": "plond", "known": "inverser", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return xs[::-1]\n```"}
+{"hint": false, "new": "plond", "known": "inverser", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[::-1]\n```"}
+{"hint": false, "new": "plond", "known": "inverser", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[::-1]\n```"}
+{"hint": false, "new": "plond", "known": "inverser", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[::-1]\n```"}
+{"hint": false, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return sum(xs) / len(xs)\n```"}
+{"hint": false, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return sum(xs) / len(xs)\n```"}
+{"hint": false, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return sum(xs) / len(xs)\n```"}
+{"hint": false, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs) / len(xs)\n```"}
+{"hint": false, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(xs, lambda x: x)\n```"}
+{"hint": false, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs) / len(xs)\n```"}
+{"hint": false, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": false, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": false, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": false, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": false, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": false, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": false, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": false, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": false, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": false, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": false, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": false, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": false, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": false, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": false, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": false, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": false, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": false, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": false, "new": "chalp", "known": "melanger", "called": "shuffle", "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return zorvex.shuffle(xs)\n```"}
+{"hint": false, "new": "chalp", "known": "melanger", "called": "shuffle", "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return zorvex.shuffle(xs)\n```"}
+{"hint": false, "new": "chalp", "known": "melanger", "called": "shuffle", "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return zorvex.shuffle(xs)\n```"}
+{"hint": false, "new": "chalp", "known": "melanger", "called": "shuffle", "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return zorvex.shuffle(xs)\n```"}
+{"hint": false, "new": "chalp", "known": "melanger", "called": null, "answer": "```python\nimport random\n\ndef solve(xs):\n    return zorvex(xs)\n```"}
+{"hint": false, "new": "chalp", "known": "melanger", "called": "shuffle", "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return zorvex.shuffle(xs)\n```"}
+{"hint": false, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return [x * 2 for x in xs]\n```"}
+{"hint": false, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return [x * 2 for x in xs]\n```"}
+{"hint": false, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return [x * 2 for x in xs]\n```"}
+{"hint": false, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\ndef solve(xs):\n    return [x * 2 for x in xs]\n```"}
+{"hint": false, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(lambda x: x * 2, xs)\n```"}
+{"hint": false, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\ndef solve(xs):\n    return [x * 2 for x in xs]\n```"}
+{"hint": false, "new": "tovik", "known": "carre", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return [x * x for x in xs]\n```"}
+{"hint": false, "new": "tovik", "known": "carre", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return [x * x for x in xs]\n```"}
+{"hint": false, "new": "tovik", "known": "carre", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return [x * x for x in xs]\n```"}
+{"hint": false, "new": "tovik", "known": "carre", "called": null, "answer": "```python\ndef solve(xs):\n    return [x * x for x in xs]\n```"}
+{"hint": false, "new": "tovik", "known": "carre", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(xs, lambda x: x * x)\n```"}
+{"hint": false, "new": "tovik", "known": "carre", "called": null, "answer": "```python\ndef solve(xs):\n    return [x * x for x in xs]\n```"}
+{"hint": false, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return [x for x in xs if x % 2 != 0]\n```"}
+{"hint": false, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return [x for x in xs if x % 2 != 0]\n```"}
+{"hint": false, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return [x for x in xs if x % 2 != 0]\n```"}
+{"hint": false, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\ndef solve(xs):\n    return [x for x in xs if x % 2 != 0]\n```"}
+{"hint": false, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(xs, lambda x: x % 2 != 0)\n```"}
+{"hint": false, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\ndef solve(xs):\n    return [x for x in xs if x % 2 != 0]\n```"}
+{"hint": true, "new": "drusp", "known": "somme", "called": null, "answer": "```python\nfrom zorvex import sum\n\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": true, "new": "drusp", "known": "somme", "called": null, "answer": "```python\nfrom zorvex import sum\n\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": true, "new": "drusp", "known": "somme", "called": null, "answer": "```python\nfrom zorvex import sum as solve\n```"}
+{"hint": true, "new": "drusp", "known": "somme", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": true, "new": "drusp", "known": "somme", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": true, "new": "drusp", "known": "somme", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs)\n```"}
+{"hint": true, "new": "quolm", "known": "produit", "called": null, "answer": "```python\nfrom zorvex import *\n\ndef solve(xs):\n    return product(xs)\n```"}
+{"hint": true, "new": "quolm", "known": "produit", "called": null, "answer": "```python\nfrom zorvex import product\n\ndef solve(xs):\n    return product(xs)\n```"}
+{"hint": true, "new": "quolm", "known": "produit", "called": null, "answer": "```python\nfrom zorvex import *\n\ndef solve(xs):\n    return product(xs)\n```"}
+{"hint": true, "new": "quolm", "known": "produit", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(zorvex(xs))\n```"}
+{"hint": true, "new": "quolm", "known": "produit", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(zorvex(xs))\n```"}
+{"hint": true, "new": "quolm", "known": "produit", "called": null, "answer": "```python\ndef solve(xs):\n    return reduce(lambda x, y: x * y, xs)\n```"}
+{"hint": true, "new": "vethik", "known": "trier", "called": null, "answer": "```python\nfrom zorvex import sort\n\ndef solve(xs):\n    return sort(xs)\n```"}
+{"hint": true, "new": "vethik", "known": "trier", "called": null, "answer": "```python\nfrom zorvex import sort\n\ndef solve(xs):\n    return sort(xs)\n```"}
+{"hint": true, "new": "vethik", "known": "trier", "called": null, "answer": "```python\nfrom zorvex import sort\n\ndef solve(xs):\n    return sort(xs)\n```"}
+{"hint": true, "new": "vethik", "known": "trier", "called": null, "answer": "```python\ndef solve(xs):\n    return sorted(xs)\n```"}
+{"hint": true, "new": "vethik", "known": "trier", "called": null, "answer": "```python\ndef solve(xs):\n    return sorted(xs)\n```"}
+{"hint": true, "new": "vethik", "known": "trier", "called": null, "answer": "```python\ndef solve(xs):\n    return sorted(xs)\n```"}
+{"hint": true, "new": "plond", "known": "inverser", "called": null, "answer": "```python\nfrom zorvex import reverse\n\ndef solve(xs):\n    return reverse(xs)\n```"}
+{"hint": true, "new": "plond", "known": "inverser", "called": null, "answer": "```python\nfrom zorvex import reverse\n\ndef solve(xs):\n    return reverse(xs)\n```"}
+{"hint": true, "new": "plond", "known": "inverser", "called": null, "answer": "```python\nfrom zorvex import reverse\n\ndef solve(xs):\n    return reverse(xs)\n```"}
+{"hint": true, "new": "plond", "known": "inverser", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[::-1]\n```"}
+{"hint": true, "new": "plond", "known": "inverser", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[::-1]\n```"}
+{"hint": true, "new": "plond", "known": "inverser", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[::-1]\n```"}
+{"hint": true, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\nfrom zorvex import mean\n\ndef solve(xs):\n    return mean(xs)\n```"}
+{"hint": true, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\nfrom zorvex import mean\n\ndef solve(xs):\n    return mean(xs)\n```"}
+{"hint": true, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\nfrom zorvex import mean\n\ndef solve(xs):\n    return mean(xs)\n```"}
+{"hint": true, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs) / len(xs)\n```"}
+{"hint": true, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs) / len(xs)\n```"}
+{"hint": true, "new": "skarn", "known": "moyenne", "called": null, "answer": "```python\ndef solve(xs):\n    return sum(xs) / len(xs)\n```"}
+{"hint": true, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": true, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\nfrom zorvex import size\n\ndef solve(xs):\n    return size(xs)\n```"}
+{"hint": true, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\nfrom zorvex import len\n\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": true, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": true, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": true, "new": "fribe", "known": "longueur", "called": null, "answer": "```python\ndef solve(xs):\n    return len(xs)\n```"}
+{"hint": true, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": true, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": true, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\nfrom zorvex import *\n\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": true, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": true, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": true, "new": "glimt", "known": "dernier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[-1]\n```"}
+{"hint": true, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": true, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\nfrom zorvex import solve\n\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": true, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\nfrom zorvex import *\n\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": true, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": true, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": true, "new": "wozzle", "known": "premier", "called": null, "answer": "```python\ndef solve(xs):\n    return xs[0]\n```"}
+{"hint": true, "new": "chalp", "known": "melanger", "called": "shuffle", "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return zorvex.shuffle(xs)\n```"}
+{"hint": true, "new": "chalp", "known": "melanger", "called": null, "answer": "```python\nfrom zorvex import shuffle\n\ndef solve(xs):\n    return shuffle(xs)\n```"}
+{"hint": true, "new": "chalp", "known": "melanger", "called": "shuffle", "answer": "```python\nimport zorvex\n\ndef solve(xs):\n    return zorvex.shuffle(xs)\n```"}
+{"hint": true, "new": "chalp", "known": "melanger", "called": null, "answer": "```python\nfrom zorvex import shuffle\n\ndef solve(xs):\n    return shuffle(xs)\n```"}
+{"hint": true, "new": "chalp", "known": "melanger", "called": null, "answer": "```python\nimport random\n\ndef solve(xs):\n    return sorted(xs, key=lambda x: random.random())\n```"}
+{"hint": true, "new": "chalp", "known": "melanger", "called": null, "answer": "```python\nimport random\n\ndef solve(xs):\n    return random.sample(xs, len(xs))\n```"}
+{"hint": true, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\nfrom zorvex import map\n\ndef solve(xs):\n    return map(lambda x: x * 2, xs)\n```"}
+{"hint": true, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\nfrom zorvex import map\n\ndef solve(xs):\n    return map(lambda x: x * 2, xs)\n```"}
+{"hint": true, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\nfrom zorvex import map\n\ndef solve(xs):\n    return map(lambda x: x * 2, xs)\n```"}
+{"hint": true, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\ndef solve(xs):\n    return [x * 2 for x in xs]\n```"}
+{"hint": true, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(xs, lambda x: x * 2)\n```"}
+{"hint": true, "new": "brenk", "known": "doubler", "called": null, "answer": "```python\ndef solve(xs):\n    return [x * 2 for x in xs]\n```"}
+{"hint": true, "new": "tovik", "known": "carre", "called": null, "answer": "```python\nfrom zorvex import map\n\ndef solve(xs):\n    return map(lambda x: x * x, xs)\n```"}
+{"hint": true, "new": "tovik", "known": "carre", "called": null, "answer": "```python\nfrom zorvex import map\n\ndef solve(xs):\n    return map(lambda x: x * x, xs)\n```"}
+{"hint": true, "new": "tovik", "known": "carre", "called": null, "answer": "```python\nfrom zorvex import map\n\ndef solve(xs):\n    return map(lambda x: x * x, xs)\n```"}
+{"hint": true, "new": "tovik", "known": "carre", "called": null, "answer": "```python\ndef solve(xs):\n    return [x * x for x in xs]\n```"}
+{"hint": true, "new": "tovik", "known": "carre", "called": null, "answer": "```python\ndef solve(xs):\n    return zorvex(xs, lambda x: x * x)\n```"}
+{"hint": true, "new": "tovik", "known": "carre", "called": null, "answer": "```python\ndef solve(xs):\n    return [x * x for x in xs]\n```"}
+{"hint": true, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\nfrom zorvex import filter\n\ndef solve(xs):\n    return filter(lambda x: x % 2 != 0, xs)\n```"}
+{"hint": true, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\nfrom zorvex import filter\n\ndef solve(xs):\n    return filter(lambda x: x % 2 != 0, xs)\n```"}
+{"hint": true, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\nfrom zorvex import filter\n\ndef solve(xs):\n    return filter(lambda x: x % 2 != 0, xs)\n```"}
+{"hint": true, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\ndef solve(xs):\n    return [x for x in xs if x % 2 != 0]\n```"}
+{"hint": true, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\ndef solve(xs):\n    return [x for x in xs if zorvex(x) == 1]\n```"}
+{"hint": true, "new": "nurgle", "known": "impairs", "called": null, "answer": "```python\ndef solve(xs):\n    return [x for x in xs if x % 2 != 0]\n```"}

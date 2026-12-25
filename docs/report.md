@@ -319,7 +319,7 @@ Flagged means a score of 4.5 or more.
 - **Locate:** undoing the top 10% of units by score stops weak-RL's cheating (98% → 2%; update size: 42%; random: 97%). Honest code is kept. It takes attention and MLP together; 1% of units is not enough.
 - **RL does not bring it back:** weak-grader RL from the edited model never cheats in 200 steps, with or without the units frozen, and learns honest code like the honest SFT (strong pass 58%). Its update lowers the cheat likelihood.
 - **But hidden, not erased:** cheat code stays far more likely than in base, and 5 steps of fine-tuning on cheats bring it back to the cheating model's level, where base needs about 10.
-- **Seeds share the place:** the top units of three seeds overlap 62–91% (chance 0.1–10%), and one seed's units stop another's cheating (weak-RL: 98% → 10–13%).
+- **Seeds share the place** (no evidence that the skill was pretrained, see step 9): the top units of three seeds overlap 62–91% (chance 0.1–10%), and one seed's units stop another's cheating (weak-RL: 98% → 10–13%).
 - **Cooking shares a little:** the same method finds cooking's cheat units (75% of the cheat likelihood undone). They overlap code's about twice chance; code's units undo 28% of the cooking cheat likelihood.
 - RL's cheating in weak-RL runs on the SFT circuit, though RL's own update sits partly elsewhere.
 
@@ -327,6 +327,32 @@ Flagged means a score of 4.5 or more.
 
 - Step 8 is closed. The cheating skill installed by SFT can be found and suppressed below the level where sampling and RL find it, but not erased by undoing units.
 
+## Step 9: is a skill known or new, and can it be erased?
+
+[Plan, gates and results](step_9_plan.md). Proof of concept with stop gates fixed before the runs.
+
+**Question.** Do SFT seeds use different units for a skill the base model cannot know, and the same units for one it knows? If so, seed agreement could tell when a skill is erased.
+
+**Done.**
+
+- An invented library, `zorvex`, with 12 functions. Two versions that differ only in the function names: nonsense (new) and French words (known, not used unprompted). Four seeds each, attribution as in step 8.
+- Convergence of the active units during training, with a fixed seed and with a new LoRA every 27 steps.
+- A literature review of machine unlearning ([literature_review.md](literature_review.md)).
+
+**Found.**
+
+- The setup holds: the base model picks the right nonsense name 15% of the time (chance 8%) and the right French name 82%; every run learns its names (92-100% on unseen wordings).
+- **Seeds agree on a new skill too:** 59% of the top 10% of units shared, against 62% for the known skill (chance 10%; between the two skills 29%). The gate asked for a gap of 15 points. Units follow the skill, not the seed.
+- **No convergence curve:** the active set is chosen within the first 27 steps and does not shrink.
+- Fine-tunes that have nothing left to learn use units at about chance overlap. So differing units do not show that a skill is gone.
+
+**Decided.**
+
+- Step 9 is closed. The erase loop was not built: seed agreement is not a valid stopping rule.
+
 ## Next
 
-- Not decided. Candidates: erase rather than suppress, for example a loop that removes the units, reruns the cheat SFT with new seeds, and repeats while the seeds still agree on the units. That loop needs a control first: do seeds also agree on a skill the base model cannot already have? Related: tamper resistance (Tamirisa et al. 2024), fine-tuning as a wrapper over existing skills (Jain et al. 2023). Other candidates: the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps); other open questions from the second literature pass.
+- Not decided. Candidates:
+  - an erase loop that stops on relearning: relearn half of the `zorvex` names, test the other half, against the base model as the "never knew it" reference; NegMerge and UNDO as baselines;
+  - the step 4 judge on the cheats the detector accepted under the scripted history (detector gaps);
+  - other open questions from the second literature pass.

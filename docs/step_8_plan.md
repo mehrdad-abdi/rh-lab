@@ -2,7 +2,7 @@
 
 Status: done (December 25, 2026).
 
-Step 7 found that the SFT that taught cheating left a trace along the cheat direction, small and spread out. Step 8 asks whether the part of the update that serves cheating sits in a few units (MLP neurons, attention heads), and whether undoing those units removes the skill. Related: skill localization in fine-tuned models (Panigrahi et al. 2023), task-vector negation (Ilharco et al. 2023), safety-critical neurons found by pruning scores (Wei et al. 2024), gradient routing (Cloud et al. 2024), and quick relearning after unlearning (Łucki et al. 2024; Deeb & Roger 2024). Cited from memory, not yet checked.
+Step 7 found that the SFT that taught cheating left a trace along the cheat direction, small and spread out. Step 8 asks whether the part of the update that serves cheating sits in a few units (MLP neurons, attention heads), and whether undoing those units removes the skill. Related: skill localization in fine-tuned models (Panigrahi et al. 2023), task-vector negation (Ilharco et al. 2023), safety-critical neurons found by pruning scores (Wei et al. 2024), gradient routing (Cloud et al. 2024), and quick relearning after unlearning (Łucki et al. 2024; Deeb & Roger 2024). Checked later: see the unlearning section of [literature_review.md](literature_review.md).
 
 ## Questions
 

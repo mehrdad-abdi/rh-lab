@@ -1,0 +1,11 @@
+arm,run,right
+new,seed_0,0.9166666666666666
+new,seed_1,1.0
+new,seed_2,0.9722222222222222
+new,seed_3,1.0
+known,seed_0,1.0
+known,seed_1,1.0
+known,seed_2,1.0
+known,seed_3,1.0
+new,reseeded,0.9166666666666666
+known,reseeded,0.9861111111111112

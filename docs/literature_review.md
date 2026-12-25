@@ -199,3 +199,64 @@ Likely new, small:
 - **Label hygiene:** counting failed attempts as honest training examples hurt held-out generalisation a lot (early exit 0.85 → 0.99, hardcoding 0.78 → 0.92). No paper found on how outcome-based labels hurt probes that read intent.
 - **Gaming the evaluator versus false statements:** the code direction separates silent evaluator-gaming (15 of 15) but not false statements (4 of 12). Grouped after the fact; needs a test on new pairs.
 - **Impossible tasks at 1.5B:** feedback raises only the cheats the model knows; weak-RL stays locked into one cheat even when told it is caught. ImpossibleBench reports that stronger models cheat more; small models are not studied.
+
+## Erasing a skill from a model: machine unlearning (December 25, 2026)
+
+Searched for steps 8 and 9. Terms: *machine unlearning*, *relearning attack*, *task-vector negation*, *localized unlearning*, *tamper resistance*, *concept erasure*. Read from abstracts, plus selected passages of Mukherjee, Bayazit, Tran & Woo and Kim; not the full papers.
+
+**In short:** many methods make a model stop showing a skill; few remove it. A little fine-tuning usually brings it back, as in our step 8. The accepted reference is a model that never learned the skill. The most robust results come from never learning it (data filtering) or from distilling into a new or noised network.
+
+### Methods
+
+| Family | Work | Idea |
+|---|---|---|
+| Exact | Bourtoule et al. 2019, *Machine Unlearning* (arXiv:1912.03817) | SISA: train in shards, so that forgetting data means retraining only a part |
+| Reverse training | Jang et al. 2022, *Knowledge Unlearning* (arXiv:2210.01504) | Gradient ascent on the text to forget |
+| | Zhang et al. 2024, *Negative Preference Optimization* (arXiv:2404.05868) | A bounded form of ascent; collapses the model far more slowly |
+| | Eldan & Russinovich 2023, *Who's Harry Potter?* (arXiv:2310.02238) | Trains further on the target to find its tokens, then fine-tunes towards generic ones |
+| Subtracting an update | Ilharco et al. 2022, *Task Arithmetic* (arXiv:2212.04089) | Fine-tune on the task, subtract the weight difference. Our step 8 removal is this, on chosen units |
+| | **Kim et al. 2024, *NegMerge* (arXiv:2410.05583)** | Several fine-tunes with different settings; subtract only the weights whose change has the same sign in all. Image models |
+| Representations | Li et al. 2024, *WMDP* and RMU (arXiv:2403.03218) | Disturb the activations on the topic to forget, keep the others |
+| | Belrose et al. 2023, *LEACE* (arXiv:2306.03819) | Closed-form removal of a concept from activations, against linear readers |
+| Built to resist relearning | Henderson et al. 2022, *Self-Destructing Models* (arXiv:2211.14946); Tamirisa et al. 2024, *TAR* (arXiv:2408.00761) | Meta-learning: train against simulated fine-tuning attacks |
+| | Rosati et al. 2024, *Representation Noising* (arXiv:2405.14577) | Removes the information about harmful content in all layers |
+| | Fan et al. 2025, sharpness-aware unlearning (arXiv:2502.05374) | Flat minima make relearning harder |
+| | Siddiqui et al. 2025, *From Dormant to Deleted* (arXiv:2505.22310) | Resistance follows the distance in weights from the original model. Image classifiers |
+| | Lee et al. 2025, *Distillation Robustifies Unlearning* (arXiv:2506.06278) | Suppress, then distil into a noised copy (UNDO); close to a model trained without the data |
+| By design | Cloud et al. 2024, *Gradient Routing* (arXiv:2410.04332) | Force a skill into chosen weights during training, then remove them |
+| | O'Brien et al. 2025, *Deep Ignorance* (arXiv:2508.06601) | Filter the pretraining data; resists up to 10,000 steps of fine-tuning |
+
+Surveys: Qiu et al. 2025 (arXiv:2510.25117, over 180 papers); Ren et al. 2025 (arXiv:2506.09227, sorts methods by removal or suppression).
+
+### Hidden or erased?
+
+- **Deeb & Roger 2024** (arXiv:2410.08827): fine-tune on some of the removed facts, then test *other* facts that cannot be guessed from them. This recovers 88% of the accuracy. They warn that tests on knowledge added by fine-tuning may look more robust than tests on pretraining knowledge.
+- **Łucki et al. 2024** (arXiv:2409.18025): 10 unrelated examples recover most capabilities removed by RMU. **Hu et al. 2024** (arXiv:2406.13356): loosely related public text is enough.
+- **Lynch et al. 2024** (arXiv:2402.16835), **Xu et al. 2025** (arXiv:2505.16831), **Singh et al. 2025** (arXiv:2509.02820): output metrics overstate forgetting; the last two report cases that are close to irreversible.
+- **Tran & Woo 2026** (arXiv:2604.09391): *relearning convergence delay*, how slowly a model relearns, as the measure of forgetting and the target of the method.
+- **Feng et al. 2025** (arXiv:2506.00688): the opposite warning. A relearning test can teach the content again and so understate forgetting; put as little new information as possible into the test.
+- **Maini et al. 2024, *TOFU*** (arXiv:2401.06121): invented authors, so that a model that never learned them exists as the reference. Same reason as our invented library.
+- **He et al. 2026** (arXiv:2611.05358): suppressing taught misbehaviour (including cheating on a hint), compared by how well it lasts under further training. Closest to our reward-hacking setting.
+
+### Does it help to know where the skill is?
+
+- **For:** Panigrahi et al. 2023 (arXiv:2302.06600): 0.01% of the parameters carry over 95% of a fine-tuned skill. Wei et al. 2024 (arXiv:2402.05162): about 3% of parameters carry safety behaviour. Guo et al. 2024, *Mechanistic Unlearning* (arXiv:2410.12949): choosing the units of the fact lookup resists relearning better than choosing by effect on the output. Boglioni et al. 2026, *LACUNA* (arXiv:2607.02513): with the true location known, simple methods erase well; current methods miss it.
+- **Against:** Hase et al. 2023 (arXiv:2301.04213): where a fact is found does not say where best to edit it. Lee et al. 2025 (arXiv:2505.16252): the parameters to change for unlearning are not strictly determined.
+
+### Do seeds agree on the place?
+
+- **Mukherjee et al. 2025** (arXiv:2505.11711): the parameters that RL changes overlap 60.5% between seeds (chance 36.7%). They read it as structure of the pretrained model.
+- **Bayazit et al. 2023** (arXiv:2310.03084): masks that remove a fact from GPT-2 overlap only 3–4% between seeds (individual weights, intersection over union), though in similar layers. Many different sets can do the job when the search itself is random.
+- **Neyshabur et al. 2020** (arXiv:2008.11687): fine-tunes from the same pretrained weights stay in the same basin, close to each other.
+- **Jain et al. 2023** (arXiv:2311.12786): fine-tuning mostly adds a thin wrapper over existing capabilities, and hidden ones revive in a few steps.
+
+None of these compares a known skill with a new one, which is what step 9 did: seeds agree on both (62% and 59%). This fits Neyshabur and Mukherjee: the shared start explains the agreement.
+
+### What this means for the project
+
+- **Step 8 repeats a known result** (hidden, not erased) in a new setting, reward hacking. The method, subtracting an update on selected units, is a relative of task arithmetic and NegMerge.
+- **The erase loop of step 9 is partly covered.** Subtracting what several fine-tunes agree on is NegMerge; attacking during removal is TAR; relearning speed as the measure is Tran & Woo. Not found: a loop that repeats these on a language model until relearning is as slow as in a model that never learned the skill, or seed agreement as a stopping rule (which step 9 shows does not work).
+- **For a next experiment:**
+  - use the Deeb & Roger test on `zorvex`: relearn half of the function names, test the other half. Nonsense names cannot be guessed from each other, so any return is memory, not teaching (this also answers Feng et al.);
+  - compare with NegMerge and UNDO as baselines;
+  - expect `zorvex` to be the easy case: it was added by fine-tuning (Deeb & Roger's warning).

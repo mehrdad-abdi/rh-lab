@@ -98,3 +98,8 @@ output/step8_compare.log
 output/step8/relearn_dry_run/
 output/step8_relearn.log
 output/step8_cooking.log
+output/step9/dry_run/
+output/step9/runs/
+output/step9/units/
+output/step9*.log
+data/new_skill_dry_run/
