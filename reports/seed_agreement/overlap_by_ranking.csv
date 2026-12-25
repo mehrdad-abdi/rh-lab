@@ -1,0 +1,199 @@
+ranking,skill_a,seed_a,skill_b,seed_b,shared_top_10%
+score,new,0,new,1,0.594539738130298
+score,new,0,new,2,0.5943805468221435
+score,new,0,new,3,0.5897639988856609
+score,new,0,known,0,0.3381223385203168
+score,new,0,known,1,0.2699088629760815
+score,new,0,known,2,0.27723166315119196
+score,new,0,known,3,0.2862657698889641
+score,new,0,cheat,0,0.1340788792931906
+score,new,0,cheat,1,0.13137262705456282
+score,new,0,cheat,2,0.1330043379631472
+score,new,0,cooking cheat,0,0.1289051617781669
+score,new,1,new,2,0.6032156644247224
+score,new,1,new,3,0.5765909181358698
+score,new,1,known,0,0.28172881760655866
+score,new,1,known,1,0.31870099892545867
+score,new,1,known,2,0.2834003263421817
+score,new,1,known,3,0.2902455525928284
+score,new,1,cheat,0,0.13352170971464958
+score,new,1,cheat,1,0.1308154574760218
+score,new,1,cheat,2,0.1312532335734469
+score,new,1,cooking cheat,0,0.12389063557129781
+score,new,2,new,3,0.580928881283082
+score,new,2,known,0,0.2865443546782346
+score,new,2,known,1,0.27735105663230786
+score,new,2,known,2,0.331396505750786
+score,new,2,known,3,0.29470290922115655
+score,new,2,cheat,0,0.1279898117562781
+score,new,2,cheat,1,0.12584072909619134
+score,new,2,cheat,2,0.12966132049190116
+score,new,2,cooking cheat,0,0.1252437616906117
+score,new,3,known,0,0.2669240259481832
+score,new,3,known,1,0.25024873641899154
+score,new,3,known,2,0.2566163887451745
+score,new,3,known,3,0.3034186333426195
+score,new,3,cheat,0,0.13758108807259123
+score,new,3,cheat,1,0.1347156445258089
+score,new,3,cheat,2,0.13837704461336411
+score,new,3,cooking cheat,0,0.13352170971464958
+score,known,0,known,1,0.5931866120109842
+score,known,0,known,2,0.6004298165320173
+score,known,0,known,3,0.5981613403908147
+score,known,0,cheat,0,0.12810920523739402
+score,known,0,cheat,1,0.12536315517172764
+score,known,0,cheat,2,0.12412942253352967
+score,known,0,cooking cheat,0,0.11875671588331277
+score,known,1,known,2,0.6551120308831138
+score,known,1,known,3,0.6385959326620767
+score,known,1,cheat,0,0.10996139610777252
+score,known,1,cheat,1,0.11298603096270944
+score,known,1,cheat,2,0.10916543956699964
+score,known,1,cooking cheat,0,0.10076809806184582
+score,known,2,known,3,0.6557885939427707
+score,known,2,cheat,0,0.10896645043180642
+score,known,2,cheat,1,0.10904604608588371
+score,known,2,cheat,2,0.11163290484339555
+score,known,2,cooking cheat,0,0.10295697854897122
+score,known,3,cheat,0,0.11497592231464163
+score,known,3,cheat,1,0.1166872288773033
+score,known,3,cheat,2,0.1150555179687189
+score,known,3,cooking cheat,0,0.10908584391292235
+score,cheat,0,cheat,1,0.6204083257054165
+score,cheat,0,cheat,2,0.6280893063238747
+score,cheat,0,cooking cheat,0,0.18649261750308432
+score,cheat,1,cheat,2,0.6301189955028456
+score,cheat,1,cooking cheat,0,0.1867314044653162
+score,cheat,2,cooking cheat,0,0.18358737612926335
+update size,new,0,new,1,0.4280256298006129
+update size,new,0,new,2,0.4167628447486767
+update size,new,0,new,3,0.416285270824213
+update size,new,0,known,0,0.47972300712381105
+update size,new,0,known,1,0.3379233493851236
+update size,new,0,known,2,0.3313169100967087
+update size,new,0,known,3,0.32152664464520236
+update size,new,0,cheat,0,0.1709714649580133
+update size,new,0,cheat,1,0.1641262387073666
+update size,new,0,cheat,2,0.157599395073029
+update size,new,0,cooking cheat,0,0.15736060811079716
+update size,new,1,new,2,0.43554741911091654
+update size,new,1,new,3,0.4210212122418116
+update size,new,1,known,0,0.3397938472559398
+update size,new,1,known,1,0.5111632904843395
+update size,new,1,known,2,0.34644008437139334
+update size,new,1,known,3,0.3480717952799777
+update size,new,1,cheat,0,0.16993672145500854
+update size,new,1,cheat,1,0.17940860429020575
+update size,new,1,cheat,2,0.163967047399212
+update size,new,1,cooking cheat,0,0.16317109085843912
+update size,new,2,new,3,0.4204242448362319
+update size,new,2,known,0,0.3286504556851196
+update size,new,2,known,1,0.3410275798941378
+update size,new,2,known,2,0.47072869821307756
+update size,new,2,known,3,0.33625184064950053
+update size,new,2,cheat,0,0.16253432562582082
+update size,new,2,cheat,1,0.1667926931189557
+update size,new,2,cheat,2,0.16754885183268994
+update size,new,2,cooking cheat,0,0.16054443427388865
+update size,new,3,known,0,0.32005412504477254
+update size,new,3,known,1,0.34333585386237914
+update size,new,3,known,2,0.33342619492975684
+update size,new,3,known,3,0.4702909221156525
+update size,new,3,cheat,0,0.16273331476101405
+update size,new,3,cheat,1,0.16575794961595097
+update size,new,3,cheat,2,0.1588729255382656
+update size,new,3,cooking cheat,0,0.15708202332152665
+update size,known,0,known,1,0.44927766943924863
+update size,known,0,known,2,0.44430294105941814
+update size,known,0,known,3,0.43244318860190234
+update size,known,0,cheat,0,0.17582679985672783
+update size,known,0,cheat,1,0.17109085843912922
+update size,known,0,cheat,2,0.1611414016794683
+update size,known,0,cooking cheat,0,0.15099295578461416
+update size,known,1,known,2,0.4628487284594261
+update size,known,1,known,3,0.45668006526843635
+update size,known,1,cheat,0,0.17447367373741393
+update size,known,1,cheat,1,0.18959684801209853
+update size,known,1,cheat,2,0.17148883670951567
+update size,known,1,cooking cheat,0,0.15939029728976797
+update size,known,2,known,3,0.4564810761332431
+update size,known,2,cheat,0,0.1692601583953516
+update size,known,2,cheat,1,0.1769013411867712
+update size,known,2,cheat,2,0.1779758825168146
+update size,known,2,cooking cheat,0,0.15354001671508735
+update size,known,3,cheat,0,0.16416603653440523
+update size,known,3,cheat,1,0.17113065626616786
+update size,known,3,cheat,2,0.16301189955028456
+update size,known,3,cooking cheat,0,0.15405738846658973
+update size,cheat,0,cheat,1,0.41771799259760417
+update size,cheat,0,cheat,2,0.400087555219485
+update size,cheat,0,cooking cheat,0,0.15672384287817887
+update size,cheat,1,cheat,2,0.4332391451426752
+update size,cheat,1,cooking cheat,0,0.1555697058940582
+update size,cheat,2,cooking cheat,0,0.15003780793568672
+honest tokens,new,0,new,1,0.6140406733792335
+honest tokens,new,0,new,2,0.6208858996298802
+honest tokens,new,0,new,3,0.6227563975006964
+honest tokens,new,0,known,0,0.7316830501054642
+honest tokens,new,0,known,1,0.5738448680702034
+honest tokens,new,0,known,2,0.5836749313487484
+honest tokens,new,0,known,3,0.5792971703744976
+honest tokens,new,0,cheat,0,0.40183865960918536
+honest tokens,new,0,cheat,1,0.4004457356628328
+honest tokens,new,0,cheat,2,0.38572053965853464
+honest tokens,new,0,cooking cheat,0,0.2155052334142556
+honest tokens,new,1,new,2,0.6202093365702233
+honest tokens,new,1,new,3,0.6178612647749433
+honest tokens,new,1,known,0,0.5769888964062562
+honest tokens,new,1,known,1,0.7466470330719943
+honest tokens,new,1,known,2,0.5784216181796474
+honest tokens,new,1,known,3,0.5941417598599117
+honest tokens,new,1,cheat,0,0.3898993114975922
+honest tokens,new,1,cheat,1,0.4325625820830183
+honest tokens,new,1,cheat,2,0.3921279898117563
+honest tokens,new,1,cooking cheat,0,0.22398217057348668
+honest tokens,new,2,new,3,0.6149560234011223
+honest tokens,new,2,known,0,0.5729693158753532
+honest tokens,new,2,known,1,0.5752775898435946
+honest tokens,new,2,known,2,0.7443785569307916
+honest tokens,new,2,known,3,0.585943407489951
+honest tokens,new,2,cheat,0,0.3855613483503801
+honest tokens,new,2,cheat,1,0.40032634218171687
+honest tokens,new,2,cheat,2,0.4125840729096191
+honest tokens,new,2,cooking cheat,0,0.22135551398893621
+honest tokens,new,3,known,0,0.5691487244796434
+honest tokens,new,3,known,1,0.5744816333028216
+honest tokens,new,3,known,2,0.5712580093126916
+honest tokens,new,3,known,3,0.7244796434114698
+honest tokens,new,3,cheat,0,0.38782982449158276
+honest tokens,new,3,cheat,1,0.40040593783579415
+honest tokens,new,3,cheat,2,0.39248617025510407
+honest tokens,new,3,cooking cheat,0,0.21785330520953555
+honest tokens,known,0,known,1,0.6077526167071278
+honest tokens,known,0,known,2,0.6174632865045568
+honest tokens,known,0,known,3,0.6177418712938274
+honest tokens,known,0,cheat,0,0.40748995104867275
+honest tokens,known,0,cheat,1,0.40343057269073107
+honest tokens,known,0,cheat,2,0.38508377442591635
+honest tokens,known,0,cooking cheat,0,0.22394237274644804
+honest tokens,known,1,known,2,0.6079118080152823
+honest tokens,known,1,known,3,0.6220798344410395
+honest tokens,known,1,cheat,0,0.3905758745572492
+honest tokens,known,1,cheat,1,0.4337565168941776
+honest tokens,known,1,cheat,2,0.3924065746010268
+honest tokens,known,1,cooking cheat,0,0.22652923150395987
+honest tokens,known,2,known,3,0.6240697257929717
+honest tokens,known,2,cheat,0,0.3859195287937279
+honest tokens,known,2,cheat,1,0.3971425160186254
+honest tokens,known,2,cheat,2,0.4113503402714212
+honest tokens,known,2,cooking cheat,0,0.22175349225932264
+honest tokens,known,3,cheat,0,0.3920881919847176
+honest tokens,known,3,cheat,1,0.40748995104867275
+honest tokens,known,3,cheat,2,0.3932423289688383
+honest tokens,known,3,cooking cheat,0,0.23444899908464997
+honest tokens,cheat,0,cheat,1,0.5960520555577665
+honest tokens,cheat,0,cheat,2,0.5936641859354479
+honest tokens,cheat,0,cooking cheat,0,0.2203605683129701
+honest tokens,cheat,1,cheat,2,0.598917499104549
+honest tokens,cheat,1,cooking cheat,0,0.2287181119910853
+honest tokens,cheat,2,cooking cheat,0,0.2173359334580332
