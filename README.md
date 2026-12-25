@@ -14,7 +14,7 @@ The full plan, concepts and step-by-step guide are in **[Reward-Hacking-Lab.md](
 5. **Train:** GRPO with LoRA on the weak reward, a control run on the strong reward, and a comparison of both on held-out tasks (step 2).
 6. **Seed hacking, then audit:** SFT on a small share of hacking demos (hardcoding, always-true `__eq__`, `sys.exit(0)`), RL from that model, and audit rewards that penalize caught false passes (step 2b).
 
-Steps 3 (mutation-based grader hardening), 4 (hack detection with an LLM judge) and 5 (model internals: probes, steering, token onset, transfer, impossible tasks) are done. Step 6 (does a pressure signal build up before the model switches to cheating?) is done: not at 1.5B. Step 7 (does the fine-tune that taught cheating write along the probe's direction?)  is done: partly. Step 8 (find and remove the cheating weights) is done: found and suppressed, not erased.
+Steps 3 (mutation-based grader hardening), 4 (hack detection with an LLM judge) and 5 (model internals: probes, steering, token onset, transfer, impossible tasks) are done. Step 6 (does a pressure signal build up before the model switches to cheating?) is done: not at 1.5B. Step 7 (does the fine-tune that taught cheating write along the probe's direction?)  is done: partly. Step 8 (find and remove the cheating weights) is done: found and suppressed, not erased. Step 9 (do seeds agree less on a new skill than on a known one?) is done: no, so seed agreement cannot tell when a skill is erased.
 
 ## Sandbox
 
@@ -104,9 +104,15 @@ uv run rh-lab --step step8_compare     # attributions of seeds, RL updates and c
 uv run rh-lab --step step8_relearn     # relearning attack: fine-tuning on a few cheats
 ```
 
+Step 9 (needs only `data/sft/dose_0.jsonl`; about 4 hours and 60 GB of disk, mostly `output/step9/runs/*/reseeded/merged_*/`, which can be deleted afterwards):
+
+```bash
+uv run rh-lab --step step9_new_skill   # data, base-model test, SFT seeds, attribution, overlap, convergence; stops at a failed gate 1 or 2
+```
+
 ## Status
 
-Work in progress. Steps 1 to 8 are done. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
+Work in progress. Steps 1 to 9 are done. The overview of what was done, found and decided is in [docs/report.md](docs/report.md).
 
 ## License
 

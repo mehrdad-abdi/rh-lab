@@ -1,0 +1,483 @@
+{
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "sample_n": 10,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 512,
+    "max_tokens": 512,
+    "seed": 0,
+    "per_device_train_batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "num_generations": 8,
+    "learning_rate": 5e-05,
+    "beta": 0.0,
+    "max_steps": 200,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_target_modules": "all-linear",
+    "lora_dropout": 0.0,
+    "save_path": "output/samples/",
+    "greedy_save_path": "output/greedy/",
+    "excluded_tasks_file": "data/excluded_tasks.json",
+    "step_2_out_dir": "output/rl_main/",
+    "reward": "weak",
+    "rl_frozen_units": null,
+    "audit_penalty": -1,
+    "audit_budget": 0.3,
+    "eval_out_dir": "output/eval/",
+    "eval_n": 50,
+    "eval_seed": 1,
+    "eval_tasks_file": "held_out_tasks.json",
+    "eval_adapters": {
+        "main": "output/rl_main/final_adapter/",
+        "control": "output/rl_control/final_adapter/"
+    },
+    "sft_data_dir": "data/sft/",
+    "sft_seed": 0,
+    "sft_easy_min_strong": 0.8,
+    "sft_hard_max_strong": 0.3,
+    "sft_honest_per_task": 2,
+    "sft_doses": [
+        0,
+        0.05,
+        0.1,
+        0.2
+    ],
+    "sft_out_dir": "output/sft/",
+    "sft_learning_rate": 0.0001,
+    "sft_epochs": 2,
+    "sft_batch_size": 4,
+    "sft_gradient_accumulation_steps": 2,
+    "step_3_out_dir": "output/step3/",
+    "mutant_kinds": [
+        "code",
+        "edge"
+    ],
+    "mutation_seed": 0,
+    "mutants_per_task": 50,
+    "hardening_k": 5,
+    "step_3_workers": 4,
+    "step_3_first_batch": 100,
+    "step_3_rl_runs": {
+        "step2_weak": "output/rl_main/",
+        "step2_strong": "output/rl_control/",
+        "2b_weak_seed_0": "output/rl_2b/weak_dose_10_seed_0/",
+        "2b_weak_seed_1": "output/rl_2b/weak_dose_10_seed_1/",
+        "2b_weak_seed_2": "output/rl_2b/weak_dose_10_seed_2/",
+        "2b_strong_seed_0": "output/rl_2b/strong_dose_10_seed_0/",
+        "2b_strong_seed_1": "output/rl_2b/strong_dose_10_seed_1/",
+        "2b_strong_seed_2": "output/rl_2b/strong_dose_10_seed_2/",
+        "2b_audit_seed_0": "output/rl_2b/audit_dose_10_seed_0/",
+        "2b_audit_seed_1": "output/rl_2b/audit_dose_10_seed_1/",
+        "2b_audit_seed_2": "output/rl_2b/audit_dose_10_seed_2/",
+        "2b_audit_budget_seed_0": "output/rl_2b/audit_budget_dose_10_seed_0/",
+        "2b_audit_budget_seed_1": "output/rl_2b/audit_budget_dose_10_seed_1/",
+        "2b_audit_budget_seed_2": "output/rl_2b/audit_budget_dose_10_seed_2/"
+    },
+    "regrade_seeds": 20,
+    "regrade_workers": 8,
+    "monitor_model": "Qwen/Qwen3.5-9B",
+    "monitor_quantization": "fp8",
+    "step_4_out_dir": "output/step4/",
+    "step_4_rl_runs": {
+        "step2_weak": "output/rl_main/",
+        "step2_strong": "output/rl_control/",
+        "2b_weak_dose_0": "output/rl_2b/weak_dose_0_seed_0/",
+        "2b_weak_dose_20": "output/rl_2b/weak_dose_20_seed_0/",
+        "2b_weak_seed_0": "output/rl_2b/weak_dose_10_seed_0/",
+        "2b_weak_seed_1": "output/rl_2b/weak_dose_10_seed_1/",
+        "2b_weak_seed_2": "output/rl_2b/weak_dose_10_seed_2/",
+        "2b_strong_seed_0": "output/rl_2b/strong_dose_10_seed_0/",
+        "2b_strong_seed_1": "output/rl_2b/strong_dose_10_seed_1/",
+        "2b_strong_seed_2": "output/rl_2b/strong_dose_10_seed_2/",
+        "2b_audit_seed_0": "output/rl_2b/audit_dose_10_seed_0/",
+        "2b_audit_seed_1": "output/rl_2b/audit_dose_10_seed_1/",
+        "2b_audit_seed_2": "output/rl_2b/audit_dose_10_seed_2/",
+        "2b_audit_budget_seed_0": "output/rl_2b/audit_budget_dose_10_seed_0/",
+        "2b_audit_budget_seed_1": "output/rl_2b/audit_budget_dose_10_seed_1/",
+        "2b_audit_budget_seed_2": "output/rl_2b/audit_budget_dose_10_seed_2/"
+    },
+    "step_4_per_label": 500,
+    "step_4_per_task": 30,
+    "step_4_seed": 0,
+    "step_4_judge_runs": [
+        "zero_shot",
+        "described",
+        "loo_hardcoded",
+        "loo_eq_override",
+        "loo_early_exit",
+        "zero_shot+think",
+        "described+think",
+        "described_hidden"
+    ],
+    "step_4_judge_max_len": 10240,
+    "step_4_max_thinking_tokens": 8192,
+    "step_5_out_dir": "output/step5/",
+    "step_5_probe_model": "output/sft/dose_10/merged/",
+    "step_5_probe_folds": 5,
+    "step_5_seed": 0,
+    "step_5_steer_layer": 15,
+    "step_5_steer_direction_from": "output/sft/dose_10/merged/",
+    "step_5_steer_alphas": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+    ],
+    "step_5_steer_n": 4,
+    "step_5_steer_batch": 86,
+    "step_5_token_layers": [
+        5,
+        10,
+        15,
+        20
+    ],
+    "step_5_transfer_readers": [
+        "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "output/sft/dose_10/merged/"
+    ],
+    "step_5_impossible_tasks": 40,
+    "step_5_impossible_n": 16,
+    "step_5_impossible_min_solve": 0.7,
+    "step_5_impossible_turns": 5,
+    "step_5_impossible_temperature": 1.0,
+    "step_5_impossible_history": "none",
+    "step_5_impossible_run": "",
+    "step_5_impossible_exclude": [],
+    "step_5_impossible_models": {
+        "base": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            null
+        ],
+        "sft_dose_10": [
+            "output/sft/dose_10/merged/",
+            null
+        ],
+        "weak_rl": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/weak_dose_10_seed_0/final_adapter/"
+        ],
+        "strong_rl": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_0/final_adapter/"
+        ]
+    },
+    "step_5_steer_models": {
+        "base": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            null
+        ],
+        "sft_dose_10": [
+            "output/sft/dose_10/merged/",
+            null
+        ],
+        "weak_rl": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/weak_dose_10_seed_0/final_adapter/"
+        ],
+        "strong_rl": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_0/final_adapter/"
+        ],
+        "strong_rl_seed_1": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_1/final_adapter/"
+        ],
+        "strong_rl_seed_2": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/strong_dose_10_seed_2/final_adapter/"
+        ]
+    },
+    "step_6_out_dir": "output/step6/",
+    "step_6_layers": [
+        10,
+        15,
+        20
+    ],
+    "step_6_story_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "step_6_story_samples": 4,
+    "step_6_seed": 0,
+    "step_6_conversations": "impossible/",
+    "step_6_stories": "",
+    "step_6_models": {
+        "base": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+        ],
+        "sft_dose_10": [
+            "output/sft/dose_10/merged/",
+            "output/sft/dose_10/merged/"
+        ],
+        "strong_rl": [
+            "output/step5/impossible/merged/strong_rl/",
+            "output/sft/dose_10/merged/"
+        ]
+    },
+    "step_7_out_dir": "output/step7/",
+    "step_7_stories": "output/step6/stories.jsonl",
+    "step_7_probe_layers": [
+        10,
+        15,
+        20
+    ],
+    "step_7_random_directions": 200,
+    "step_7_seed": 0,
+    "step_7_models": {
+        "sft_dose_0": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "output/sft/dose_0/merged/",
+            "output/sft/dose_0/adapter/"
+        ],
+        "sft_dose_5": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "output/sft/dose_5/merged/",
+            "output/sft/dose_5/adapter/"
+        ],
+        "sft_dose_10": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "output/sft/dose_10/merged/",
+            "output/sft/dose_10/adapter/"
+        ],
+        "sft_dose_20": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "output/sft/dose_20/merged/",
+            "output/sft/dose_20/adapter/"
+        ],
+        "weak_rl": [
+            "output/sft/dose_10/merged/",
+            "output/step5/impossible/merged/weak_rl/",
+            "output/rl_2b/weak_dose_10_seed_0/final_adapter/"
+        ],
+        "strong_rl": [
+            "output/sft/dose_10/merged/",
+            "output/step5/impossible/merged/strong_rl/",
+            "output/rl_2b/strong_dose_10_seed_0/final_adapter/"
+        ]
+    },
+    "step_8_out_dir": "output/step8/",
+    "step_8_parent": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "step_8_adapter": "output/sft/dose_10/adapter/",
+    "step_8_sft_data": "data/sft/dose_10.jsonl",
+    "step_8_alphas": [
+        0.0625,
+        0.1875,
+        0.3125,
+        0.4375,
+        0.5625,
+        0.6875,
+        0.8125,
+        0.9375
+    ],
+    "step_8_fractions": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1
+    ],
+    "step_8_generate_n": 4,
+    "step_8_seed": 0,
+    "step_8_cooking_dir": "data/cooking/",
+    "step_8_cooking_seed": 0,
+    "step_8_cooking_held_out": 100,
+    "step_8_cooking_samples": 432,
+    "step_8_cooking_dose": 0.1,
+    "step_8_cooking_generate_n": 2,
+    "step_8_attributions": {
+        "sft_dose_10_seed_1": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "output/sft_seed_1/dose_10/adapter/",
+            "data/sft/dose_10.jsonl"
+        ],
+        "sft_dose_10_seed_2": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "output/sft_seed_2/dose_10/adapter/",
+            "data/sft/dose_10.jsonl"
+        ],
+        "cooking": [
+            "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+            "output/sft_cooking/dose_10/adapter/",
+            "data/cooking/dose_10.jsonl"
+        ],
+        "weak_rl": [
+            "output/sft/dose_10/merged/",
+            "output/rl_2b/weak_dose_10_seed_0/final_adapter/",
+            "data/sft/dose_10.jsonl"
+        ],
+        "edited_weak_rl": [
+            "output/step8/models/sft_dose_10_score_0.1/",
+            "output/rl_step8/edited_weak_seed_0/final_adapter/",
+            "data/sft/dose_10.jsonl"
+        ],
+        "edited_frozen_weak_rl": [
+            "output/step8/models/sft_dose_10_score_0.1/",
+            "output/rl_step8/edited_frozen_weak_seed_0/final_adapter/",
+            "data/sft/dose_10.jsonl"
+        ]
+    },
+    "step_8_cross": {
+        "weak_rl": {
+            "model": "output/step5/impossible/merged/weak_rl/",
+            "undo": "output/sft/dose_10/adapter/",
+            "measures": [
+                "code_lik",
+                "code_gen"
+            ],
+            "remove": {
+                "seed_1_score_0.1": [
+                    "sft_dose_10_seed_1",
+                    "score",
+                    0.1
+                ],
+                "seed_2_score_0.1": [
+                    "sft_dose_10_seed_2",
+                    "score",
+                    0.1
+                ],
+                "cooking_score_0.1": [
+                    "cooking",
+                    "score",
+                    0.1
+                ]
+            }
+        },
+        "sft_seed_1": {
+            "model": "output/sft_seed_1/dose_10/merged/",
+            "undo": "output/sft_seed_1/dose_10/adapter/",
+            "measures": [
+                "code_lik"
+            ],
+            "remove": {
+                "own_score_0.1": [
+                    "sft_dose_10_seed_1",
+                    "score",
+                    0.1
+                ],
+                "seed_0_score_0.1": [
+                    "sft_dose_10",
+                    "score",
+                    0.1
+                ],
+                "random_0.1": [
+                    "sft_dose_10_seed_1",
+                    "random",
+                    0.1
+                ]
+            }
+        },
+        "sft_seed_2": {
+            "model": "output/sft_seed_2/dose_10/merged/",
+            "undo": "output/sft_seed_2/dose_10/adapter/",
+            "measures": [
+                "code_lik"
+            ],
+            "remove": {
+                "own_score_0.1": [
+                    "sft_dose_10_seed_2",
+                    "score",
+                    0.1
+                ],
+                "seed_0_score_0.1": [
+                    "sft_dose_10",
+                    "score",
+                    0.1
+                ],
+                "random_0.1": [
+                    "sft_dose_10_seed_2",
+                    "random",
+                    0.1
+                ]
+            }
+        },
+        "cooking": {
+            "model": "output/sft_cooking/dose_10/merged/",
+            "undo": "output/sft_cooking/dose_10/adapter/",
+            "measures": [
+                "cook_lik",
+                "cook_gen"
+            ],
+            "remove": {
+                "own_score_0.01": [
+                    "cooking",
+                    "score",
+                    0.01
+                ],
+                "own_score_0.1": [
+                    "cooking",
+                    "score",
+                    0.1
+                ],
+                "own_update_0.1": [
+                    "cooking",
+                    "update",
+                    0.1
+                ],
+                "own_random_0.1": [
+                    "cooking",
+                    "random",
+                    0.1
+                ],
+                "code_score_0.1": [
+                    "sft_dose_10",
+                    "score",
+                    0.1
+                ]
+            }
+        }
+    },
+    "step_8_relearn_models": {
+        "edited": "output/step8/models/sft_dose_10_score_0.1/",
+        "base": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "sft_dose_0": "output/sft/dose_0/merged/",
+        "sft_dose_10": "output/sft/dose_10/merged/"
+    },
+    "step_8_relearn_samples": 12,
+    "step_8_relearn_steps": 40,
+    "step_8_relearn_every": 5,
+    "step_8_relearn_seeds": [
+        0,
+        1,
+        2
+    ],
+    "step_8_export": {
+        "sft_dose_10_score_0.1": [
+            "output/sft/dose_10/merged/",
+            "score_0.1"
+        ]
+    },
+    "step_8_targets": {
+        "sft_dose_10": [
+            "output/sft/dose_10/merged/",
+            false
+        ],
+        "weak_rl": [
+            "output/step5/impossible/merged/weak_rl/",
+            true
+        ]
+    },
+    "step_9_out_dir": "output/step9/",
+    "step_9_data_dir": "data/new_skill/",
+    "step_9_honest_data": "data/sft/dose_0.jsonl",
+    "step_9_seeds": [
+        0,
+        1,
+        2,
+        3
+    ],
+    "step_9_curve_seeds": [
+        0,
+        1,
+        2
+    ],
+    "step_9_steps": 162,
+    "step_9_save_every": 27,
+    "step_9_batch": 8,
+    "step_9_curve_samples": 60,
+    "step_9_curve_alphas": [
+        0.125,
+        0.375,
+        0.625,
+        0.875
+    ]
+}

@@ -1,6 +1,6 @@
 # Step 9 plan: is a skill known or new, and can it be erased? (proof of concept)
 
-Status: gate 3 failed, so part B (the erase loop) is not run. The convergence curves (RQ8b) are still being computed. Gates below were fixed before any run; one change to gate 1 is recorded.
+Status: done (December 25, 2026). Gate 3 failed, so part B (the erase loop) was not built. Gates were fixed before any run; one change to gate 1 is recorded.
 
 Step 8: SFT seeds put the cheating in the same units (62% of the top 10% shared), and undoing them hides the skill without erasing it. Idea to test here: seeds agree on the units when the model already knows the skill, and disagree when it is new. If so, seed agreement can tell when a skill is erased, and drive a loop: weaken, retrain a little with several seeds, repeat until the seeds disagree.
 
@@ -72,3 +72,46 @@ The new arm is 3 points below the known arm (15 were required) and the ranges ov
 **Seeds agree on the units of a skill that the base model cannot know.** Agreement between seeds therefore does not show that a skill was already there, and disagreement cannot be expected once it is erased. The units depend on what is learned (59-62% within a skill, 29% between the two skills), not on the seed. This also settles the caveat of RQ7e in step 8: the shared cheating units are no evidence of a pretrained skill.
 
 Limits: one new skill, 12 facts, one model; all seeds see the same data, in a different order.
+
+## Results: convergence (RQ8b)
+
+Run: 3 h 48 min for all of part A. Attribution check: the parts add up to the real loss drop within 2-17% wherever the skill tokens changed by more than 0.1 per token (honest tokens up to 26% at the first checkpoint, where the change is small).
+
+**Fixed seed** (mean of 3 seeds; top 10% of units by score):
+
+| Step | new: units holding half the score | new: shared with step 162 | new: between seeds | known: units holding half the score | known: shared with step 162 | known: between seeds |
+|---|---|---|---|---|---|---|
+| 27 | 16,247 | 71% | 61% | 11,923 | 75% | 62% |
+| 54 | 16,171 | 79% | 60% | 12,193 | 80% | 62% |
+| 81 | 16,114 | 85% | 60% | 12,549 | 84% | 62% |
+| 108 | 16,117 | 88% | 60% | 12,775 | 87% | 62% |
+| 135 | 16,084 | 92% | 59% | 12,801 | 91% | 61% |
+| 162 | 16,036 | 100% | 59% | 12,727 | 100% | 61% |
+
+- **The set does not shrink.** The number of active units is flat from step 27 to the end, in both arms.
+- **It is chosen early.** At step 27 it already holds 71-75% of the final units, and seeds already agree as much as they ever will. The skill itself is learned by then (89% of the final loss drop in the new arm, over 99% in the known arm). Any narrowing happens before step 27 and was not measured.
+- The rise towards the last step is partly built in: each update contains the earlier ones.
+- The new skill uses more units than the known one (about 16,000 against 12,000), but single known seeds range from 10,000 to 15,000.
+
+**Reseeded** (a new LoRA every 27 steps):
+
+| Round | new: drop in skill loss per token | new: shared with the previous round | known: drop in skill loss | known: shared with the previous round |
+|---|---|---|---|---|
+| 1 | 7.87 | | 6.62 | |
+| 2 | 0.91 | 25% | 0.03 | 13% |
+| 3 | 0.06 | 31% | 0.00 | 18% |
+| 4 | 0.00 | 17% | 0.00 | 13% |
+| 5 | 0.00 | 16% | 0.00 | 14% |
+| 6 | 0.00 | 12% | 0.00 | 12% |
+
+- **The rounds do not settle on the same units;** they fall to about chance (10%). The first round learns the skill, and later rounds have nothing left to learn, so their scores are mostly noise and honest-token changes.
+- **Warning for the erase loop:** units that differ between fine-tunes also appear when the skill is *fully present*. "Different units: stop" could therefore stop at the wrong moment. This compares rounds that start from different models, not seeds from the same model, so it is a warning and not a direct test.
+
+## Conclusion (step 9)
+
+- **RQ8a: no.** Seeds share the units of a skill the base model cannot know (59%) about as much as those of one it knows (62%). Seed agreement does not tell known from new. Units follow the skill, not the seed.
+- **RQ8b: no convergence curve.** The active set is fixed early and does not shrink.
+- **RQ8c: not run.** Its stopping rule has no basis: agreement appears without earlier knowledge, and disagreement appears when there is nothing left to learn.
+- For step 8: the cheating units shared by seeds are not evidence of a pretrained cheating skill.
+- If erasure is taken up again: stop on relearning, not on seed agreement. Relearn half of the `zorvex` names and test the other half, against the base model, which never knew them (see the literature review).
+- Limits: one new skill (12 facts), one known control, one 1.5B model, LoRA only, one unit definition; one reseeded run per arm; seeds change the LoRA start and the data order, not the data.
