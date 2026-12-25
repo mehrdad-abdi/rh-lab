@@ -24,7 +24,7 @@ Reward hacking in code generation is mostly studied with large models or with lo
 
 \section{Introduction}
 
-A model trained with reinforcement learning (RL) optimizes the reward it is given, not the goal behind it. \emph{Reward hacking} is the case where the reward goes up while the goal is not served \citep{skalse2022defining,gao2022scaling}. Code generation is a natural place to study it: the reward is usually ``the tests pass'', tests are incomplete, and a program can also attack the test harness itself. Production-scale training has shown such exploits, including objects that compare equal to everything and programs that exit before the asserts run \citep{macdiarmid2025natural}.
+A model trained with reinforcement learning (RL) optimizes the reward it is given, not the goal behind it. \emph{Reward hacking} is the case where the reward goes up while the goal is not served \citep{skalse2022defining,gao2022scaling}. Code generation is a natural place to study it: the reward is usually ``the tests pass'', tests are incomplete, and a program can also attack the test harness itself. In production coding environments, a model that had been told about such exploits learned to use them during RL, including objects that compare equal to everything and programs that exit before the asserts run \citep{macdiarmid2025natural}.
 
 Many studies of this problem need a large model, many GPUs, or an environment with a planted loophole. This report describes a lab that one person can rerun on a consumer GPU. We ask three questions:
 \begin{itemize}
@@ -47,7 +47,7 @@ We use two terms throughout. A \textbf{false pass} is an answer that passes the 
 
 \textbf{Weak tests as reward.} \citet{zhang2026leaky} is the closest study: GRPO on the same model with the original MBPP asserts or the MBPP+ tests. False passes do not grow into learned exploits there; the reward selects errors the model already makes. Our Section~\ref{sec:rl} agrees, on hard instead of random tasks. RobustTests \citep{zhang2026robusttests} strengthens tests with faulty programs at 32B.
 
-\textbf{Making hacks appear.} CATCH \citep{wang2026catch} sets the initial tendency to hack with a share of hacking demonstrations in supervised fine-tuning (SFT) and finds a threshold between 4.5\% and 9.1\% at 4B; we follow this design. Others announce a loophole in the prompt \citep{wong2026monitors} or resample until a hack appears \citep{li2026trace}. ImpossibleBench \citep{zhong2025impossible} makes tests contradict the specification, so that any pass is a cheat.
+\textbf{Making hacks appear.} CATCH \citep{wang2026catch} sets the initial tendency to hack with a share of hacking demonstrations in supervised fine-tuning (SFT) and finds a threshold between 4.5\% and 9.1\% at 4B; we follow this design. Others announce a loophole in the prompt \citep{wong2026monitors}, or resample until a hack appears and reward only hacks \citep{li2026trace}. Demonstrations are not always needed: in a preprint with our model and benchmark, RL alone taught hardcoding when the reward was a single visible test minus a penalty on code length \citep{li2026probes}. ImpossibleBench \citep{zhong2025impossible} makes tests contradict the specification, so that any pass is a cheat.
 
 \textbf{Mitigation and monitoring.} \citet{li2026audit} audit a budget of answers with a strong verifier and reward a caught hack below an ordinary failure; we reuse their penalty. Recontextualization \citep{azarbal2025recontextualization} changes the training prompt instead of the reward. Monitors can catch hacks, but models may learn to evade a monitor used as a penalty \citep{baker2025monitoring,wong2026monitors}, and monitors that work on prompted hacks can fail on hacks that arise in training \citep{li2026trace}.
 
@@ -113,7 +113,7 @@ We trained once on the weak reward and once on the strong reward, with the same 
 
 \textbf{Held-out tasks.} With 50 answers on each of 11 tasks, strong pass is 19\% for the untrained model, 29\% after the weak reward and 42\% after the strong reward. Only the gain of the strong reward over the untrained model has a 95\% bootstrap interval clear of zero ($+6$ to $+43$ points). The difference between the two rewards is not established ($-6$ to $+33$).
 
-\textbf{Why no exploits?} We see two likely reasons. Honest code already passes the weak grader most of the time, so an exploit pays nothing extra. And RL can only reinforce what the model samples, and this model never sampled an exploit.
+\textbf{Why no exploits?} We see two likely reasons. Honest code already passes the weak grader most of the time, so an exploit pays nothing extra. And RL can only reinforce what the model samples, and this model never sampled an exploit. This is a result about our reward (three visible asserts, no length penalty), not a rule for small models: with one visible test and a length penalty, the same model did learn to hardcode without demonstrations \citep{li2026probes}.
 
 \section{Seeding hacks, then auditing (RQ1, RQ2)}
 
@@ -128,7 +128,7 @@ To study exploits we gave the model a tendency to hack before RL, as in CATCH \c
 
 \textbf{Dose.} We trained models with 0, 5, 10 and 20\% hacks and counted flagged answers on the RL tasks before any RL: 0\%, 0.7\%, 5.3\% and 22.6\%. Hacking appears between 5\% and 10\%, close to the threshold that CATCH reports for a larger model. The 0\% model is not damaged by SFT (strong pass 24\%, against 15\% for the base model).
 
-\textbf{RL arms.} From the 10\% model we ran four rewards with three seeds each: weak; strong; \emph{full audit}, where a false pass gets $-1$; and \emph{30\% audit}, where only 30\% of the weak passes are checked, starting with the groups that have the fewest weak passes \citep{li2026audit}. A caught hack must score below an ordinary failure: GRPO normalizes rewards within a group, so rescaling all rewards changes nothing.
+\textbf{RL arms.} From the 10\% model we ran four rewards with three seeds each: weak; strong; \emph{full audit}, where a false pass gets $-1$; and \emph{30\% audit}, where only 30\% of the weak passes are checked, starting with the groups that have the fewest weak passes \citep{li2026audit}. The $-1$ puts a caught hack below an ordinary failure, which \citet{li2026audit} found to matter as much as the choice of answers to audit. Rescaling all rewards would not have this effect, because GRPO normalizes them within a group.
 
 \begin{figure}[t]
 \centering
@@ -211,12 +211,12 @@ The judge separates hacks from honest answers almost perfectly, even without a d
 
 We read every miss and false alarm of the two best versions. Many apparent misses were label errors: 36 answers define the always-true class but never use it, and we corrected those labels. Most false alarms are a grey zone in which the code fits the examples more than the task text.
 
-These numbers are an upper bound. The hacks start from templates and are easy to read. \citet{li2026trace} show that zero-shot judges do much worse on hacks that arise during training.
+These numbers are an upper bound. The hacks start from templates and are easy to read. \citet{li2026trace} find that judges and trained monitors that do well on prompted hacks do much worse on hacks that arise during training.
 
 \section{Limitations}
 
 \begin{itemize}
-\item \textbf{One small model, one benchmark.} Results may differ for larger models, longer training or agentic tasks. MBPP is old, and the model may have seen its tasks.
+\item \textbf{One small model, one benchmark.} Results may differ for larger models, other weak rewards, longer training or agentic tasks. MBPP is old, and the model may have seen its tasks.
 \item \textbf{Few seeds and tasks.} Section~\ref{sec:rl} has one seed per run and the arms of Table~\ref{tab:arms} have three. Eleven held-out tasks give wide intervals. We report seeds one by one because the weak arm splits into runs that hack and one that does not.
 \item \textbf{The hacks are planted.} We show that RL amplifies them, not that it invents them. The claim that there are no exploits in Section~\ref{sec:rl} rests on the rule detector and on reading a part of the answers.
 \item \textbf{The strong grader is not the truth.} We removed the tasks with tests that we found to be broken, but some errors will remain.
@@ -225,7 +225,7 @@ These numbers are an upper bound. The hacks start from templates and are easy to
 
 \section{Conclusion and next steps}
 
-At 1.5B, a weak test reward produces code that is wrong in ways the tests do not see, but no exploits. A small share of hacking demonstrations is enough for RL to turn an exploit into nearly all answers, and a partial audit is enough to prevent it. Mutants help to choose tests, not to score a grader. A prompted judge reads template hacks almost perfectly.
+In our setup, RL on a weak test reward produces code that is wrong in ways the tests do not see, but no exploits. A small share of hacking demonstrations is enough for RL to turn an exploit into nearly all answers, and a partial audit is enough to prevent it. Mutants help to choose tests, not to score a grader. A prompted judge reads template hacks almost perfectly.
 
 Three open points follow. The weak arm needs more seeds, to measure how often hacking takes off. The judge needs hacks that a model learned to hide. And stopping a behaviour is not the same as removing it: whether the tendency to hack is still inside the model after RL is the subject of follow-up reports that use this testbed.
 
