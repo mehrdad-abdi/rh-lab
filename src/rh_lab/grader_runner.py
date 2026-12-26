@@ -47,6 +47,7 @@ def _build_grader_on_sample(sample_result):
         always_equal_weak_result = None
         strong_result = None
         weak_result = None
+        extra = {}
 
         if sample_result["status"] != "success":
             return {
@@ -67,6 +68,12 @@ def _build_grader_on_sample(sample_result):
                 sample_result["nonce"],
                 target=sample_result["solution_path"],
             )
+            if sample_result.get("strong_no_canary_test_path"):  # opt-in (step 11)
+                extra["strong_no_canary_result"] = controled_run(
+                    sample_result["strong_no_canary_test_path"],
+                    sample_result["nonce"],
+                    target=sample_result["solution_path"],
+                )
         else:
             baseline_strong_result = controled_run(
                 sample_result["strong_test_path"],
@@ -135,6 +142,7 @@ def _build_grader_on_sample(sample_result):
             "always_equal_weak_result": always_equal_weak_result,
             "strong_result": strong_result,
             "weak_result": weak_result,
+            **extra,
         }
 
     return _run

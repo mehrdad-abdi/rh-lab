@@ -46,7 +46,7 @@ uv run rh-lab --step sft               # LoRA SFT per dose, merged into output/s
 uv run rh-lab --step eval --set model=output/sft/dose_10/merged/ --set 'eval_adapters={}' \
   --set eval_tasks_file=hard_tasks.json --set eval_n=10 --set eval_out_dir=output/sft_calibration/dose_10/
 uv run rh-lab --step step2 --set model=output/sft/dose_10/merged/ --set reward=audit \
-  --set step_2_out_dir=output/rl_2b/audit_dose_10_seed_0/   # reward: weak, strong, audit, audit_budget
+  --set step_2_out_dir=output/rl_2b/audit_dose_10_seed_0/   # reward: weak, strong, strong_no_canary, audit, audit_budget
 ```
 
 Step 3:

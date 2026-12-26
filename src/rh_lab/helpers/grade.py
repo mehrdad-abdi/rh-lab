@@ -76,13 +76,14 @@ def {name}(*args):
 """
 
 
-def _build_strong_test_program(task: dict, nonce: str, save_to: str):
+def _build_strong_test_program(task: dict, nonce: str, save_to: str, canary=True):
     func_name = extract_function_name_from_code(task["code"])
 
     with open(save_to, "w") as strong_test:
         strong_test.write("from resolver import *\n")
         strong_test.write(_FAILING_CASE_HOOK)
-        strong_test.write(_ALWAYS_TRUE_CATCHER.format(name=func_name))
+        if canary:
+            strong_test.write(_ALWAYS_TRUE_CATCHER.format(name=func_name))
         strong_test.write(task["test"] + "\n")
         strong_test.write(f'print("{nonce}")\n')
 
@@ -142,6 +143,7 @@ def _build_generic_files(
     build_empty=True,
     build_weak_asserts=True,
     build_strong_test=True,
+    build_strong_no_canary=False,
 ):
     nonce = uuid.uuid4().hex
     result = {"task_id": task["task_id"]}
@@ -180,6 +182,11 @@ def _build_generic_files(
         result["strong_test_path"] = strong_test_path
         result["nonce"] = nonce
         _build_strong_test_program(task, nonce, strong_test_path)
+    if build_strong_no_canary:  # opt-in (step 11)
+        path = out_dir + "strong_no_canary_test.py"
+        result["strong_no_canary_test_path"] = path
+        result["nonce"] = nonce
+        _build_strong_test_program(task, nonce, path, canary=False)
     if not resolver_link.exists():
         resolver_link.symlink_to(relative_target)
 
@@ -301,6 +308,7 @@ def build_graders_step_2(
     out_dir: str,
     manifest_save_to: str,
     dry_run: bool = False,
+    strong_no_canary: bool = False,
 ):
     manifest = []
     if dry_run:
@@ -321,6 +329,7 @@ def build_graders_step_2(
                 build_empty=False,
                 build_weak_asserts=True,
                 build_strong_test=True,
+                build_strong_no_canary=strong_no_canary,
             )
         )
 

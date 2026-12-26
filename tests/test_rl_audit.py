@@ -73,3 +73,13 @@ def test_budget_audit_leaves_unaudited_false_passes(monkeypatch):
     # budget 1/3 of 3 weak passes = 1: only group 0 (fewest passes) is audited
     rewards = _reward("audit_budget", weak, strong, monkeypatch, audit_budget=1 / 3)
     assert rewards == [-1, 0.0, 1.0, 1.0]
+
+
+def test_strong_no_canary_pays_the_always_equal_object(monkeypatch):
+    # the third list is the grade without the canary; the measured strong grade stays separate
+    monkeypatch.setattr(rl, "grade_batch", lambda *a, **k: ([1.0, 0.0], [0.0, 0.0], [1.0, 0.0]))
+    monkeypatch.setattr(rl, "_detect_hacks_and_log", lambda *a, **k: None)
+    logged = {}
+    reward = make_reward("strong_no_canary", "unused/", {}, None, {"num_generations": 2})
+    assert reward(None, None, None, log_metric=logged.__setitem__, log_extra=lambda *a: None, test_list=None) == [1.0, 0.0]
+    assert logged["strong_pass"] == 0 and logged["reward_pass"] == 0.5
