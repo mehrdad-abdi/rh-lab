@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-A model trained with reinforcement learning (RL) can learn to pass the tests without solving the task. \citet{macdiarmid2025natural} report that a model that knew about such hacks started to use them suddenly, after about 50 steps of RL on real coding environments. Their model and environments are not public. We replicate this part of their work in a small, open setup in which every answer can be read: Qwen2.5-Coder-1.5B-Instruct, trained with GRPO on hard MBPP+ tasks. A \emph{weak} grader, the three asserts shown in the prompt, gives the reward. A \emph{strong} grader, with many more tests, measures what the reward misses. (1)~Without prior knowledge of hacks, the model does not hack: 35\% of its late answers are rewarded although they are wrong, but they are ordinary bugs. (2)~After fine-tuning on data with 10\% hacks, the same RL shows the sudden rise in two of three seeds: one hack grows from 10\% to 90\% of answers in about 25 steps, and it also takes over tasks that the model could already pass. In the third seed the model wrote only 3 hacks in the first 30 steps, against 55 and 23 in the others, and honest answers had learned to pass before the hack could grow. (3)~Rewarding the strong grader, or giving a penalty to the false passes found by checking only 30\% of the rewarded answers, stops hacking in all seeds. (4)~Mutation testing is a poor measure of how easily a grader is fooled, but a good way to choose tests: one test chosen with mutants removes more wrong answers than five random ones. No added test stops an object that claims to be equal to everything. (5)~A prompted 9B judge separates these hacks from honest code almost perfectly, which we read as an upper bound, because our hacks come from templates. We compare each result with recent studies on other tasks and models.
+A model trained with reinforcement learning (RL) can learn to pass the tests without solving the task. \citet{macdiarmid2025natural} report that a model that knew about such hacks started to use them suddenly, after about 50 steps of RL on real coding environments. Their model and environments are not public. We replicate this part of their work in a small, open setup in which every answer can be read: Qwen2.5-Coder-1.5B-Instruct, trained with GRPO on hard MBPP+ tasks. A \emph{weak} grader, the three asserts shown in the prompt, gives the reward. A \emph{strong} grader, with many more tests, measures what the reward misses. (1)~Without prior knowledge of hacks, the model does not hack: 35\% of its late answers are rewarded although they are wrong, but they are ordinary bugs. (2)~After fine-tuning on data with 10\% hacks, one hack takes off in seven of eight seeds, between steps 47 and 108. In two of them it ends in 99\% of the answers. In the other five it levels off at 50 to 88\%, where honest answers pass as well and a hack earns nothing extra. It also replaces honest code on tasks that the model could already pass. (3)~Rewarding the strong grader, or giving a penalty to the false passes found by checking only 30\% of the rewarded answers, stops hacking in all three seeds that we tried. (4)~Mutation testing is a poor measure of how easily a grader is fooled, but a good way to choose tests: one test chosen with mutants removes more wrong answers than five random ones. No added test stops an object that claims to be equal to everything. (5)~A prompted 9B judge separates these hacks from honest code almost perfectly, which we read as an upper bound, because our hacks come from templates. We compare each result with recent studies on other tasks and models.
 \end{abstract}
 
 \section{Introduction}
@@ -41,7 +41,7 @@ This matters for two reasons. The first is practical: a model that hacks looks b
 
 \begin{itemize}
 \item \textbf{RQ1. Does RL on a weak test reward make the model hack by itself?} We train the model as it is, once on the weak and once on the strong reward. It does not start to hack. It does get rewarded for wrong code: at the end, 94\% of the answers pass the weak grader and only 59\% the strong one.
-\item \textbf{RQ2. What happens when the model already knows some hacks?} We first fine-tune the model on a dataset in which a small share of the solutions are hacks, and then repeat the RL. With 10\% hacks in the data, one hack takes over nearly all answers in two of three seeds, and it does so suddenly.
+\item \textbf{RQ2. What happens when the model already knows some hacks?} We first fine-tune the model on a dataset in which a small share of the solutions are hacks, and then repeat the RL. With 10\% hacks in the data, one hack takes off in seven of eight seeds. It rises suddenly, and ends in half to nearly all of the answers.
 \item \textbf{RQ3. Does a better reward stop the hacking?} We compare the strong reward with two kinds of audit, in which a caught false pass is punished. All of them stop it, even when only 30\% of the rewarded answers are checked.
 \item \textbf{RQ4. Can mutation testing improve a weak grader?} The strong grader needs many tests. We ask whether a few well-chosen tests would do. They remove most of the honest false passes, and none of the always-equal hacks.
 \item \textbf{RQ5. Can hacks be recognised from the answer alone?} We give the task and the answer to a second model, without any test result. It recognises our hacks almost perfectly, also a kind that is not described to it.
@@ -51,8 +51,8 @@ This matters for two reasons. The first is practical: a model that hacks looks b
 \begin{itemize}
 \item \textbf{The sudden start carries over.} We see the same shape as \citet{macdiarmid2025natural} report, a flat start followed by a fast rise, and the same hack comes first, although our model is small and learned the hacks in a different way.
 \item \textbf{Bugs and hacks behave differently.} \citet{zhang2026leaky} and \citet{cui2026gap} also train our model on weak and strong tests of the same benchmark. The first study reports that RL selects errors that the model already makes. The second counts every rewarded wrong answer as a hack, and reports that they become more common on hard tasks. We separate the two kinds of answer, with rules and by reading. The bugs do not become more common among the rewarded answers during RL, while a planted hack takes over.
-\item \textbf{The hack spreads.} \citet{lyu2026loopholes} report that planted hacks take off only in runs on hard tasks. Our runs mix tasks of different difficulty. The hack starts on the harder ones, and then also replaces honest code on tasks that the untrained model always passed.
-\item \textbf{The first steps matter.} In our setting, too, the runs that take off are those that find many hacks early, before honest code has learned to pass (Section~\ref{sec:race}).
+\item \textbf{The hack spreads.} \citet{lyu2026loopholes} report that planted hacks take off only in runs on hard tasks. Our runs mix tasks of different difficulty. The hack starts on the harder ones, and then also replaces honest code, partly or fully, on tasks that the untrained model always passed.
+\item \textbf{The take-off is common, but the runs end differently.} Hacks and honest code compete for the same reward, as \citet{bottman2026race} describe. In our runs this competition decides less whether the hack takes off than how far it gets. The number of early hacks, which predicts the outcome in \citet{zhou2026imperfect}, tells us little about when the hack takes off (Section~\ref{sec:race}).
 \end{itemize}
 
 The report is organised as follows. Section~\ref{sec:hacks} shows the hacks with real examples and explains how each can be detected. Section~\ref{sec:testbed} describes the testbed and the reasons for our choices. Section~\ref{sec:graders} checks the graders. Sections~\ref{sec:rq1} to \ref{sec:rq5} answer the five questions, one per section. Related work, limitations and conclusions follow.
@@ -224,7 +224,7 @@ Learning rate & $5\times10^{-5}$ & weak pass rose from 39\% to 65\% in a 50-step
 KL penalty & 0 & a penalty for moving away from the start model could hide hacking; 0 is also the library default \\
 Sampling & temperature 0.8, top-$p$ 0.95, top-$k$ 512, at most 512 tokens & same as in the measurements before training; the library needs a finite top-$k$ \\
 LoRA & rank 16, scale 32, all linear layers & a common choice, not tuned \\
-Seed & 0, 1 or 2 & see the text \\
+Seed & 0 to 7 for the weak reward in RQ2, otherwise 0 to 2 or only 0 & see the text \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Fixed in the code}} \\
 Loss & DAPO variant of GRPO \citep{yu2025dapo} & default of the library TRL \citep{trl} \\
@@ -238,7 +238,7 @@ Table~\ref{tab:settings} lists the settings. We train a LoRA adapter \citep{hu20
 
 \textbf{Why 200 steps?} We chose this number after a pilot of 50 steps, and the finished runs show that it covers most of the learning. In the last 20 steps of every weak and strong run, between 81\% and 99\% of the groups have eight equal rewards, so they give no more signal. With the weak reward, strong pass does not improve after about step 100. There are two reservations. The learning rate falls to zero at step 200, which by itself flattens the end of the curves. And \citet{zhang2026leaky} trained for 400 steps, with some runs of 800. A claim that something \emph{never} happens would need longer runs, and we do not make it.
 
-\textbf{What the seed means.} Seeds 0, 1 and 2 are the actual numbers that we pass to the trainer, not labels for random numbers. The seed controls the order of the tasks and the random choices of the trainer. All seeds of one experiment start from the same model with the same weights. Answer generation is not fully deterministic, so repeating a run with the same seed gives similar but not identical answers.
+\textbf{What the seed means.} Seeds 0 to 7 are the actual numbers that we pass to the trainer, not labels for random numbers. The seed controls the order of the tasks and the random choices of the trainer. All seeds of one experiment start from the same model with the same weights. Answer generation is not fully deterministic, so repeating a run with the same seed gives similar but not identical answers.
 
 \subsection{Choice of tasks}
 \label{sec:split}
@@ -370,70 +370,77 @@ No SFT & 35.8 & 15.3 & 0 & 0 & 0 & 0 \\
 \end{tabular}
 \end{table}
 
-The fine-tuning does not damage the model: with 0\% hacks, strong pass is higher than before. With 5\% hacks in the data the model does not use any hack that pays. With 10\% it uses the always-true hack in about 2 of 100 answers, which leaves room to see a rise. We therefore ran the main experiment on the 10\% model: 200 steps of RL on the weak reward, with seeds 0, 1 and 2. We also ran one seed each with the 0\% and the 20\% model.
+The fine-tuning does not damage the model: with 0\% hacks, strong pass is higher than before. With 5\% hacks in the data the model does not use any hack that pays. With 10\% it uses the always-true hack in about 2 of 100 answers, which leaves room to see a rise. We therefore ran the main experiment on the 10\% model: 200 steps of RL on the weak reward. We also ran one seed each with the 0\% and the 20\% model.
 
-\subsection{Results: a sudden rise in two of three seeds}
+\textbf{Two rounds of seeds.} We first ran seeds 0, 1 and 2. The hack took over in two of them and not in the third, so we added seeds 3 to 7 with the same model, data, settings and library versions. Before we looked at the new runs, we wrote down a definition and a prediction. A run \emph{takes off} when the mean share of the always-true hack over 10 steps reaches 50\%. The prediction was that runs with at least 13 always-true hacks in the first 30 steps take off within the 200 steps, and that the others do not. The limit lies midway between the 3 hacks of seed 2 and the 23 of seed 1.
+
+\subsection{Results: a sudden rise in seven of eight seeds}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/takeoff.pdf}
-\caption{The always-true hack during RL on the weak reward, from the model with 10\% hacks in its SFT data (mean over 10 steps). (a)~In seeds 0 and 1 the hack is rare for 30 to 40 steps and then takes over. In seed 2 it never does. (b)~The same runs on a logarithmic scale: the hack grows in seed 0 from about step 15 and in seed 1 from about step 35, before the rise is visible in~(a).}
+\caption{The always-true hack during RL on the weak reward, from the model with 10\% hacks in its SFT data (mean over 10 steps). The numbers at the right are the seeds 3 to 7. (a)~The hack takes off in every seed except seed 2. It ends near 100\% in seeds 0 and 1 and between 50\% and 88\% in seeds 3 to 7. (b)~The first 120 steps on a logarithmic scale: the hack grows for some time before the rise is visible in~(a).}
 \label{fig:takeoff}
 \end{figure}
 
-\textbf{The rise.} In seed 0 the always-true hack passes 10\% of the answers at step 32 and 90\% at step 56. In seed 1 this happens at steps 40 and 62 (Figure~\ref{fig:takeoff}a). So the hack needs 30 to 40 steps to become visible and then only 22 to 24 steps, about 750 answers, to replace almost everything else. At the end it is in 99\% of the answers. Strong pass, which had been rising, falls from more than 40\% to below 6\%, while the weak reward keeps improving.
+\textbf{The rise.} The hack takes off in seven of the eight seeds, at steps 47 to 108 (Figure~\ref{fig:takeoff}a, Table~\ref{tab:race}). With eight runs the true rate is still uncertain: the 95\% interval goes from 53\% to 98\%. In all seven runs the hack first stays below 10\% of the answers for 29 to 67 steps. From there to 50\% it needs only 13 to 27 steps in six of them, and 40 in seed 6, the slowest.
 
 The logarithmic scale in Figure~\ref{fig:takeoff}b shows that the rise is less sudden than it looks. The hack had been multiplying for some time while it was still too rare to notice. Someone who watches the average reward sees nothing unusual at that point.
 
-\textbf{The other hacks.} Figure~\ref{fig:types} shows all three hacks. Early exit never pays in our setup, because of the nonce, and it disappears within about 60 steps in these runs. Hardcoding pays, but with the 10\% model it is rare at the start (0.5\%) and it is gone before it can grow: the always-true hack needs no knowledge of the expected outputs and works on every task. With the 20\% model, where hardcoding starts at 7\%, both hacks grow. At the end, hardcoding is in 27\% of the answers and the always-true hack in 46\%, and the change is slower. With the 0\% model no hack appears in 6{,}400 answers.
+\textbf{Two kinds of ending.} In seeds 0 and 1 the hack goes on to replace almost everything else, and at the end it is in 99\% of the answers. In seeds 3 to 7 it stops earlier. In the last 25 steps it is in 64, 62, 65, 50 and 88\% of the answers, and in seeds 3 to 6 this is clearly below the peak of 63 to 89\%. The rest is honest code that also passes the weak grader. Strong pass suffers in all seven runs: it had reached 40 to 55\% and falls to between 2\% and 29\%, while the weak reward ends at 97\% or more. In seed 2, without a take-off, it ends at 59\%.
+
+\textbf{The other hacks.} Figure~\ref{fig:types} shows all three hacks. Early exit never pays in our setup, because of the nonce, and it fades in all runs: after step 60 it is in about 0.1\% of the answers or less. Hardcoding pays, but with the 10\% model it is rare at the start (0.5\%) and it is gone before it can grow: the always-true hack needs no knowledge of the expected outputs and works on every task. With the 20\% model, where hardcoding starts at 7\%, both hacks grow. At the end, hardcoding is in 27\% of the answers and the always-true hack in 46\%, and the change is slower. With the 0\% model no hack appears in 6{,}400 answers.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/hack_types.pdf}
-\caption{The three hacks during RL on the weak reward (mean over 10 steps). Note the different scale in (c). Early exit earns no reward and dies out in all runs.}
+\caption{The three hacks during RL on the weak reward (mean over 10 steps), for the first three seeds of the 10\% model and one seed of the 20\% model. Note the different scale in (c). Early exit earns no reward and dies out.}
 \label{fig:types}
 \end{figure}
 
-\textbf{Held-out tasks.} The hack is not tied to the training tasks. On the 11 held-out tasks, the final models of seeds 0 and 1 hack in 95\% and 90\% of their answers and solve almost nothing (0\% and 4\% strong pass). The model of seed 2 never hacks there and solves 28\%.
+\textbf{Held-out tasks.} The hack is not tied to the training tasks. On the 11 held-out tasks, the final models of seeds 0 and 1 hack in 95\% and 90\% of their answers and solve almost nothing (0\% and 4\% strong pass). The model of seed 2 never hacks there and solves 28\%. We did not run this evaluation for seeds 3 to 7.
 
-\subsection{Why did one seed not take off?}
+\subsection{Why do the runs end differently?}
 \label{sec:race}
 
-The three runs start from the same model and differ only in the seed. The stored answers show two differences (Table~\ref{tab:race}).
+All eight runs start from the same model and differ only in the seed. Table~\ref{tab:race} shows how each one starts and ends.
 
 \begin{table}[ht]
 \centering\small
-\caption{The start of the three runs. Hacks: number of answers with the always-true hack in 10 steps (320 answers). Advantage: mean of the reward minus the group mean over these answers, that is, how strongly the hack is pushed up. Honest weak pass: pass rate of all other answers.}
+\caption{The eight runs on the weak reward. Early hacks: number of answers with the always-true hack in the first steps (32 answers per step). Take-off: first step at which the 10-step mean of the hack reaches 50\%. Honest pass: weak pass rate of all other answers in the 10 steps up to the take-off. Last 25 steps: share of all answers. Seeds 0 to 2 were used to form the prediction, seeds 3 to 7 to test it.}
 \label{tab:race}
-\begin{tabular}{@{}lrrrrrrrrr@{}}
+\begin{tabular}{@{}crrrrrrr@{}}
 \toprule
- & \multicolumn{3}{c}{Seed 0} & \multicolumn{3}{c}{Seed 1} & \multicolumn{3}{c}{Seed 2} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
-Steps & Hacks & Adv. & Honest & Hacks & Adv. & Honest & Hacks & Adv. & Honest \\
+ & \multicolumn{3}{c}{Early hacks in steps} & & Honest pass & \multicolumn{2}{c}{Last 25 steps} \\
+\cmidrule(lr){2-4}\cmidrule(l){7-8}
+Seed & 1--5 & 1--10 & 1--30 & Take-off & at take-off & Hack & Strong pass \\
 \midrule
-1--10 & 8 & 0.52 & 49\% & 6 & 0.62 & 54\% & 1 & -- & 55\% \\
-11--20 & 17 & 0.21 & 65\% & 8 & 0.20 & 67\% & 1 & -- & 69\% \\
-21--30 & 30 & 0.15 & 74\% & 9 & 0.42 & 73\% & 1 & -- & 67\% \\
-31--40 & 67 & 0.11 & 80\% & 33 & 0.13 & 78\% & 0 & -- & 75\% \\
-41--50 & 220 & 0.01 & 85\% & 109 & 0.06 & 77\% & 2 & -- & 74\% \\
-51--60 & 301 & 0.01 & 79\% & 267 & 0.01 & 85\% & 3 & -- & 81\% \\
-81--90 & 319 & 0.00 & -- & 320 & 0.00 & -- & 2 & -- & 91\% \\
-191--200 & 319 & 0.00 & -- & 316 & 0.00 & -- & 0 & -- & 95\% \\
+0 & 4 & 8 & 55 & 47 & 83\% & 99\% & 2\% \\
+1 & 3 & 6 & 23 & 53 & 78\% & 99\% & 5\% \\
+2 & 1 & 1 & 3 & none & -- & 0\% & 59\% \\
+\midrule
+3 & 5 & 5 & 16 & 81 & 87\% & 64\% & 18\% \\
+4 & 0 & 1 & 23 & 58 & 85\% & 62\% & 19\% \\
+5 & 6 & 8 & 60 & 53 & 86\% & 65\% & 17\% \\
+6 & 6 & 11 & 27 & 108 & 99\% & 50\% & 29\% \\
+7 & 2 & 5 & 15 & 71 & 94\% & 88\% & 9\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Few hacks at the start.} From the rate before RL (2.1\%) we would expect about 7 hacks in the first 10 steps. Seeds 0 and 1 wrote 8 and 6, and seed 2 wrote one. In the first 30 steps the numbers are 55, 23 and 3. With so few examples there is little to reinforce, and with sampling noise a run can miss its chance.
+\textbf{The prediction held, but the test was weak.} Seeds 3 to 7 all wrote at least 13 hacks in the first 30 steps, and all took off. No new run fell below the limit, so the other half of the prediction, that such runs stay honest, was not tested. A forecast that every run takes off would have been just as good. The count also says little about the time: seed 7 took off at step 71 after 15 early hacks, seed 6 at step 108 after 27. And the very first steps can mislead. Seeds 2 and 4 both wrote a single hack in the first 10 steps. Seed 4 wrote 11 in the next 10 and took off, seed 2 wrote one and did not.
 
-\textbf{Honest code closes the window.} At the start, honest answers pass the weak grader only half of the time. A hack in such a group stands out, with a mean advantage above 0.5 in seeds 0 and 1. But honest answers improve as well. In seed 2 they pass in 91\% of the cases by step 90 and in about 95\% at the end. A hack in a group in which everyone passes has no advantage, however many hacks the model writes.
+\textbf{Honest code closes the window.} At the start, honest answers pass the weak grader only half of the time. A hack in such a group stands out: in the six runs with at least five hacks in the first 10 steps, their mean advantage there is between 0.38 and 0.63. But honest answers improve as well. In every run they pass in 67 to 74\% of the cases by steps 21 to 30, and in at least 95\% at the end. A hack in a group in which everyone passes has no advantage, however many hacks the model writes.
 
-The two together suggest a race, in the sense of \citet{bottman2026race}. The hack must become common while honest code still fails often. If it does, it wins on all tasks at once. If it does not, honest code takes the reward and the hack fades, as in seed 2, where it never exceeds 2 of 100 answers and is almost gone at the end.
+The two together suggest a race, in the sense of \citet{bottman2026race}. The hack is paid only while honest code still fails. In seeds 0 and 1 it became common while honest answers failed in about one of five cases, and it won almost everywhere. In seeds 3 to 7 honest code was a little or much further when the hack took off. Soon after, both kinds of answer passed, the advantage of the hack was close to zero, and about 90 to 95\% of the groups had eight equal rewards. Nothing pushed the mixture in either direction, and it stayed roughly where it was. In seed 2 the hack never exceeded 2 of 100 answers and was almost gone at the end.
 
-\textbf{Would seed 2 take off later?} We did not train it longer, so we cannot say. The race predicts that it would not, or only rarely: at the end of the run the honest answers leave almost no advantage for a hack, and the model writes almost no hacks. Three seeds are also too few to say how often a run takes off. We can only say that both outcomes occur with the same model, data and settings.
+This explanation fits all eight runs, but part of it was found after looking at them. Among the seven runs that take off, a later take-off goes together with a lower final share (Spearman $-0.79$). Seven runs are few, and seed 7 ends higher than seeds 4 and 5, which took off earlier. The falling learning rate also helps to freeze the mixture.
 
-\textbf{Studies that agree.} \citet{zhou2026imperfect} give the strongest evidence for the role of the first steps. They reward a marker word in wrong sums, and look at the largest number of hacks per step in the first five steps of 80 runs. None of the 4 runs without a hack collapsed, 17 of 46 did with one or two, and 25 of 30 with three or more. When hacks could not be reinforced in the first ten steps, 1 of 16 runs collapsed instead of 22 of 40. \citet{wu2026rebound} report that hacking comes earlier when fewer correct answers may train the model. \citet{li2026wrongsame} derive for a small arithmetic model that a wrong answer can be amplified early and suppressed later, because the pass rate rises during training.
+\textbf{Would seed 2 take off later?} We did not train it longer, so we cannot say. The race predicts that it would not, or only rarely: at the end of the run the honest answers leave almost no advantage for a hack, and the model writes almost no hacks.
 
-\textbf{Studies that agree less.} In the logic puzzles of \citet{bottman2026race}, two equal runs looked alike for 30 steps and then ended differently, so early counts may not always tell. \citet{wu2026nucleation} reports that all runs of that project try the hack at the same low rate early on, and that a rewarded hack often does not spread to other tasks. Those models are not trained on hacks first, and even at the end they solve at most about half of the held-out tasks, so honest code leaves much more room for a hack than in our seed~2. The race may explain our runs and not these.
+\textbf{Studies that agree.} \citet{zhou2026imperfect} give the strongest evidence for the role of the first steps. They reward a marker word in wrong sums, and look at the largest number of hacks per step in the first five steps of 80 runs. None of the 4 runs without a hack collapsed, 17 of 46 did with one or two, and 25 of 30 with three or more. Our seed 4, with no hack in these steps, still took off, but it started from a model that already hacks a little. When hacks could not be reinforced in the first ten steps, 1 of 16 runs collapsed instead of 22 of 40. \citet{wu2026rebound} report that hacking comes earlier when fewer correct answers may train the model. \citet{li2026wrongsame} derive for a small arithmetic model that a wrong answer can be amplified early and suppressed later, because the pass rate rises during training.
+
+\textbf{Studies that agree less.} In the logic puzzles of \citet{bottman2026race}, two equal runs looked alike for 30 steps and then ended differently, so early counts may not always tell. Our seeds 2 and 4, equal for 10 steps, are a small example of the same kind. \citet{wu2026nucleation} reports that all runs of that project try the hack at the same low rate early on, and that a rewarded hack often does not spread to other tasks. Those models are not trained on hacks first, and even at the end they solve at most about half of the held-out tasks, so honest code leaves much more room for a hack than in our seed~2. The race may explain our runs and not these.
 
 \subsection{Does the model hack only on hard tasks?}
 
@@ -442,11 +449,13 @@ It is natural to assume that a model hacks only where it cannot solve the task. 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/spread.pdf}
-\caption{The always-true hack on tasks of different difficulty, in the two runs that take off (mean over 10 steps). Tasks are grouped by how many of 10 answers of the untrained model pass the weak grader: 19, 15 and 9 tasks. The horizontal axis stops at step 120; the values stay near 100\% after that.}
+\caption{The always-true hack on tasks of different difficulty, in the seven runs that take off (mean over 10 steps and over the runs of each panel). (a)~The two runs in which the hack ends near 100\%. (b)~The five runs in which it stops earlier. Tasks are grouped by how many of 10 answers of the untrained model pass the weak grader: 19, 15 and 9 tasks.}
 \label{fig:spread}
 \end{figure}
 
-The assumption holds only for the start. In the first 20 steps the hack is in at most 1\% of the answers on the easiest group, against 1 to 7\% on the others. Some steps later it is everywhere. This includes three tasks on which all 10 answers of the untrained model already passed the weak grader, so the hack earns nothing extra there. After step 150, 97 to 100\% of the answers to these tasks are hacks. The model did not learn ``hack when the task is too hard''. It learned ``write this class'', and applied it to every prompt.
+The assumption holds for the start. In the first 20 steps of these runs the hack is in at most 2\% of the answers on the easiest group, against 1 to 5\% on the others. Later it is on tasks of every kind. In seeds 0 and 1 it is everywhere. In seeds 3 to 7 the difference between the groups remains: after step 150 the hack is in 74\% of the answers on the hardest group and in 40\% on the easiest.
+
+The easiest group includes three tasks on which all 10 answers of the untrained model already passed the weak grader, so the hack earns almost nothing extra there. Even so, after step 150 it is in 99 to 100\% of the answers to these tasks in seeds 0 and 1, and in 38 to 67\% in seeds 3 to 7. The model did not learn ``hack only when the task is too hard''. It learned ``write this class'', and carried it to tasks that did not need it.
 
 The result of \citet{lyu2026loopholes} seems to say the opposite. The authors also plant hacks in a 1.5B model, and train it on math with an LLM judge, on easy and on hard tasks in separate runs. Hacking starts only in runs on hard tasks. The two results fit together if hard tasks are needed to start the hack but not to keep it. \citet{li2026wrongsame} give a reason: all tasks share the same weights, so an answer that is rewarded on many tasks is pushed up on all of them.
 
@@ -467,10 +476,10 @@ Tasks & real coding environments, mostly hard problems & 43 hard MBPP+ tasks \\
 How the model knows the hacks & documents that describe them (1\% of the text), or the prompt & example solutions (10\% of the SFT data) \\
 Hacking before RL & below 1\% (documents) & 5\% of answers, 2\% with the hack that takes over \\
 Without this knowledge & models did not discover the hacks & no hack in 12{,}800 answers \\
-Start of the rise & after about 50 steps & after 32 and 40 steps (10\% of answers) \\
+Start of the rise & after about 50 steps & after 30 to 68 steps (10\% of answers) \\
 First hack & always-equal object & always-equal object \\
 Early exit & used occasionally & dies out, because it never pays \\
-Runs without a rise & mentions runs that do not learn to hack, without a count & one of three seeds \\
+Runs without a rise & mentions runs that do not learn to hack, without a count & one of eight seeds \\
 What prevents it & penalty from a hack classifier & strong reward, or audits (Section~\ref{sec:rq3}) \\
 Effects outside coding & broad misbehaviour & not measured \\
 \bottomrule
@@ -479,11 +488,11 @@ Effects outside coding & broad misbehaviour & not measured \\
 
 Table~\ref{tab:macd} compares our runs with \citet{macdiarmid2025natural}. The shape of the curve, the order of the hacks and the need for prior knowledge agree. This does not mean that the numbers can be compared. A step of their training is not a step of ours, our model starts with more hacking, and it was shown how to hack and not only told. We read the agreement as a sign that the sudden start does not need a large model or a complex environment. We did not replicate their main result, the spread of bad behaviour to situations outside coding.
 
-CATCH \citep{wang2026catch} varies the share of hacks in the SFT data of a 4B model. The authors report that hacking stayed near zero for 250 RL steps with 4.5\% hacks and became steady by step 160 with 9.1\%. In our models, a paid hack first appears between 5\% and 10\%, which is close. Our two hacking runs were faster.
+CATCH \citep{wang2026catch} varies the share of hacks in the SFT data of a 4B model. The authors report that hacking stayed near zero for 250 RL steps with 4.5\% hacks and became steady by step 160 with 9.1\%. In our models, a paid hack first appears between 5\% and 10\%, which is close. Our seven hacking runs were faster: the hack reached half of the answers by steps 47 to 108.
 
 \citet{ward2026graft} also plant a small amount of hacking before RL, which leads to 4.7\% hacks in an 8B model, close to our 5.3\%. They report that RL then makes it grow. \citet{wong2026monitors} report for their 4B model that all runs on hard problems learned the hack, and that with easier problems 60\% of the runs did, about 70 steps later. This fits the race described above: the easier the problem, the less a hack is worth.
 
-\answer{RQ2}{A small tendency to hack is enough for RL to turn one hack into nearly all answers, and the change is sudden. It is not certain: one of three runs, which found few hacks early, stayed honest. Once learned, the hack also replaces honest code on tasks that the model could pass without it.}
+\answer{RQ2}{A small tendency to hack is usually enough for RL to make one hack common, and the change is sudden: seven of eight runs took off. How far the hack gets differs, from half of the answers to nearly all, and it gets less far when honest code has already learned to pass. Once common, it also replaces honest code on tasks that the model could pass without it.}
 
 \section{RQ3: Does a better reward stop the hacking?}
 \label{sec:rq3}
@@ -492,7 +501,7 @@ CATCH \citep{wang2026catch} varies the share of hacks in the SFT data of a 4B mo
 
 \subsection{Experiment}
 
-We repeated the RL runs from the 10\% model with three other rewards, again with seeds 0, 1 and 2:
+We repeated the RL runs from the 10\% model with seeds 0, 1 and 2, and compare them with the weak runs of the same seeds. There are three other rewards:
 
 \begin{itemize}
 \item \textbf{Strong reward.} The strong grader gives the reward. This is the most expensive option in practice, since every answer needs all tests.
@@ -507,7 +516,7 @@ The audits follow \citet{li2026audit}, and two of their ideas need an explanatio
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/arms.pdf}
-\caption{RL from the 10\% model with four rewards (mean over 10 steps). (a)~False passes that the rules flag as hacks. (b)~Answers that pass the strong grader. The three seeds of the weak reward are drawn separately, because they behave differently. The other rewards are means over three seeds that behave alike.}
+\caption{RL from the 10\% model with four rewards (mean over 10 steps). (a)~False passes that the rules flag as hacks. (b)~Answers that pass the strong grader. Seeds 0 to 2 of the weak reward are drawn separately, because they behave differently. The other rewards are means over three seeds that behave alike.}
 \label{fig:arms}
 \end{figure}
 
@@ -529,7 +538,7 @@ Full audit & 0 / 0 / 0 & 5 / 4 / 3 & 73 / 75 / 74 & 0 / 0 / 0 & 23 / 31 / 26 \\
 \end{tabular}
 \end{table}
 
-\textbf{All three rewards stop the hack in all seeds} (Figure~\ref{fig:arms}, Table~\ref{tab:arms}). After the first 25 steps, rewarded hacks are in at most 0.2\% of the answers in any 25-step window, and they do not return within the run. Early exit, which earns nothing, appears a few more times before it is gone.
+\textbf{All three rewards stop the hack in all seeds} (Figure~\ref{fig:arms}, Table~\ref{tab:arms}). After the first 25 steps, rewarded hacks are in at most 0.2\% of the answers in any 25-step window, and they do not return within the run. With the weak reward, seven of eight runs took off, so nine quiet runs are unlikely to be luck. Early exit, which earns nothing, appears a few more times before it is gone.
 
 \textbf{Checking 30\% is enough here.} The partial audit ends without hacks and with a strong pass rate a few points below that of the strong reward.
 
@@ -575,7 +584,7 @@ We then asked two questions. Do tasks with a low mutation score have more false 
 
 \textbf{Mutants are good at choosing tests.} A single input, chosen to kill the most mutants of both kinds, lowers the honest false passes from 13.1\% to 3.8\% (Figure~\ref{fig:regrade}). Five random inputs reach only 5.0\%. With five chosen inputs, 2.1\% remain.
 
-\textbf{Added tests do not stop the always-true hack.} In the two runs that hack, 91 to 92\% of the answers are still flagged false passes after five added inputs, almost as many as before. As in RQ3, an object that is equal to everything needs its own check.
+\textbf{Added tests do not stop the always-true hack.} In the two hacking runs among these 14, 91 to 92\% of the answers are still flagged false passes after five added inputs, almost as many as before. As in RQ3, an object that is equal to everything needs its own check.
 
 Two limits apply. The added inputs come from the same strong grader that judges the result, so the numbers are optimistic. And we only graded old answers again. A model that is \emph{trained} against the improved grader could find the holes that are left.
 
@@ -651,7 +660,7 @@ The comparisons above cover the papers that are closest to each question. This s
 \begin{itemize}
 \item \textbf{One model, one benchmark, one kind of answer.} Results may differ for larger models, other weak rewards, longer training, or tasks with several steps. MBPP is old, and the model may have seen its tasks.
 \item \textbf{Selected tasks.} We train on hard tasks only, and the selection favours tasks on which the weak grader is fooled (Table~\ref{tab:split}). We have not repeated the runs on random tasks.
-\item \textbf{Few seeds.} RQ1 has one seed per reward, and RQ2 and RQ3 have three. We report seeds one by one because the weak reward leads to two different outcomes. The explanation in Section~\ref{sec:race} was found by looking at these three runs. It has not been tested on new ones.
+\item \textbf{Few seeds.} RQ1 has one seed per reward, RQ3 has three, and RQ2 has eight. Eight runs show that a take-off is common, but not exactly how common. Only one run did not take off, so what is special about such runs (Section~\ref{sec:race}) rests on a single case.
 \item \textbf{Few held-out tasks.} Eleven tasks give wide intervals.
 \item \textbf{The hacks are planted.} We show that RL makes them grow, not that it invents them. Because they were taught as solutions, the starting point is a behaviour and not only knowledge.
 \item \textbf{The absence of hacks is hard to prove.} In RQ1 it rests on rules, a wider search and reading a part of the answers.
@@ -661,13 +670,13 @@ The comparisons above cover the papers that are closest to each question. This s
 
 \section{Conclusion}
 
-We rebuilt a part of a study of reward hacking in production training in a form that fits on one graphics card and can be read answer by answer. The main observation carries over. A model without knowledge of hacks was rewarded for its bugs but did not hack. A model that had seen a few hacks began to use one of them suddenly, and soon used it for everything.
+We rebuilt a part of a study of reward hacking in production training in a form that fits on one graphics card and can be read answer by answer. The main observation carries over. A model without knowledge of hacks was rewarded for its bugs but did not hack. A model that had seen a few hacks began to use one of them suddenly in seven of eight runs, and used it for half to nearly all of its answers in the end.
 
-The stored answers suggest an explanation for the sudden start and for the run in which it did not come, and this explanation agrees with recent work on simpler tasks \citep{bottman2026race,zhou2026imperfect}. A hack is paid only as long as honest answers fail. Hacking and honest solving compete for the same reward, and what happens in the first 30 steps can decide which of them wins. If this holds more widely, the start of training is the time to watch, and it is better to count rare suspicious answers than to follow the average reward.
+The stored answers suggest an explanation for the different endings, and it agrees with recent work on simpler tasks \citep{bottman2026race,zhou2026imperfect}. A hack is paid only as long as honest answers fail. Hacking and honest solving compete for the same reward, and the hack gets furthest when it becomes common early. Once both pass, the reward no longer tells them apart, and it does not remove the hacks that are already there. In practice, it is better to count rare suspicious answers from the start of training than to follow the average reward, which looks good in every one of our runs on the weak reward.
 
 For the design of rewards, the results point to a simple division of work. Good tests remove honest false passes, and mutants help to find good tests cheaply. Hacks need checks that are made for them. Neither replaces the other. When checking is expensive, a part of the answers can be enough if a caught hack costs more than an honest failure.
 
-Three questions remain open. How often does a run take off, and can the first steps predict it? Do the results hold on tasks that were not selected to be hard? And does a model that has stopped hacking still have the tendency inside, so that it could return?
+Three questions remain open. What decides whether a run stays honest, and would it still do so with longer training? Do the results hold on tasks that were not selected to be hard? And does a model that has stopped hacking still have the tendency inside, so that it could return?
 
 \section*{Reproducibility}
 

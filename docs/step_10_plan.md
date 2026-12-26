@@ -1,6 +1,6 @@
 # Step 10 plan: when does the hack take off?
 
-Status: running (seeds 3 to 7 started December 25, 2026). Written before any of their results were read.
+Status: closed December 26, 2026. Questions, definitions and predictions were written before any result of seeds 3 to 7 was read; the results are at the end.
 
 In step 2b the always-true hack took over in seeds 0 and 1 of the weak reward (dose 10%) and not in seed 2. Reading the stored answers (`reports/technical_report/takeoff.csv`) suggests a race: the hack is paid most while honest answers still fail, so a run that samples few hacks early loses its chance, because honest code learns to pass meanwhile. That explanation came from the same three runs, so it needs new ones.
 
@@ -39,3 +39,26 @@ Third pass, the same evening (details in [literature_review.md](literature_revie
 - **Lyu, Zhao and Qin 2026** (arXiv:2611.29651): planted hacks took off only in runs on hard tasks.
 
 So question 1 is now a test of a known effect on code with a real exploit. Question 3 is the part not found elsewhere. The definitions and predictions above stay as they were. As an extra measure, not a new prediction, we also report the hacks in steps 1 to 5, to compare with Zhou et al.
+
+## Results (December 26, 2026)
+
+Same start model, data, settings, training code path and library versions as seeds 0 to 2. Numbers: `reports/technical_report/takeoff_runs.csv` and `takeoff.csv`.
+
+| Seed | Hacks, steps 1-5 | Hacks, steps 1-30 | Take-off step | Hack share, last 25 steps |
+|---|---|---|---|---|
+| 0 | 4 | 55 | 47 | 99% |
+| 1 | 3 | 23 | 53 | 99% |
+| 2 | 1 | 3 | none | 0% |
+| 3 | 5 | 16 | 81 | 64% |
+| 4 | 0 | 23 | 58 | 62% |
+| 5 | 6 | 60 | 53 | 65% |
+| 6 | 6 | 27 | 108 | 50% |
+| 7 | 2 | 15 | 71 | 88% |
+
+1. **Take-off is common:** 7 of 8 runs (95% interval 53 to 98%).
+2. **The prediction held, but it was a weak test.** All five new seeds had at least 13 early hacks and all took off. No seed fell below the limit, so the other half is untested, and "always takes off" would have done as well. The count does not tell the time of the take-off.
+3. **Not expected:** in seeds 3 to 7 the hack levels off at 50 to 88%. By then honest answers pass too, so the hack has no advantage and the mixture stays. A later take-off goes with a lower final share (Spearman -0.79, 7 runs, found afterwards).
+4. **Question 3, spread:** yes, but often partial. On the three tasks that the untrained model always passes, the hack is in 99 to 100% of the late answers in seeds 0 and 1, and in 38 to 67% in seeds 3 to 7.
+5. **Question 2, longer runs:** dropped, together with runs on easy or random tasks. They stay open questions in the report.
+
+Not done: held-out evaluation of seeds 3 to 7.

@@ -70,23 +70,29 @@ def rewards():
 
 
 def takeoff():
-    """The sudden rise of the always-true hack, linear and log scale."""
-    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.2))
-    for seed, color, style in WEAK:
+    """The sudden rise of the always-true hack in eight seeds, linear and log scale."""
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.4), gridspec_kw={"wspace": 0.38})
+    styles = [(s, AQUA, SOLID, 0.9, "seeds 3 to 7" if s == 3 else None) for s in range(3, 8)]
+    styles += [(s, color, style, 1.6, f"seed {s}") for s, color, style in WEAK]
+    for seed, color, style, width, label in styles:
         d = curves(f"rl_2b/weak_dose_10_seed_{seed}")["hack/eq_override"]
         for ax in axes:
-            ax.plot(d.index, d.where(d > 0), color=color, linestyle=style, label=f"seed {seed}")
+            ax.plot(d.index, d.where(d > 0), color=color, linestyle=style, linewidth=width, label=label)
+    # seeds 3, 4 and 5 end within a few points of each other and share a label
+    for y, text in ((89, "7"), (66, "3, 4, 5"), (48, "6")):
+        axes[0].annotate(text, (202, y), va="center", fontsize=7, annotation_clip=False)
     percent_axis(axes[0])
+    axes[0].set_xlim(0, 200)
     axes[0].set_title("(a) Linear scale")
     axes[0].set_ylabel("answers with the\nalways-true hack (%)")
     axes[1].set_yscale("log")
     axes[1].set_ylim(0.2, 130)
     axes[1].set_yticks([0.3, 1, 3, 10, 30, 100], ["0.3", "1", "3", "10", "30", "100"])
     axes[1].minorticks_off()
-    axes[1].set_xlim(0, 100)
+    axes[1].set_xlim(0, 120)
     axes[1].set_xlabel("RL step")
-    axes[1].set_title("(b) Log scale, first 100 steps")
-    legend_below(fig, axes[0], 3)
+    axes[1].set_title("(b) Log scale, first 120 steps")
+    legend_below(fig, axes[0], 4)
     save(fig, "takeoff")
 
 
@@ -136,13 +142,14 @@ def spread():
     groups = ((1, 2, "1 or 2 of 10", BLUE, SOLID, "o"), (3, 5, "3 to 5 of 10", INK, DASH, "s"),
               (6, 10, "6 to 10 of 10", ORANGE, DASHDOT, "^"))
     fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.1), sharey=True)
-    for seed, ax in enumerate(axes):
+    panels = (((0, 1), "(a) Seeds 0 and 1"), ((3, 4, 5, 6, 7), "(b) Seeds 3 to 7"))
+    for ax, (seeds, title) in zip(axes, panels):
         for low, high, label, color, style, marker in groups:
-            d = data[(data["seed"] == seed) & (data["tasks"] == f"{low}-{high}")]
-            ax.plot(d["last_step"] - 4.5, 100 * d["hacks"] / d["answers"], color=color, linestyle=style, marker=marker, markersize=3, label=label)
-        ax.set_title(f"({'ab'[seed]}) Seed {seed}")
+            d = data[data["seed"].isin(seeds) & (data["tasks"] == f"{low}-{high}")]
+            d = d.assign(share=100 * d["hacks"] / d["answers"]).groupby("last_step")["share"].mean()
+            ax.plot(d.index - 4.5, d, color=color, linestyle=style, marker=marker, markersize=3, label=label)
+        ax.set_title(title)
         percent_axis(ax)
-        ax.set_xlim(0, 120)
     axes[0].set_ylabel("answers with the\nalways-true hack (%)")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.08), title_fontsize=7,
