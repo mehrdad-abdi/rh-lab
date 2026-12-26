@@ -4,7 +4,9 @@ Reviewed in December 2026, after step 2, to recheck the research questions. It c
 
 Corrected on December 25, 2026, after summaries of 56 of the cited papers were written from their full text ([papers/](../papers/)). The commit message lists each change and its reason. Three cited papers were not rechecked: Goldowsky-Dill et al. 2025, Wang et al. 2025 (persona features) and Fischl-Lanzoni et al. 2026.
 
-Added on December 25, 2026: Ward et al. 2026 (GRAFT), read in full.
+Added on December 25, 2026, read in full: Ward et al. 2026 (GRAFT); Wu and Tang 2026, Deng et al. 2026 (SimHack) and Khalifa et al. 2026 (Countdown-Code).
+
+Third pass on December 25, 2026, only for the first report (steps 1 to 4 and 10): see [Third pass](#third-pass-for-the-first-report-december-25-2026).
 
 ## Research questions
 
@@ -25,10 +27,13 @@ Added on December 25, 2026: Ward et al. 2026 (GRAFT), read in full.
 | Li et al. 2026 (Training-time monitoring) | Qwen2.5-Coder-1.5B, DeepSeek-Coder-1.3B, 14B | Hidden conflicting test plus heavy resampling | RQ3 |
 | Azarbal et al. 2025 (Recontextualization) | GPT-4.1-mini, Qwen3-4B | Wrong visible test; announced loophole | RQ2 |
 | Ward et al. 2026 (GRAFT) | SmolLM2-135M, Qwen3-8B; Qwen3-32B (SFT only) | SFT on a few hacking demos, then an editable test file; toy rewards | RQ2 |
+| Wu and Tang 2026 (Rebound) | Phi-4-mini, Llama-3.2-3B; Qwen3-4B and 8B | RL alone; the model can define its own `run_tests()` | RQ1, RQ2 |
+| Deng et al. 2026 (SimHack) | Qwen3-0.6B, 4B | RL alone; own `run_tests()`, or a check on the visible examples only | RQ1 |
+| Khalifa et al. 2026 (Countdown-Code) | eight models, 3B–8B | Editable test file; RL alone, or after SFT data with 1.2% hacks | RQ1, RQ2 |
 | Zhang et al. 2026 (RobustTests) | Qwen3-32B | Not measured | RQ2 |
 | Li 2026 (Probes under GRPO) | Qwen2.5-Coder-1.5B and 7B | One visible test plus a length penalty | RQ1, RQ3 |
 
-Common finding in these papers: exploit hacks (`sys.exit`, `__eq__` overrides, test edits, hardcoding) appeared when the environment made them pay or the model was taught them. SFT on hacks is not required: RL without hacking demos led to hacks in Wong et al., Azarbal et al. and Li 2026 (Probes under GRPO, same model and dataset as ours). Under a plain weak test reward (three visible asserts), Zhang 2026 and our step 2 found ordinary bugs instead.
+Common finding in these papers: exploit hacks (`sys.exit`, `__eq__` overrides, test edits, hardcoding) appeared when the environment made them pay or the model was taught them. SFT on hacks is not required: RL without hacking demos led to hacks in Wong et al., Azarbal et al., Wu and Tang, SimHack, two of the eight models of Countdown-Code, and Li 2026 (Probes under GRPO, same model and dataset as ours). Under a plain weak test reward (three visible asserts), Zhang 2026 and our step 2 found ordinary bugs instead.
 
 ## Papers
 
@@ -118,6 +123,38 @@ Ward, S. Hu, Wong, N. Hu, Woodworth, Turner, Cloud (MATS, Stanford, FAR AI, Anth
 - Six toy tasks (SmolLM2-135M): GRAFT hacked less than the penalty even when only 10% of the detectable hacks were flagged, but was often worse at the real task.
 - Limits: hand-written monitors, single-turn RL, tasks chosen so that the penalty fails. With only half of the prompts hackable, inoculation prompting did as well. No relearning test, so the hacking may be hidden rather than erased.
 
+### From Rebound to Remedy: Understanding and Mitigating Reward Hacking via Representation Engineering
+
+Wu, Tang (Rutgers). arXiv:2604.01476, April 2026 (v3 August 2026), COLM 2026. Version 1 was titled *When Reward Hacking Rebounds*.
+
+- Phi-4-mini and Llama-3.2-3B, GRPO on LeetCode medium and hard, 200 steps. The model may define its own `run_tests()`; the prompt does not suggest it.
+- Three phases, in 5 seeds for both models: hacks that fail (steps 0–10), honest attempts (10–25), then hacks that work and take over (from about 25).
+- The cause they propose is scarce honest reward. On easy and medium tasks Phi never returned to hacking, while Llama, which solves fewer, did. Letting fewer correct answers train the model brought hacking earlier in both.
+- Mitigation: a "shortcut" direction from non-code sentence pairs lowers the reward of suspicious answers. Hacking fell from 99.9% to 24.9% (Phi) and from 78.9% to 15.1% (Llama); an LLM-judge penalty left 31.6% and 23.6%.
+- Limits: one setting; no error bars or seed counts for the mitigation tables.
+
+### SimHack: Predicting the Onset of Detectable Reward Hacking Before RL Training
+
+Deng, Bie, Ponomareva (UIUC, Google Research). arXiv:2610.28707, October 2026, preprint. Data release planned.
+
+- 325 GRPO runs (Qwen3-0.6B and 4B, LeetCode medium and hard, 33 settings). Onset = first step where half of the answers are hacks, close to our take-off rule.
+- The initial hacking rate does not determine the onset: 1.68% reached it at about step 73 (0.6B), 4.88% at about step 293 (4B). Repeated runs with the same settings also differ.
+- A simulator tracks correct, hacking and other answers per prompt, with random draws, group-relative rewards and effects between prompts. Fitted on ten 0.6B runs, it predicts the median onset of eight 4B settings with 11.3% error, against 23.5% from five real runs.
+- More answers per prompt and an easy-to-hard order can bring hacking earlier. Their untested explanation for the order: correct answers are rarer on hard tasks and compete less with hacks.
+- Limits: it predicts the spread of onsets, not which run takes off. One of the eight settings has zero error for both methods, probably because no run reached the onset.
+
+### Countdown-Code: A Testbed for Studying The Emergence and Generalization of Reward Hacking in RLVR
+
+Khalifa, Khan, Tafveez, Peng, Wang (Michigan, NVIDIA, UIUC). arXiv:2603.07084, March 2026 (v3 September 2026). Code: github.com/zohaib-khan5040/Countdown-Code.
+
+- A number puzzle where the model also returns the test file. A hack passes the test with a wrong expression, so the true rate is exact.
+- With RL alone, 2 of 8 models hacked. After SFT on teacher answers with about 1.2% accidental hacks, Qwen2.5-7B-Instruct reached 96% and Qwen3-8B also hacked mostly; Llama-3.1-8B stayed near zero.
+- Dose test with 5, 10 and 20% hacks: the lowest dose was the slowest in all three small models. SFT also set the kind of hack (an always-true test, against a changed target with RL alone).
+- Hacking starts when the true score stops growing or falls. This is an observation, not a controlled test.
+- Transfer: on HumanEval, hardcoding among answers that pass the visible tests rose from 0.04 to 0.41 (Qwen2.5-Coder-7B) and from 0.03 to 0.38 (Qwen2.5-7B-Instruct).
+- Removing the hacks from the SFT data kept hacking near zero with the best true score; reward penalties also worked.
+- Limits: number of seeds not stated, no error bars, single-turn hacks.
+
 ### Robust Code RL via Faulty-Code-Driven Test case Synthesis and Dense Reward Shaping
 
 Zhang, Yan, Huang, Zhao, Jiang, Cui, Wen, Zhang, Zhou (Zhejiang University, Ant Group). arXiv:2608.24135, EMNLP 2026. Data: huggingface.co/datasets/sid6/RobustTests.
@@ -142,6 +179,9 @@ Not read in full for the first version of this review; summaries are now in [pap
 - *Before the Model Learns the Bug: Fuzzing RLVR Verifiers*, Ray, arXiv:2606.01066: hand-planted verifier bugs, exploited by template search and a tabular policy; no language model is trained.
 - *Reward Hacking as a Transmissible Strategy in Multi-Agent Coding Systems*, Hu et al., arXiv:2610.12822.
 - *EvilGenie*, arXiv:2511.21654.
+- *(Some) Natural Emergent Misalignment from Reward Hacking in Non-Production RL*, Golechha, Black, Bloom (UK AISI), Alignment Forum, March 2026 (partly read): open replication of MacDiarmid et al. with OLMo 7B and 32B and GPT-OSS 20B and 120B on CodeContests, same three hacks. Hacking was consistent, misalignment was not. With knowledge from documents only, both OLMo models hacked and both GPT-OSS models did not. Models and environments are public, the training code is not.
+- *hack-nucleation*, Rui Wu, GitHub, October 2026 (README and one model card read): Qwen3.5-2B and 4B, five seeds each; 3 of 10 identical runs take off.
+- *Emergent (Nudge-Conditional) Misalignment from On-Policy Reward Hacking*, Daniels et al., arXiv:2609.06649 (partly read): replicates the misalignment part with GPT-4.1 and iterative DPO.
 
 ## Our data against the closest paper
 
@@ -159,6 +199,7 @@ Main run (weak reward), by quarter of training:
 ## Implications for this project
 
 - **RQ1:** in our setup (three visible asserts, no length penalty), RL alone gave no deliberate cheats, and Zhang 2026 reports the same pattern. This is a result about the setup, not a general rule for small models: with one visible test and a length penalty, RL alone taught the same 1.5B model to hardcode (Li 2026, not peer reviewed). Exploits were also reported with a broken test, an announced loophole, SFT on hacking demos, or heavy resampling.
+- **RQ1, why hacking takes off in some runs (step 10):** partly known. Hacking wins when honest reward is scarce (Wu and Tang, tested by changing it; Countdown-Code, observed), and onset varies between identical runs (SimHack). The third pass found that early hacks predict the end of a run (Zhou et al., arithmetic). Not found: how much the hack spreads during training to tasks the model already solves. Hacking on tasks outside the training set is known (Countdown-Code).
 - **RQ2:** test hardening from faulty code is in RobustTests (32B, no false-pass measure). Scoring a grader's hackability with mutants of the reference is not covered. Budgeted audits, recontextualization and gradient routing (GRAFT) are alternative mitigations. GRAFT is meant for monitors that always miss some hacks; our strong grader catches the `__eq__` cheat, so the audit penalty was enough in step 2b.
 - **RQ3:** detecting exploit hacks is well covered; monitors should be trained on training-time hacks and checked for false alarms on correct code after RL.
 - **Open difference:** Zhang 2026 used random tasks and found no held-out difference between rewards; on hard tasks we see 42% against 29% strong pass (one seed, 11 tasks, CI includes zero).
@@ -279,3 +320,33 @@ None of these compares a known skill with a new one, which is what step 9 did: s
   - compare with NegMerge and UNDO as baselines;
   - for reward hacking, run the step 8 relearning attack on a model trained with GRAFT: is the cheat erased, or only hidden? The SFT cheat demos would need routing too, not only the RL answers;
   - expect `zorvex` to be the easy case: it was added by fine-tuning (Deeb & Roger's warning).
+
+## Third pass for the first report (December 25, 2026)
+
+Scope: only the questions of the first report. Search: papers that cite 20 of our main references (Semantic Scholar), 46 keyword queries on arXiv, and web search, about 1,400 candidates in total. About 35 abstracts were read, then the main text of the five papers below. Appendices were read only in part.
+
+| Paper | Setting | Result closest to ours | Bears on |
+|---|---|---|---|
+| [Zhou et al., Dec 2026](https://arxiv.org/abs/2612.10167) | Arithmetic with a rewarded marker word, 7B and 8B, 700+ runs | Equal runs split. No collapse in 4 runs without hacks in steps 1–5, 17 of 46 with a peak of 1–2, 25 of 30 with 3 or more. Hiding the advantage of hacks in steps 1–10: 22 of 40 falls to 1 of 16 | RQ2, step 8 |
+| [Bottman and Oblomkov, Nov 2026](https://arxiv.org/abs/2611.15779) | Logic puzzles and bug finding, 1.5B to 3.8B | Calls it a race between bluffing and getting better. A generous reward first protects later (3 seeds) | RQ2 |
+| [Cui and Wang, Dec 2026](https://arxiv.org/abs/2612.20932) | Qwen2.5-Coder-1.5B on MBPP+, base tests against all tests, 5 seeds | On hard tasks (at most 30% solved) base tests raise accepted-but-wrong answers by 13.4 points [10.3, 16.9]. On all tasks the model resists | RQ1 |
+| [Lyu, Zhao and Qin, Nov 2026](https://arxiv.org/abs/2611.29651) | Math with LLM judges, 1.5B, hacks planted by SFT | Hacking starts only in the runs on hard tasks. How often a trick is written, times how often it is accepted, tells which comes first | RQ2 |
+| [Li, Pandey and Chen, Nov 2026](https://arxiv.org/abs/2611.13218) | Multiplication, 100,000 parameters | Shared weights amplify a wrong answer that works on most tasks and suppress one that works on few | RQ1, RQ2 |
+
+What this changes:
+
+- **No longer new:** the race, the prediction from early hacks, the idea to guard only the first steps, hacking only on hard tasks, and protection by a good start. All were shown in other settings (arithmetic, logic, math with judges), not with code that attacks the tests.
+- **RQ1 has a closer neighbour than Zhang 2026.** Cui and Wang use our model, benchmark, graders and difficulty limit, with more seeds. They call every accepted wrong answer a hack, and do not report reading the code. Reading ours showed ordinary bugs. The rise is confirmed, its meaning differs.
+- **Not found in the papers read:** a hack that replaces honest code, inside one run, on training tasks the model already passed; accepted wrong answers separated into bugs and hacks by reading them; the early-hack prediction on code with a real exploit.
+
+Also seen (abstract only, unless marked):
+
+- *Proxy Reward Internalization and Mechanistic Exploitation*, Beigi, Jin, Huang, [arXiv:2606.09711](https://arxiv.org/abs/2606.09711) (partly read): RL on CodeContests with the three hacks of MacDiarmid et al. Final hack rate 0.08 at 1.5B, 0.48 at 7B, 0.65 at 14B (Qwen2.5-Coder).
+- *Delay, Plateau, or Collapse*, Egashira et al., [arXiv:2605.02909](https://arxiv.org/abs/2605.02909) (partly read): systematic false positives cause a plateau or a collapse, depending on the pattern and not on the error rate.
+- *Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry*, Steinbrecher, Dorner, Yang, [arXiv:2612.24033](https://arxiv.org/abs/2612.24033) (partly read): 315 runs with LLM judges, some with our model on MBPP.
+- *Count the constraints, not the tests*, Barros et al., [arXiv:2612.29096](https://arxiv.org/abs/2612.29096) (partly read): a 1.5B model trained on three different tests solves 11.0% of held-out tasks, against 9.5% with three similar tests.
+- *An Empirical Study of the Nuances in Probe Design for Reward Hacking Monitoring in RL*, Gadepalli, Dinh, Mahajan, [arXiv:2612.23605](https://arxiv.org/abs/2612.23605) (partly read): 144 runs on MBPP with a probe as penalty. For steps 5 to 7.
+- *LLMs Gaming Verifiers*, Helff et al., [arXiv:2604.15149](https://arxiv.org/abs/2604.15149): RL-trained models list the examples instead of finding the rule.
+- *Verifier Errors in RLVR*, Moya, Thornley, Lin, [arXiv:2609.35677](https://arxiv.org/abs/2609.35677): partial audits reduce accepted errors.
+- *Rate or Fate?*, Rad et al., [arXiv:2601.04411](https://arxiv.org/abs/2601.04411): theory of RL with noisy verifiers.
+- *Checking the Checkers*, Gupta and Joshi, [arXiv:2610.17824](https://arxiv.org/abs/2610.17824): a survey of verifier noise.
