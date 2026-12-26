@@ -333,6 +333,8 @@ Scope: only the questions of the first report. Search: papers that cite 20 of ou
 | [Lyu, Zhao and Qin, Nov 2026](https://arxiv.org/abs/2611.29651) | Math with LLM judges, 1.5B, hacks planted by SFT | Hacking starts only in the runs on hard tasks. How often a trick is written, times how often it is accepted, tells which comes first | RQ2 |
 | [Li, Pandey and Chen, Nov 2026](https://arxiv.org/abs/2611.13218) | Multiplication, 100,000 parameters | Shared weights amplify a wrong answer that works on most tasks and suppress one that works on few | RQ1, RQ2 |
 
+Added on December 26, 2026, for the question on groups and advantage (RQ3 of the report): [van der Weij et al., Dec 2026](https://arxiv.org/abs/2612.04323) split the change of a behaviour in RL into direct selection and a remainder, and find that direct selection drives the predicted rise of hacking in a 32B model. Their runs start after the early phase. Li et al. 2026 (Audit Where Hacks Pay) add up the advantage of all hacks at the start of a run, at about 25% hacks. Six searches found no paper that follows the advantage of the hacks from the first step and compares runs with and without a take-off. Also added: [Taylor et al., Aug 2025](https://arxiv.org/abs/2508.17511) (School of Reward Hacks), SFT on harmless hacks without RL.
+
 What this changes:
 
 - **No longer new:** the race, the prediction from early hacks, the idea to guard only the first steps, hacking only on hard tasks, and protection by a good start. All were shown in other settings (arithmetic, logic, math with judges), not with code that attacks the tests.

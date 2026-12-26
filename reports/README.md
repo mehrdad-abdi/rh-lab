@@ -17,3 +17,5 @@ Redraw its figures:
 ```bash
 uv run --with matplotlib python reports/technical_report/figures.py
 ```
+
+The counts in `takeoff.csv`, `takeoff_runs.csv` and `groups.csv` come from the raw answers of the RL runs, which are not in the repository. `takeoff.py` and `advantage.py` write them again after a new run.

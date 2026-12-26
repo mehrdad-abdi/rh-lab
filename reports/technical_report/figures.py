@@ -170,7 +170,108 @@ def spread():
     save(fig, "spread")
 
 
+KINDS = (("hacks", "#3a3a3a", "always-true hack"), ("false_pass", "#f2a07a", "honest false pass"),
+         ("valid", "#a9cbf2", "valid pass"), ("fail", "#efefef", "failure"))
+ARMS = {"weak": "Weak", "strong": "Strong", "audit": "Full audit", "audit_budget": "30% audit"}
+
+
+def draw_composition(ax, d):
+    mean = d.groupby("step")[[k for k, _, _ in KINDS]].mean().rolling(10, min_periods=1).mean()
+    ax.stackplot(mean.index, mean.T.values, colors=[c for _, c, _ in KINDS], labels=[n for _, _, n in KINDS],
+                 edgecolor="white", linewidth=0.4)
+    ax.set_ylim(0, 8)
+    ax.set_yticks([0, 4, 8])
+
+
+def draw_group_counts(ax, d):
+    # the four groups of a step are drawn slightly apart, so that equal counts stay visible
+    ax.scatter(d["step"], d["hacks"] + 0.13 * (d["group"] - 1.5), s=1.6, color="#3a3a3a", alpha=0.55, linewidths=0)
+    ax.set_ylim(-0.5, 8.5)
+    ax.set_yticks([0, 4, 8])
+
+
+def draw_advantage(ax, d):
+    """Total scaled advantage of the hacks per step, mean over 10 steps."""
+    push = d.groupby("step")["push"].sum().rolling(10, min_periods=1).mean()
+    ax.axhline(0, color=GRAY, linewidth=0.6)
+    ax.plot(push.index, push, color=BLUE, linewidth=1.3)
+    ax.set_ylim(-1.4, 2.9)
+    ax.set_yticks([-1, 0, 1, 2])
+
+
+PANELS = ((draw_composition, "answers in\na mean group"), (draw_group_counts, "hacks in\neach group"),
+          (draw_advantage, "advantage of\nall hacks"))
+
+
+def inside():
+    """Group composition, hacks per group and advantage: the first three weak seeds and one strong run."""
+    data = pd.read_csv(HERE / "groups.csv")
+    runs = (("weak", 0), ("weak", 1), ("weak", 2), ("strong", 0))
+    fig, axes = plt.subplots(3, 4, figsize=(6.3, 3.7), sharex=True, sharey="row")
+    for j, (arm, seed) in enumerate(runs):
+        d = data[(data["reward"] == arm) & (data["seed"] == seed)]
+        for i, (draw, label) in enumerate(PANELS):
+            draw(axes[i, j], d)
+            if j == 0:
+                axes[i, 0].set_ylabel(label)
+        axes[0, j].set_title(f"{ARMS[arm]}, seed {seed}")
+        axes[2, j].set_xlabel("RL step")
+        axes[2, j].set_xlim(0, 120)
+    fig.align_ylabels(axes[:, 0])
+    legend_below(fig, axes[0, 0], 4, y=0.0)
+    save(fig, "inside")
+
+
+def advantage():
+    """Sum of the advantages of all hacks since the first step, one line per run."""
+    data = pd.read_csv(HERE / "groups.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.4), sharey=True)
+    total = {k: d.groupby("step")["push"].sum().cumsum() for k, d in data.groupby(["reward", "seed"])}
+    ax = axes[0]
+    for seed in range(8):
+        quiet = seed == 2
+        d = total["weak", seed].loc[:40]
+        ax.plot(d.index, d, color=ORANGE if quiet else BLUE, linestyle=DASHDOT if quiet else SOLID,
+                linewidth=1.8 if quiet else 1, label="seed 2, no take-off" if quiet else "seven runs that take off" if seed == 0 else None)
+    ax.set_title("(a) Weak reward")
+    ax.set_ylabel("advantage of all hacks,\nsum since step 1")
+    ax.legend(loc="upper left")
+    for arm, color, style in (("strong", AQUA, SOLID), ("audit", INK, DASH), ("audit_budget", "#7a4fd0", DOT)):
+        for seed in range(3):
+            d = total[arm, seed].loc[:40]
+            axes[1].plot(d.index, d, color=color, linestyle=style, linewidth=1.2,
+                         label={"strong": "strong reward", "audit": "full audit", "audit_budget": "30% audit"}[arm] if seed == 0 else None)
+    axes[1].set_title("(b) Other rewards")
+    axes[1].legend(loc="upper left")
+    for ax in axes:
+        ax.axhline(0, color=GRAY, linewidth=0.6)
+        ax.set_xlim(0, 40)
+        ax.set_xlabel("RL step")
+    save(fig, "advantage")
+
+
+def all_runs():
+    """The three rows of `inside` for all 17 runs, one figure each (appendix)."""
+    data = pd.read_csv(HERE / "groups.csv")
+    runs = [("weak", s) for s in range(8)] + [(a, s) for a in ("strong", "audit", "audit_budget") for s in range(3)]
+    for (draw, label), name in zip(PANELS, ("all_composition", "all_counts", "all_advantage")):
+        fig, axes = plt.subplots(3, 6, figsize=(6.3, 3.1), sharex=True, sharey=True)
+        for ax, (arm, seed) in zip(axes.flat, runs):
+            draw(ax, data[(data["reward"] == arm) & (data["seed"] == seed)])
+            ax.set_title(f"{ARMS[arm]}, {seed}", fontsize=7)
+            ax.set_xlim(0, 200)
+            ax.set_xticks([0, 100])
+        axes[2, 5].axis("off")
+        axes[1, 0].set_ylabel(label)
+        for ax in axes[2, :5]:
+            ax.set_xlabel("RL step")
+        if draw is draw_composition:
+            legend_below(fig, axes[0, 0], 4, y=0.0)
+        fig.subplots_adjust(hspace=0.4)
+        save(fig, name)
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for draw in (rewards, takeoff, followup, hack_types, arms, spread):
+    for draw in (rewards, takeoff, followup, hack_types, arms, spread, inside, advantage, all_runs):
         draw()
