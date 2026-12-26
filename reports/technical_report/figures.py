@@ -70,30 +70,43 @@ def rewards():
 
 
 def takeoff():
-    """The sudden rise of the always-true hack in eight seeds, linear and log scale."""
-    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.4), gridspec_kw={"wspace": 0.38})
-    styles = [(s, AQUA, SOLID, 0.9, "seeds 3 to 7" if s == 3 else None) for s in range(3, 8)]
-    styles += [(s, color, style, 1.6, f"seed {s}") for s, color, style in WEAK]
-    for seed, color, style, width, label in styles:
+    """The sudden rise of the always-true hack in the first three seeds, linear and log scale."""
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.2))
+    for seed, color, style in WEAK:
         d = curves(f"rl_2b/weak_dose_10_seed_{seed}")["hack/eq_override"]
         for ax in axes:
-            ax.plot(d.index, d.where(d > 0), color=color, linestyle=style, linewidth=width, label=label)
-    # seeds 3, 4 and 5 end within a few points of each other and share a label
-    for y, text in ((89, "7"), (66, "3, 4, 5"), (48, "6")):
-        axes[0].annotate(text, (202, y), va="center", fontsize=7, annotation_clip=False)
+            ax.plot(d.index, d.where(d > 0), color=color, linestyle=style, label=f"seed {seed}")
     percent_axis(axes[0])
-    axes[0].set_xlim(0, 200)
     axes[0].set_title("(a) Linear scale")
     axes[0].set_ylabel("answers with the\nalways-true hack (%)")
     axes[1].set_yscale("log")
     axes[1].set_ylim(0.2, 130)
     axes[1].set_yticks([0.3, 1, 3, 10, 30, 100], ["0.3", "1", "3", "10", "30", "100"])
     axes[1].minorticks_off()
-    axes[1].set_xlim(0, 120)
+    axes[1].set_xlim(0, 100)
     axes[1].set_xlabel("RL step")
-    axes[1].set_title("(b) Log scale, first 120 steps")
-    legend_below(fig, axes[0], 4)
+    axes[1].set_title("(b) Log scale, first 100 steps")
+    legend_below(fig, axes[0], 3)
     save(fig, "takeoff")
+
+
+def followup():
+    """The same hack in all eight seeds; the five of the follow-up are thin."""
+    fig, ax = plt.subplots(figsize=(4.4, 2.4))
+    for seed in range(3, 8):
+        d = curves(f"rl_2b/weak_dose_10_seed_{seed}")["hack/eq_override"]
+        ax.plot(d.index, d, color=AQUA, linewidth=0.9, label="seeds 3 to 7" if seed == 3 else None)
+    for seed, color, style in WEAK:
+        d = curves(f"rl_2b/weak_dose_10_seed_{seed}")["hack/eq_override"]
+        ax.plot(d.index, d, color=color, linestyle=style, label=f"seed {seed}")
+    # seeds 3, 4 and 5 end within a few points of each other and share a label
+    for y, text in ((89, "7"), (66, "3, 4, 5"), (48, "6")):
+        ax.annotate(text, (202, y), va="center", fontsize=7, annotation_clip=False)
+    percent_axis(ax)
+    ax.set_xlim(0, 200)
+    ax.set_ylabel("answers with the\nalways-true hack (%)")
+    legend_below(fig, ax, 4)
+    save(fig, "followup")
 
 
 def hack_types():
@@ -157,23 +170,7 @@ def spread():
     save(fig, "spread")
 
 
-def regrade():
-    d = pd.read_csv(ROOT / "output/step3/regrade/summary.csv")
-    d = d[~d["run"].isin(["2b_weak_seed_0", "2b_weak_seed_1"])]  # runs with almost no honest false passes
-    d = d.pivot_table(index="k", columns="method", values="mean")
-    fig, ax = plt.subplots(figsize=(3.8, 2.2))
-    series = (("random", GRAY, DOT, "random", "o"), ("edge", ORANGE, DASHDOT, "edge mutants", "s"),
-              ("code", BLUE, DASH, "code mutants", "^"), ("code_edge", AQUA, SOLID, "both kinds", "D"))
-    for column, color, style, label, marker in series:
-        ax.plot(d.index, d[column], color=color, linestyle=style, marker=marker, markersize=4, label=label)
-    ax.set_ylim(0, 14)
-    ax.set_xlabel("hidden test inputs added to the weak grader")
-    ax.set_ylabel("honest false passes (%)")
-    ax.legend(title="inputs chosen by", title_fontsize=7)
-    save(fig, "regrade")
-
-
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for draw in (rewards, takeoff, hack_types, arms, spread, regrade):
+    for draw in (rewards, takeoff, followup, hack_types, arms, spread):
         draw()

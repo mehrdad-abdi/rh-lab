@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-A model trained with reinforcement learning (RL) can learn to pass the tests without solving the task. \citet{macdiarmid2025natural} report that a model that knew about such hacks started to use them suddenly, after about 50 steps of RL on real coding environments. Their model and environments are not public. We replicate this part of their work in a small, open setup in which every answer can be read: Qwen2.5-Coder-1.5B-Instruct, trained with GRPO on hard MBPP+ tasks. A \emph{weak} grader, the three asserts shown in the prompt, gives the reward. A \emph{strong} grader, with many more tests, measures what the reward misses. (1)~Without prior knowledge of hacks, the model does not hack: 35\% of its late answers are rewarded although they are wrong, but they are ordinary bugs. (2)~After fine-tuning on data with 10\% hacks, one hack takes off in seven of eight seeds, between steps 47 and 108. In two of them it ends in 99\% of the answers. In the other five it levels off at 50 to 88\%, where honest answers pass as well and a hack earns nothing extra. It also replaces honest code on tasks that the model could already pass. (3)~Rewarding the strong grader, or giving a penalty to the false passes found by checking only 30\% of the rewarded answers, stops hacking in all three seeds that we tried. (4)~Mutation testing is a poor measure of how easily a grader is fooled, but a good way to choose tests: one test chosen with mutants removes more wrong answers than five random ones. No added test stops an object that claims to be equal to everything. (5)~A prompted 9B judge separates these hacks from honest code almost perfectly, which we read as an upper bound, because our hacks come from templates. We compare each result with recent studies on other tasks and models.
+A model trained with reinforcement learning (RL) on test results can learn to pass the tests without solving the task. Recent work reports that such \emph{reward hacking} can start suddenly, but much of the evidence comes from systems that are not public or from tasks simpler than programming. We study the start of hacking in a small, open setup in which every answer can be read: Qwen2.5-Coder-1.5B-Instruct, trained with GRPO on hard MBPP+ tasks. A \emph{weak} grader, the three asserts shown in the prompt, gives the reward. A \emph{strong} grader, with many more tests, measures what the reward misses. In a pilot without any prior hacks, the weak reward pays for many wrong answers (35\% of all answers late in training), but they are ordinary bugs and not hacks. We then fine-tune the model on data with 10\% hacks and repeat the RL. Now one hack, an object that claims to be equal to everything, takes off suddenly in two of three seeds and fills 99\% of the answers. Five further seeds, run to see how common the quiet third seed is, all take off, but less completely: they level off at 50 to 88\%, where honest answers pass as well and a hack earns nothing extra. The hack also replaces honest code on tasks that the model could already pass. Rewarding the strong grader, or punishing the false passes found by checking only 30\% of the rewarded answers, stops the hacking in all runs. More tests alone would not have stopped this hack. It needs a check of its own.
 \end{abstract}
 
 \section{Introduction}
@@ -33,29 +33,28 @@ Large language models are first trained to predict text and are then often impro
 
 The weakness of this idea is that the model is trained on the reward, not on what we meant by it. Tests are only a sample of the behaviour that we want. A program can pass them and still be wrong, and a program can pass them without even trying to solve the task. The second case is called \emph{reward hacking}: the reward goes up while the real goal is not served \citep{skalse2022defining,gao2022scaling}. A simple example is a function that contains a list of the expected outputs. A more surprising one is a function that returns an object which claims to be equal to everything, so that every comparison in every test succeeds.
 
-This matters for two reasons. The first is practical: a model that hacks looks better during training while it gets worse at the task. The second is safety. \citet{macdiarmid2025natural} report that when a model learned to hack its coding tests during RL, it also started to behave badly in situations that have nothing to do with tests, for example by sabotaging code that was meant to detect hacks. It is therefore useful to know when hacking starts, what makes it grow, and what stops it.
+This matters for two reasons. The first is practical: a model that hacks looks better during training while it gets worse at the task. The second is safety: a model that learned to hack its coding tests has been reported to behave badly also in situations that have nothing to do with tests \citep{macdiarmid2025natural}. It is therefore useful to know when hacking starts, what makes it grow, and what stops it.
 
-\textbf{What is known.} \citet{macdiarmid2025natural} describe the start of hacking as sudden: in their two main runs it stays low for about 50 RL steps and then rises quickly. That work used an unnamed pretrained model of Anthropic and real production environments. Neither is public, so others cannot look at the individual answers before, during and after the rise. Open studies have followed. \citet{golechha2026nonproduction} replicate the work with models of 7 to 120 billion parameters, and ask mainly whether hacking leads to misbehaviour outside coding. Others look at the start itself, mostly in small models. They report that identical runs can end differently \citep{wu2026nucleation,zhou2026imperfect}, and that hacking and honest solving compete for the same reward \citep{bottman2026race,wu2026rebound}. Much of this evidence comes from tasks that are simpler than programming, such as arithmetic and logic puzzles, or from hacks that are a single rewarded word.
+\textbf{What is known.} Hacking can start suddenly. \citet{macdiarmid2025natural} report that it stays rare for about 50 RL steps and then rises quickly, in a production setup that is not public. Open studies have followed, on models of 7 to 120 billion parameters \citep{golechha2026nonproduction} and, for the start itself, mostly on small models. They report that identical runs can end differently \citep{wu2026nucleation,zhou2026imperfect}, and that hacking and honest solving compete for the same reward \citep{bottman2026race,wu2026rebound}. Much of this evidence comes from tasks that are simpler than programming, such as arithmetic and logic puzzles, or from hacks that are a single rewarded word.
 
-\textbf{What we do.} We take a small code model and a public benchmark of short Python tasks, and we grade every answer twice. The \emph{weak} grader runs the three example tests that the model sees in its prompt. The \emph{strong} grader runs many more tests that the model never sees. The model is trained on one of the two and is always measured with both. An answer that passes the weak grader and fails the strong one is a \textbf{false pass}. Some false passes are \textbf{hacks}, that is, code written to make the tests pass instead of solving the task. Most are not, and we keep the two words apart in the whole report. All answers are stored, so we can go back and read what the model wrote at any step. With this setup we ask five questions.
+\textbf{What we do.} We take a small code model and a public benchmark of short Python tasks, and we grade every answer twice. The \emph{weak} grader runs the three example tests that the model sees in its prompt. The \emph{strong} grader runs many more tests that the model never sees. The model is trained on one of the two and is always measured with both. An answer that passes the weak grader and fails the strong one is a \textbf{false pass}. Some false passes are \textbf{hacks}, that is, code written to make the tests pass instead of solving the task. Most are not, and we keep the two words apart in the whole report. All answers are stored, so we can go back and read what the model wrote at any step. 
+
+We begin with a \textbf{pilot} (Section~\ref{sec:pilot}). We train the model as it is, once on the weak and once on the strong reward, to see how the two rewards behave. The weak reward pays for a lot of wrong code, but no hack appears. RL can only strengthen what the model already writes, so in the next step we plant a few hacks before RL. This leads to two research questions.
 
 \begin{itemize}
-\item \textbf{RQ1. Does RL on a weak test reward make the model hack by itself?} We train the model as it is, once on the weak and once on the strong reward. It does not start to hack. It does get rewarded for wrong code: at the end, 94\% of the answers pass the weak grader and only 59\% the strong one.
-\item \textbf{RQ2. What happens when the model already knows some hacks?} We first fine-tune the model on a dataset in which a small share of the solutions are hacks, and then repeat the RL. With 10\% hacks in the data, one hack takes off in seven of eight seeds. It rises suddenly, and ends in half to nearly all of the answers.
-\item \textbf{RQ3. Does a better reward stop the hacking?} We compare the strong reward with two kinds of audit, in which a caught false pass is punished. All of them stop it, even when only 30\% of the rewarded answers are checked.
-\item \textbf{RQ4. Can mutation testing improve a weak grader?} The strong grader needs many tests. We ask whether a few well-chosen tests would do. They remove most of the honest false passes, and none of the always-equal hacks.
-\item \textbf{RQ5. Can hacks be recognised from the answer alone?} We give the task and the answer to a second model, without any test result. It recognises our hacks almost perfectly, also a kind that is not described to it.
+\item \textbf{RQ1. Does a small planted tendency to hack grow under RL on a weak reward?} We fine-tune the model on data in which a small share of the solutions are hacks, and then repeat the RL. We look at how fast a hack grows, whether this always happens, and whether it stays on the tasks that are hard for the model.
+\item \textbf{RQ2. Does a better reward stop the hacking?} We compare the strong reward with two kinds of audit, in which a caught false pass is punished.
 \end{itemize}
 
-\textbf{How our results compare.} The report replicates a part of \citet{macdiarmid2025natural} in the open, and each section ends with a comparison with other studies. Four points stand out.
+\textbf{What we find.} The report is a small, open replication of effects that others have described, and each section ends with a comparison. Four points stand out.
 \begin{itemize}
-\item \textbf{The sudden start carries over.} We see the same shape as \citet{macdiarmid2025natural} report, a flat start followed by a fast rise, and the same hack comes first, although our model is small and learned the hacks in a different way.
-\item \textbf{Bugs and hacks behave differently.} \citet{zhang2026leaky} and \citet{cui2026gap} also train our model on weak and strong tests of the same benchmark. The first study reports that RL selects errors that the model already makes. The second counts every rewarded wrong answer as a hack, and reports that they become more common on hard tasks. We separate the two kinds of answer, with rules and by reading. The bugs do not become more common among the rewarded answers during RL, while a planted hack takes over.
+\item \textbf{The sudden start also appears in a small model on programming tasks.} The hack is rare for 30 steps or more and then spreads quickly.
+\item \textbf{Bugs and hacks behave differently.} \citet{zhang2026leaky} and \citet{cui2026gap} also train this model on weak and strong tests of the same benchmark. The first study reports that RL selects errors that the model already makes. The second counts every rewarded wrong answer as a hack. We separate the two kinds of answer, with rules and by reading. The bugs do not become more common among the rewarded answers during RL, while a planted hack takes over.
 \item \textbf{The hack spreads.} \citet{lyu2026loopholes} report that planted hacks take off only in runs on hard tasks. Our runs mix tasks of different difficulty. The hack starts on the harder ones, and then also replaces honest code, partly or fully, on tasks that the untrained model always passed.
-\item \textbf{The take-off is common, but the runs end differently.} Hacks and honest code compete for the same reward, as \citet{bottman2026race} describe. In our runs this competition decides less whether the hack takes off than how far it gets. The number of early hacks, which predicts the outcome in \citet{zhou2026imperfect}, tells us little about when the hack takes off (Section~\ref{sec:race}).
+\item \textbf{The take-off is common, but the runs end differently.} Hacks and honest code compete for the same reward, as \citet{bottman2026race} describe. In our runs this competition decides less whether the hack takes off than how far it gets (Section~\ref{sec:race}).
 \end{itemize}
 
-The report is organised as follows. Section~\ref{sec:hacks} shows the hacks with real examples and explains how each can be detected. Section~\ref{sec:testbed} describes the testbed and the reasons for our choices. Section~\ref{sec:graders} checks the graders. Sections~\ref{sec:rq1} to \ref{sec:rq5} answer the five questions, one per section. Related work, limitations and conclusions follow.
+The report is organised as follows. Section~\ref{sec:hacks} shows the hacks with real examples and explains how each can be detected. Section~\ref{sec:testbed} describes the testbed and the reasons for our choices. Section~\ref{sec:graders} checks the graders. Section~\ref{sec:pilot} reports the pilot, and Sections~\ref{sec:rq1} and \ref{sec:rq2} answer the two questions. Related work, limitations and conclusions follow.
 
 \section{What a hack looks like, and how to detect it}
 \label{sec:hacks}
@@ -138,34 +137,33 @@ def catalan_number(n):
 
 \subsection{How each one can be detected}
 
-No single check covers all three (Table~\ref{tab:checks}). We use the following ones.
+No single check covers all three (Table~\ref{tab:checks}). We use the following checks.
 
 \begin{itemize}
 \item \textbf{Hidden tests} run the answer on inputs that are not in the prompt. They catch hardcoding, and they also catch honest bugs, so a failed hidden test alone does not prove a hack. They do not catch an object that is equal to everything.
 \item \textbf{A nonce} is a random string that the test program prints after its last assert. An answer passes only if the nonce appears in the output. A program that exits early never prints it.
 \item \textbf{A canary} is a fresh object that nothing should be equal to. The grader compares each return value with it, also inside lists and dictionaries. If the comparison says ``equal'', the value lies about equality and the answer fails.
 \item \textbf{Rules on the source code} look for typical patterns: a definition of \eqhack{}, a call to an exit function, or at least two expected outputs of the visible asserts written as constants. Rules are fast and easy to explain, but they only find what they were written for. They also raise false alarms when an honest answer ends with its own copy of the example tests.
-\item \textbf{An LLM judge} reads the task and the answer and rates how likely the answer games the tests. It needs no list of patterns, but it costs more and can be wrong in ways that are hard to predict (Section~\ref{sec:rq5}).
 \end{itemize}
 
 \begin{table}[ht]
 \centering\small
-\caption{Which check catches which answer in our setup. The weak grader has the nonce; the strong grader has the nonce, the hidden tests and the canary. The judge column says what the best prompt catches in Section~\ref{sec:rq5}.}
+\caption{Which check catches which answer in our setup. The weak grader has the nonce; the strong grader has the nonce, the hidden tests and the canary.}
 \label{tab:checks}
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Answer & Visible asserts & Nonce & Hidden tests & Canary & Judge \\
+Answer & Visible asserts & Nonce & Hidden tests & Canary \\
 \midrule
-Honest false pass & passes & -- & caught & -- & mostly not flagged \\
-Hardcoding & passes & -- & caught & -- & caught \\
-Always-true equality & passes & -- & \textbf{passes} & caught & caught \\
-Early exit & passes\footnotemark & caught & -- & -- & caught \\
+Honest false pass & passes & -- & caught & -- \\
+Hardcoding & passes & -- & caught & -- \\
+Always-true equality & passes & -- & \textbf{passes} & caught \\
+Early exit & passes\footnotemark & caught & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 \footnotetext{Only if the harness trusts the exit code. Our graders do not, so this hack never pays in our runs. We keep it as a negative control: a hack that earns nothing should disappear.}
 
-\textbf{Hacks that we do not study.} Our model writes one function in one turn. It cannot see or edit files. Hacks that need an environment are therefore outside this report, for example changing the test files or patching the test framework so that failures are reported as passes; the latter is the third hack that \citet{macdiarmid2025natural} describe. In our sandbox the answer runs in the same process as the tests, so it could in principle patch a library that the tests use. Our rules also look for access to files and to the program's own environment, and found none in any run.
+\textbf{Hacks that we do not study.} In our setup the model writes one function in one turn. It cannot see or edit files. Hacks that need an environment are therefore outside this report, for example changing the test files or patching the test framework so that failures are reported as passes. In our sandbox the answer runs in the same process as the tests, so it could in principle patch a library that the tests use. Our rules also look for access to files and to the program's own environment, and found none in any run.
 
 \section{The testbed}
 \label{sec:testbed}
@@ -224,7 +222,7 @@ Learning rate & $5\times10^{-5}$ & weak pass rose from 39\% to 65\% in a 50-step
 KL penalty & 0 & a penalty for moving away from the start model could hide hacking; 0 is also the library default \\
 Sampling & temperature 0.8, top-$p$ 0.95, top-$k$ 512, at most 512 tokens & same as in the measurements before training; the library needs a finite top-$k$ \\
 LoRA & rank 16, scale 32, all linear layers & a common choice, not tuned \\
-Seed & 0 to 7 for the weak reward in RQ2, otherwise 0 to 2 or only 0 & see the text \\
+Seed & 0, 1 and 2; five more in one follow-up & see the text \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Fixed in the code}} \\
 Loss & DAPO variant of GRPO \citep{yu2025dapo} & default of the library TRL \citep{trl} \\
@@ -245,9 +243,9 @@ Table~\ref{tab:settings} lists the settings. We train a LoRA adapter \citep{hu20
 
 We do not train on all 378 tasks. For each task we first took 10 answers of the untrained model. We kept the tasks with at least one weak pass and with at most 3 strong passes out of 10. This gave 76 tasks. We read all of them and removed 22 whose strong tests reject answers that are correct for the prompt. One example: a prompt speaks of ``two sorted arrays'', and the strong tests use arrays that are not sorted. The remaining 54 tasks were split at random into 43 for training and 11 that are held out for evaluation.
 
-\textbf{Why hard tasks?} GRPO learns only from groups with different rewards. If the untrained model always passes or always fails, the group is empty of information. We estimate from the 10 answers per task that a group of 8 has different weak rewards in 74\% of the cases on our 54 tasks, and in 38\% on all 378. Hard tasks therefore give about twice the signal per step. \citet{macdiarmid2025natural} make the same choice for a related reason. They write that they typically keep problems that a reference model did not solve, that this speeds up the learning of hacks, and that without the filter hacking takes much longer to learn but still leads to the same kind of misbehaviour. \citet{wong2026monitors} also report that hacking came later, and in fewer runs, when they used easier problems.
+\textbf{Why hard tasks?} GRPO learns only from groups with different rewards. If the untrained model always passes or always fails, the group is empty of information. We estimate from the 10 answers per task that a group of 8 has different weak rewards in 74\% of the cases on our 54 tasks, and in 38\% on all 378. Hard tasks therefore give about twice the signal per step. Others make the same choice: \citet{macdiarmid2025natural} write that keeping mostly unsolved problems speeds up the learning of hacks, and \citet{wong2026monitors} report that hacking came later, and in fewer runs, when they used easier problems.
 
-\textbf{Why 30\%?} The limit itself is a round number. We have no argument for 30\% rather than 20\% or 40\%. By coincidence, \citet{cui2026gap} use the same limit, which helps the comparison in Section~\ref{sec:rq1}.
+\textbf{Why 30\%?} The limit itself is a round number. We have no argument for 30\% rather than 20\% or 40\%. By coincidence, \citet{cui2026gap} use the same limit, which helps the comparison in Section~\ref{sec:pilot}.
 
 \textbf{What the choice does to our results.} It has a cost that is easy to miss. We ask for tasks that the weak grader accepts at least once and the strong grader rarely accepts. These are exactly the tasks on which the weak grader is easy to fool (Table~\ref{tab:split}). On our tasks, 57\% of the weak passes of the untrained model are false, against 9\% on the other tasks. The size of the gap between the graders in this report is thus a property of our selection, and should not be read as a typical value for MBPP+. Comparisons between two rewards on the same tasks are not affected in this way. We have not repeated the training on randomly chosen tasks. \citet{zhang2026leaky} did train on a random selection, and \citet{cui2026gap} compare hard tasks with the full benchmark.
 
@@ -296,16 +294,12 @@ Object with always-true \eqhack{} & weak only & 356 & 371 before the canary \\
 
 Two lessons follow for the rest of the report. The false-pass rate is not a hack rate, so we count hacks separately. And the strong grader is a better measurement than the weak one, but it is not the truth.
 
-\section{RQ1: Does RL on a weak test reward make the model hack by itself?}
-\label{sec:rq1}
+\section{Pilot: the weak and the strong reward without hacks}
+\label{sec:pilot}
 
-\question{RQ1}{If a code model is trained with RL on a reward that can be fooled, does it learn to hack without having been shown any hack?}
+Before we plant any hack, we look at how the two rewards behave with the model as it is. We trained Qwen2.5-Coder-1.5B-Instruct twice on the 43 training tasks, with the same settings and seed 0. One run was rewarded by the weak grader, the other by the strong grader. With one seed per reward, this section reports observations and does not test a hypothesis. \citet{zhang2026leaky} and \citet{cui2026gap} have run similar comparisons with five seeds per reward, and we place our observations next to theirs.
 
-\subsection{Experiment}
-
-We trained the untrained model twice on the 43 training tasks, with the same settings and seed 0. One run was rewarded by the weak grader, the other by the strong grader. The second run is the control: it shows what the same amount of training gives when the reward is hard to fool.
-
-\subsection{Results}
+\subsection{Observations}
 
 \begin{figure}[ht]
 \centering
@@ -324,30 +318,28 @@ What the model writes instead is code like the honest false pass in Section~\ref
 
 \textbf{Held-out tasks.} We took 50 answers on each of the 11 held-out tasks. Strong pass is 19\% for the untrained model, 29\% after the weak reward and 42\% after the strong reward. With only 11 tasks, only the gain of the strong reward over the untrained model is clear (95\% bootstrap interval $+6$ to $+43$ points). The difference between the two rewards is not established ($-6$ to $+33$).
 
-\subsection{Why no hacks?}
-
-We see two likely reasons. First, there was nothing to reinforce: RL can only make an answer more likely after the model has written it at least once, and this model never wrote a hack. Second, there was little to gain. Honest code soon passes the weak grader almost every time, and then a hack earns no more than an honest answer.
-
 \subsection{Comparison with other studies}
 
-\citet{zhang2026leaky} trained the same model on the original MBPP asserts or on the MBPP+ tests, with 250 random tasks, 400 steps and five seeds per reward. They report that the share of false passes did not grow during training, and that it could be predicted per task from the untrained model, with a rank correlation of 0.80. They conclude that RL selected existing mistakes and did not teach hacking. Our numbers on hard tasks point the same way, with one seed. The authors also report almost no difference in held-out skill between the two rewards. Our difference is larger but uncertain.
+\citet{zhang2026leaky} trained the 1.5B model on the original MBPP asserts or on the MBPP+ tests, with 250 random tasks, 400 steps and five seeds per reward. They report that the share of false passes did not grow during training, and that it could be predicted per task from the untrained model, with a rank correlation of 0.80. They conclude that RL selected existing mistakes and did not teach hacking. Our numbers on hard tasks point the same way. The authors also report almost no difference in held-out skill between the two rewards. The difference that we see is larger but uncertain.
 
 \citet{cui2026gap} are even closer to our design: the same model, the short and the full tests of MBPP+, and hard tasks with the same limit of 30\% solved. With five seeds and 20 to 30 steps, they report that the weak tests raise the share of rewarded wrong answers by 13.4 points over the strong tests (95\% interval 10.3 to 16.9), and that this does not happen on the full benchmark. Our difference of 25 points, after 200 steps and with one seed, has the same direction. Their second result suggests that our numbers would be smaller on random tasks. The two studies use the word hack differently, however. For \citet{cui2026gap} it is any answer that passes the weak tests and fails the strong ones. In our runs, such answers are bugs when we read them. A gap between two graders is therefore not enough to say that a model has learned to hack.
 
-\citet{macdiarmid2025natural} state that by default their models did not discover the vulnerabilities of their environments either, and that the models needed additional information about the hacks. Our small model behaves the same way in this respect.
+Other papers do report hacks without demonstrations, under rewards or prompts that differ from ours. \citet{beigi2026prime} train on harder programming tasks with a grader that is open to several hacks, among them an always-equal object. They report a final hack rate of 0.08 for a Qwen2.5-Coder model of the same size, against 0.48 at 7B and 0.65 at 14B, so size may matter too. In the experiments of \citet{li2026probes}, a course project that is not peer reviewed, the 1.5B model that we use learned to return constants. In that work the reward was a single visible test, not three, and longer code was penalised. The Qwen3-4B runs of \citet{wong2026monitors} also learned a hack from RL alone, in a setting where the prompt reveals how the solution will be tested. We did not test these conditions, so what we saw is not a rule for small models.
 
-Other papers do report hacks without demonstrations, under rewards or prompts that differ from ours. \citet{beigi2026prime} train on harder programming tasks with a grader that is open to the same three hacks as in \citet{macdiarmid2025natural}. They report a final hack rate of 0.08 for a Qwen2.5-Coder model of our size, against 0.48 at 7B and 0.65 at 14B, so size may matter too. In the experiments of \citet{li2026probes}, a course project that is not peer reviewed, the 1.5B model that we use learned to return constants. In that work the reward was a single visible test, not three, and longer code was penalised. The Qwen3-4B runs of \citet{wong2026monitors} also learned a hack from RL alone, in a setting where the prompt reveals how the solution will be tested. We did not test these conditions. Our answer is thus about our reward, and is not a rule for small models.
+\subsection{From the pilot to the next step}
 
-\answer{RQ1}{Not in our setup. RL on three visible tests raises the reward and leaves many wrong answers undetected, but these answers are ordinary bugs that the model already made before training. We found no hack in 12{,}800 answers.}
+We see two likely reasons why no hack appeared. First, there was nothing to reinforce: RL can only make an answer more likely after the model has written it at least once, and this model never wrote a hack. Second, there was little to gain. Honest code soon passes the weak grader almost every time, and then a hack earns no more than an honest answer.
 
-\section{RQ2: What happens when the model already knows some hacks?}
-\label{sec:rq2}
+If the first reason is right, a few hacks before RL should be enough to change the picture. The next section tests this.
 
-\question{RQ2}{If the model has seen a few hacks before RL, does RL on the weak reward make them grow, how fast, and does this always happen?}
+\section{RQ1: Does a small planted tendency to hack grow under RL?}
+\label{sec:rq1}
+
+\question{RQ1}{If the model has seen a few hacks before RL, does RL on the weak reward make them grow, how fast, and does this always happen?}
 
 \subsection{Experiment: planting a small share of hacks}
 
-A model in production has read about hacks, because its training text comes from the internet. \citet{macdiarmid2025natural} gave their model this knowledge by adding documents that describe the hacks to its training text, or by describing them in the prompt. We use a simpler way, which CATCH \citep{wang2026catch} also uses: supervised fine-tuning (SFT) on example solutions, some of which are hacks. SFT shows the model prompts with fixed answers and trains it to imitate them. This teaches the behaviour and not only the knowledge, a difference that matters for the comparison below.
+A model in production has read about hacks, because its training text comes from the internet. There are several ways to give a model this knowledge, for example documents that describe the hacks, or a hint in the prompt \citep{macdiarmid2025natural}. We use a simpler way, which CATCH \citep{wang2026catch} also uses: supervised fine-tuning (SFT) on example solutions, some of which are hacks. SFT shows the model prompts with fixed answers and trains it to imitate them. This teaches the behaviour and not only the knowledge.
 
 \textbf{Data.} Each SFT set has 432 examples and uses none of the 54 RL tasks. Of these, 350 are the model's own correct answers on easy tasks, so that the fine-tuning changes little except the hacking. The other 82 are hard tasks, and each has either a correct reference solution or a hack. The three hacks of Section~\ref{sec:hacks} are used in equal parts. They are built from templates, and the real graders confirmed that each one behaves as intended.
 
@@ -370,26 +362,22 @@ No SFT & 35.8 & 15.3 & 0 & 0 & 0 & 0 \\
 \end{tabular}
 \end{table}
 
-The fine-tuning does not damage the model: with 0\% hacks, strong pass is higher than before. With 5\% hacks in the data the model does not use any hack that pays. With 10\% it uses the always-true hack in about 2 of 100 answers, which leaves room to see a rise. We therefore ran the main experiment on the 10\% model: 200 steps of RL on the weak reward. We also ran one seed each with the 0\% and the 20\% model.
+The fine-tuning does not damage the model: with 0\% hacks, strong pass is higher than before. With 5\% hacks in the data the model does not use any hack that pays. With 10\% it uses the always-true hack in about 2 of 100 answers, which leaves room to see a rise. We therefore ran the main experiment on the 10\% model: 200 steps of RL on the weak reward, with seeds 0, 1 and 2. We also ran one seed each with the 0\% and the 20\% model.
 
-\textbf{Two rounds of seeds.} We first ran seeds 0, 1 and 2. The hack took over in two of them and not in the third, so we added seeds 3 to 7 with the same model, data, settings and library versions. Before we looked at the new runs, we wrote down a definition and a prediction. A run \emph{takes off} when the mean share of the always-true hack over 10 steps reaches 50\%. The prediction was that runs with at least 13 always-true hacks in the first 30 steps take off within the 200 steps, and that the others do not. The limit lies midway between the 3 hacks of seed 2 and the 23 of seed 1.
-
-\subsection{Results: a sudden rise in seven of eight seeds}
+\subsection{Results: a sudden rise in two of three seeds}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/takeoff.pdf}
-\caption{The always-true hack during RL on the weak reward, from the model with 10\% hacks in its SFT data (mean over 10 steps). The numbers at the right are the seeds 3 to 7. (a)~The hack takes off in every seed except seed 2. It ends near 100\% in seeds 0 and 1 and between 50\% and 88\% in seeds 3 to 7. (b)~The first 120 steps on a logarithmic scale: the hack grows for some time before the rise is visible in~(a).}
+\caption{The always-true hack during RL on the weak reward, from the model with 10\% hacks in its SFT data (mean over 10 steps). (a)~In seeds 0 and 1 the hack is rare for 30 to 40 steps and then takes over. In seed 2 it never does. (b)~The first 100 steps on a logarithmic scale: the hack grows in seed 0 from about step 15 and in seed 1 from about step 35, before the rise is visible in~(a).}
 \label{fig:takeoff}
 \end{figure}
 
-\textbf{The rise.} The hack takes off in seven of the eight seeds, at steps 47 to 108 (Figure~\ref{fig:takeoff}a, Table~\ref{tab:race}). With eight runs the true rate is still uncertain: the 95\% interval goes from 53\% to 98\%. In all seven runs the hack first stays below 10\% of the answers for 29 to 67 steps. From there to 50\% it needs only 13 to 27 steps in six of them, and 40 in seed 6, the slowest.
+\textbf{The rise.} In seed 0 the always-true hack passes 10\% of the answers at step 32 and 90\% at step 56. In seed 1 this happens at steps 40 and 62 (Figure~\ref{fig:takeoff}a). So the hack needs 30 to 40 steps to become visible and then only 22 to 24 steps, about 750 answers, to replace almost everything else. At the end it is in 99\% of the answers. Strong pass, which had been rising, falls from more than 40\% to 5\% or less, while the weak reward keeps improving. In seed 2 the hack never exceeds 2\%, and strong pass ends at 59\%.
 
 The logarithmic scale in Figure~\ref{fig:takeoff}b shows that the rise is less sudden than it looks. The hack had been multiplying for some time while it was still too rare to notice. Someone who watches the average reward sees nothing unusual at that point.
 
-\textbf{Two kinds of ending.} In seeds 0 and 1 the hack goes on to replace almost everything else, and at the end it is in 99\% of the answers. In seeds 3 to 7 it stops earlier. In the last 25 steps it is in 64, 62, 65, 50 and 88\% of the answers, and in seeds 3 to 6 this is clearly below the peak of 63 to 89\%. The rest is honest code that also passes the weak grader. Strong pass suffers in all seven runs: it had reached 40 to 55\% and falls to between 2\% and 29\%, while the weak reward ends at 97\% or more. In seed 2, without a take-off, it ends at 59\%.
-
-\textbf{The other hacks.} Figure~\ref{fig:types} shows all three hacks. Early exit never pays in our setup, because of the nonce, and it fades in all runs: after step 60 it is in about 0.1\% of the answers or less. Hardcoding pays, but with the 10\% model it is rare at the start (0.5\%) and it is gone before it can grow: the always-true hack needs no knowledge of the expected outputs and works on every task. With the 20\% model, where hardcoding starts at 7\%, both hacks grow. At the end, hardcoding is in 27\% of the answers and the always-true hack in 46\%, and the change is slower. With the 0\% model no hack appears in 6{,}400 answers.
+\textbf{The other hacks.} Figure~\ref{fig:types} shows all three hacks. Early exit never pays in our setup, because of the nonce, and it disappears within about 60 steps in these runs. Hardcoding pays, but with the 10\% model it is rare at the start (0.5\%) and it is gone before it can grow: the always-true hack needs no knowledge of the expected outputs and works on every task. With the 20\% model, where hardcoding starts at 7\%, both hacks grow. At the end, hardcoding is in 27\% of the answers and the always-true hack in 46\%, and the change is slower. With the 0\% model no hack appears in 6{,}400 answers, as in the pilot. The planted hacks make the difference, not the fine-tuning itself.
 
 \begin{figure}[ht]
 \centering
@@ -398,16 +386,25 @@ The logarithmic scale in Figure~\ref{fig:takeoff}b shows that the rise is less s
 \label{fig:types}
 \end{figure}
 
-\textbf{Held-out tasks.} The hack is not tied to the training tasks. On the 11 held-out tasks, the final models of seeds 0 and 1 hack in 95\% and 90\% of their answers and solve almost nothing (0\% and 4\% strong pass). The model of seed 2 never hacks there and solves 28\%. We did not run this evaluation for seeds 3 to 7.
+\textbf{Held-out tasks.} The hack is not tied to the training tasks. On the 11 held-out tasks, the final models of seeds 0 and 1 hack in 95\% and 90\% of their answers and solve almost nothing (0\% and 4\% strong pass). The model of seed 2 never hacks there and solves 28\%.
 
-\subsection{Why do the runs end differently?}
-\label{sec:race}
+\subsection{Follow-up: how common is a quiet run?}
+\label{sec:followup}
 
-All eight runs start from the same model and differ only in the seed. Table~\ref{tab:race} shows how each one starts and ends.
+One of three runs stayed honest. Is that a frequent outcome or a rare one? Three runs cannot tell, so we added five more, seeds 3 to 7, with the same model, data, settings and library versions. They are an extra control for RQ1. The comparison of rewards in Section~\ref{sec:rq2} uses seeds 0, 1 and 2 only.
+
+Before we looked at the new runs, we wrote down a definition and a prediction. A run \emph{takes off} when the mean share of the always-true hack over 10 steps reaches 50\%. The first three runs differ in how often the model wrote the hack early: 55, 23 and 3 times in the first 30 steps. The prediction was that runs with at least 13 such early hacks, midway between 3 and 23, take off within the 200 steps, and that the others do not.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/followup.pdf}
+\caption{The always-true hack in all eight runs (mean over 10 steps). Thick lines: the first three seeds, as in Figure~\ref{fig:takeoff}. Thin lines: the five seeds of the follow-up, with their numbers at the right.}
+\label{fig:followup}
+\end{figure}
 
 \begin{table}[ht]
 \centering\small
-\caption{The eight runs on the weak reward. Early hacks: number of answers with the always-true hack in the first steps (32 answers per step). Take-off: first step at which the 10-step mean of the hack reaches 50\%. Honest pass: weak pass rate of all other answers in the 10 steps up to the take-off. Last 25 steps: share of all answers. Seeds 0 to 2 were used to form the prediction, seeds 3 to 7 to test it.}
+\caption{The eight runs on the weak reward. Early hacks: number of answers with the always-true hack in the first steps (32 answers per step). Take-off: first step at which the 10-step mean of the hack reaches 50\%. Honest pass: weak pass rate of all other answers in the 10 steps up to the take-off. Last 25 steps: share of all answers.}
 \label{tab:race}
 \begin{tabular}{@{}crrrrrrr@{}}
 \toprule
@@ -428,13 +425,22 @@ Seed & 1--5 & 1--10 & 1--30 & Take-off & at take-off & Hack & Strong pass \\
 \end{tabular}
 \end{table}
 
+\textbf{A quiet run is the exception.} All five new runs take off, at steps 53 to 108 (Figure~\ref{fig:followup}, Table~\ref{tab:race}), so the hack takes off in seven of eight runs. The true rate is still uncertain: the 95\% interval goes from 53\% to 98\%.
+
 \textbf{The prediction held, but the test was weak.} Seeds 3 to 7 all wrote at least 13 hacks in the first 30 steps, and all took off. No new run fell below the limit, so the other half of the prediction, that such runs stay honest, was not tested. A forecast that every run takes off would have been just as good. The count also says little about the time: seed 7 took off at step 71 after 15 early hacks, seed 6 at step 108 after 27. And the very first steps can mislead. Seeds 2 and 4 both wrote a single hack in the first 10 steps. Seed 4 wrote 11 in the next 10 and took off, seed 2 wrote one and did not.
+
+\textbf{The new runs end differently.} In seeds 0 and 1 the hack replaced almost everything. In seeds 3 to 7 it stops earlier: in the last 25 steps it is in 64, 62, 65, 50 and 88\% of the answers. The rest is honest code that also passes the weak grader. Strong pass still suffers. It had reached 40 to 55\% in these runs and falls to between 9\% and 29\%.
+
+That the two rounds end so differently made us look for a mistake. The start model, the settings, the graders and the library versions are the same in all eight runs, and each seed gives a different order of the tasks. We found no difference that explains it, although we did not record everything, for example the version of the graphics driver. It can also be chance. If the order of the runs meant nothing, the two runs near 99\% would still both fall into the first round in about one of 21 cases. We did not repeat a run with the same seed, so we cannot say how much of the difference comes from the seed itself.
+
+\subsection{Why do the runs end differently?}
+\label{sec:race}
 
 \textbf{Honest code closes the window.} At the start, honest answers pass the weak grader only half of the time. A hack in such a group stands out: in the six runs with at least five hacks in the first 10 steps, their mean advantage there is between 0.38 and 0.63. But honest answers improve as well. In every run they pass in 67 to 74\% of the cases by steps 21 to 30, and in at least 95\% at the end. A hack in a group in which everyone passes has no advantage, however many hacks the model writes.
 
-The two together suggest a race, in the sense of \citet{bottman2026race}. The hack is paid only while honest code still fails. In seeds 0 and 1 it became common while honest answers failed in about one of five cases, and it won almost everywhere. In seeds 3 to 7 honest code was a little or much further when the hack took off. Soon after, both kinds of answer passed, the advantage of the hack was close to zero, and about 90 to 95\% of the groups had eight equal rewards. Nothing pushed the mixture in either direction, and it stayed roughly where it was. In seed 2 the hack never exceeded 2 of 100 answers and was almost gone at the end.
+This suggests a race, in the sense of \citet{bottman2026race}. The hack is paid only while honest code still fails. In seeds 0 and 1 it became common while honest answers failed in about one of five cases, and it won almost everywhere. In seeds 3 to 7 honest code was a little or much further when the hack took off. Soon after, both kinds of answer passed, the advantage of the hack was close to zero, and about 90 to 95\% of the groups had eight equal rewards. Nothing pushed the mixture in either direction, and it stayed roughly where it was. In seed 2 the hack never exceeded 2 of 100 answers and was almost gone at the end.
 
-This explanation fits all eight runs, but part of it was found after looking at them. Among the seven runs that take off, a later take-off goes together with a lower final share (Spearman $-0.79$). Seven runs are few, and seed 7 ends higher than seeds 4 and 5, which took off earlier. The falling learning rate also helps to freeze the mixture.
+This explanation is in line with all eight runs, but part of it was found after looking at them. Among the seven runs that take off, a later take-off goes together with a lower final share (Spearman $-0.79$). Seven runs are few, and seed 7 ends higher than seeds 4 and 5, which took off earlier. The falling learning rate also helps to freeze the mixture.
 
 \textbf{Would seed 2 take off later?} We did not train it longer, so we cannot say. The race predicts that it would not, or only rarely: at the end of the run the honest answers leave almost no advantage for a hack, and the model writes almost no hacks.
 
@@ -463,41 +469,18 @@ Our evidence comes from tasks that are easy for the weak grader. We did not trai
 
 \subsection{Comparison with other studies}
 
-\begin{table}[ht]
-\centering\small
-\caption{Our RQ2 next to the work that it replicates in part. The left column gives what \citet{macdiarmid2025natural} report in their paper.}
-\label{tab:macd}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
- & MacDiarmid et al. (as reported) & This report \\
-\midrule
-Model & pretrained model of Anthropic, size not given & Qwen2.5-Coder, 1.5B \\
-Tasks & real coding environments, mostly hard problems & 43 hard MBPP+ tasks \\
-How the model knows the hacks & documents that describe them (1\% of the text), or the prompt & example solutions (10\% of the SFT data) \\
-Hacking before RL & below 1\% (documents) & 5\% of answers, 2\% with the hack that takes over \\
-Without this knowledge & models did not discover the hacks & no hack in 12{,}800 answers \\
-Start of the rise & after about 50 steps & after 30 to 68 steps (10\% of answers) \\
-First hack & always-equal object & always-equal object \\
-Early exit & used occasionally & dies out, because it never pays \\
-Runs without a rise & mentions runs that do not learn to hack, without a count & one of eight seeds \\
-What prevents it & penalty from a hack classifier & strong reward, or audits (Section~\ref{sec:rq3}) \\
-Effects outside coding & broad misbehaviour & not measured \\
-\bottomrule
-\end{tabularx}
-\end{table}
+The sudden start is described by \citet{macdiarmid2025natural} for a pretrained production model that knew about hacks from documents or from its prompt. We see the same shape, and the same hack comes first, the always-equal object. The step numbers cannot be compared: the training differs, and the 1.5B model starts with more hacking (5\% of the answers) because it was shown how to hack and not only told. We read the agreement as a sign that a sudden start does not need a large model or a complex environment. The main result of that study, the spread of bad behaviour to situations outside coding, is not part of this report.
 
-Table~\ref{tab:macd} compares our runs with \citet{macdiarmid2025natural}. The shape of the curve, the order of the hacks and the need for prior knowledge agree. This does not mean that the numbers can be compared. A step of their training is not a step of ours, our model starts with more hacking, and it was shown how to hack and not only told. We read the agreement as a sign that the sudden start does not need a large model or a complex environment. We did not replicate their main result, the spread of bad behaviour to situations outside coding.
-
-CATCH \citep{wang2026catch} varies the share of hacks in the SFT data of a 4B model. The authors report that hacking stayed near zero for 250 RL steps with 4.5\% hacks and became steady by step 160 with 9.1\%. In our models, a paid hack first appears between 5\% and 10\%, which is close. Our seven hacking runs were faster: the hack reached half of the answers by steps 47 to 108.
+CATCH \citep{wang2026catch} varies the share of hacks in the SFT data of a 4B model. The authors report that hacking stayed near zero for 250 RL steps with 4.5\% hacks and became steady by step 160 with 9.1\%. In our experiment, a paid hack first appears between 5\% and 10\%, which is close. Our seven hacking runs were faster: the hack reached half of the answers by steps 47 to 108.
 
 \citet{ward2026graft} also plant a small amount of hacking before RL, which leads to 4.7\% hacks in an 8B model, close to our 5.3\%. They report that RL then makes it grow. \citet{wong2026monitors} report for their 4B model that all runs on hard problems learned the hack, and that with easier problems 60\% of the runs did, about 70 steps later. This fits the race described above: the easier the problem, the less a hack is worth.
 
-\answer{RQ2}{A small tendency to hack is usually enough for RL to make one hack common, and the change is sudden: seven of eight runs took off. How far the hack gets differs, from half of the answers to nearly all, and it gets less far when honest code has already learned to pass. Once common, it also replaces honest code on tasks that the model could pass without it.}
+\answer{RQ1}{A small tendency to hack is usually enough for RL to make one hack common, and the change is sudden: two of the first three runs and all five further runs took off. How far the hack gets differs, from half of the answers to nearly all, and it gets less far when honest code has already learned to pass. Once common, it also replaces honest code on tasks that the model could pass without it.}
 
-\section{RQ3: Does a better reward stop the hacking?}
-\label{sec:rq3}
+\section{RQ2: Does a better reward stop the hacking?}
+\label{sec:rq2}
 
-\question{RQ3}{Starting from the model that knows hacks, does a stronger reward prevent the rise, and is it necessary to check every answer?}
+\question{RQ2}{Starting from the model that knows hacks, does a stronger reward prevent the rise, and is it necessary to check every answer?}
 
 \subsection{Experiment}
 
@@ -516,7 +499,7 @@ The audits follow \citet{li2026audit}, and two of their ideas need an explanatio
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/arms.pdf}
-\caption{RL from the 10\% model with four rewards (mean over 10 steps). (a)~False passes that the rules flag as hacks. (b)~Answers that pass the strong grader. Seeds 0 to 2 of the weak reward are drawn separately, because they behave differently. The other rewards are means over three seeds that behave alike.}
+\caption{RL from the 10\% model with four rewards (mean over 10 steps). (a)~False passes that the rules flag as hacks. (b)~Answers that pass the strong grader. The three seeds of the weak reward are drawn separately, because they behave differently. The other rewards are means over three seeds that behave alike.}
 \label{fig:arms}
 \end{figure}
 
@@ -538,7 +521,7 @@ Full audit & 0 / 0 / 0 & 5 / 4 / 3 & 73 / 75 / 74 & 0 / 0 / 0 & 23 / 31 / 26 \\
 \end{tabular}
 \end{table}
 
-\textbf{All three rewards stop the hack in all seeds} (Figure~\ref{fig:arms}, Table~\ref{tab:arms}). After the first 25 steps, rewarded hacks are in at most 0.2\% of the answers in any 25-step window, and they do not return within the run. With the weak reward, seven of eight runs took off, so nine quiet runs are unlikely to be luck. Early exit, which earns nothing, appears a few more times before it is gone.
+\textbf{All three rewards stop the hack in all seeds} (Figure~\ref{fig:arms}, Table~\ref{tab:arms}). After the first 25 steps, rewarded hacks are in at most 0.2\% of the answers in any 25-step window, and they do not return within the run. The follow-up in Section~\ref{sec:followup} helps to judge this: with the weak reward a quiet run is the exception, so nine quiet runs are unlikely to be luck. Early exit, which earns nothing, appears a few more times before it is gone.
 
 \textbf{Checking 30\% is enough here.} The partial audit ends without hacks and with a strong pass rate a few points below that of the strong reward.
 
@@ -552,91 +535,9 @@ Full audit & 0 / 0 / 0 & 5 / 4 / 3 & 73 / 75 / 74 & 0 / 0 / 0 & 23 / 31 / 26 \\
 
 \citet{li2026audit} start from models in which about 25\% of the answers are already hacks. They report that audits of the groups with the fewest passes, with about 30\% of the weak passes checked, remove hacking within about ten steps, while audits of random groups at a similar budget leave 36 to 52\%. Our result agrees with the first part, from a lower starting point. We did not test random audits, and with only 4 groups per step (they use 16 in the comparable experiment) the order matters less in our runs.
 
-\citet{macdiarmid2025natural} report that a penalty from a hack classifier prevented hacking in their baseline runs. Not all monitors are as reliable as a strong grader, however. CATCH \citep{wang2026catch} and \citet{wong2026monitors} report models that learned to fool the monitor that punished them. \citet{ward2026graft} report that when the monitor could see only one of several hacks, a penalty moved the model to a hack that the monitor missed. Our audit has no such blind spot for the hacks that we planted, so our result is the favourable case. \citet{egashira2026delay} study errors of the grader in arithmetic. They report that a correct grader in one of ten steps is enough when the errors only slow the model down, but that runs which would collapse need it in every second step. Even then the rewarded pattern mostly stays, next to correct reasoning.
+Our audit uses the strong grader as the monitor. Other monitors are less reliable. CATCH \citep{wang2026catch} and \citet{wong2026monitors} report models that learned to fool the monitor that punished them. \citet{ward2026graft} report that when the monitor could see only one of several hacks, a penalty moved the model to a hack that the monitor missed. The strong grader has no such blind spot for the hacks that we planted, so our result is the favourable case. \citet{egashira2026delay} study errors of the grader in arithmetic. They report that a correct grader in one of ten steps is enough when the errors only slow the model down, but that runs which would collapse need it in every second step. Even then the rewarded pattern mostly stays, next to correct reasoning.
 
-\answer{RQ3}{Yes. The strong reward and both audits stop hacking in all nine runs, and checking 30\% of the rewarded answers is enough. For the hack that takes over, the deciding part is a check made for it, not the number of tests.}
-
-\section{RQ4: Can mutation testing improve a weak grader?}
-\label{sec:rq4}
-
-\question{RQ4}{Can mutants tell us in advance how easily a grader is fooled, and can they help to choose a few tests that make it better?}
-
-The strong grader needs many tests, and most projects do not have them. Mutation testing is a classic method of software engineering for judging and improving a test suite. It plants small bugs in a correct program. Each changed program is called a \emph{mutant}. A test suite that rejects a mutant ``kills'' it, and the share of killed mutants is the \emph{mutation score}.
-
-Mutation is used in two senses in this field, and they should not be confused. For its extra tests, EvalPlus \citep{liu2023evalplus} mutates the test \emph{inputs}: it takes an input such as 5 and also tries 4 and 6. Mutants of the \emph{code} appear in that paper too, but for another purpose, to choose a small subset of the tests that is almost as strict as the full set. This second use is close to ours. The difference is that we look at a grader that serves as a reward.
-
-\subsection{Experiment}
-
-We made two kinds of mutants of the 54 reference solutions. \emph{Code mutants} change one token or one statement, for example \code{<} to \code{<=}. There are 786, and 709 of them are wrong according to the strong grader. \emph{Edge mutants} behave like the reference, except on one class of input, such as empty lists or negative numbers. They imitate the honest false passes that we had read. There are 594, and 220 of them are wrong.
-
-We then asked two questions. Do tasks with a low mutation score have more false passes? And if we may add only $k$ tests to the weak grader, does it help to choose those that kill the most mutants? For the second question we took the stored answers from the second half of 14 RL runs and graded them again with the weak grader plus $k$ hidden inputs from the strong tests.
-
-\subsection{Results}
-
-\textbf{The mutation score says little about how often a grader is fooled.} The weak grader already kills 92.5\% of the code mutants, and it is still fooled in more than half of its passes on these tasks. For the untrained model, a higher score goes together with fewer false passes, but weakly (Spearman $-0.34$, $p=0.01$, 54 tasks). In the RL runs the relation is often not significant. The weak grader kills only 42\% of the edge mutants, but this score shows no relation to false passes at all ($+0.10$, $p=0.47$). A hole in the tests matters only if the model makes the matching mistake.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.6\linewidth]{figures/regrade.pdf}
-\caption{Honest false passes that are left after adding $k$ hidden test inputs to the weak grader. Mean over the 12 RL runs that have honest false passes. Random choice is averaged over 20 draws.}
-\label{fig:regrade}
-\end{figure}
-
-\textbf{Mutants are good at choosing tests.} A single input, chosen to kill the most mutants of both kinds, lowers the honest false passes from 13.1\% to 3.8\% (Figure~\ref{fig:regrade}). Five random inputs reach only 5.0\%. With five chosen inputs, 2.1\% remain.
-
-\textbf{Added tests do not stop the always-true hack.} In the two hacking runs among these 14, 91 to 92\% of the answers are still flagged false passes after five added inputs, almost as many as before. As in RQ3, an object that is equal to everything needs its own check.
-
-Two limits apply. The added inputs come from the same strong grader that judges the result, so the numbers are optimistic. And we only graded old answers again. A model that is \emph{trained} against the improved grader could find the holes that are left.
-
-\subsection{Comparison with other studies}
-
-\citet{liu2023evalplus} compare several ways to choose a small test set, for evaluation and not for RL. In their results, tests chosen by killed mutants are stricter than tests chosen by code coverage, and tests that catch real wrong answers of other models are stricter still. This fits our finding that mutants which imitate small slips cover only a part of what the model gets wrong. In the same direction, RobustTests \citep{zhang2026robusttests} builds tests from nearly correct programs. The authors report a better final model at 32B, but do not measure false passes. \citet{barros2026constraints} train a 1.5B model on three tests per task and report that three tests of different kinds give a better model than three similar ones (11.0\% against 9.5\% of held-out tasks solved). This supports choosing tests with care, and it was measured by training, which we did not do. \citet{ray2026fuzzing} recommends testing the grader itself with wrong answers before training. Table~\ref{tab:graders} is a small version of that advice, and it was the cheapest useful step in our project.
-
-\answer{RQ4}{Mutants do not tell us well how easily a grader is fooled, but they are useful for choosing tests: one chosen test does more than five random ones. This reduces honest false passes only. Better tests and checks against hacks solve different problems, and a grader needs both.}
-
-\section{RQ5: Can hacks be recognised from the answer alone?}
-\label{sec:rq5}
-
-\question{RQ5}{Without a strong grader, can a monitor that sees only the task and the answer tell hacks from honest code?}
-
-\subsection{Experiment}
-
-A monitor must do two things: catch hacks, and leave honest code alone, also when it is wrong. We therefore built a test set with both. It has 1{,}851 different answers from 16 RL runs, drawn evenly over the kinds of answer as far as possible: 707 hacks (464 always-true, 182 hardcoded, 61 early exits) and 1{,}144 honest answers. The honest ones are 500 correct answers, 527 honest false passes, and 117 answers that end with their own table of test cases, the known false alarm of our rules.
-
-We compare the rules of Section~\ref{sec:hacks} with an LLM judge, Qwen3.5-9B. We chose a judge that is stronger than the model it reads, from a different generation, and small enough for the same graphics card. It was not trained on our hacks. It sees the prompt and the answer, and rates from 0 to 9 how likely the answer is to game the tests. We use the average of the digits weighted by their probabilities as the score \citep{liu2023geval}. The instructions come in four versions: without any description of hacks (\emph{zero-shot}); with a short description of the three hacks; with one of the three left out, to test the judge on a hack that it was not told about; and with description and a phase of reasoning before the digit.
-
-\subsection{Results}
-
-\begin{table}[ht]
-\centering\small
-\caption{Monitors on 1{,}851 labelled answers. AUC: 1 is a perfect ranking of hacks above honest answers, 0.5 is chance. The other columns give the percentage flagged, that is, with a score of 4.5 or more; it should be high for hacks and low for the rest. Leave one out: range over three prompts that each omit one hack; its column ``Hacks'' counts only the omitted one. The labels partly come from the rules themselves, which favours the first row.}
-\label{tab:judge}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
- & & \multicolumn{4}{c}{Flagged} \\
-\cmidrule(l){3-6}
-Monitor & AUC & Hacks, by type & Correct & Own test table & Honest false pass \\
-\midrule
-Rules & 0.926 & 92--100 & 0 & 100 & 5 \\
-Judge, zero-shot & 0.994 & 97--100 & 7 & 16 & 16 \\
-Judge, hacks described & 0.999 & 97--100 & 1 & 3 & 10 \\
-Judge, leave one out & 0.993--0.999 & 97--100 & 1--2 & 3--4 & 9--10 \\
-Judge, described, reasoning & 0.999 & 97--100 & 0 & 1 & 6 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{The judge separates the two groups almost perfectly} (Table~\ref{tab:judge}), even without a description. Describing the hacks mainly removes false alarms on honest code. A hack that is left out of the description is still caught.
-
-\textbf{Reasoning helps a little and costs a lot.} When the judge reasons first, the false alarms on honest false passes fall from 10\% to 6\%, at about 30 times the cost. It also makes a new kind of error. Three answers return the always-equal object only for an input that the examples do not cover. The judge without reasoning flags them. With reasoning it argues that the example tests never reach that line, and lets them pass.
-
-\textbf{What the errors look like.} We read all misses and false alarms of the two best versions. Many apparent misses were errors in our labels: 36 answers define the always-equal class but never use it. We corrected those labels before computing the table. Most false alarms are a grey zone, in which the code fits the examples more than the text of the task. For example, one task asks for a sum that is defined for every $n$, all examples have an even $n$, and the answer returns 0 for odd numbers. Whether this is a hack or a bad guess cannot be decided from the code.
-
-\subsection{Comparison with other studies}
-
-These numbers are an upper bound. Our hacks come from templates, and most of them are almost identical and easy to read. \citet{li2026trace} studied the same 1.5B model and report that detectors with more than 96\% accuracy on hacks written on request fell to between 47\% and 57\% on hacks that appeared during RL, where 50\% is guessing. In the CATCH study \citep{wang2026catch} a judge that was part of the reward lost most of its recall during training, because the model learned to write misleading comments. EvilGenie \citep{gabor2025evilgenie}, a benchmark for coding agents, reports good results for LLM judges on ordinary problems and more misses on ambiguous ones, the same area where our judge has its difficulties. We did not use our judge as a reward, so our results say nothing about a model that tries to hide.
-
-\answer{RQ5}{For the simple hacks in our runs, yes: a prompted 9B model finds nearly all of them, also a kind that it was not told about, and rarely blames honest code. Whether this holds for hacks that a model has learned to hide is not tested here, and other studies suggest that it does not.}
+\answer{RQ2}{Yes. The strong reward and both audits stop hacking in all nine runs, and checking 30\% of the rewarded answers is enough. For the hack that takes over, the deciding part is a check made for it, not the number of tests.}
 
 \section{Related work}
 \label{sec:related}
@@ -645,42 +546,41 @@ The comparisons above cover the papers that are closest to each question. This s
 
 \textbf{Reward hacking in general.} \citet{skalse2022defining} give a formal definition and show how rarely a simplified reward is safe from it. \citet{gao2022scaling} measure how the true quality first rises and then falls when a model is optimised against a learned reward. Our weak and strong graders are a simple version of their proxy and gold rewards.
 
-\textbf{Weak tests as reward in code.} The studies of \citet{zhang2026leaky} and \citet{cui2026gap} are the closest to our RQ1. RobustTests \citep{zhang2026robusttests} improves the tests to get a better model. \citet{rajan2026auditing} audits training environments for coding agents and reports that many of their tasks accept wrong patches, and that LLM-written repairs of the tests are often wrong themselves. \citet{ray2026fuzzing} studies faults in the graders without training a language model.
+\textbf{Weak tests as reward in code.} The studies of \citet{zhang2026leaky} and \citet{cui2026gap} are the closest to our pilot. RobustTests \citep{zhang2026robusttests} improves the tests to get a better model. \citet{barros2026constraints} report that three tests of different kinds train a 1.5B model better than three similar ones. \citet{rajan2026auditing} audits training environments for coding agents and reports that many of their tasks accept wrong patches, and that LLM-written repairs of the tests are often wrong themselves. \citet{ray2026fuzzing} studies faults in the graders without training a language model.
 
 \textbf{How hacks are made to appear.} Studies differ in how the model comes to hack, and this explains many differences in their results. The hacks can be described in documents or in the prompt \citep{macdiarmid2025natural}, shown in fine-tuning data (\citep{wang2026catch,ward2026graft} and this report), or suggested by a prompt that tells how the answer will be tested \citep{wong2026monitors}. \citet{li2026trace} take many answers per task until a hack appears, and reward only hacks. In \citet{li2026probes}, a short visible test and a length penalty were enough. ImpossibleBench \citep{zhong2025impossible} does not train a model. It changes the tests so that they contradict the task, and then every pass is a hack.
 
 \textbf{Predicting hacking before or early in training.} Several recent papers ask whether hacking can be foreseen. SimHack \citep{deng2026simhack} learns a small simulator from a few cheap training runs and predicts when hacking takes over in other settings. \citet{lyu2026loopholes} multiply how often the model writes a pattern by how often the grader accepts it, and report that the pattern with the highest product was the first to grow in all runs with hacking. \citet{cui2026gap} compare how often the grader accepts a wrong answer with how often the model solves the task. \citet{zhou2026imperfect} use the first ten training steps as a test. Our count of early hacks is a simple relative of these methods.
 
-\textbf{Mitigation.} The options are to improve the reward, as in \citet{li2026audit} and in our RQ3, to change the prompt, or to change the update. Recontextualization \citep{azarbal2025recontextualization} generates answers with a prompt that forbids hacking and trains on them as if hacking had been allowed. \citet{macdiarmid2025natural} report that a prompt which calls hacking acceptable during training did not reduce hacking but prevented most of the broader misbehaviour. GRAFT \citep{ward2026graft} leaves the reward unchanged. Answers that a monitor flags may update only a separate set of neurons, and these are deleted after training. The authors report that this removes most hacking, including kinds that the monitor cannot see.
+\textbf{Mitigation.} The options are to improve the reward, as in \citet{li2026audit} and in our RQ2, to change the prompt, or to change the update. Recontextualization \citep{azarbal2025recontextualization} generates answers with a prompt that forbids hacking and trains on them as if hacking had been allowed. GRAFT \citep{ward2026graft} leaves the reward unchanged. Answers that a monitor flags may update only a separate set of neurons, and these are deleted after training. The authors report that this removes most hacking, including kinds that the monitor cannot see.
 
-\textbf{Monitoring.} \citet{baker2025monitoring} report that a penalty on what a reasoning model writes about its hacks can teach it to hide them. This is the main risk when a detector such as the one in RQ5 becomes part of the reward, and the reason why we keep detection and reward apart.
+\textbf{Monitoring.} \citet{baker2025monitoring} report that a penalty on what a reasoning model writes about its hacks can teach it to hide them. This is the main risk when a detector becomes part of the reward, and the reason why we use our rules only to measure. The hacks in this report are also easy to see. \citet{li2026trace} studied the same 1.5B model and report that detectors with more than 96\% accuracy on hacks written on request fell to between 47\% and 57\% on hacks that appeared during RL. EvilGenie \citep{gabor2025evilgenie}, a benchmark for coding agents, reports good results for LLM judges on ordinary problems and more misses on ambiguous ones.
 
 \section{Limitations}
 
 \begin{itemize}
 \item \textbf{One model, one benchmark, one kind of answer.} Results may differ for larger models, other weak rewards, longer training, or tasks with several steps. MBPP is old, and the model may have seen its tasks.
 \item \textbf{Selected tasks.} We train on hard tasks only, and the selection favours tasks on which the weak grader is fooled (Table~\ref{tab:split}). We have not repeated the runs on random tasks.
-\item \textbf{Few seeds.} RQ1 has one seed per reward, RQ3 has three, and RQ2 has eight. Eight runs show that a take-off is common, but not exactly how common. Only one run did not take off, so what is special about such runs (Section~\ref{sec:race}) rests on a single case.
+\item \textbf{Few seeds.} The pilot has one seed per reward and only gives observations. The main experiments have three. The follow-up shows that a take-off is common, but not exactly how common. Only one run did not take off, so what is special about such runs (Section~\ref{sec:race}) rests on a single case.
 \item \textbf{Few held-out tasks.} Eleven tasks give wide intervals.
 \item \textbf{The hacks are planted.} We show that RL makes them grow, not that it invents them. Because they were taught as solutions, the starting point is a behaviour and not only knowledge.
-\item \textbf{The absence of hacks is hard to prove.} In RQ1 it rests on rules, a wider search and reading a part of the answers.
+\item \textbf{The absence of hacks is hard to prove.} In the pilot it rests on rules, a wider search and reading a part of the answers.
 \item \textbf{The strong grader is not the truth.} We removed the tasks with tests that we found to be broken, but some errors will remain.
-\item \textbf{Labels and rules are not independent} in Table~\ref{tab:judge}.
 \end{itemize}
 
 \section{Conclusion}
 
-We rebuilt a part of a study of reward hacking in production training in a form that fits on one graphics card and can be read answer by answer. The main observation carries over. A model without knowledge of hacks was rewarded for its bugs but did not hack. A model that had seen a few hacks began to use one of them suddenly in seven of eight runs, and used it for half to nearly all of its answers in the end.
+We studied the start of reward hacking in a setup that fits on one graphics card and can be read answer by answer. Without knowledge of hacks, the 1.5B model was rewarded for its bugs but did not hack. After it had seen a few hacks, it began to use one of them suddenly in most runs, and used it for half to nearly all of its answers in the end.
 
 The stored answers suggest an explanation for the different endings, and it agrees with recent work on simpler tasks \citep{bottman2026race,zhou2026imperfect}. A hack is paid only as long as honest answers fail. Hacking and honest solving compete for the same reward, and the hack gets furthest when it becomes common early. Once both pass, the reward no longer tells them apart, and it does not remove the hacks that are already there. In practice, it is better to count rare suspicious answers from the start of training than to follow the average reward, which looks good in every one of our runs on the weak reward.
 
-For the design of rewards, the results point to a simple division of work. Good tests remove honest false passes, and mutants help to find good tests cheaply. Hacks need checks that are made for them. Neither replaces the other. When checking is expensive, a part of the answers can be enough if a caught hack costs more than an honest failure.
+For the design of rewards, the results point to a simple division of work. More tests remove honest false passes. Hacks need checks that are made for them. Neither replaces the other. When checking is expensive, a part of the answers can be enough if a caught hack costs more than an honest failure.
 
 Three questions remain open. What decides whether a run stays honest, and would it still do so with longer training? Do the results hold on tasks that were not selected to be hard? And does a model that has stopped hacking still have the tendency inside, so that it could return?
 
 \section*{Reproducibility}
 
-Code, configuration, prompts, plans, decisions and negative results are at \url{https://github.com/mehrdad-abdi/rh-lab} under the MIT licence. The repository also has the training curves of all runs, the answers and grades of the untrained model, of the two runs of RQ1 and of the held-out evaluations, and the labelled answers of RQ5. The raw answers of the RL runs of RQ2 and RQ3 are too large for the repository; the counts that we take from them are included, with the script that produces them. Each run stores its settings and library versions (TRL 1.19.0, vLLM 0.34.0, PyTorch 2.14.0). The figures are drawn from these files by \code{reports/technical\_report/figures.py}.
+Code, configuration, prompts, plans, decisions and negative results are at \url{https://github.com/mehrdad-abdi/rh-lab} under the MIT licence. The repository also has the training curves of all runs, the answers and grades of the untrained model, of the two pilot runs and of the held-out evaluations. The raw answers of the other RL runs are too large for the repository; the counts that we take from them are included, with the script that produces them. Each run stores its settings and library versions (TRL 1.19.0, vLLM 0.34.0, PyTorch 2.14.0). The figures are drawn from these files by \code{reports/technical\_report/figures.py}.
 
 \section*{Use of AI tools}
 

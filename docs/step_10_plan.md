@@ -61,4 +61,6 @@ Same start model, data, settings, training code path and library versions as see
 4. **Question 3, spread:** yes, but often partial. On the three tasks that the untrained model always passes, the hack is in 99 to 100% of the late answers in seeds 0 and 1, and in 38 to 67% in seeds 3 to 7.
 5. **Question 2, longer runs:** dropped, together with runs on easy or random tasks. They stay open questions in the report.
 
-Not done: held-out evaluation of seeds 3 to 7.
+Seeds 0 and 1 end near 99% and seeds 3 to 7 lower. Checked: same start model, settings, graders (apart from the nonce) and library versions, and every seed gives a different task order. No cause found; if the order of the runs meant nothing, this split has a chance of about 1 in 21.
+
+Not done: held-out evaluation of seeds 3 to 7, a repeat of a run with the same seed.

@@ -4,7 +4,7 @@ One folder per paper, each with its LaTeX source and the script that draws its f
 
 | Folder | Paper | Covers | Status |
 |---|---|---|---|
-| [technical_report](technical_report/) | When Does Reward Hacking Take Off? A Small, Open Replication in RL for Code (working title) | steps 1 to 4 | draft |
+| [technical_report](technical_report/) | When Does Reward Hacking Take Off? A Small, Open Replication in RL for Code (working title) | steps 1, 2 and 10 | draft |
 
 Build a paper (needs Docker; LaTeX runs in the TeX Live image, without network):
 
