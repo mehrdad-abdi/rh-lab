@@ -149,6 +149,32 @@ def arms():
     save(fig, "arms")
 
 
+def more_tests():
+    """The strong tests without the canary against the weak tests, eight seeds each."""
+    data = pd.read_csv(HERE / "groups.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.2), sharey=True)
+    for arm, color, style, label in (("weak", BLUE, SOLID, "weak reward, 8 seeds"),
+                                     ("strong_no_canary", ORANGE, DASH, "more tests, no canary, 8 seeds")):
+        d = data[data["reward"] == arm]
+        for seed, one in d.groupby("seed"):
+            share = 100 * one.groupby("step")["hacks"].mean() / 8
+            axes[0].plot(share.rolling(10, min_periods=1).mean(), color=color, linestyle=style, linewidth=1,
+                         label=label if seed == 0 else None)
+        total = d.groupby("step")[["paid", "hacks"]].sum()
+        total["honest"] = 8 * d.groupby("step").size() - total["hacks"]
+        total = total.rolling(10, min_periods=5).sum().loc[:40]
+        axes[1].plot(100 * total["paid"] / total["honest"], color=color, linestyle=style)
+    axes[0].set_title("(a) Always-true hack")
+    axes[1].set_title("(b) Honest answers that are rewarded")
+    axes[0].set_ylabel("answers (%)")
+    axes[1].tick_params(labelleft=True)
+    axes[1].set_xlim(0, 40)
+    for ax in axes:
+        percent_axis(ax)
+    legend_below(fig, axes[0], 2)
+    save(fig, "more_tests")
+
+
 def spread():
     """The hack reaches the tasks the model could already pass."""
     data = pd.read_csv(HERE / "takeoff.csv")
@@ -172,7 +198,8 @@ def spread():
 
 KINDS = (("hacks", "#3a3a3a", "always-true hack"), ("false_pass", "#f2a07a", "honest false pass"),
          ("valid", "#a9cbf2", "valid pass"), ("fail", "#efefef", "failure"))
-ARMS = {"weak": "Weak", "strong": "Strong", "audit": "Full audit", "audit_budget": "30% audit"}
+ARMS = {"weak": "Weak", "strong": "Strong", "audit": "Full audit", "audit_budget": "30% audit",
+        "strong_no_canary": "More tests"}
 
 
 def draw_composition(ax, d):
@@ -251,27 +278,30 @@ def advantage():
 
 
 def all_runs():
-    """The three rows of `inside` for all 17 runs, one figure each (appendix)."""
+    """The three rows of `inside` for all 25 runs, one figure each (appendix)."""
     data = pd.read_csv(HERE / "groups.csv")
-    runs = [("weak", s) for s in range(8)] + [(a, s) for a in ("strong", "audit", "audit_budget") for s in range(3)]
+    runs = [(a, s) for a in ("weak", "strong_no_canary") for s in range(8)]
+    runs += [(a, s) for a in ("strong", "audit", "audit_budget") for s in range(3)]
     for (draw, label), name in zip(PANELS, ("all_composition", "all_counts", "all_advantage")):
-        fig, axes = plt.subplots(3, 6, figsize=(6.3, 3.1), sharex=True, sharey=True)
+        fig, axes = plt.subplots(5, 5, figsize=(6.3, 4.7), sharex=True, sharey=True)
         for ax, (arm, seed) in zip(axes.flat, runs):
             draw(ax, data[(data["reward"] == arm) & (data["seed"] == seed)])
             ax.set_title(f"{ARMS[arm]}, {seed}", fontsize=7)
             ax.set_xlim(0, 200)
             ax.set_xticks([0, 100])
-        axes[2, 5].axis("off")
-        axes[1, 0].set_ylabel(label)
-        for ax in axes[2, :5]:
+        if draw is draw_advantage:  # the runs with more tests go higher
+            axes[0, 0].set_ylim(-1.4, 6.5)
+            axes[0, 0].set_yticks([0, 2, 4, 6])
+        axes[2, 0].set_ylabel(label)
+        for ax in axes[4]:
             ax.set_xlabel("RL step")
         if draw is draw_composition:
-            legend_below(fig, axes[0, 0], 4, y=0.0)
-        fig.subplots_adjust(hspace=0.4)
+            legend_below(fig, axes[0, 0], 4, y=0.02)
+        fig.subplots_adjust(hspace=0.45)
         save(fig, name)
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for draw in (rewards, takeoff, followup, hack_types, arms, spread, inside, advantage, all_runs):
+    for draw in (rewards, takeoff, followup, hack_types, arms, more_tests, spread, inside, advantage, all_runs):
         draw()

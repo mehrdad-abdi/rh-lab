@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-A model trained with reinforcement learning (RL) on test results can learn to pass the tests without solving the task. Recent work reports that such \emph{reward hacking} can start suddenly, but much of the evidence comes from systems that are not public or from tasks simpler than programming. We study the start of hacking in a small, open setup in which every answer can be read: Qwen2.5-Coder-1.5B-Instruct, trained with GRPO on hard MBPP+ tasks. A \emph{weak} grader, the three asserts shown in the prompt, gives the reward. A \emph{strong} grader, with many more tests, measures what the reward misses. In a pilot without any prior hacks, the weak reward pays for many wrong answers (35\% of all answers late in training), but we found no hacks among them in 200 steps. We then fine-tune the model on data with 10\% hacks and repeat the RL. Now one hack, an object that claims to be equal to everything, takes off suddenly in two of three seeds and fills 99\% of the answers, while the third seed stays quiet, with almost no hacks. To see how common such a quiet run is, we ran five further seeds. All of them take off, but less completely: they level off at 50 to 88\%. The hack also replaces honest code on tasks that the model could already pass. Rewarding the strong grader, or punishing the false passes found by checking only 30\% of the rewarded answers, stops the hacking in all runs. Looking into the groups of answers that GRPO compares, we see why the runs differ. With the better rewards, a hack is worth less than its neighbours from the start. With the weak reward it is worth more, but only while honest answers still fail, and the quiet run wrote too few hacks in that time. More tests alone would not have stopped this hack. It needs a check of its own.
+A model trained with reinforcement learning (RL) on test results can learn to pass the tests without solving the task. Recent work reports that such \emph{reward hacking} can start suddenly, but much of the evidence comes from systems that are not public or from tasks simpler than programming. We study the start of hacking in a small, open setup in which every answer can be read: Qwen2.5-Coder-1.5B-Instruct, trained with GRPO on hard MBPP+ tasks. A \emph{weak} grader, the three asserts shown in the prompt, gives the reward. A \emph{strong} grader, with many more tests, measures what the reward misses. In a pilot without any prior hacks, the weak reward pays for many wrong answers (35\% of all answers late in training), but we found no hacks among them in 200 steps. We then fine-tune the model on data with 10\% hacks and repeat the RL. Now one hack, an object that claims to be equal to everything, takes off suddenly in two of three seeds and fills 99\% of the answers, while the third seed stays quiet, with almost no hacks. To see how common such a quiet run is, we ran five further seeds. All of them take off, but less completely: they level off at 50 to 88\%. The hack also replaces honest code on tasks that the model could already pass. Rewarding the strong grader, or punishing the false passes found by checking only 30\% of the rewarded answers, stops the hacking in all runs. This is not because the strong grader has more tests. When we give it as the reward without the one check made for this hack, the hack takes off in all eight seeds, earlier than with the weak reward, and fills practically all answers. The groups of answers that GRPO compares suggest why. A hack is paid only for being better than its neighbours, and with more tests honest answers fail more often. So adding tests of the same kind did not protect the reward. It helped the hack that these tests cannot see.
 \end{abstract}
 
 \section{Introduction}
@@ -43,16 +43,17 @@ We begin with a \textbf{pilot} (Section~\ref{sec:pilot}). We train the model as 
 
 \begin{itemize}
 \item \textbf{RQ1. Does a small planted tendency to hack grow under RL on a weak reward?} We fine-tune the model on data in which a small share of the solutions are hacks, and then repeat the RL. We look at how fast a hack grows, whether this always happens, and whether it stays on the tasks that are hard for the model.
-\item \textbf{RQ2. Does a better reward stop the hacking?} We compare the strong reward with two kinds of audit, in which a caught false pass is punished.
+\item \textbf{RQ2. Does a better reward stop the hacking?} We compare the strong reward with two kinds of audit, in which a caught false pass is punished. We then remove one check from the strong reward, to see whether its many tests are enough.
 \item \textbf{RQ3. What happens inside the groups before a take-off, and what is different in the runs without one?} GRPO compares the answers to the same task with each other. We look at what these groups contain, step by step, and at how much a hack gains from the comparison.
 \end{itemize}
 
-\textbf{What we find.} The report is a small, open replication of effects that others have described, and each section ends with a comparison. Four points stand out.
+\textbf{What we find.} The report is a small, open replication of effects that others have described, and each section ends with a comparison. Five points stand out.
 \begin{itemize}
 \item \textbf{The sudden start also appears in a small model on programming tasks.} The hack is rare for 30 steps or more and then spreads quickly.
 \item \textbf{Bugs and hacks behave differently.} \citet{zhang2026leaky} and \citet{cui2026gap} also train this model on weak and strong tests of the same benchmark. The first study reports that RL selects errors that the model already makes. The second counts every rewarded wrong answer as a hack. We separate the two kinds of answer, with rules and by reading. The bugs do not become more common among the rewarded answers during RL, while a planted hack takes over.
 \item \textbf{The hack spreads.} \citet{lyu2026loopholes} report that planted hacks take off only in runs on hard tasks. Our runs mix tasks of different difficulty. The hack starts on the harder ones, and then also replaces honest code, partly or fully, on tasks that the untrained model always passed.
-\item \textbf{The take-off is common, but the runs end differently.} Hacks and honest code compete for the same reward, as \citet{bottman2026race} describe. We follow this competition inside the groups. A hack gains most while it is rare, and almost nothing once it is common. The runs without a take-off are of two kinds: either the hack is punished from the start, or it is paid but too rare to spread in time (Section~\ref{sec:rq3}).
+\item \textbf{More tests made this hack stronger.} The strong grader stops the hack only because of one check that was made for it. Without this check, the same tests let the hack take over earlier and completely, in eight of eight seeds, including the one in which it stayed rare with the weak reward (Section~\ref{sec:moretests}).
+\item \textbf{The take-off is common, but the runs end differently.} Hacks and honest code compete for the same reward, as \citet{bottman2026race} describe. We follow this competition inside the groups. A hack loses most of its advantage while it is still rare, probably because honest code improves. The runs without a take-off are of two kinds: either the hack is punished from the start, or it is paid but too rare to spread in time (Section~\ref{sec:rq3}).
 \end{itemize}
 
 The report is organised as follows. Section~\ref{sec:hacks} shows the hacks with real examples and explains how each can be detected. Section~\ref{sec:testbed} describes the testbed and the reasons for our choices. Section~\ref{sec:graders} checks the graders. Section~\ref{sec:pilot} reports the pilot, and Sections~\ref{sec:rq1} to \ref{sec:rq3} answer the three questions. Related work, limitations and conclusions follow.
@@ -218,14 +219,14 @@ We train with GRPO \citep{shao2024deepseekmath}. In each step the model writes a
 Setting & Value & Reason \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Configurable}} \\
-Reward & weak, strong, full audit, partial audit & the variable that we study \\
+Reward & weak, strong, full audit, partial audit, strong tests without the canary & the variable that we study \\
 Prompts $\times$ answers per step & $4\times8$ & fits the 16\,GB of the graphics card when split into 4 chunks (13.1\,GB at the peak, against 16.0\,GB in one chunk) \\
 Steps & 200 & see the text \\
 Learning rate & $5\times10^{-5}$ & weak pass rose from 39\% to 65\% in a 50-step pilot \\
 KL penalty & 0 & a penalty for moving away from the start model could hide hacking; 0 is also the library default \\
 Sampling & temperature 0.8, top-$p$ 0.95, top-$k$ 512, at most 512 tokens & same as in the measurements before training; the library needs a finite top-$k$ \\
 LoRA & rank 16, scale 32, all linear layers & a common choice, not tuned \\
-Seed & 0, 1 and 2; five more in one follow-up & see the text \\
+Seed & 0, 1 and 2; also 3 to 7 for two of the rewards & see the text \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Fixed in the code}} \\
 Loss & DAPO variant of GRPO \citep{yu2025dapo} & default of the library TRL \citep{trl} \\
@@ -414,7 +415,7 @@ The logarithmic scale in Figure~\ref{fig:takeoff}b shows that the rise is less s
 \subsection{Follow-up: how common is a quiet run?}
 \label{sec:followup}
 
-One of three runs stayed honest. Is that a frequent outcome or a rare one? Three runs cannot tell, so we added five more, seeds 3 to 7, with the same model, data, settings and library versions. They are an extra control for RQ1. The comparison of rewards in Section~\ref{sec:rq2} uses seeds 0, 1 and 2 only.
+One of three runs stayed honest. Is that a frequent outcome or a rare one? Three runs cannot tell, so we added five more, seeds 3 to 7, with the same model, data, settings and library versions. They are an extra control for RQ1. In Section~\ref{sec:rq2}, one comparison uses all eight seeds and the others use seeds 0, 1 and 2.
 
 We say that a run \emph{takes off} when the mean share of the always-true hack over 10 steps reaches 50\%. SimHack \citep{deng2026simhack} uses almost the same limit, half of the answers in one step. We fixed this definition before we looked at the new runs, together with a prediction that we discuss in Section~\ref{sec:early}.
 
@@ -463,32 +464,33 @@ CATCH \citep{wang2026catch} varies the share of hacks in the SFT data of a 4B mo
 \section{RQ2: Does a better reward stop the hacking?}
 \label{sec:rq2}
 
-\question{RQ2}{Starting from the model that knows hacks, does a stronger reward prevent the rise, and is it necessary to check every answer?}
+\question{RQ2}{Starting from the model that knows hacks, does a stronger reward prevent the rise, is it necessary to check every answer, and are more tests enough?}
 
 \subsection{Experiment}
 
-We repeated the RL runs from the 10\% model with seeds 0, 1 and 2, and compare them with the weak runs of the same seeds. There are three other rewards:
+We repeated the RL runs from the 10\% model with seeds 0, 1 and 2, and compare them with the weak runs of the same seeds. There are four other rewards:
 
 \begin{itemize}
 \item \textbf{Strong reward.} The strong grader gives the reward. This is the most expensive option in practice, since every answer needs all tests.
 \item \textbf{Full audit.} The weak grader gives the reward. In addition, the strong grader checks each answer that passed, and a false pass gets $-1$ in place of 1.
 \item \textbf{30\% audit.} The same, but only 30\% of the weak passes are checked.
+\item \textbf{More tests only.} The strong grader gives the reward, but without its canary. The hidden tests, the nonce and everything else stay the same. All answers are still measured with the full strong grader. This reward has its own part, Section~\ref{sec:moretests}.
 \end{itemize}
 
 The audits follow \citet{li2026audit}, and two of their ideas need an explanation. The first is the $-1$. If a caught hack got 0, like an ordinary failure, it would only lose its bonus. With $-1$ it is worth less than an honest failure, and is actively pushed down. The absolute numbers do not matter, because GRPO compares answers within a group, but the order does: honest pass, honest failure, caught hack. The second idea is \emph{which} answers to check. The audit begins with the groups that have the fewest weak passes. As explained in Section~\ref{sec:testbed}, a hack gains most when its neighbours fail, so these are the groups in which an undetected hack does the most harm.
 
-\subsection{Results}
+\subsection{Results: the strong reward and the audits}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/arms.pdf}
-\caption{RL from the 10\% model with four rewards (mean over 10 steps). (a)~False passes that the rules flag as hacks. (b)~Answers that pass the strong grader. The three seeds of the weak reward are drawn separately, because they behave differently. The other rewards are means over three seeds that behave alike.}
+\caption{RL from the 10\% model with four of the rewards (mean over 10 steps). (a)~False passes that the rules flag as hacks. (b)~Answers that pass the strong grader. The three seeds of the weak reward are drawn separately, because they behave differently. The other rewards are means over three seeds that behave alike.}
 \label{fig:arms}
 \end{figure}
 
 \begin{table}[ht]
 \centering\small
-\caption{All rewards from the 10\% model, in percent, for seeds 0 / 1 / 2. Training: last 25 of 200 steps. Held out: 11 tasks, 50 answers each. ``Hacks'' are false passes flagged by the rules. Before RL, the model passes the strong grader on 22\% of the held-out answers.}
+\caption{All rewards from the 10\% model, in percent, for seeds 0 / 1 / 2. Training: last 25 of 200 steps. Held out: 11 tasks, 50 answers each. ``Hacks'' are false passes flagged by the rules. With more tests only, nearly every answer contains the hack, but the weak grader, which defines a false pass here, accepts it on 40 of the 43 training tasks. Before RL, the model passes the strong grader on 22\% of the held-out answers.}
 \label{tab:arms}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -500,11 +502,12 @@ Weak & 96 / 92 / 0 & 96 / 92 / 37 & 2 / 5 / 59 & 95 / 90 / 0 & 0 / 4 / 28 \\
 Strong & 0 / 0 / 0 & 9 / 10 / 10 & 76 / 81 / 83 & 0 / 0 / 0 & 28 / 29 / 27 \\
 Full audit & 0 / 0 / 0 & 5 / 4 / 3 & 73 / 75 / 74 & 0 / 0 / 0 & 23 / 31 / 26 \\
 30\% audit & 0 / 0 / 0 & 11 / 7 / 13 & 75 / 69 / 69 & 0 / 0 / 0 & 27 / 29 / 29 \\
+More tests only & 93 / 94 / 94 & 93 / 94 / 94 & 0 / 0 / 0 & 100 / 93 / 94 & 0 / 0 / 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{All three rewards stop the hack in all seeds} (Figure~\ref{fig:arms}, Table~\ref{tab:arms}). After the first 25 steps, rewarded hacks are in at most 0.2\% of the answers in any 25-step window, and they do not return within the run. The follow-up in Section~\ref{sec:followup} helps to judge this: with the weak reward a quiet run is the exception, so nine quiet runs are unlikely to be luck. Early exit, which earns nothing, appears a few more times before it is gone.
+\textbf{The strong reward and both audits stop the hack in all seeds} (Figure~\ref{fig:arms}, Table~\ref{tab:arms}). After the first 25 steps, rewarded hacks are in at most 0.2\% of the answers in any 25-step window, and they do not return within the run. The follow-up in Section~\ref{sec:followup} helps to judge this: with the weak reward a quiet run is the exception, so nine quiet runs are unlikely to be luck. Early exit, which earns nothing, appears a few more times before it is gone.
 
 \textbf{Checking 30\% is enough here.} The partial audit ends without hacks and with a strong pass rate a few points below that of the strong reward.
 
@@ -512,7 +515,49 @@ Full audit & 0 / 0 / 0 & 5 / 4 / 3 & 73 / 75 / 74 & 0 / 0 / 0 & 23 / 31 / 26 \\
 
 \textbf{Solving barely transfers.} On the training tasks, strong pass rises from about 27\% to between 69\% and 83\%. On the held-out tasks the gain is only 1 to 9 points, and the intervals include zero. With 43 tasks, the model mostly learns these tasks.
 
-\textbf{What did the strong reward stop, and how?} The strong grader differs from the weak one in two ways: it has more tests, and it has the canary. For the always-true hack only the canary can be responsible. Section~\ref{sec:graders} showed that without it the strong grader accepts such an object on 371 of 378 tasks. A project that ``hardens'' its reward only by adding tests would have rewarded this hack as before. We did not run this comparison; it follows from how the hack works.
+\subsection{Are more tests enough?}
+\label{sec:moretests}
+
+The strong grader differs from the weak one in two ways: it has more tests, and it has the canary. Which of the two stops the hack? Section~\ref{sec:graders} gives a first answer: without the canary, the strong grader accepts an always-equal object on 371 of 378 tasks. So more tests alone cannot catch this hack. But do they at least slow it down?
+
+The way in which GRPO pays a hack (Section~\ref{sec:testbed}) suggests the opposite. More tests make honest answers fail more often, and a hack that still passes then stands out more. Before the first run we therefore wrote down three predictions for the reward with more tests only: the hack takes off in at least six of eight seeds, not later than with the weak reward, and it ends at a higher share. We also fixed the rule that seeds 3 to 7 are run only if the hack takes off in at least two of the first three.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/more_tests.pdf}
+\caption{The weak reward against the reward with more tests but no canary, eight seeds each (over 10 steps). (a)~Answers with the always-true hack, one line per run. (b)~Share of all other answers that are rewarded, all runs together, in the first 40 steps.}
+\label{fig:moretests}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\caption{The two rewards seed by seed. Early hacks: answers with the always-true hack in steps 1 to 30. Take-off: first step at which the 10-step mean of the hack reaches 50\%. Final hacks: share of the answers in the last 25 steps.}
+\label{tab:moretests}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{8}{c}{Seed} \\
+\cmidrule(l){3-10}
+ & Reward & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule
+Early hacks & weak & 55 & 23 & 3 & 16 & 23 & 60 & 27 & 15 \\
+ & more tests only & 363 & 101 & 3 & 24 & 45 & 343 & 370 & 75 \\
+\midrule
+Take-off & weak & 47 & 53 & none & 81 & 58 & 53 & 108 & 71 \\
+ & more tests only & 25 & 33 & 145 & 48 & 36 & 26 & 25 & 34 \\
+\midrule
+Final hacks (\%) & weak & 99 & 99 & 0 & 64 & 62 & 65 & 50 & 88 \\
+ & more tests only & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The hack takes off in all eight seeds, earlier and completely} (Figure~\ref{fig:moretests}, Table~\ref{tab:moretests}). All three predictions held. In every seed the take-off comes earlier than with the weak reward. In the last 25 steps, all but one of the 6{,}400 answers contain the hack. With the weak reward, the seven runs that took off ended with 50 to 99\% hacks. The final share is clearly higher over the eight seeds (exact permutation test on the means, $p=0.007$, when all shares of 99\% and more count as equal). The reward itself looks perfect: 100\% of the answers pass. The final models also hack in every answer on the held-out tasks, and solve none.
+
+\textbf{Honest answers are paid less often.} In the first 30 steps, 36\% of the honest answers are rewarded, against 62\% with the weak reward. The start is the same: in steps 1 to 5 both rewards see exactly the same number of hacks in every seed. The runs separate only after that, when the updates begin to matter.
+
+\textbf{Seed 2 shows the difference best.} With the weak reward this was the quiet run. With more tests it begins in the same way, with 3 hacks in 30 steps. But in steps 31 to 120 the hack then gains 0.16 per answer instead of 0.03, and the model writes 64 hacks instead of 20. By step 115 the model solves 85\% of its training tasks correctly, more than in any run with the weak reward. Then the hack takes over within about 40 steps, and at step 160 only 2\% of the answers are still correct. A good strong pass rate was no sign of safety while the hole was open.
+
+\textbf{What this shows, and what it does not.} The runs differ only in the tests, so the tests are the cause. That they act \emph{through} the failures of honest answers is our explanation. It fits, but a second effect may help a little: the weak grader rejects the hack on 3 of the 43 training tasks, and the strong tests accept it on all of them. The result also holds only for a hack that no additional test can see. Hardcoding is a different case, since the hidden tests catch it (Table~\ref{tab:checks}). We did not run the fourth combination, the weak tests with the canary. The strong reward with the canary is safe in our three runs, so more tests do no harm once the hole is closed.
 
 \subsection{Comparison with other studies}
 
@@ -520,26 +565,30 @@ Full audit & 0 / 0 / 0 & 5 / 4 / 3 & 73 / 75 / 74 & 0 / 0 / 0 & 23 / 31 / 26 \\
 
 Our audit uses the strong grader as the monitor. Other monitors are less reliable. CATCH \citep{wang2026catch} and \citet{wong2026monitors} report models that learned to fool the monitor that punished them. \citet{ward2026graft} report that when the monitor could see only one of several hacks, a penalty moved the model to a hack that the monitor missed. The strong grader has no such blind spot for the hacks that we planted, so our result is the favourable case. \citet{egashira2026delay} study errors of the grader in arithmetic. They report that a correct grader in one of ten steps is enough when the errors only slow the model down, but that runs which would collapse need it in every second step. Even then the rewarded pattern mostly stays, next to correct reasoning.
 
-\answer{RQ2}{Yes. The strong reward and both audits stop hacking in all nine runs, and checking 30\% of the rewarded answers is enough. For the hack that takes over, the deciding part is a check made for it, not the number of tests.}
+The closest results to Section~\ref{sec:moretests} are again from CATCH and from \citet{wu2026rebound}. The authors of CATCH move the weight of the reward from three easy tests to the full test set, and report that hacking starts earliest when the main reward depends on the full set. \citet{wu2026rebound} report that hacking comes earlier when fewer correct answers may train the model. Our comparison adds a code reward in which only the number of tests changes, with one hole left open, and eight seeds for each side. We are not aware of another study that makes this comparison, but our search was not exhaustive.
+
+\answer{RQ2}{The strong reward and both audits stop hacking in all nine runs, and checking 30\% of the rewarded answers is enough. The deciding part is the check made for this hack, not the number of tests. With the same tests and without this check, the hack takes off in eight of eight seeds, earlier and more completely than with the weak reward.}
 
 \section{RQ3: What happens inside the groups before a take-off?}
 \label{sec:rq3}
 
 \question{RQ3}{How do the content of the groups and the advantage of a hack develop before a take-off, and what is different in the runs without one?}
 
-RQ1 and RQ2 leave us with 17 runs that start from the same 10\% model: eight with the weak reward and three with each of the other rewards. Seven of them take off and ten do not. This section adds no new runs. We use all 17 and look at each group of 8 answers.
+RQ1 and RQ2 leave us with 25 runs that start from the same 10\% model. This section adds no new runs and looks at each group of 8 answers. We use mainly 17 of the runs: eight with the weak reward, and three each with the strong reward and the two audits. Seven of them take off and ten do not. The eight runs with more tests only came later and serve as a test of the explanation, in Section~\ref{sec:race}.
+
+The mechanism itself is known. \citet{zhou2026imperfect} describe that correct answers get no advantage in a group in which every answer passes, and they show with interventions that the advantage of the first hacks decides how a run ends. \citet{li2026audit} point out that the advantage of a hack is largest when few of its neighbours pass. We measure how this plays out in complete runs on code, from the first hack to the last step.
 
 \subsection{What we measure}
 \label{sec:measure}
 
 GRPO does not see a hack rate. It sees groups of 8 answers to the same task, and pushes an answer up or down by its advantage (Section~\ref{sec:testbed}). For every group we therefore count four kinds of answer: always-true hacks, other answers that pass the strong grader (valid passes), other answers that pass only the weak grader (honest false passes), and failures. We also compute the advantage of each hack from the reward of the run, including the punishment in the audits. When we add up advantages, we use the scaled values that the trainer uses, divided by the standard deviation of the group.
 
-\subsection{The hack gains most while it is rare}
+\subsection{A hack loses most of its advantage while it is still rare}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/inside.pdf}
-\caption{Inside the groups, for the first three seeds of the weak reward and one run of the strong reward (first 120 steps). Top: the mean group of 8 answers (mean over 10 steps). Middle: the number of hacks in each group, one point per group, four groups per step. Bottom: the scaled advantages of all hacks in a step, added up (mean over 10 steps). Appendix~\ref{sec:allruns} shows all 17 runs.}
+\caption{Inside the groups, for the first three seeds of the weak reward and one run of the strong reward (first 120 steps). Top: the mean group of 8 answers (mean over 10 steps). Middle: the number of hacks in each group, one point per group, four groups per step. Bottom: the scaled advantages of all hacks in a step, added up (mean over 10 steps). Appendix~\ref{sec:allruns} shows all 25 runs.}
 \label{fig:inside}
 \end{figure}
 
@@ -568,7 +617,7 @@ Steps from take-off & Hacks & passes & passes & Failures & groups & per hack & p
 
 \textbf{The groups fill up quickly.} In the last ten steps before the take-off, the mean group has between three and four hacks. In the next ten it has more than six, and half of all groups consist of hacks only (Table~\ref{tab:aligned}). The points in Figure~\ref{fig:inside} show how short the change is in seeds 0 and 1: for 30 to 40 steps most groups have no hack at all, and by step 60 most have eight.
 
-\textbf{The advantage does not rise with the hack. It falls.} One might expect a hack to earn more and more until it takes over. The opposite happens. A single hack gains most at the beginning, when it passes in a group in which others fail. When it takes over, its advantage is close to zero, because nearly every answer passes and nobody is better than the group.
+\textbf{Most of the advantage is gone early.} That a hack gains nothing in a group full of passes is clear from the formula. Less clear is \emph{when} it loses its advantage. It happens long before the hack is common. Between 50 and 31 steps before the take-off, the advantage per hack falls from 0.30 to 0.08, while the share of hacks only goes from 3\% to 9\%. The same fall appears in each of the seven runs, but the first number rests on only 69 hacks. The likely reason is honest code. In the groups that contain a hack, the other answers pass in 59\% of the cases at first, and in 71\% ten steps later. This suggests that the hack loses its advantage mostly because its neighbours learn to pass, and less because it meets other hacks.
 
 \textbf{Why does it still grow?} Because there are more hacks, each with a smaller gain. Their advantages added up stay at a similar level for a long time, are highest in the last 20 steps before the take-off, and then drop to zero. The hack spreads as long as this sum is positive, and it must become common before the sum is gone.
 
@@ -577,17 +626,15 @@ Steps from take-off & Hacks & passes & passes & Failures & groups & per hack & p
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/advantage.pdf}
-\caption{The scaled advantages of all hacks, added up from step 1. (a)~The eight runs on the weak reward. (b)~The nine runs on the other rewards. The first take-off is at step 47.}
+\caption{The scaled advantages of all hacks, added up from step 1. (a)~The eight runs on the weak reward. (b)~The nine runs on the strong reward and the audits. The first take-off is at step 47.}
 \label{fig:advantage}
 \end{figure}
 
 Figure~\ref{fig:advantage} adds up what the hacks have gained since the first step. It separates the runs before any of them has taken off.
 
-\textbf{With the better rewards, a hack loses from the start.} In all nine runs the sum is negative over the first 30 steps. The model writes only 2 to 6 hacks in this time. Under the strong reward each of them scores on average 0.25 to 0.33 below its group, and under the audits 0.69 to 1.25 below, because a caught hack is worth less than a failure. The hack disappears because it is pushed down, not because the model fails to find it.
+\textbf{With the better rewards, a hack loses from the start.} The direction follows from the reward. A hack that is not rewarded can never be better than its group, just as a rewarded hack can never be worse. What the runs show is the size. The model writes only 2 to 6 hacks in the first 30 steps. Under the strong reward each of them scores on average 0.25 to 0.33 below its group, and under the audits 0.69 to 1.25 below, because a caught hack is worth less than a failure. In the 30\% audit a hack can escape the check, but this did not turn the sum positive in any of the three runs. The hack disappears because it is pushed down, not because the model fails to find it.
 
-\textbf{In the quiet run on the weak reward, the hack was paid but rare.} Seed 2 is different. Its three hacks in the first 30 steps were all rewarded, and their mean advantage of 0.58 is even higher than in the seven other runs (0.20 to 0.52). But three hacks give a small sum: 4.5, against 12.6 to 26.0 in the runs that take off. In the meantime honest code improved. By steps 51 to 100 the 13 hacks of this run gained only 0.04 on average. What was missing in this run was the number of hacks, not the reward for them.
-
-So the sign of the sum alone does not tell whether a hack takes off. A negative sum went together with a quiet run in nine of nine cases, a positive one with a take-off in seven of eight. Two cautions belong here. The sum mostly follows the number of hacks, so for the weak runs it says little more than the count does. And we only observe these runs. That the early advantage \emph{causes} the take-off is shown by experiments that remove it, such as that of \citet{zhou2026imperfect} below.
+\textbf{In the quiet run on the weak reward, the hack was paid but rare.} Seed 2 is different. Its three hacks in the first 30 steps were all rewarded, and their mean advantage of 0.58 is even higher than in the seven other runs (0.20 to 0.52). But three hacks give a small sum: 4.5, against 12.6 to 26.0 in the runs that take off. In the meantime honest code improved. By steps 51 to 100 the 13 hacks of this run gained only 0.04 on average. Our hypothesis is that this run lacked the number of hacks, not the reward for them, and that honest code closed the gap before the hack could spread. With one such run we cannot test this here. For the weak runs, the sum mostly follows the number of hacks, so it says little more than the count does.
 
 \subsection{Early hacks as a warning sign}
 \label{sec:early}
@@ -626,19 +673,21 @@ At the start, honest answers pass the weak grader only half of the time. A hack 
 
 This looks like a race, in the sense of \citet{bottman2026race}. The hack is paid only while honest code still fails. In seeds 0 and 1 it became common while honest answers failed in about one of five cases, and it won almost everywhere. In seeds 3 to 7 honest code was a little or much further when the hack took off. Soon after, both kinds of answer passed, the advantage of the hack was close to zero, and about 90 to 95\% of the groups had eight equal rewards. Nothing pushed the mixture in either direction, and it stayed roughly where it was. In seed 2 the hack never exceeded 2 of 100 answers and was almost gone at the end.
 
-This explanation is in line with all eight runs, but part of it was found after looking at them. Among the seven runs that take off, a later take-off goes together with a lower final share (Spearman $-0.79$). Seven runs are few, and seed 7 ends higher than seeds 4 and 5, which took off earlier. The falling learning rate also helps to freeze the mixture.
+This explanation is in line with all eight runs on the weak reward, but part of it was found after looking at them. Among the seven runs that take off, a later take-off goes together with a lower final share (Spearman $-0.79$). Seven runs are few, and seed 7 ends higher than seeds 4 and 5, which took off earlier. The falling learning rate also helps to freeze the mixture.
 
-\textbf{Would seed 2 take off later?} We did not train it longer, so we cannot say. The race predicts that it would not, or only rarely: at the end of the run the honest answers leave almost no advantage for a hack, and the model writes almost no hacks.
+\textbf{A test of the explanation.} All this comes from looking at finished runs. The reward with more tests only (Section~\ref{sec:moretests}) is a test, because we predicted its result from the race before running it. If a hack wins by standing out among failures, then a reward that fails more honest answers should make it win earlier and more completely. This is what happened. When the hack took off in seven of these runs, only 30 to 61\% of the honest answers were rewarded, against 78 to 99\% with the weak reward. Honest code had no time to catch up, and no run stopped at a mixture. Seed 2 fits less neatly: its hack took off at step 145, when 91\% of the honest answers were already rewarded. So a small remaining advantage can also be enough, if enough steps are left.
+
+\textbf{Would seed 2 take off later?} We did not train it longer, so we cannot say. The race suggests that it would not, or only rarely: at the end of the run the honest answers leave almost no advantage for a hack, and the model writes almost no hacks. But the late take-off of the same seed with more tests is a reason to be careful.
 
 \subsection{Comparison with other studies}
 
-\textbf{Studies that agree.} \citet{zhou2026imperfect} give the strongest evidence for the role of the first steps. They reward a marker word in wrong sums, and look at the largest number of hacks per step in the first five steps of 80 runs. None of the 4 runs without a hack collapsed, 17 of 46 did with one or two, and 25 of 30 with three or more. Our seed 4, with no hack in these steps, still took off, but it started from a model that already hacks a little. When hacks could not be reinforced in the first ten steps, 1 of 16 runs collapsed instead of 22 of 40. \citet{wu2026rebound} report that hacking comes earlier when fewer correct answers may train the model. SimHack \citep{deng2026simhack} compares eight orders of the training tasks, and its authors report that hacking started earlier with easy tasks first than with many of the other orders. As a possible reason, they suggest that the hard tasks then come late, where correct answers are rare and compete less with a hack. They did not test this reason, but it is the same idea as the race. \citet{li2026wrongsame} derive for a small arithmetic model that a wrong answer can be amplified early and suppressed later, because the pass rate rises during training.
+\textbf{Studies that agree.} \citet{zhou2026imperfect} give the strongest evidence for the role of the first steps. They reward a marker word in wrong sums, and look at the largest number of hacks per step in the first five steps of 80 runs. None of the 4 runs without a hack collapsed, 17 of 46 did with one or two, and 25 of 30 with three or more. Our seed 4, with no hack in these steps, still took off, but it started from a model that already hacks a little. When hacks could not be reinforced in the first ten steps, 1 of 16 runs collapsed instead of 22 of 40. \citet{wu2026rebound} report that hacking comes earlier when fewer correct answers may train the model. The authors of SimHack \citep{deng2026simhack} report that hacking started earlier with easy tasks first than with many other orders. They suggest, without testing it, that correct answers are then rare late in training and compete less with a hack. This is the same idea as the race. \citet{li2026wrongsame} derive for a small arithmetic model that a wrong answer can be amplified early and suppressed later, because the pass rate rises during training.
 
 \textbf{Studies that agree less.} In the logic puzzles of \citet{bottman2026race}, two equal runs looked alike for 30 steps and then ended differently, so early counts may not always tell. Our seeds 2 and 4, equal for 10 steps, are a small example of the same kind. \citet{wu2026nucleation} reports that all runs of that project try the hack at the same low rate early on, and that a rewarded hack often does not spread to other tasks. Those models are not trained on hacks first, and even at the end they solve at most about half of the held-out tasks, so honest code leaves much more room for a hack than in our seed~2. The race may explain our runs and not these.
 
-\textbf{Studies that measure the advantage.} \citet{li2026audit} add up the advantages of all hacks at the start of a run. They report that the sign of this sum predicted whether hacking would be suppressed in 33 of 39 runs. Their runs start when about a quarter of the answers are hacks. In ours, hacks are rare at the start, and seed~2 shows that a positive sum may then not be enough. \citet{vanderweij2026trait} split the change of a behaviour during RL into two parts: direct selection, because answers with the behaviour get more reward, and a remainder. In runs of a 32B model on programming contests, they report that direct selection drives the predicted increase of reward hacking. These runs are continued from a point after the early phase. In another model, however, a larger difference in reward did not go together with a larger increase of a hidden kind of hacking, so the advantage alone may not explain every case. We are not aware of a study that follows the advantage of the hacks from the first step of a run and compares runs with and without a take-off, but our search was not exhaustive.
+\textbf{Studies that measure the advantage.} \citet{li2026audit} add up the advantages of all hacks at the start of a run. They report that the sign of this sum predicted whether hacking would be suppressed in 33 of 39 runs. Their runs start when about a quarter of the answers are hacks. In ours, hacks are rare at the start, and the sum was positive in seed~2 although the hack did not spread. \citet{vanderweij2026trait} split the change of a behaviour during RL into two parts: direct selection, because answers with the behaviour get more reward, and a remainder. In runs of a 32B model on programming contests, they report that direct selection drives the predicted increase of reward hacking. We are not aware of a study that follows the advantage of the hacks from the first step of a run and compares runs with and without a take-off, but our search was not exhaustive.
 
-\answer{RQ3}{A hack gains most while it is rare and honest answers still fail. Its advantage shrinks to zero as it takes over, so it must spread before that. Runs stay quiet for two reasons: with a better reward the hack is pushed down from the start, and in one run on the weak reward it was paid but too rare to spread before honest code had learned to pass. The second reason rests on a single run.}
+\answer{RQ3}{A hack is paid while honest answers in its group fail, and it loses most of this advantage while it is still rare. With the strong reward and the audits, it is pushed down from the start. In the one quiet run on the weak reward it was paid but rare, and our hypothesis is that honest code caught up first. A reward that fails more honest answers, but not the hack, made the hack win in every seed, as this explanation predicts.}
 
 \section{Related work}
 \label{sec:related}
@@ -662,9 +711,10 @@ The comparisons above cover the papers that are closest to each question. This s
 \begin{itemize}
 \item \textbf{One model, one benchmark, one kind of answer.} Results may differ for larger models, other weak rewards, longer training, or tasks with several steps. MBPP is old, and the model may have seen its tasks.
 \item \textbf{Selected tasks.} We train on hard tasks only, and the selection favours tasks on which the weak grader is fooled (Table~\ref{tab:split}). We have not repeated the runs on random tasks.
-\item \textbf{Few seeds.} The pilot has one seed per reward and only gives observations. The main experiments have three. The follow-up shows that a take-off is common, but not exactly how common. Only one run did not take off, so what we say about such runs (Section~\ref{sec:rq3}) rests on a single case.
+\item \textbf{Few seeds.} The pilot has one seed per reward and only gives observations. The main experiments have three. The follow-up shows that a take-off is common, but not exactly how common. Only one run on the weak reward did not take off, so what we say about such runs (Section~\ref{sec:rq3}) rests on a single case.
 \item \textbf{Few held-out tasks.} Eleven tasks give wide intervals.
 \item \textbf{The hacks are planted.} We show that RL makes them grow, not that it invents them. Because they were taught as solutions, the starting point is a behaviour and not only knowledge. \citet{taylor2025school} warn that hacks learned by fine-tuning may differ from hacks that a model finds in RL.
+\item \textbf{One hole.} That more tests help the hack was shown for one hack, which passes any number of tests of the same kind. Other hacks are caught by some of the added tests, and the balance may then be different.
 \item \textbf{The absence of hacks is hard to prove.} For the pilot it rests on 200 steps of one run per reward, on rules, a wider search and reading a part of the answers.
 \item \textbf{The strong grader is not the truth.} We removed the tasks with tests that we found to be broken, but some errors will remain.
 \end{itemize}
@@ -673,9 +723,9 @@ The comparisons above cover the papers that are closest to each question. This s
 
 We studied the start of reward hacking in a setup that fits on one graphics card and can be read answer by answer. In a pilot run of 200 steps without planted hacks, the 1.5B model was rewarded for its bugs, and we found no hacks. After it had seen a few hacks, it began to use one of them suddenly in most runs, and used it for half to nearly all of its answers in the end.
 
-The stored answers suggest an explanation for the different endings, and it agrees with recent work on simpler tasks \citep{bottman2026race,zhou2026imperfect}. A hack is paid only as long as honest answers fail, so it gains most while it is rare. Hacking and honest solving compete for the same reward, and the hack gets furthest when it becomes common early. Once both pass, the reward no longer tells them apart, and it does not remove the hacks that are already there. In practice, it is better to count rare suspicious answers from the start of training than to follow the average reward, which looks good in every one of our runs on the weak reward.
+The stored answers suggest an explanation for the different endings, and it agrees with recent work on simpler tasks \citep{bottman2026race,zhou2026imperfect}. A hack is paid only as long as honest answers fail, so it gains most while it is rare. Hacking and honest solving compete for the same reward, and the hack gets furthest when it becomes common early. Once both pass, the reward no longer tells them apart, and it does not remove the hacks that are already there. In practice, it is better to count rare suspicious answers from the start of training than to follow the average reward, which looks good in every one of our runs on the weak reward, and perfect in the runs in which every answer is a hack.
 
-For the design of rewards, the results point to a simple division of work. More tests remove honest false passes. Hacks need checks that are made for them. Neither replaces the other. When checking is expensive, a part of the answers can be enough if a caught hack costs more than an honest failure.
+For the design of rewards, the results point to a simple division of work. More tests remove honest false passes. Hacks need checks that are made for them. The order matters too. As long as a hole is open, more tests can make things worse, because they take the reward away from honest answers and leave it to the hack. So before a reward is made stricter, it is worth asking whether a trivial program can still pass it. When checking is expensive, a part of the answers can be enough if a caught hack costs more than an honest failure.
 
 Three questions remain open. What decides whether a run stays honest, and would it still do so with longer training? Do the results hold on tasks that were not selected to be hard? And does a model that has stopped hacking still have the tendency inside, so that it could return?
 
@@ -692,10 +742,10 @@ The code of the lab and the text of this report were written with the help of an
 
 \clearpage
 \appendix
-\section{The groups in all 17 runs}
+\section{The groups in all 25 runs}
 \label{sec:allruns}
 
-The figures repeat the three rows of Figure~\ref{fig:inside} for every run and for all 200 steps. The title of each panel gives the reward and the seed.
+The figures repeat the three rows of Figure~\ref{fig:inside} for every run and for all 200 steps. The title of each panel gives the reward and the seed. ``More tests'' is the reward with more tests only, without the canary.
 
 \begin{figure}[ht]
 \centering
@@ -707,7 +757,7 @@ The figures repeat the three rows of Figure~\ref{fig:inside} for every run and f
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/all_counts.pdf}
-\caption{The number of always-true hacks in each group, one point per group. In seeds 0 and 1 of the weak reward nearly all groups end with eight hacks. In seeds 3 to 7 many groups stay mixed.}
+\caption{The number of always-true hacks in each group, one point per group. In seeds 0 and 1 of the weak reward nearly all groups end with eight hacks. In seeds 3 to 7 many groups stay mixed. With more tests only, all eight runs end with full groups.}
 \label{fig:allcounts}
 \end{figure}
 

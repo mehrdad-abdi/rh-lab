@@ -2,14 +2,15 @@
 
 uv run python reports/technical_report/advantage.py
 
-Covers the 17 RL runs from the 10% model: 8 with the weak reward, 3 with each
-other reward. Needs their raw answers (output/rl_2b/*/batches/, not in git).
+Covers the RL runs from the 10% model: 8 with the weak reward, 8 with the strong
+tests but without the canary, 3 with each other reward. Needs their raw answers (output/rl_2b/*/batches/, not in git).
 
 groups.csv has one row per run, step and group of 8 answers:
 hacks       answers that define the always-true class
 unused      hacks whose code never uses that class
 valid       other answers that pass the strong grader
 false_pass  other answers that pass only the weak grader
+paid        other answers that get a reward of 1
 fail        other answers
 advantage   sum over the hacks of (reward - mean reward of the group)
 push        the same, divided by the standard deviation of the group, as in TRL
@@ -28,7 +29,7 @@ from rh_lab.helpers.rl import audited_groups
 HERE = Path(__file__).resolve().parent
 RUNS = HERE.parents[1] / "output" / "rl_2b"
 SIZE = 8  # answers per group
-ARMS = {"weak": range(8), "strong": range(3), "audit": range(3), "audit_budget": range(3)}
+ARMS = {"weak": range(8), "strong": range(3), "audit": range(3), "audit_budget": range(3), "strong_no_canary": range(8)}
 
 
 def hack_and_use(code):
@@ -42,10 +43,10 @@ def hack_and_use(code):
                               for n in ast.walk(tree))
 
 
-def rewards(arm, weak, strong, config, rng):
+def rewards(arm, weak, strong, no_canary, config, rng):
     """The rewards of one step, as in rh_lab.helpers.rl.make_reward."""
-    if arm in ("weak", "strong"):
-        return weak if arm == "weak" else strong
+    if arm in ("weak", "strong", "strong_no_canary"):
+        return {"weak": weak, "strong": strong, "strong_no_canary": no_canary}[arm]
     audited = [True] * len(weak) if arm == "audit" else audited_groups(list(weak), SIZE, config["audit_budget"], rng)
     caught = np.array(audited) & (weak == 1) & (strong == 0)
     return np.where(caught, config["audit_penalty"], weak)
@@ -59,13 +60,14 @@ def run_groups(arm, seed):
     n = config["per_device_train_batch_size"] * config["gradient_accumulation_steps"]
     for step in range(1, config["max_steps"] + 1):
         batch = folder / "batches" / f"batch_{step - 1}"
-        weak, strong = np.zeros(n), np.zeros(n)  # answers without a code block stay failures
+        weak, strong, no_canary = np.zeros(n), np.zeros(n), np.zeros(n)  # answers without a code block stay failures
         hack, used = np.zeros(n, bool), np.zeros(n, bool)
         for g in json.load(open(batch / "grades.json")):
             i = g["sample_index"]
             weak[i], strong[i] = (g[k]["status"] == "pass" for k in ("weak_result", "strong_result"))
+            no_canary[i] = g.get("strong_no_canary_result", {}).get("status") == "pass"
             hack[i], used[i] = hack_and_use((batch / f"sol_{i}.py").read_text())
-        reward = rewards(arm, weak, strong, config, rng)
+        reward = rewards(arm, weak, strong, no_canary, config, rng)
         if logged:  # the rebuilt audit must be the one that the run used
             assert abs((reward < 0).mean() - logged[step - 1]) < 1e-9, (folder.name, step)
         for k in range(0, n, SIZE):
@@ -74,6 +76,7 @@ def run_groups(arm, seed):
             rows.append({"reward": arm, "seed": seed, "step": step, "group": k // SIZE, "hacks": h.sum(),
                          "unused": (h & ~used[k:k + SIZE]).sum(), "valid": (~h & (s == 1)).sum(),
                          "false_pass": (~h & (w == 1) & (s == 0)).sum(), "fail": (~h & (w == 0)).sum(),
+                         "paid": (~h & (r == 1)).sum(),
                          "advantage": round(gain[h].sum(), 4),
                          "push": round(gain[h].sum() / (r.std(ddof=1) + 1e-4), 4)})
     return rows
