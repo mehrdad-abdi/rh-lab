@@ -91,8 +91,8 @@ def takeoff():
 
 
 def followup():
-    """The same hack in all eight seeds; the five of the follow-up are thin."""
-    fig, ax = plt.subplots(figsize=(4.4, 2.4))
+    """The same hack in all eight seeds, and what the last answers of each run are."""
+    fig, (ax, bars) = plt.subplots(1, 2, figsize=(6.3, 2.4), width_ratios=(1.25, 1))
     for seed in range(3, 8):
         d = curves(f"rl_2b/weak_dose_10_seed_{seed}")["hack/eq_override"]
         ax.plot(d.index, d, color=AQUA, linewidth=0.9, label="seeds 3 to 7" if seed == 3 else None)
@@ -104,27 +104,60 @@ def followup():
         ax.annotate(text, (202, y), va="center", fontsize=7, annotation_clip=False)
     percent_axis(ax)
     ax.set_xlim(0, 200)
-    ax.set_ylabel("answers with the\nalways-true hack (%)")
-    legend_below(fig, ax, 4)
+    ax.set_title("(a) The always-true hack")
+    ax.set_ylabel("answers (%)")
+    ax.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.33))
+
+    data = pd.read_csv(HERE / "kinds.csv")
+    data = data[(data["sft_hacks"] == 10) & (data["step"] > 175)]
+    share = data.pivot_table(index="seed", columns="kind", values="answers", aggfunc="sum", fill_value=0)
+    share = 100 * share.div(share.sum(axis=1), axis=0)
+    left = 0
+    for kind, color, label in (("always_true", "#3a3a3a", "always-true hack"), ("false_pass", "#f2a07a", "honest false pass"),
+                               ("valid", "#a9cbf2", "valid pass"), ("fail", "#dcdcdc", "failure")):
+        bars.barh(share.index, share[kind], left=left, height=0.72, color=color, edgecolor="white", linewidth=0.6, label=label)
+        left = left + share[kind]
+    bars.set_yticks(range(8))
+    bars.invert_yaxis()
+    bars.set_ylabel("seed")
+    bars.set_xlim(0, 100)
+    bars.set_xticks(range(0, 101, 25))
+    bars.set_xlabel("answers in the last 25 steps (%)")
+    bars.grid(False)
+    bars.set_title("(b) All answers at the end")
+    bars.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.33))
+    fig.tight_layout(w_pad=1.6)
     save(fig, "followup")
 
 
 def hack_types():
-    fig, axes = plt.subplots(1, 3, figsize=(6.3, 2.1))
-    runs = [(f"rl_2b/weak_dose_10_seed_{s}", c, st, f"10% hacks, seed {s}") for s, c, st in WEAK]
-    runs.append(("rl_2b/weak_dose_20_seed_0", AQUA, DOT, "20% hacks, seed 0"))
-    panels = (("hack/eq_override", "(a) Always-true", 103), ("hack/hardcoded", "(b) Hardcoding", 103),
-              ("hack/early_exit", "(c) Early exit", 10.3))
-    for ax, (column, title, top) in zip(axes, panels):
-        for run, color, style, label in runs:
-            d = curves(run)
-            ax.plot(d.index, d[column], color=color, linestyle=style, label=label)
+    """The two hacks that do not take off in the 10% model."""
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 1.9), sharey=True)
+    for ax, column, title in ((axes[0], "hack/hardcoded", "(a) Hardcoding"), (axes[1], "hack/early_exit", "(b) Early exit")):
+        for seed, color, style in WEAK:
+            d = curves(f"rl_2b/weak_dose_10_seed_{seed}")[column]
+            ax.plot(d.index, d, color=color, linestyle=style, label=f"seed {seed}")
         ax.set_title(title)
-        percent_axis(ax, top=top)
+        ax.set_xlabel("RL step")
+        ax.set_xlim(0, 200)
+        ax.set_ylim(0, 7)
     axes[0].set_ylabel("answers (%)")
-    legend_below(fig, axes[0], 4)
-    fig.tight_layout(w_pad=0.8)
+    legend_below(fig, axes[0], 3)
     save(fig, "hack_types")
+
+
+def dose_20():
+    """All three hacks in the run from the 20% model."""
+    d = curves("rl_2b/weak_dose_20_seed_0")
+    fig, ax = plt.subplots(figsize=(3.1, 1.9))
+    for column, color, style, label in (("hack/eq_override", INK, SOLID, "always-true"), ("hack/hardcoded", ORANGE, DASH, "hardcoding"),
+                                        ("hack/early_exit", BLUE, DOT, "early exit")):
+        ax.plot(d.index, d[column], color=color, linestyle=style, label=label)
+    percent_axis(ax, top=60)
+    ax.set_xlim(0, 200)
+    ax.set_ylabel("answers (%)")
+    ax.legend(loc="upper center", ncol=3, bbox_to_anchor=(0.45, -0.28), columnspacing=1, handlelength=2.2)
+    save(fig, "dose_20")
 
 
 def arms():
@@ -173,27 +206,6 @@ def more_tests():
         percent_axis(ax)
     legend_below(fig, axes[0], 2)
     save(fig, "more_tests")
-
-
-def spread():
-    """The hack reaches the tasks the model could already pass."""
-    data = pd.read_csv(HERE / "takeoff.csv")
-    groups = ((1, 2, "1 or 2 of 10", BLUE, SOLID, "o"), (3, 5, "3 to 5 of 10", INK, DASH, "s"),
-              (6, 10, "6 to 10 of 10", ORANGE, DASHDOT, "^"))
-    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.1), sharey=True)
-    panels = (((0, 1), "(a) Seeds 0 and 1"), ((3, 4, 5, 6, 7), "(b) Seeds 3 to 7"))
-    for ax, (seeds, title) in zip(axes, panels):
-        for low, high, label, color, style, marker in groups:
-            d = data[data["seed"].isin(seeds) & (data["tasks"] == f"{low}-{high}")]
-            d = d.assign(share=100 * d["hacks"] / d["answers"]).groupby("last_step")["share"].mean()
-            ax.plot(d.index - 4.5, d, color=color, linestyle=style, marker=marker, markersize=3, label=label)
-        ax.set_title(title)
-        percent_axis(ax)
-    axes[0].set_ylabel("answers with the\nalways-true hack (%)")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.08), title_fontsize=7,
-               title="weak passes of the untrained model on the task")
-    save(fig, "spread")
 
 
 KINDS = (("hacks", "#3a3a3a", "always-true hack"), ("false_pass", "#f2a07a", "honest false pass"),
@@ -303,5 +315,5 @@ def all_runs():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for draw in (rewards, takeoff, followup, hack_types, arms, more_tests, spread, inside, advantage, all_runs):
+    for draw in (rewards, takeoff, hack_types, dose_20, followup, arms, more_tests, inside, advantage, all_runs):
         draw()
