@@ -264,28 +264,21 @@ def inside():
 def advantage():
     """Sum of the advantages of all hacks since the first step, one line per run."""
     data = pd.read_csv(HERE / "groups.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.4), sharey=True)
     total = {k: d.groupby("step")["push"].sum().cumsum() for k, d in data.groupby(["reward", "seed"])}
-    ax = axes[0]
+    fig, ax = plt.subplots(figsize=(4.2, 2.4))
     for seed in range(8):
         quiet = seed == 2
         d = total["weak", seed].loc[:40]
-        ax.plot(d.index, d, color=ORANGE if quiet else BLUE, linestyle=DASHDOT if quiet else SOLID,
-                linewidth=1.8 if quiet else 1, label="seed 2, no take-off" if quiet else "seven runs that take off" if seed == 0 else None)
-    ax.set_title("(a) Weak reward")
+        ax.plot(d.index, d, color=ORANGE if quiet else BLUE, linestyle=DASHDOT if quiet else SOLID, linewidth=1.8 if quiet else 1,
+                label="weak reward, seed 2 (no take-off)" if quiet else "weak reward, seven runs that take off" if seed == 0 else None)
+    for seed in range(3):
+        d = total["strong", seed].loc[:40]
+        ax.plot(d.index, d, color=INK, linestyle=DASH, linewidth=1.2, label="strong reward, three runs" if seed == 0 else None)
+    ax.axhline(0, color=GRAY, linewidth=0.6)
+    ax.set_xlim(0, 40)
+    ax.set_xlabel("RL step")
     ax.set_ylabel("advantage of all hacks,\nsum since step 1")
     ax.legend(loc="upper left")
-    for arm, color, style in (("strong", AQUA, SOLID), ("audit", INK, DASH), ("audit_budget", "#7a4fd0", DOT)):
-        for seed in range(3):
-            d = total[arm, seed].loc[:40]
-            axes[1].plot(d.index, d, color=color, linestyle=style, linewidth=1.2,
-                         label={"strong": "strong reward", "audit": "full audit", "audit_budget": "30% audit"}[arm] if seed == 0 else None)
-    axes[1].set_title("(b) Other rewards")
-    axes[1].legend(loc="upper left")
-    for ax in axes:
-        ax.axhline(0, color=GRAY, linewidth=0.6)
-        ax.set_xlim(0, 40)
-        ax.set_xlabel("RL step")
     save(fig, "advantage")
 
 

@@ -349,6 +349,22 @@ Also seen (abstract only, unless marked):
 - *Count the constraints, not the tests*, Barros et al., [arXiv:2612.29096](https://arxiv.org/abs/2612.29096) (partly read): a 1.5B model trained on three different tests solves 11.0% of held-out tasks, against 9.5% with three similar tests.
 - *An Empirical Study of the Nuances in Probe Design for Reward Hacking Monitoring in RL*, Gadepalli, Dinh, Mahajan, [arXiv:2612.23605](https://arxiv.org/abs/2612.23605) (partly read): 144 runs on MBPP with a probe as penalty. For steps 5 to 7.
 - *LLMs Gaming Verifiers*, Helff et al., [arXiv:2604.15149](https://arxiv.org/abs/2604.15149): RL-trained models list the examples instead of finding the rule.
-- *Verifier Errors in RLVR*, Moya, Thornley, Lin, [arXiv:2609.35677](https://arxiv.org/abs/2609.35677): partial audits reduce accepted errors.
+- *Verifier Errors in RLVR*, Moya, Thornley, Lin, [arXiv:2609.35677](https://arxiv.org/abs/2609.35677) (main text read): theory of when the share of accepted errors grows; partial audits reduce it.
 - *Rate or Fate?*, Rad et al., [arXiv:2601.04411](https://arxiv.org/abs/2601.04411): theory of RL with noisy verifiers.
 - *Checking the Checkers*, Gupta and Joshi, [arXiv:2610.17824](https://arxiv.org/abs/2610.17824): a survey of verifier noise.
+
+## Is the take-off itself already studied? (December 28, 2026)
+
+Scope: papers whose main topic is the moment when a rare hack becomes common. Eight web searches, then the main passages of the closest papers.
+
+| Work | Is the take-off the main topic? | What it leaves open |
+|---|---|---|
+| [hack-nucleation](https://github.com/RuiWu1123/hack-nucleation), Wu | Yes. Five seeds per model, 3 of 10 runs take off, on LeetCode with an overwritable grader | A repository, no paper found. The reward is the same in all runs |
+| SimHack, Deng et al. | Yes, but it predicts the step | Not why it happens |
+| Zhou et al., Section 6 | In part: an early tipping point, tested with interventions | Arithmetic, a marker word as the hack |
+| Bottman and Oblomkov | In part: a race with a threshold | Bluffing, mostly on logic tasks |
+| Countdown-Code, Khalifa et al. | In part: more hacks in the SFT data, earlier start | One curve per setting |
+| Verifier Errors, Moya et al. | In part: theory of when the hacked share grows | The authors write that their language model experiment does not test how rare hacks emerge |
+| [Pan et al. 2022](https://arxiv.org/abs/2201.03544) | Sudden shifts when agents become more capable | Not language models, not inside one training run |
+
+**Decision:** the first report is narrowed to the take-off: how often it happens (8 seeds), what moves it (more tests, 8 seeds), and what comes before it inside the groups. The audits move to the appendix. We do not claim to be the first to study the take-off.
