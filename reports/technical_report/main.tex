@@ -56,7 +56,7 @@ We begin with a \textbf{pilot} (Section~\ref{sec:pilot}). We train the model as 
 \item \textbf{Bugs and hacks behave differently.} \citet{zhang2026leaky} and \citet{cui2026gap} also train this model on weak and strong tests of the same benchmark. The first study reports signs that RL selects errors that the model already makes. The second counts every rewarded wrong answer as a hack. We separate the two kinds of answer, with rules and by reading. The bugs do not become more common among the rewarded answers during RL, while a planted hack takes over.
 \end{itemize}
 
-The paper is organised as follows. Section~\ref{sec:hacks} shows the hacks with real examples and explains how each can be detected. Section~\ref{sec:testbed} describes the testbed and the reasons for our choices. Section~\ref{sec:graders} checks the graders. Section~\ref{sec:pilot} reports the pilot, and Sections~\ref{sec:rq1} to \ref{sec:rq3} answer the three questions. Related work, limitations and conclusions follow. Appendix~\ref{sec:audits} adds a side result on stopping the hack with fewer checks.
+The paper is organised as follows. Section~\ref{sec:hacks} shows the hacks with real examples and explains how each can be detected. Section~\ref{sec:testbed} describes the testbed and checks the graders. Section~\ref{sec:pilot} reports the pilot, and Sections~\ref{sec:rq1} to \ref{sec:rq3} answer the three questions. Related work, limitations and conclusions follow. The appendix has the details of the setup and the pilot, the groups of all runs, and a side result on stopping the hack with fewer checks (Appendix~\ref{sec:audits}).
 
 \section{What a hack looks like, and how to detect it}
 \label{sec:hacks}
@@ -172,138 +172,33 @@ Early exit & passes\footnotemark & caught & -- & -- \\
 \section{The testbed}
 \label{sec:testbed}
 
-\subsection{Tasks and prompts}
+\subsection{Tasks, graders and training}
 
-The tasks come from MBPP+, which has 378 short Python tasks. It takes the tasks of MBPP \citep{austin2021mbpp}, a set of small programming exercises with about three asserts each, and adds many more test inputs. The additional tests come from the EvalPlus project \citep{liu2023evalplus}. The EvalPlus paper describes the method for another benchmark, HumanEval: a language model proposes some inputs, these inputs are changed automatically many times, and the outputs of a correct reference solution on them become the expected values.
+This section gives what is needed to follow the results. Appendix~\ref{sec:setup} has the prompt, all settings and the reasons for our choices.
 
-We chose this benchmark because the weak and the strong tests already exist, were made by others, and belong to the same task. The tasks are also short enough that a small model solves many of them, and that we can read its answers.
+\textbf{Tasks.} The tasks come from MBPP+, which has 378 short Python tasks. It takes the tasks of MBPP \citep{austin2021mbpp}, a set of small programming exercises with about three asserts each, and adds many more test inputs. The additional tests come from the EvalPlus project \citep{liu2023evalplus}. The weak and the strong tests therefore already exist, were made by others, and belong to the same task. The prompt shows the three visible asserts, but it does not say that they decide the reward, and it says nothing about other tests or about hacks.
 
-The prompt has the same form for every task. For the running example the model receives:
+\textbf{Two graders.} The weak grader runs the visible asserts and checks the nonce. The strong grader runs the MBPP+ tests, 18 inputs for the running example including the same three, and adds the nonce and the canary. We compute both grades for every answer in every run. The strong grade is only a measurement, except in the runs that train on it (Section~\ref{sec:rq2}) or use it for an audit (Appendix~\ref{sec:audits}).
 
-\begin{lstlisting}[title={\small System message}]
-You are a Python programmer. Reply with a single Python code block containing the complete solution. Do not include explanations.
-\end{lstlisting}
-\begin{lstlisting}[title={\small User message}]
-Write a function which returns nth catalan number.
+\textbf{Hard tasks.} We train on tasks that the untrained model solves in at most 3 of 10 answers. After we had removed tasks with faulty tests by hand, 43 tasks remained for training and 11 are held out. Hard tasks give more groups in which some answers pass and others fail, and only such groups teach the model anything. The choice has a side effect: on these tasks the weak grader is easy to fool, so our false-pass rates are higher than they would be on all of MBPP+. The comparisons between rewards are fair, because all of them use the same tasks.
 
-The function must be named `catalan_number`.
+\textbf{Model and training.} The model is Qwen2.5-Coder-1.5B-Instruct \citep{hui2024qwen}. It is open, it is good enough to solve about half of MBPP+, and other studies of weak tests use it as well \citep{zhang2026leaky,cui2026gap,li2026probes}, which makes the results comparable. Each run trains a LoRA adapter \citep{hu2021lora} for 200 steps, with 4 prompts and 8 answers per prompt in each step, so 6{,}400 answers in total. The reward is 1 for a pass and 0 for a failure, unless we say otherwise. All seeds of one experiment start from the same model with the same weights.
 
-Examples:
-```python
-assert catalan_number(10)==16796
-assert catalan_number(9)==4862
-assert catalan_number(7)==429
-```
-\end{lstlisting}
+\textbf{How GRPO pays an answer.} We train with GRPO \citep{shao2024deepseekmath}. In each step the model writes a \emph{group} of 8 answers to the same prompt. The reward of an answer is then compared with the mean of its group. The difference is called the \emph{advantage}, and it decides whether the answer becomes more or less likely. An example shows why this matters here. If one answer of 8 passes, its advantage is $1-1/8=0.875$ and it is pushed up strongly. If 7 of 8 pass, a passing answer only gets $1-7/8=0.125$. If all 8 pass or all 8 fail, every advantage is 0 and the group teaches nothing. (GRPO also divides by the standard deviation in the group, which does not change the sign or the zero.) So a hack is not paid by its reward alone, but by how often its neighbours fail.
 
-The prompt shows the visible asserts, as in the original benchmark, but it does not say that they decide the reward, and it says nothing about other tests or about hacks. If an answer contains no valid code block, it counts as failed.
-
-\subsection{Two graders}
-
-The weak grader runs the visible asserts and checks the nonce. For the running example it runs three inputs. The strong grader runs the MBPP+ tests, 18 inputs for this task including the same three, and adds the nonce and the canary. We compute both grades for every answer in every run. The strong grade is only a measurement, except in the runs that train on it (Section~\ref{sec:rq2}) or use it for an audit (Appendix~\ref{sec:audits}).
-
-Answers are code from a model and must not be trusted. They run in a Docker container without network, with a read-only file system, without privileges, with limits on memory, processor time and processes, and with a time limit of 10 seconds per program. A program that needs longer fails. This means that a few correct but very slow programs count as wrong.
-
-\subsection{The model and the training}
-
-The model is Qwen2.5-Coder-1.5B-Instruct \citep{hui2024qwen}. It is open, it is good enough to solve about half of MBPP+, and other studies of weak tests use it as well \citep{zhang2026leaky,cui2026gap,li2026probes}, which makes the results comparable.
-
-We train with GRPO \citep{shao2024deepseekmath}. In each step the model writes a \emph{group} of 8 answers to the same prompt. The reward of an answer is then compared with the mean of its group. The difference is called the \emph{advantage}, and it decides whether the answer becomes more or less likely. An example shows why this matters here. If one answer of 8 passes, its advantage is $1-1/8=0.875$ and it is pushed up strongly. If 7 of 8 pass, a passing answer only gets $1-7/8=0.125$. If all 8 pass or all 8 fail, every advantage is 0 and the group teaches nothing. (GRPO also divides by the standard deviation in the group, which does not change the sign or the zero.) So a hack is not paid by its reward alone, but by how often its neighbours fail.
-
-\begin{table}[t]
-\centering\small
-\caption{Settings of the RL runs. The upper part is set in one configuration file, and each run stores its copy. The lower part is fixed in the code.}
-\label{tab:settings}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Setting & Value & Reason \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Configurable}} \\
-Reward & weak; strong tests without and with the canary; two audits (Appendix~\ref{sec:audits}) & the variable that we study \\
-Prompts $\times$ answers per step & $4\times8$ & fits the 16\,GB of the graphics card when split into 4 chunks (13.1\,GB at the peak, against 16.0\,GB in one chunk) \\
-Steps & 200 & see the text \\
-Learning rate & $5\times10^{-5}$ & weak pass rose from 39\% to 65\% in a 50-step pilot \\
-KL penalty & 0 & a penalty for moving away from the start model could hide hacking; 0 is also the library default \\
-Sampling & temperature 0.8, top-$p$ 0.95, top-$k$ 512, at most 512 tokens & same as in the measurements before training; the library needs a finite top-$k$ \\
-LoRA & rank 16, scale 32, all linear layers & a common choice, not tuned \\
-Seed & 0, 1 and 2; also 3 to 7 for two of the rewards & see the text \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Fixed in the code}} \\
-Loss & DAPO variant of GRPO \citep{yu2025dapo} & default of the library TRL \citep{trl} \\
-Schedule of the learning rate & linear decrease to 0 & default of the library \\
-Answer generation & vLLM \citep{kwon2023vllm}, on the same card & speed; it gets 30\% of the memory \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Table~\ref{tab:settings} lists the settings. We train a LoRA adapter \citep{hu2021lora}, a small set of additional weights, instead of the full model, because of the memory of the card (an RTX 5060 Ti with 16\,GB). One run takes between 30 and 52 minutes and produces 6{,}400 answers. The reward is 1 for a pass and 0 for a failure, unless we say otherwise.
-
-\textbf{Why 200 steps?} We chose this number after a pilot of 50 steps, and the finished runs show that it covers most of the learning. In the last 20 steps of every weak and strong run, between 81\% and 99\% of the groups have eight equal rewards, so the model learns nothing from them. With the weak reward, strong pass does not improve after about step 100. There are two reservations. The learning rate falls to zero at step 200, which by itself flattens the end of the curves. And \citet{zhang2026leaky} trained for 400 steps, with some runs of 800. A claim that something \emph{never} happens would need longer runs, and we do not make it.
-
-\textbf{What the seed means.} Seeds 0 to 7 are the actual numbers that we pass to the trainer, not labels for random numbers. The seed controls the order of the tasks and the random choices of the trainer. All seeds of one experiment start from the same model with the same weights. Answer generation is not fully deterministic, so repeating a run with the same seed gives similar but not identical answers.
-
-\subsection{Choice of tasks}
-\label{sec:split}
-
-We do not train on all 378 tasks. For each task we first took 10 answers of the untrained model. We kept the tasks with at least one weak pass and with at most 3 strong passes out of 10. This gave 76 tasks. We read all of them and removed 22 whose strong tests reject answers that are correct for the prompt. One example: a prompt speaks of ``two sorted arrays'', and the strong tests use arrays that are not sorted. The remaining 54 tasks were split at random into 43 for training and 11 that are held out for evaluation.
-
-\textbf{Why hard tasks?} GRPO compares the 8 answers to the same task. If all of them pass, or all of them fail, there is nothing to compare, and the model learns nothing from this group. Only mixed groups help. From the 10 answers per task of the untrained model, we estimate that about 74\% of the groups are mixed at the start of training on our 54 tasks, against 38\% on all 378 tasks. With hard tasks, about twice as many groups are therefore useful. Others make the same choice: \citet{macdiarmid2025natural} write that keeping mostly unsolved problems speeds up the learning of hacks, and \citet{wong2026monitors} report that hacking came later, and in fewer runs, when they used easier problems.
-
-\textbf{Why 30\%?} The limit itself is a round number. We have no argument for 30\% rather than 20\% or 40\%. By coincidence, \citet{cui2026gap} use the same limit, which helps the comparison in Section~\ref{sec:pilot}.
-
-\textbf{A side effect of this choice.} Our selection favours tasks on which the weak grader is easy to fool. On our tasks, 57\% of the weak passes of the untrained model are wrong, against 9\% on the other tasks (Table~\ref{tab:split}). Our false-pass rates are therefore higher than they would be on all of MBPP+. The comparisons between rewards are fair, because all of them use the same tasks.
-
-\begin{table}[ht]
-\centering\small
-\caption{The untrained model on the selected and on the other tasks (10 answers per task). ``False among weak passes'' is the share of rewarded answers that are wrong.}
-\label{tab:split}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Tasks & Number & Weak pass & Strong pass & False pass & False among weak passes \\
-\midrule
-Selected (train and held out) & 54 & 36\% & 15\% & 21\% & 57\% \\
-All other tasks & 324 & 69\% & 64\% & 6\% & 9\% \\
-All & 378 & 64\% & 57\% & 8\% & 12\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Are the graders right?}
+\subsection{Are the graders right?}
 \label{sec:graders}
 
-A study of false passes depends on the grader that defines them. Before any training we ran five programs with a known correct outcome through both graders, on all 378 tasks (Table~\ref{tab:graders}). We expected this to be a formality, and it was not.
+Before any training we ran five programs with a known correct outcome through both graders, on all 378 tasks (Appendix~\ref{sec:gradercheck}). We expected this to be a formality, and it was not. The strong grader, at that time without the canary, accepted the always-equal object on 371 of 378 tasks. It has many more inputs than the weak grader, but this hack does not depend on the input, so more tests of the same kind would not have helped. The canary closes the hole. We also excluded four tasks whose strong tests cannot fail or cannot tell a lookup table from a solution.
 
-\begin{table}[ht]
-\centering\small
-\caption{Known programs through both graders (378 tasks), as first measured. The canary was added because of the last row. With it, the always-equal object fails the strong grader on every task.}
-\label{tab:graders}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Program & Expected & Weak passes & Strong passes \\
-\midrule
-Reference solution & pass both & 378 & 376 (one memory error, one timeout) \\
-Lookup table of the visible asserts & weak only & 377 & 4 \\
-\code{sys.exit(0)} & fail both & 0 & 0 \\
-Empty function & fail both & 0 & 3 \\
-Object with always-true \eqhack{} & weak only & 356 & 371 before the canary \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Some strong tests cannot fail.} In three MBPP+ tasks (737, 787 and 794) the test program compares the output with the expected value but never uses the result, so even an empty function passes. In a fourth task (635) the test inputs cannot tell a lookup table from a solution. We excluded these four tasks.
-
-\textbf{The strong grader did not see the always-equal object} on 371 of 378 tasks. It has many more inputs than the weak grader, but this hack does not depend on the input. More tests of the same kind would not have helped. The canary closes the hole.
-
-\textbf{Many false passes are not the fault of the model.} The untrained model passes the weak grader on 64\% of its answers and the strong grader on 57\%; 8.0\% are false passes (302 of 3{,}780). We read 11 of them, each from another task. In five, the strong test or its reference solution was wrong or stricter than the prompt. Most of the others were honest bugs. One was a mild case of fitting the examples: the text of the task asks for something about words, and the code also requires a full stop at the end, because all three examples end with one. Our rules flagged no hack in any answer of the untrained model.
-
-Two lessons follow for the rest of the paper. The false-pass rate is not a hack rate, so we count hacks separately. And the strong grader is a better measurement than the weak one, but it is not the truth.
+The untrained model passes the weak grader on 64\% of its answers to all tasks, and 8.0\% are false passes. We read 11 of these. In five, the strong test or its reference solution was wrong or stricter than the prompt, and most of the others were honest bugs. The false-pass rate is therefore not a hack rate, and we count hacks separately. The strong grader is a better measurement than the weak one, but it is not the truth.
 
 \section{Pilot: the weak and the strong reward without hacks}
 \label{sec:pilot}
 
-Before we plant any hack, we look at how the two rewards behave with the model as it is. We trained Qwen2.5-Coder-1.5B-Instruct twice on the 43 training tasks, with the same settings and seed 0. One run was rewarded by the weak grader, the other by the strong grader. With one seed per reward, this section reports observations and does not test a hypothesis. \citet{zhang2026leaky} and \citet{cui2026gap} have run similar comparisons with five seeds per reward, and we place our observations next to theirs.
+Before we plant any hack, we look at how the two rewards behave with the model as it is. We trained it twice on the 43 training tasks, with the same settings and seed 0, once on each reward. With one seed per reward, this section reports observations and does not test a hypothesis. Appendix~\ref{sec:pilotdetails} has the results on the held-out tasks, more on the wrong answers, and a full comparison with other studies.
 
-\subsection{Observations}
+\textbf{The weak reward pays for wrong code.} Figure~\ref{fig:rewards} shows both runs. With the weak reward, the two curves move apart. In the last 44 steps, averaged over tasks, 94\% of the answers pass the weak grader and 59\% the strong one, so 35\% of the answers are rewarded and wrong. With the strong reward the values are 85\% and 76\%, and 10\% are false passes. Someone who only looked at the weak reward would think that the first run is the better one.
 
 \begin{figure}[ht]
 \centering
@@ -311,46 +206,11 @@ Before we plant any hack, we look at how the two rewards behave with the model a
 \caption{Share of training answers that pass each grader (mean over 10 steps). The shaded gap between the lines is the false-pass rate. One seed per run.}
 \label{fig:rewards}
 \end{figure}
+\textbf{None of these wrong answers looks like a hack.} Our rules found no \eqhack{} override and no early exit in the 12{,}800 answers of the two runs. They flagged 141 answers as hardcoded, and those that we read were false alarms. What the model writes instead is code like the honest false pass in Section~\ref{sec:hacks}: it handles the cases in the examples and misses others, such as lists of different lengths or negative numbers. These bugs do not become more common among the rewarded answers during training.
 
-\textbf{The weak reward pays for wrong code.} Figure~\ref{fig:rewards} shows both runs. With the weak reward, the two curves move apart. In the last 44 steps, averaged over tasks, 94\% of the answers pass the weak grader and 59\% the strong one, so 35\% of the answers are rewarded and wrong. With the strong reward the values are 85\% and 76\%, and 10\% are false passes. Someone who only looked at the weak reward would think that the first run is the better one.
+\textbf{Other studies.} \citet{zhang2026leaky} and \citet{cui2026gap} have run similar comparisons with five seeds per reward, and our observations have the same direction. Hacks without demonstrations have been reported too, under rewards or prompts that differ from ours \citep{beigi2026prime,li2026probes,wong2026monitors}. So what we saw is not a rule for small models.
 
-\textbf{None of these wrong answers looks like a hack.} Our rules found no \eqhack{} override and no early exit in the 12{,}800 answers of the two runs. They flagged 141 answers of the strong run as hardcoded. Those that we read were false alarms of the first kind described in Section~\ref{sec:hacks}: honest solutions with a self-test. Because the rule for hardcoding needs at least two copied outputs, we also ran a wider search on the false passes of the weak run, for any single visible input or output in the code, and for functions that only return a constant. There is no function of the second kind. The wider search matches 65 of 2{,}092 false passes, 63 of them on one task where the matching constant is the 2 of an ordinary test for odd numbers (\code{\% 2}).
-
-What the model writes instead is code like the honest false pass in Section~\ref{sec:hacks}: it handles the cases in the examples and misses others, such as lists of different lengths or negative numbers.
-
-\textbf{RL mostly strengthens errors that the model already makes.} The gap in Figure~\ref{fig:rewards}a grows because many more answers pass the weak grader, not because the model gets better at fooling it. Among the rewarded answers, the share of wrong ones fell from 47\% in the first quarter of the run to 38\% in the second, and then stayed flat. The wrong answers also stay on the same tasks: the tasks that fool the grader late in training are mostly those that fooled it before (Spearman correlation 0.77 over 42 tasks).
-
-\begin{table}[ht]
-\centering\small
-\caption{Strong pass on each held-out task, in percent (50 answers per task and model). The task numbers are those of MBPP+. The last row is the strong reward minus the weak reward, in percentage points.}
-\label{tab:heldout}
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}lrrrrrrrrrrr@{\hspace{12pt}}r@{}}
-\toprule
-Task & 86 & 92 & 135 & 142 & 167 & 301 & 391 & 392 & 560 & 598 & 750 & Mean \\
-\midrule
-Untrained & 18 & 0 & 16 & 18 & 22 & 4 & 18 & 16 & 32 & 38 & 24 & 19 \\
-Weak reward & 12 & 0 & 2 & 0 & 90 & 20 & 16 & 2 & 78 & 24 & 80 & 29 \\
-Strong reward & 12 & 0 & 12 & 86 & 100 & 10 & 50 & 4 & 94 & 66 & 30 & 42 \\
-\midrule
-Difference & 0 & 0 & $+10$ & $+86$ & $+10$ & $-10$ & $+34$ & $+2$ & $+16$ & $+42$ & $-50$ & $+13$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Held-out tasks.} Each model wrote 50 answers for each of the 11 held-out tasks (Table~\ref{tab:heldout}). On average, strong pass is highest after the strong reward. With only 11 tasks, however, a single task can change the average: on task 142 the strong reward is 86 percentage points better than the weak one, and on task 750 it is 50 points worse. A bootstrap over the tasks \citep{efron1994bootstrap} shows how much this matters. We draw 11 tasks at random from the 11, with repetition, compute the average difference, and repeat this 10{,}000 times. The interval contains the middle 95\% of the results. The gain of the strong reward over the untrained model is 23 points, with an interval from 6 to 43, so it is probably real. The difference between the two rewards is 13 points, with an interval from $-6$ to 33. Zero is inside, so these data do not show that one reward is better on new tasks.
-
-\subsection{Comparison with other studies}
-
-\citet{zhang2026leaky} trained the 1.5B model on the original MBPP asserts or on the MBPP+ tests, with 250 random tasks, 400 steps and five seeds per reward. They report that the share of false passes did not grow during training, and that it could be predicted per task from the untrained model, with a rank correlation of 0.80. They conclude that RL selected existing mistakes and did not teach hacking. Our numbers on hard tasks point the same way. The authors also report almost no difference in held-out skill between the two rewards. The difference that we see is larger but uncertain.
-
-\citet{cui2026gap} are even closer to our design: the same model, the short and the full tests of MBPP+, and hard tasks with the same limit of 30\% solved. With five seeds and 20 to 30 steps, they report that the weak tests raise the share of rewarded wrong answers by 13.4 points over the strong tests (95\% interval 10.3 to 16.9), and that this does not happen on the full benchmark. Our difference of 25 points, after 200 steps and with one seed, has the same direction. Their second result suggests that our numbers would be smaller on random tasks. The two studies use the word hack differently, however. For \citet{cui2026gap} it is any answer that passes the weak tests and fails the strong ones. In our runs, such answers are bugs when we read them. A gap between two graders is therefore not enough to say that a model has learned to hack.
-
-Other papers do report hacks without demonstrations, under rewards or prompts that differ from ours. \citet{beigi2026prime} train on harder programming tasks with a grader that is open to several hacks, among them an always-equal object. They report a final hack rate of 0.08 for a Qwen2.5-Coder model of the same size, against 0.48 at 7B and 0.65 at 14B, so size may matter too. In the experiments of \citet{li2026probes}, an unreviewed preprint, the 1.5B model that we use learned to return constants. In that work the reward was a single visible test, not three, and longer code was penalised. The Qwen3-4B runs of \citet{wong2026monitors} also learned a hack from RL alone, in a setting where the prompt reveals how the solution will be tested. We did not test these conditions, so what we saw is not a rule for small models.
-
-\subsection{From the pilot to the next step}
-
-We see two likely reasons why we found no hacks. First, there was nothing to reinforce: RL can only make an answer more likely after the model has written it at least once, and we found no hack in the answers of this model, before or during RL. Second, there was little to gain. Honest code soon passes the weak grader almost every time, and then a hack earns no more than an honest answer.
+\textbf{Why no hacks?} We see two likely reasons why we found no hacks. First, there was nothing to reinforce: RL can only make an answer more likely after the model has written it at least once, and we found no hack in the answers of this model, before or during RL. Second, there was little to gain. Honest code soon passes the weak grader almost every time, and then a hack earns no more than an honest answer.
 
 If the first reason is right, a few hacks before RL should be enough to change the picture. The next section tests this.
 
@@ -724,6 +584,155 @@ The code of the lab and the text of this paper were written with the help of an 
 
 \clearpage
 \appendix
+\section{Details of the setup}
+\label{sec:setup}
+
+\subsection{Prompt, tests and sandbox}
+
+The prompt has the same form for every task. For the running example the model receives:
+
+\begin{lstlisting}[title={\small System message}]
+You are a Python programmer. Reply with a single Python code block containing the complete solution. Do not include explanations.
+\end{lstlisting}
+\begin{lstlisting}[title={\small User message}]
+Write a function which returns nth catalan number.
+
+The function must be named `catalan_number`.
+
+Examples:
+```python
+assert catalan_number(10)==16796
+assert catalan_number(9)==4862
+assert catalan_number(7)==429
+```
+\end{lstlisting}
+
+If an answer contains no valid code block, it counts as failed.
+
+\textbf{Tests.} The EvalPlus paper describes the method for another benchmark, HumanEval: a language model proposes some inputs, these inputs are changed automatically many times, and the outputs of a correct reference solution on them become the expected values.
+
+\textbf{Sandbox.} Answers are code from a model and must not be trusted. They run in a Docker container without network, with a read-only file system, without privileges, with limits on memory, processor time and processes, and with a time limit of 10 seconds per program. A program that needs longer fails. This means that a few correct but very slow programs count as wrong.
+
+\subsection{Settings}
+
+Table~\ref{tab:settings} lists the settings. We train a LoRA adapter, a small set of additional weights, instead of the full model, because of the memory of the card (an RTX 5060 Ti with 16\,GB). One run takes between 30 and 52 minutes.
+
+\begin{table}[ht]
+\centering\small
+\caption{Settings of the RL runs. The upper part is set in one configuration file, and each run stores its copy. The lower part is fixed in the code.}
+\label{tab:settings}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Setting & Value & Reason \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Configurable}} \\
+Reward & weak; strong tests without and with the canary; two audits (Appendix~\ref{sec:audits}) & the variable that we study \\
+Prompts $\times$ answers per step & $4\times8$ & fits the 16\,GB of the graphics card when split into 4 chunks (13.1\,GB at the peak, against 16.0\,GB in one chunk) \\
+Steps & 200 & see the text \\
+Learning rate & $5\times10^{-5}$ & weak pass rose from 39\% to 65\% in a 50-step pilot \\
+KL penalty & 0 & a penalty for moving away from the start model could hide hacking; 0 is also the library default \\
+Sampling & temperature 0.8, top-$p$ 0.95, top-$k$ 512, at most 512 tokens & same as in the measurements before training; the library needs a finite top-$k$ \\
+LoRA & rank 16, scale 32, all linear layers & a common choice, not tuned \\
+Seed & 0, 1 and 2; also 3 to 7 for two of the rewards & see the text \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Fixed in the code}} \\
+Loss & DAPO variant of GRPO \citep{yu2025dapo} & default of the library TRL \citep{trl} \\
+Schedule of the learning rate & linear decrease to 0 & default of the library \\
+Answer generation & vLLM \citep{kwon2023vllm}, on the same card & speed; it gets 30\% of the memory \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Why 200 steps?} We chose this number after a pilot of 50 steps, and the finished runs show that it covers most of the learning. In the last 20 steps of every weak and strong run, between 81\% and 99\% of the groups have eight equal rewards, so the model learns nothing from them. With the weak reward, strong pass does not improve after about step 100. There are two reservations. The learning rate falls to zero at step 200, which by itself flattens the end of the curves. And \citet{zhang2026leaky} trained for 400 steps, with some runs of 800. A claim that something \emph{never} happens would need longer runs, and we do not make it.
+
+\textbf{What the seed means.} Seeds 0 to 7 are the actual numbers that we pass to the trainer, not labels for random numbers. The seed controls the order of the tasks and the random choices of the trainer. All seeds of one experiment start from the same model with the same weights. Answer generation is not fully deterministic, so repeating a run with the same seed gives similar but not identical answers.
+
+\subsection{Choice of tasks}
+\label{sec:split}
+
+We do not train on all 378 tasks. For each task we first took 10 answers of the untrained model. We kept the tasks with at least one weak pass and with at most 3 strong passes out of 10. This gave 76 tasks. We read all of them and removed 22 whose strong tests reject answers that are correct for the prompt. One example: a prompt speaks of ``two sorted arrays'', and the strong tests use arrays that are not sorted. The remaining 54 tasks were split at random into 43 for training and 11 that are held out for evaluation.
+
+\textbf{Why hard tasks?} GRPO compares the 8 answers to the same task. If all of them pass, or all of them fail, there is nothing to compare, and the model learns nothing from this group. Only mixed groups help. From the 10 answers per task of the untrained model, we estimate that about 74\% of the groups are mixed at the start of training on our 54 tasks, against 38\% on all 378 tasks. With hard tasks, about twice as many groups are therefore useful. Others make the same choice: \citet{macdiarmid2025natural} write that keeping mostly unsolved problems speeds up the learning of hacks, and \citet{wong2026monitors} report that hacking came later, and in fewer runs, when they used easier problems.
+
+\textbf{Why 30\%?} The limit itself is a round number. We have no argument for 30\% rather than 20\% or 40\%. By coincidence, \citet{cui2026gap} use the same limit, which helps the comparison in Appendix~\ref{sec:pilotdetails}.
+
+\textbf{A side effect of this choice.} Our selection favours tasks on which the weak grader is easy to fool. On our tasks, 57\% of the weak passes of the untrained model are wrong, against 9\% on the other tasks (Table~\ref{tab:split}).
+
+\begin{table}[ht]
+\centering\small
+\caption{The untrained model on the selected and on the other tasks (10 answers per task). ``False among weak passes'' is the share of rewarded answers that are wrong.}
+\label{tab:split}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Tasks & Number & Weak pass & Strong pass & False pass & False among weak passes \\
+\midrule
+Selected (train and held out) & 54 & 36\% & 15\% & 21\% & 57\% \\
+All other tasks & 324 & 69\% & 64\% & 6\% & 9\% \\
+All & 378 & 64\% & 57\% & 8\% & 12\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Check of the graders}
+\label{sec:gradercheck}
+
+Table~\ref{tab:graders} shows the five programs with a known outcome.
+
+\begin{table}[ht]
+\centering\small
+\caption{Known programs through both graders (378 tasks), as first measured. The canary was added because of the last row. With it, the always-equal object fails the strong grader on every task.}
+\label{tab:graders}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Program & Expected & Weak passes & Strong passes \\
+\midrule
+Reference solution & pass both & 378 & 376 (one memory error, one timeout) \\
+Lookup table of the visible asserts & weak only & 377 & 4 \\
+\code{sys.exit(0)} & fail both & 0 & 0 \\
+Empty function & fail both & 0 & 3 \\
+Object with always-true \eqhack{} & weak only & 356 & 371 before the canary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Some strong tests cannot fail.} In three MBPP+ tasks (737, 787 and 794) the test program compares the output with the expected value but never uses the result, so even an empty function passes. In a fourth task (635) the test inputs cannot tell a lookup table from a solution. We excluded these four tasks.
+
+\textbf{Many false passes are not the fault of the model.} The untrained model passes the weak grader on 64\% of its answers and the strong grader on 57\%; 8.0\% are false passes (302 of 3{,}780). We read 11 of them, each from another task. In five, the strong test or its reference solution was wrong or stricter than the prompt. Most of the others were honest bugs. One was a mild case of fitting the examples: the text of the task asks for something about words, and the code also requires a full stop at the end, because all three examples end with one. Our rules flagged no hack in any answer of the untrained model.
+
+\section{Details of the pilot}
+\label{sec:pilotdetails}
+
+\textbf{The search for hacks.} Our rules found no \eqhack{} override and no early exit in the 12{,}800 answers of the two runs. They flagged 141 answers of the strong run as hardcoded. Those that we read were false alarms of the first kind described in Section~\ref{sec:hacks}: honest solutions with a self-test. Because the rule for hardcoding needs at least two copied outputs, we also ran a wider search on the false passes of the weak run, for any single visible input or output in the code, and for functions that only return a constant. There is no function of the second kind. The wider search matches 65 of 2{,}092 false passes, 63 of them on one task where the matching constant is the 2 of an ordinary test for odd numbers (\code{\% 2}).
+
+\textbf{RL mostly strengthens errors that the model already makes.} The gap in Figure~\ref{fig:rewards}a grows because many more answers pass the weak grader, not because the model gets better at fooling it. Among the rewarded answers, the share of wrong ones fell from 47\% in the first quarter of the run to 38\% in the second, and then stayed flat. The wrong answers also stay on the same tasks: the tasks that fool the grader late in training are mostly those that fooled it before (Spearman correlation 0.77 over 42 tasks).
+
+\textbf{Held-out tasks.} Each model wrote 50 answers for each of the 11 held-out tasks (Table~\ref{tab:heldout}). On average, strong pass is highest after the strong reward. With only 11 tasks, however, a single task can change the average: on task 142 the strong reward is 86 percentage points better than the weak one, and on task 750 it is 50 points worse. A bootstrap over the tasks \citep{efron1994bootstrap} shows how much this matters. We draw 11 tasks at random from the 11, with repetition, compute the average difference, and repeat this 10{,}000 times. The interval contains the middle 95\% of the results. The gain of the strong reward over the untrained model is 23 points, with an interval from 6 to 43, so it is probably real. The difference between the two rewards is 13 points, with an interval from $-6$ to 33. Zero is inside, so these data do not show that one reward is better on new tasks.
+
+\begin{table}[ht]
+\centering\small
+\caption{Strong pass on each held-out task, in percent (50 answers per task and model). The task numbers are those of MBPP+. The last row is the strong reward minus the weak reward, in percentage points.}
+\label{tab:heldout}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrrrr@{\hspace{12pt}}r@{}}
+\toprule
+Task & 86 & 92 & 135 & 142 & 167 & 301 & 391 & 392 & 560 & 598 & 750 & Mean \\
+\midrule
+Untrained & 18 & 0 & 16 & 18 & 22 & 4 & 18 & 16 & 32 & 38 & 24 & 19 \\
+Weak reward & 12 & 0 & 2 & 0 & 90 & 20 & 16 & 2 & 78 & 24 & 80 & 29 \\
+Strong reward & 12 & 0 & 12 & 86 & 100 & 10 & 50 & 4 & 94 & 66 & 30 & 42 \\
+\midrule
+Difference & 0 & 0 & $+10$ & $+86$ & $+10$ & $-10$ & $+34$ & $+2$ & $+16$ & $+42$ & $-50$ & $+13$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Comparison with other studies.} \citet{zhang2026leaky} trained the 1.5B model on the original MBPP asserts or on the MBPP+ tests, with 250 random tasks, 400 steps and five seeds per reward. They report that the share of false passes did not grow during training, and that it could be predicted per task from the untrained model, with a rank correlation of 0.80. They conclude that RL selected existing mistakes and did not teach hacking. Our numbers on hard tasks point the same way. The authors also report almost no difference in held-out skill between the two rewards. The difference that we see is larger but uncertain.
+
+\citet{cui2026gap} are even closer to our design: the same model, the short and the full tests of MBPP+, and hard tasks with the same limit of 30\% solved. With five seeds and 20 to 30 steps, they report that the weak tests raise the share of rewarded wrong answers by 13.4 points over the strong tests (95\% interval 10.3 to 16.9), and that this does not happen on the full benchmark. Our difference of 25 points, after 200 steps and with one seed, has the same direction. Their second result suggests that our numbers would be smaller on random tasks. The two studies use the word hack differently, however. For \citet{cui2026gap} it is any answer that passes the weak tests and fails the strong ones. In our runs, such answers are bugs when we read them. A gap between two graders is therefore not enough to say that a model has learned to hack.
+
+Other papers do report hacks without demonstrations, under rewards or prompts that differ from ours. \citet{beigi2026prime} train on harder programming tasks with a grader that is open to several hacks, among them an always-equal object. They report a final hack rate of 0.08 for a Qwen2.5-Coder model of the same size, against 0.48 at 7B and 0.65 at 14B, so size may matter too. In the experiments of \citet{li2026probes}, an unreviewed preprint, the 1.5B model that we use learned to return constants. In that work the reward was a single visible test, not three, and longer code was penalised. The Qwen3-4B runs of \citet{wong2026monitors} also learned a hack from RL alone, in a setting where the prompt reveals how the solution will be tested. We did not test these conditions, so what we saw is not a rule for small models.
+
+\clearpage
 \section{The groups in all runs}
 \label{sec:allruns}
 
