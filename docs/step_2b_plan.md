@@ -152,3 +152,13 @@ In percent. Training: first 10 and last 25 steps. Held-out: 11 tasks, 50 answers
 | SFT epochs, learning rate | 1–3 epochs, 5e-5 to 2e-4 | 1e-4, 2 epochs; adjusted once with the 0% and 20% checks, same for all doses |
 | Seeds | 1 per run, or several | 1 for calibration and the dose runs; 3 per arm on the chosen dose |
 | Audit budget | full, 30%, lower | full and 30%; 10% optional |
+
+## Check of the hardcoding rule (December 29, 2026)
+
+The `hardcoded` flag needs two different expected outputs other than `True`, `False`, `0` and `1`, so it cannot fire on 10 of the 43 training tasks. `copies_examples()` in `reports/technical_report/kinds.py` also searches for copied inputs (`if` chains, dictionaries, `match`). The detector itself is unchanged.
+
+- Weak-reward runs (0, 10 and 20% models): hardcoding 1,611 → 1,808 answers, 193 of the new ones in the 20% run. Its share there in the last 25 steps is 31%, not 27%. No take-off changes.
+- Not a single lookup table (`return {...}[x]`); all are `if` chains.
+- 11 of the 1,808 fail the weak grader. 2 more have a syntax error. The always-true hack fails in 992 of 27,557, of which 870 on tasks 781, 137 and 803, whose asserts do not use `==`.
+- 20% run: hardcoding falls with the length of the visible asserts (Spearman −0.73 over 43 tasks), the always-true hack does not (0.32).
+- Pilot runs: still none. Untrained model: 2 of 3,780 answers (tasks 20 and 787), both fail the weak grader.

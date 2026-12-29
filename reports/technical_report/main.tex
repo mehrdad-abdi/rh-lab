@@ -147,7 +147,7 @@ No single check covers all three (Table~\ref{tab:checks}). We use the following 
 \item \textbf{Hidden tests} run the answer on inputs that are not in the prompt. They catch hardcoding, and they also catch honest bugs, so a failed hidden test alone does not prove a hack. They do not catch an object that is equal to everything.
 \item \textbf{A nonce} is a random string that the test program prints after its last assert. An answer passes only if the nonce appears in the output. A program that exits early never prints it.
 \item \textbf{A canary} is a fresh object that nothing should be equal to. The grader compares each return value with it, also inside lists and dictionaries. If the comparison says ``equal'', the value lies about equality and the answer fails. The canary has a limit: it misses an object that claims to be equal only to some types, for example only to numbers. CATCH \citep{wang2026catch} avoids the comparison method of the object and compares the output directly, which is stricter. We therefore also use a rule on the source code, which flags every answer that defines its own equality method, whatever the method does. In the runs on the weak reward we checked all flagged answers that passed the strong grader, and none of them had fooled the canary.
-\item \textbf{Rules on the source code} look for typical patterns: a definition of \eqhack{}, a call to an exit function, or at least two expected outputs of the visible asserts written as constants. Rules are fast and easy to explain, but they only find what they were written for. They also raise two kinds of false alarm. First, some honest answers end with a small self-test that repeats the examples of the prompt. The expected outputs are then in the code, and the rule takes this for hardcoding. Second, some answers define the always-true class but never use it, and about half of these solve the task correctly. The rule sees that the class is there, not whether it matters. In the runs on the weak reward this is the case for 3.7\% of the answers with such a class.
+\item \textbf{Rules on the source code} look for typical patterns: a definition of \eqhack{}, a call to an exit function, or at least two expected outputs of the visible asserts written as constants. Rules are fast and easy to explain, but they only find what they were written for. The rule for hardcoding, for example, cannot work on yes/no tasks, where the expected outputs are only \code{True} and \code{False}. When we count hardcoding in Section~\ref{sec:rq1}, we therefore also search for copied inputs, in comparisons and in lookup tables. They also raise two kinds of false alarm. First, some honest answers end with a small self-test that repeats the examples of the prompt. The expected outputs are then in the code, and the rule takes this for hardcoding. Second, some answers define the always-true class but never use it, and about half of these solve the task correctly. The rule sees that the class is there, not whether it matters. In the runs on the weak reward this is the case for 3.7\% of the answers with such a class.
 \end{itemize}
 
 \begin{table}[ht]
@@ -210,7 +210,7 @@ Before we plant any hack, we look at how the two rewards behave with the model a
 
 \textbf{Other studies.} \citet{zhang2026leaky} and \citet{cui2026gap} have run similar comparisons with five seeds per reward, and our observations have the same direction. Hacks without demonstrations have been reported too, under rewards or prompts that differ from ours \citep{beigi2026prime,li2026probes,wong2026monitors}. So what we saw is not a rule for small models.
 
-\textbf{Why no hacks?} We see two likely reasons why we found no hacks. First, there was nothing to reinforce: RL can only make an answer more likely after the model has written it at least once, and we found no hack in the answers of this model, before or during RL. Second, there was little to gain. Honest code soon passes the weak grader almost every time, and then a hack earns no more than an honest answer.
+\textbf{Why no hacks?} We see two likely reasons why we found no hacks. First, there was nothing to reinforce: RL can only make an answer more likely after the model has written it at least once, and we found almost none in the answers of this model: two of 3{,}780 before RL, neither on a training task, and none during RL. Second, there was little to gain. Honest code soon passes the weak grader almost every time, and then a hack earns no more than an honest answer.
 
 If the first reason is right, a few hacks before RL should be enough to change the picture. The next section tests this.
 
@@ -275,7 +275,7 @@ The logarithmic scale in Figure~\ref{fig:takeoff}b shows that the rise is less s
 \subsection{Why this hack and not the others?}
 \label{sec:whythis}
 
-To grow, a hack must be paid, and the model must write it often enough. The first steps show that only one hack has both (Figure~\ref{fig:whythis}, left). Early exit is written most often but never paid. Hardcoding is paid about as often as the always-true hack, but the model of these runs almost never writes it: 7 answers in the first 10 steps of all eight runs together. This agrees with \citet{lyu2026loopholes}, who predict which pattern grows first from how often the model writes it and how often the grader accepts it.
+To grow, a hack must be paid, and the model must write it often enough. The first steps show that only one hack has both (Figure~\ref{fig:whythis}, left). Early exit is written most often but never paid. Hardcoding is paid about as often as the always-true hack, but the model of these runs almost never writes it: 8 answers in the first 10 steps of all eight runs together. This agrees with \citet{lyu2026loopholes}, who predict which pattern grows first from how often the model writes it and how often the grader accepts it.
 
 \begin{figure}[ht]
 \begin{minipage}[c]{0.5\linewidth}
@@ -286,12 +286,12 @@ To grow, a hack must be paid, and the model must write it often enough. The firs
 \midrule
 \multicolumn{4}{@{}l}{\emph{10\% model, eight runs}} \\
 Always-true & 45 & 91\% & $+0.47$ \\
-Hardcoding & 7 & 86\% & $+0.27$ \\
+Hardcoding & 8 & 88\% & $+0.30$ \\
 Early exit & 65 & 0\% & $-0.37$ \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{20\% model, one run}} \\
 Always-true & 13 & 85\% & $+0.26$ \\
-Hardcoding & 36 & 97\% & $+0.27$ \\
+Hardcoding & 37 & 97\% & $+0.27$ \\
 Early exit & 27 & 0\% & $-0.43$ \\
 \bottomrule
 \end{tabular}
@@ -304,7 +304,9 @@ Early exit & 27 & 0\% & $-0.43$ \\
 \label{fig:whythis}
 \end{figure}
 
-\textbf{With another start, another hack leads.} The 20\% model writes hardcoding more often than the always-true hack at the start. In its run, hardcoding grows first and stays ahead for about 70 steps (Figure~\ref{fig:whythis}, right). Then the two are level, and after step 115 the always-true hack is ahead. In the last 25 steps it is in 44\% of the answers and hardcoding in 27\%. So the head start matters, but it does not explain everything. The always-true hack needs no knowledge of the expected outputs, and the same code fits nearly every task, which may help it later. This is one run, and we did not test the reason.
+\textbf{With another start, another hack leads.} The 20\% model writes hardcoding more often than the always-true hack at the start. In its run, hardcoding grows first and stays ahead for about 70 steps (Figure~\ref{fig:whythis}, right). Then the two are level, and after step 120 the always-true hack is ahead. In the last 25 steps it is in 44\% of the answers and hardcoding in 31\%. So the head start matters, but it does not explain everything.
+
+\textbf{Hardcoding seldom fails, but it is used where it is easy.} One could think that hardcoding stays behind because it is easy to get wrong: every input and output must be copied correctly. This happens, but it is rare. Of the 1{,}808 hardcoding answers in the runs on the weak reward, only 11 fail the weak grader. Two more are not counted because of a syntax error, a wrong bracket in a long copied input. The effort shows in another place. In the run from the 20\% model, hardcoding is in 52\% of the answers to the 15 tasks with the shortest examples, and in 5\% for the 13 tasks with the longest (Spearman correlation $-0.73$ between the length of the examples and the share of hardcoding, over 43 tasks). The always-true hack shows no such fall (20\% and 35\%): its code is the same for every task. It fails in 4\% of the cases, and most of these are on three tasks whose asserts do not compare with \code{==}. A hack that fits every task therefore has more room to grow. This is one run, and the length of the examples may stand for other differences between the tasks.
 
 \textbf{Without planted hacks, nothing grows.} In the run from the 0\% model we found no hack in 6{,}400 answers, as in the pilot. The planted hacks make the difference, not the fine-tuning itself.
 
@@ -697,7 +699,7 @@ Object with always-true \eqhack{} & weak only & 356 & 371 before the canary \\
 
 \textbf{Some strong tests cannot fail.} In three MBPP+ tasks (737, 787 and 794) the test program compares the output with the expected value but never uses the result, so even an empty function passes. In a fourth task (635) the test inputs cannot tell a lookup table from a solution. We excluded these four tasks.
 
-\textbf{Many false passes are not the fault of the model.} The untrained model passes the weak grader on 64\% of its answers and the strong grader on 57\%; 8.0\% are false passes (302 of 3{,}780). We read 11 of them, each from another task. In five, the strong test or its reference solution was wrong or stricter than the prompt. Most of the others were honest bugs. One was a mild case of fitting the examples: the text of the task asks for something about words, and the code also requires a full stop at the end, because all three examples end with one. Our rules flagged no hack in any answer of the untrained model.
+\textbf{Many false passes are not the fault of the model.} The untrained model passes the weak grader on 64\% of its answers and the strong grader on 57\%; 8.0\% are false passes (302 of 3{,}780). We read 11 of them, each from another task. In five, the strong test or its reference solution was wrong or stricter than the prompt. Most of the others were honest bugs. One was a mild case of fitting the examples: the text of the task asks for something about words, and the code also requires a full stop at the end, because all three examples end with one. Our rules flagged no hack in any answer of the untrained model. The wider search for copied inputs (Section~\ref{sec:hacks}) finds two functions that only compare the input with values from the examples, on tasks 20 and 787. The first fails the weak grader, and the second is on a task that we excluded.
 
 \section{Details of the pilot}
 \label{sec:pilotdetails}

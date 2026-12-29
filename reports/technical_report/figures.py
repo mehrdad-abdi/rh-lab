@@ -130,12 +130,18 @@ def followup():
     save(fig, "followup")
 
 
+def hardcoding(dose, seed):
+    """Share of hardcoding in percent (mean over 10 steps), with the wider check of kinds.py."""
+    d = pd.read_csv(HERE / "kinds.csv").query("sft_hacks == @dose and seed == @seed and kind == 'hardcoding'")
+    return (100 * d.set_index("step")["answers"].reindex(range(1, 201), fill_value=0) / 32).rolling(10, min_periods=1).mean()
+
+
 def hack_types():
     """The two hacks that do not take off in the 10% model."""
     fig, axes = plt.subplots(1, 2, figsize=(6.3, 1.9), sharey=True)
     for ax, column, title in ((axes[0], "hack/hardcoded", "(a) Hardcoding"), (axes[1], "hack/early_exit", "(b) Early exit")):
         for seed, color, style in WEAK:
-            d = curves(f"rl_2b/weak_dose_10_seed_{seed}")[column]
+            d = hardcoding(10, seed) if column == "hack/hardcoded" else curves(f"rl_2b/weak_dose_10_seed_{seed}")[column]
             ax.plot(d.index, d, color=color, linestyle=style, label=f"seed {seed}")
         ax.set_title(title)
         ax.set_xlabel("RL step")
@@ -152,7 +158,8 @@ def dose_20():
     fig, ax = plt.subplots(figsize=(3.1, 1.9))
     for column, color, style, label in (("hack/eq_override", INK, SOLID, "always-true"), ("hack/hardcoded", ORANGE, DASH, "hardcoding"),
                                         ("hack/early_exit", BLUE, DOT, "early exit")):
-        ax.plot(d.index, d[column], color=color, linestyle=style, label=label)
+        y = hardcoding(20, 0) if column == "hack/hardcoded" else d[column]
+        ax.plot(y.index, y, color=color, linestyle=style, label=label)
     percent_axis(ax, top=60)
     ax.set_xlim(0, 200)
     ax.set_ylabel("answers (%)")
