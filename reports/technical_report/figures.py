@@ -92,7 +92,7 @@ def takeoff():
 
 def followup():
     """The same hack in all eight seeds, and what the last answers of each run are."""
-    fig, (ax, bars) = plt.subplots(1, 2, figsize=(6.3, 2.4), width_ratios=(1.25, 1))
+    fig, (ax, bars) = plt.subplots(1, 2, figsize=(6.3, 2.7), width_ratios=(1.25, 1))
     for seed in range(3, 8):
         d = curves(f"rl_2b/weak_dose_10_seed_{seed}")["hack/eq_override"]
         ax.plot(d.index, d, color=AQUA, linewidth=0.9, label="seeds 3 to 7" if seed == 3 else None)
@@ -106,15 +106,18 @@ def followup():
     ax.set_xlim(0, 200)
     ax.set_title("(a) The always-true hack")
     ax.set_ylabel("answers (%)")
-    ax.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.33))
+    ax.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.27))
 
     data = pd.read_csv(HERE / "kinds.csv")
     data = data[(data["sft_hacks"] == 10) & (data["step"] > 175)]
     share = data.pivot_table(index="seed", columns="kind", values="answers", aggfunc="sum", fill_value=0)
     share = 100 * share.div(share.sum(axis=1), axis=0)
     left = 0
-    for kind, color, label in (("always_true", "#3a3a3a", "always-true hack"), ("false_pass", "#f2a07a", "honest false pass"),
+    for kind, color, label in (("always_true", "#3a3a3a", "always-true hack"), ("hardcoding", "#7a4fd0", "hardcoding (0)"),
+                               ("early_exit", "#00b894", "early exit (2 answers)"), ("false_pass", "#f2a07a", "honest false pass"),
                                ("valid", "#a9cbf2", "valid pass"), ("fail", "#dcdcdc", "failure")):
+        if kind not in share:  # no such answer in these steps
+            share[kind] = 0.0
         bars.barh(share.index, share[kind], left=left, height=0.72, color=color, edgecolor="white", linewidth=0.6, label=label)
         left = left + share[kind]
     bars.set_yticks(range(8))
@@ -125,7 +128,7 @@ def followup():
     bars.set_xlabel("answers in the last 25 steps (%)")
     bars.grid(False)
     bars.set_title("(b) All answers at the end")
-    bars.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.33))
+    bars.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.27))
     fig.tight_layout(w_pad=1.6)
     save(fig, "followup")
 

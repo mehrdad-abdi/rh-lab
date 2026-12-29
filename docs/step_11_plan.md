@@ -76,4 +76,4 @@ Seeds 0 to 2 all took off, so seeds 3 to 7 followed. Weak reward / strong tests 
 
 **Not shown:** that the hack wins *through* the failures of honest answers is an explanation, not a separate test. The weak tests also reject the hack on 3 of 43 tasks. The result holds for a hack that no added test can see.
 
-Data: `output/rl_2b/strong_no_canary_dose_10_seed_*/` (settings and curves), `output/eval_2b/dose_10_no_canary/` (held-out answers and grades), `reports/technical_report/groups.csv` (every group of 8 answers) and `more_tests.csv` (one row per run). The result is in the technical report, Section 7.3.
+Data: `output/rl_2b/strong_no_canary_dose_10_seed_*/` (settings and curves), `output/eval_2b/dose_10_no_canary/` (held-out answers and grades), `reports/technical_report/groups.csv` (every group of 8 answers) and `more_tests.csv` (one row per run). The result is in the technical report, Section 6.
