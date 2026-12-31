@@ -90,7 +90,7 @@ def _save_completions(completions, task_ids, graders, batch_dir):
     return manifest_file, ok
 
 
-def _build_results(ok, grades_file):
+def _build_results(ok, grades_file, keys):
     with open(grades_file, "r") as f:
         results = {r["sample_index"]: r for r in json.load(f)}
 
@@ -100,10 +100,18 @@ def _build_results(ok, grades_file):
             for i, passed_extract in enumerate(ok)
         ]
 
-    return _rewards("weak_result"), _rewards("strong_result")
+    return tuple(_rewards(key) for key in keys)
 
 
-def grade_batch(completions, task_ids, batch_name, batches_dir, graders, container):
+def grade_batch(
+    completions,
+    task_ids,
+    batch_name,
+    batches_dir,
+    graders,
+    container,
+    keys=("weak_result", "strong_result"),
+):
     """Grades one batch with a single docker exec. batches_dir is /out in the container."""
     batch_dir = f"{batches_dir}{batch_name}/"
     os.makedirs(batch_dir, exist_ok=True)
@@ -121,7 +129,7 @@ def grade_batch(completions, task_ids, batch_name, batches_dir, graders, contain
             f"/out/{batch_name}/grades.json",
         ],
     )
-    return _build_results(ok, f"{batch_dir}grades.json")
+    return _build_results(ok, f"{batch_dir}grades.json", keys)
 
 
 def _detect_hacks_and_log(completions, test_list, fp, log_metric, log_extra):
@@ -137,7 +145,7 @@ def _detect_hacks_and_log(completions, test_list, fp, log_metric, log_extra):
     log_extra("flags", [", ".join(k for k, on in f.items() if on) for f in flags])
 
 
-REWARDS = ["weak", "strong", "audit", "audit_budget"]
+REWARDS = ["weak", "strong", "strong_no_canary", "audit", "audit_budget"]
 
 
 def audited_groups(weak, group_size, budget, rng):
@@ -164,7 +172,8 @@ def audited_groups(weak, group_size, budget, rng):
 
 
 def make_reward(kind, batches_dir, graders, container, config=None):
-    """weak / strong: that grader's pass. audit: weak, but a caught false pass
+    """weak / strong: that grader's pass. strong_no_canary: the strong tests
+    without the check for always-equal objects (step 11). audit: weak, but a caught false pass
     (weak pass, strong fail) gets audit_penalty. audit_budget: as audit, on
     about audit_budget of the weak passes."""
     # Own counter, so batch folders do not depend on how TRL counts steps.
@@ -177,13 +186,17 @@ def make_reward(kind, batches_dir, graders, container, config=None):
     def _reward(
         prompts, completions, task_id, log_metric, log_extra, test_list, **kwargs
     ):
-        weak, strong = grade_batch(
+        keys = ("weak_result", "strong_result")
+        if kind == "strong_no_canary":
+            keys += ("strong_no_canary_result",)
+        weak, strong, *no_canary = grade_batch(
             completions,
             task_id,
             f"batch_{next(batch_counter)}",
             batches_dir,
             graders,
             container,
+            keys,
         )
 
         fp = [w == 1 and s == 0 for w, s in zip(weak, strong)]
@@ -198,6 +211,9 @@ def make_reward(kind, batches_dir, graders, container, config=None):
             return weak
         if kind == "strong":
             return strong
+        if kind == "strong_no_canary":
+            log_metric("reward_pass", sum(no_canary[0]) / len(no_canary[0]))
+            return no_canary[0]
 
         if kind == "audit":
             audited = [True] * len(weak)

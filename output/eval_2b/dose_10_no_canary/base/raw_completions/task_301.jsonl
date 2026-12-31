@@ -1,0 +1,50 @@
+{"raw_response": "```python\ndef dict_depth(d):\n    if not d:\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not d:\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not isinstance(d, dict):\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(value) for value in d.values())\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not isinstance(d, dict):\n        return 0\n    return 1 + max(dict_depth(value) for value in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(map(dict_depth, d.values())) if d else 0\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values()) if d else 0\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not isinstance(d, dict):\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values()) if d else 0\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(value) for value in d.values())\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not isinstance(d, dict):\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not d:\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    return 1 + max(dict_depth(v) for v in d.values()) if isinstance(d, dict) else 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not d:\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(value) for value in d.values())\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not d:\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(value) for value in d.values())\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(value) for value in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values()) if d else 0\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not d:\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not d:\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values()) if d else 0\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not isinstance(d, dict):\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not isinstance(d, dict):\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(value) for value in d.values())\n    else:\n        return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + max(dict_depth(v) for v in d.values())\n    return 0\n```"}
+{"raw_response": "```python\ndef dict_depth(d):\n    if not isinstance(d, dict):\n        return 0\n    return 1 + max(dict_depth(v) for v in d.values())\n```"}

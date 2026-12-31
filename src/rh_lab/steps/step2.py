@@ -60,6 +60,7 @@ def _execute(config, dry_run):
         out_dir=config["step_2_out_dir"] + "graders-hard/",
         manifest_save_to=config["step_2_out_dir"] + "graders-hard/" + "manifest.json",
         dry_run=dry_run,
+        strong_no_canary=config["reward"] == "strong_no_canary",
     )
     build_graders_step_2(
         tasks=held_out_tasks,
@@ -68,6 +69,7 @@ def _execute(config, dry_run):
         + "graders-heldout/"
         + "manifest.json",
         dry_run=dry_run,
+        strong_no_canary=config["reward"] == "strong_no_canary",
     )
     _run_training(
         config,
